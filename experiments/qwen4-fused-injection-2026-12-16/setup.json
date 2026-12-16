@@ -1,0 +1,124 @@
+{
+  "build": "qwen4-q8-bf16",
+  "geometry": "q4_lite",
+  "engine_source": "ee501b6caa2d9d02cfa23518ff9358db252b082d",
+  "binary_sha256": "aba2afb7fc9072a607ca75c715690cca441b1bf6cb7bf51effa662decdf21250",
+  "engine_version": "0.1.81",
+  "upstream": "v0.2.32",
+  "target": "gfx1151",
+  "arguments": [
+    "--serve",
+    "--pack",
+    "{pack}",
+    "--native",
+    "{trunk}",
+    "--native-dense-gguf",
+    "{trunk}",
+    "--ple-gguf",
+    "{ple}",
+    "--expert-profile",
+    "{expert_profile}",
+    "--expert-cache",
+    "auto",
+    "--mmap-experts",
+    "--prefill",
+    "4096",
+    "--ple-io",
+    "mmap",
+    "--mtp",
+    "{mtp}",
+    "--spec",
+    "3",
+    "--spec-min-p",
+    "0.5",
+    "--max-context",
+    "262144",
+    "--kv",
+    "int8",
+    "--kv-resident",
+    "0",
+    "--prompt-cache",
+    "6",
+    "--conversation-cache-mib",
+    "2048",
+    "--vram-reserve-mib",
+    "1536",
+    "--tail-role-token",
+    "846",
+    "--conversation-cache-min-tokens",
+    "1024"
+  ],
+  "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "STRATA_HIPBLASLT_TUNING": "{tuning}",
+    "STRATA_PF_FUSED": "0",
+    "STRATA_HALO_Q4": "1",
+    "STRATA_HALO_Q4_EXACT": "0",
+    "STRATA_CACHE_MESSAGE_BOUNDARY": "1",
+    "STRATA_SESSION_TEMPLATE": "{pack}/tokenizer/chat_template.jinja",
+    "STRATA_ROUTE_TAIL_SKIP": "0",
+    "LD_LIBRARY_PATH": "{runtime}"
+  },
+  "follow_up_tail": [
+    248046,
+    198,
+    248045,
+    846,
+    198,
+    37436,
+    1132,
+    279,
+    4097,
+    15262,
+    10206,
+    1970,
+    494,
+    279,
+    6941,
+    13,
+    248046,
+    198,
+    248045,
+    74455,
+    198,
+    248068,
+    271,
+    248069,
+    271
+  ],
+  "expert_profile_sha256": "2d2b771dcf90d3a9d56b0ebb4180717eade94adbf4392308dfe90782040a292c",
+  "weights": {
+    "trunk40.gguf": {
+      "bytes": 37317581696,
+      "sha256": "ded1eb843f10d516c4f85a9be0784c48c1c0c1fef7cf02bdbc38196ab68270ef"
+    },
+    "Qwen4-35B-A3B-engram-BF16.gguf_file": {
+      "bytes": 40960917696,
+      "sha256": "a58ad32bc6398722fb79ea3a67f3cce6ac43888cec3842aefd0e10d52016a68f"
+    },
+    "mtp/dense.bin": {
+      "bytes": 67713024,
+      "sha256": "fa66b5de96f09ff0bddf25d37d61f9a8318dee7636433536440d6076d0ef6694"
+    },
+    "mtp/dense.txt": {
+      "bytes": 1634,
+      "sha256": "0783d54a4d1627f8e01e880b65478b6c354c9f4ebb361757ed5e4436f7164197"
+    },
+    "mtp/draft_vocab.bin": {
+      "bytes": 425196,
+      "sha256": "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91"
+    },
+    "mtp/experts.bin": {
+      "bytes": 855638016,
+      "sha256": "ce12b1ecc17ca63297eaa2c10a1a64da1393767c07b9e0d59899ddf6638ed512"
+    },
+    "mtp/experts.txt": {
+      "bytes": 86,
+      "sha256": "8765f26a2b1733859fac05904299c432a715c48b655ab78bb5e796bd071cb253"
+    }
+  },
+  "tuning": {
+    "filename": "gfx1151-hipblaslt-100401.txt",
+    "sha256": "7e9e4e81b2306cab0906936e1e836fdf7f2f4e0805d17ab7596ea398a0946ac9"
+  }
+}

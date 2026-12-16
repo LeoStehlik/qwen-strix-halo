@@ -1,0 +1,112 @@
+{
+  "4k": {
+    "control": {
+      "pp_tps": 1498.819899,
+      "pp_s": 2.732817,
+      "ttft_s": 2.758495,
+      "wall_s": 6.73994,
+      "decode_tps": 63.945114,
+      "generated_per_case": 256,
+      "n": 6
+    },
+    "fusion": {
+      "pp_tps": 1649.93857,
+      "pp_s": 2.482517,
+      "ttft_s": 2.508067,
+      "wall_s": 6.3268,
+      "decode_tps": 64.570722,
+      "generated_per_case": 248,
+      "n": 6
+    },
+    "prefill_percent": 10.083,
+    "wall_saved_s": 0.41314
+  },
+  "16k": {
+    "control": {
+      "pp_tps": 1536.6795,
+      "pp_s": 10.66195,
+      "ttft_s": 10.68982,
+      "wall_s": 14.731403,
+      "decode_tps": 62.989801,
+      "generated_per_case": 256,
+      "n": 2
+    },
+    "fusion": {
+      "pp_tps": 1684.747401,
+      "pp_s": 9.7249,
+      "ttft_s": 9.75308,
+      "wall_s": 13.933497,
+      "decode_tps": 60.912498,
+      "generated_per_case": 256,
+      "n": 2
+    },
+    "prefill_percent": 9.636,
+    "wall_saved_s": 0.797906
+  },
+  "warm16": {
+    "control": {
+      "pp_tps": 122.065728,
+      "pp_s": 0.213,
+      "ttft_s": 0.23882,
+      "wall_s": 0.308266,
+      "decode_tps": 65.57377,
+      "generated_per_case": 6,
+      "n": 2
+    },
+    "fusion": {
+      "pp_tps": 121.865479,
+      "pp_s": 0.21335,
+      "ttft_s": 0.239148,
+      "wall_s": 0.308204,
+      "decode_tps": 65.897858,
+      "generated_per_case": 6,
+      "n": 2
+    },
+    "prefill_percent": -0.164,
+    "wall_saved_s": 6.2e-05
+  },
+  "64k": {
+    "control": {
+      "pp_tps": 1482.553931,
+      "pp_s": 44.2048,
+      "ttft_s": 44.237244,
+      "wall_s": 44.600302,
+      "decode_tps": 64.850843,
+      "generated_per_case": 25,
+      "n": 1
+    },
+    "fusion": {
+      "pp_tps": 1617.35817,
+      "pp_s": 40.5204,
+      "ttft_s": 40.552663,
+      "wall_s": 40.916113,
+      "decode_tps": 64.766839,
+      "generated_per_case": 25,
+      "n": 1
+    },
+    "prefill_percent": 9.093,
+    "wall_saved_s": 3.684189
+  },
+  "warm64": {
+    "control": {
+      "pp_tps": 122.525919,
+      "pp_s": 0.2122,
+      "ttft_s": 0.242093,
+      "wall_s": 0.312014,
+      "decode_tps": 64.935065,
+      "generated_per_case": 6,
+      "n": 1
+    },
+    "fusion": {
+      "pp_tps": 122.525919,
+      "pp_s": 0.2122,
+      "ttft_s": 0.241715,
+      "wall_s": 0.312284,
+      "decode_tps": 64.446831,
+      "generated_per_case": 6,
+      "n": 1
+    },
+    "prefill_percent": 0.0,
+    "wall_saved_s": -0.00027
+  }
+}

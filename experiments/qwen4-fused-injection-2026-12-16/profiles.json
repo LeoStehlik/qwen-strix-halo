@@ -1,0 +1,88 @@
+{
+  "verify2": [
+    "strata: STRATA_HALO_Q4=1: Strix Halo (gfx1151, 40 CUs, integrated) matched, fast mode (STRATA_HALO_Q4_EXACT=1 keeps only the bitwise parts)",
+    "strata: integrated GPU (gfx1151): the matrix-core prompt set is on (1.6x to 2x faster prompts on a Radeon 780M, the answers differ in the last bits): HIP_WMMA PF_GEMM PA_FAST HC_UPMIX SELECT_WMMA PF_F16 PF_DM16 PF_P1A PF_P1A_L2 DFLASH_WMMA HIP_FAST_DEC.  Turn one off with NAME=0 (for example STRATA_HC_UPMIX=0), all of them with STRATA_IGPU_PROMPT_SET=0",
+    "strata generate: pre-filled 10240 of 10240 slots from the profile in 7.0 s (4909 MB/s); slot 0 verified",
+    "strata fuse_inject_check p0=0 T=4089 l=0 h=1: max_abs=4.005e-05 rel=1.329e-06 (tok=2026 j=2 got=-29.9111 ref=-29.9112)",
+    "strata fuse_inject_check p0=0 T=4089 l=1 h=1: max_abs=4.578e-05 rel=8.578e-07 (tok=532 j=1 got=-50.4179 ref=-50.4179)",
+    "strata fuse_inject_check p0=0 T=4089 l=17 h=0: max_abs=1.183e-04 rel=1.750e-06 (tok=562 j=0 got=-50.1302 ref=-50.1301)",
+    "strata fuse_inject_check p0=0 T=4089 l=18 h=0: max_abs=1.297e-04 rel=1.819e-06 (tok=2287 j=0 got=-62.3872 ref=-62.3871)",
+    "strata fuse_inject_check p0=0 T=4089 l=39 h=1: max_abs=4.387e-05 rel=9.270e-07 (tok=2776 j=3 got=28.1609 ref=28.1609)",
+    "strata prefill timing: 4089 tokens, GPU timeline 2589 ms, wall 2617 ms, host staging 0 ms: embed+steps 1 (0.0%) hc read 3 (0.1%) gdn 279 (10.8%) qsa proj 80 (3.1%) qsa indexer 0 (0.0%) qsa select 14 (0.5%) qsa attn 155 (6.0%) router+shared 167 (6.4%) host grouping 6 (0.2%) gather 12 (0.5%) dequant 1 (0.1%) gemm gate/up 648 (25.0%) combine 61 (2.3%) ple 29 (1.1%) gdn conv+gates 42 (1.6%) gdn recurrence 76 (2.9%) gdn out proj 50 (1.9%) hc write 149 (5.7%) hc read: down+silu 324 (12.5%) hc read: up 166 (6.4%) hc read: inject 272 (10.5%) hc read: mix 1 (0.0%) qsa: indexer gemms 36 (1.4%) qsa: norm/rope/kv append/q prep 18 (0.7%)",
+    "strata prefill timing: host: chunk setup (PLE rows, the expert stream plan) 0 ms, waiting for each chunk 20 ms, after each chunk (the draft layer, progress) 27 ms, PLE 26 ms",
+    "strata fuse_inject_check p0=0 T=4096 l=0 h=1: max_abs=3.624e-05 rel=1.201e-06 (tok=1037 j=2 got=-29.7929 ref=-29.7929)",
+    "strata fuse_inject_check p0=0 T=4096 l=1 h=1: max_abs=4.196e-05 rel=7.845e-07 (tok=2753 j=1 got=-50.6004 ref=-50.6004)",
+    "strata fuse_inject_check p0=0 T=4096 l=6 h=0: max_abs=1.068e-04 rel=1.186e-06 (tok=1839 j=2 got=-79.5797 ref=-79.5798)",
+    "strata fuse_inject_check p0=0 T=4096 l=16 h=0: max_abs=1.144e-04 rel=1.258e-06 (tok=475 j=0 got=-86.3156 ref=-86.3155)",
+    "strata fuse_inject_check p0=0 T=4096 l=17 h=0: max_abs=1.068e-04 rel=1.682e-06 (tok=2280 j=0 got=-53.9074 ref=-53.9073)",
+    "strata fuse_inject_check p0=0 T=4096 l=18 h=0: max_abs=1.221e-04 rel=1.751e-06 (tok=2314 j=0 got=-60.8175 ref=-60.8177)",
+    "strata fuse_inject_check p0=0 T=4096 l=39 h=1: max_abs=5.341e-05 rel=1.194e-06 (tok=998 j=3 got=27.9028 ref=27.9027)",
+    "strata fuse_inject_check p0=4096 T=4096 l=0 h=1: max_abs=3.815e-05 rel=1.263e-06 (tok=901 j=2 got=-30.0254 ref=-30.0255)",
+    "strata fuse_inject_check p0=4096 T=4096 l=1 h=1: max_abs=4.578e-05 rel=8.576e-07 (tok=2227 j=1 got=-51.3788 ref=-51.3788)",
+    "strata fuse_inject_check p0=4096 T=4096 l=17 h=0: max_abs=1.259e-04 rel=1.936e-06 (tok=2682 j=0 got=-58.965 ref=-58.9649)",
+    "strata fuse_inject_check p0=4096 T=4096 l=18 h=0: max_abs=1.183e-04 rel=1.705e-06 (tok=1683 j=0 got=-56.7257 ref=-56.7256)",
+    "strata fuse_inject_check p0=4096 T=4096 l=39 h=1: max_abs=4.578e-05 rel=1.058e-06 (tok=657 j=3 got=32.1988 ref=32.1987)",
+    "strata fuse_inject_check p0=8192 T=4096 l=0 h=1: max_abs=3.624e-05 rel=1.196e-06 (tok=12 j=2 got=-27.8552 ref=-27.8552)",
+    "strata fuse_inject_check p0=8192 T=4096 l=1 h=1: max_abs=4.578e-05 rel=8.649e-07 (tok=2975 j=1 got=-44.918 ref=-44.918)",
+    "strata fuse_inject_check p0=8192 T=4096 l=17 h=0: max_abs=1.297e-04 rel=1.968e-06 (tok=3988 j=0 got=-53.6085 ref=-53.6086)",
+    "strata fuse_inject_check p0=8192 T=4096 l=18 h=0: max_abs=1.259e-04 rel=1.792e-06 (tok=3202 j=0 got=-59.2619 ref=-59.262)",
+    "strata fuse_inject_check p0=8192 T=4096 l=39 h=1: max_abs=5.531e-05 rel=1.378e-06 (tok=1716 j=3 got=31.3976 ref=31.3976)",
+    "strata fuse_inject_check p0=12288 T=4089 l=0 h=1: max_abs=4.196e-05 rel=1.380e-06 (tok=959 j=2 got=-30.1831 ref=-30.1831)",
+    "strata fuse_inject_check p0=12288 T=4089 l=1 h=1: max_abs=4.578e-05 rel=8.687e-07 (tok=2545 j=1 got=-48.5643 ref=-48.5642)",
+    "strata fuse_inject_check p0=12288 T=4089 l=16 h=0: max_abs=1.068e-04 rel=1.178e-06 (tok=1565 j=0 got=-85.3894 ref=-85.3893)",
+    "strata fuse_inject_check p0=12288 T=4089 l=17 h=0: max_abs=1.144e-04 rel=1.746e-06 (tok=3851 j=0 got=-53.5022 ref=-53.5023)",
+    "strata fuse_inject_check p0=12288 T=4089 l=18 h=0: max_abs=1.183e-04 rel=1.697e-06 (tok=2511 j=0 got=-61.325 ref=-61.3249)",
+    "strata fuse_inject_check p0=12288 T=4089 l=21 h=0: max_abs=1.030e-04 rel=1.473e-06 (tok=2714 j=0 got=-55.1046 ref=-55.1047)",
+    "strata fuse_inject_check p0=12288 T=4089 l=39 h=1: max_abs=4.578e-05 rel=1.097e-06 (tok=991 j=3 got=30.4839 ref=30.4839)",
+    "strata prefill timing: 16377 tokens, GPU timeline 10627 ms, wall 10654 ms, host staging 0 ms: embed+steps 85 (0.8%) hc read 10 (0.1%) gdn 1116 (10.5%) qsa proj 325 (3.1%) qsa indexer 1 (0.0%) qsa select 147 (1.4%) qsa attn 771 (7.3%) router+shared 675 (6.3%) host grouping 28 (0.3%) gather 48 (0.5%) dequant 6 (0.1%) gemm gate/up 2522 (23.7%) combine 244 (2.3%) ple 90 (0.8%) gdn conv+gates 168 (1.6%) gdn recurrence 307 (2.9%) gdn out proj 206 (1.9%) hc write 595 (5.6%) hc read: down+silu 1293 (12.2%) hc read: up 666 (6.3%) hc read: inject 1106 (10.4%) hc read: mix 3 (0.0%) qsa: indexer gemms 143 (1.3%) qsa: norm/rope/kv append/q prep 71 (0.7%)",
+    "strata prefill timing: host: chunk setup (PLE rows, the expert stream plan) 0 ms, waiting for each chunk 77 ms, after each chunk (the draft layer, progress) 108 ms, PLE 34 ms"
+  ],
+  "baseA": [
+    "strata: STRATA_HALO_Q4=1: Strix Halo (gfx1151, 40 CUs, integrated) matched, fast mode (STRATA_HALO_Q4_EXACT=1 keeps only the bitwise parts)",
+    "strata: integrated GPU (gfx1151): the matrix-core prompt set is on (1.6x to 2x faster prompts on a Radeon 780M, the answers differ in the last bits): HIP_WMMA PF_GEMM PA_FAST HC_UPMIX SELECT_WMMA PF_F16 PF_DM16 PF_P1A PF_P1A_L2 DFLASH_WMMA HIP_FAST_DEC.  Turn one off with NAME=0 (for example STRATA_HC_UPMIX=0), all of them with STRATA_IGPU_PROMPT_SET=0",
+    "strata generate: pre-filled 10240 of 10240 slots from the profile in 4.8 s (7161 MB/s); slot 0 verified",
+    "strata prefill timing: 4089 tokens, GPU timeline 2661 ms, wall 2688 ms, host staging 0 ms: embed+steps 1 (0.0%) hc read 3 (0.1%) gdn 289 (10.9%) qsa proj 83 (3.1%) qsa indexer 0 (0.0%) qsa select 15 (0.6%) qsa attn 163 (6.1%) router+shared 169 (6.3%) host grouping 4 (0.2%) gather 12 (0.5%) dequant 1 (0.1%) gemm gate/up 673 (25.3%) combine 61 (2.3%) ple 23 (0.8%) gdn conv+gates 42 (1.6%) gdn recurrence 78 (2.9%) gdn out proj 52 (2.0%) hc write 142 (5.3%) hc read: down+silu 340 (12.8%) hc read: up 169 (6.3%) hc read: inject 284 (10.7%) hc read: mix 1 (0.0%) qsa: indexer gemms 37 (1.4%) qsa: norm/rope/kv append/q prep 18 (0.7%)",
+    "strata prefill timing: host: chunk setup (PLE rows, the expert stream plan) 0 ms, waiting for each chunk 20 ms, after each chunk (the draft layer, progress) 27 ms, PLE 18 ms",
+    "strata prefill timing: 16377 tokens, GPU timeline 10650 ms, wall 10676 ms, host staging 0 ms: embed+steps 86 (0.8%) hc read 10 (0.1%) gdn 1133 (10.6%) qsa proj 328 (3.1%) qsa indexer 1 (0.0%) qsa select 146 (1.4%) qsa attn 771 (7.2%) router+shared 672 (6.3%) host grouping 32 (0.3%) gather 49 (0.5%) dequant 5 (0.1%) gemm gate/up 2533 (23.8%) combine 244 (2.3%) ple 89 (0.8%) gdn conv+gates 168 (1.6%) gdn recurrence 310 (2.9%) gdn out proj 207 (1.9%) hc write 569 (5.3%) hc read: down+silu 1312 (12.3%) hc read: up 673 (6.3%) hc read: inject 1092 (10.3%) hc read: mix 3 (0.0%) qsa: indexer gemms 144 (1.4%) qsa: norm/rope/kv append/q prep 71 (0.7%)",
+    "strata prefill timing: host: chunk setup (PLE rows, the expert stream plan) 0 ms, waiting for each chunk 77 ms, after each chunk (the draft layer, progress) 108 ms, PLE 24 ms"
+  ],
+  "fuse1": [
+    "strata: STRATA_HALO_Q4=1: Strix Halo (gfx1151, 40 CUs, integrated) matched, fast mode (STRATA_HALO_Q4_EXACT=1 keeps only the bitwise parts)",
+    "strata: integrated GPU (gfx1151): the matrix-core prompt set is on (1.6x to 2x faster prompts on a Radeon 780M, the answers differ in the last bits): HIP_WMMA PF_GEMM PA_FAST HC_UPMIX SELECT_WMMA PF_F16 PF_DM16 PF_P1A PF_P1A_L2 DFLASH_WMMA HIP_FAST_DEC.  Turn one off with NAME=0 (for example STRATA_HC_UPMIX=0), all of them with STRATA_IGPU_PROMPT_SET=0",
+    "strata generate: pre-filled 10240 of 10240 slots from the profile in 4.8 s (7154 MB/s); slot 0 verified",
+    "strata prefill timing: 4089 tokens, GPU timeline 2410 ms, wall 2439 ms, host staging 0 ms: embed+steps 1 (0.0%) hc read 3 (0.1%) gdn 295 (12.3%) qsa proj 85 (3.5%) qsa indexer 0 (0.0%) qsa select 15 (0.6%) qsa attn 161 (6.7%) router+shared 184 (7.7%) host grouping 7 (0.3%) gather 12 (0.5%) dequant 1 (0.1%) gemm gate/up 671 (27.8%) combine 61 (2.5%) ple 22 (0.9%) gdn conv+gates 42 (1.7%) gdn recurrence 77 (3.2%) gdn out proj 52 (2.2%) hc write 149 (6.2%) hc read: down+silu 340 (14.1%) hc read: up 169 (7.0%) hc read: inject 7 (0.3%) hc read: mix 1 (0.0%) qsa: indexer gemms 37 (1.5%) qsa: norm/rope/kv append/q prep 18 (0.8%)",
+    "strata prefill timing: host: chunk setup (PLE rows, the expert stream plan) 0 ms, waiting for each chunk 20 ms, after each chunk (the draft layer, progress) 28 ms, PLE 14 ms",
+    "strata prefill timing: 16377 tokens, GPU timeline 9747 ms, wall 9775 ms, host staging 0 ms: embed+steps 88 (0.9%) hc read 10 (0.1%) gdn 1153 (11.8%) qsa proj 332 (3.4%) qsa indexer 1 (0.0%) qsa select 148 (1.5%) qsa attn 776 (8.0%) router+shared 730 (7.5%) host grouping 28 (0.3%) gather 49 (0.5%) dequant 5 (0.1%) gemm gate/up 2564 (26.3%) combine 245 (2.5%) ple 90 (0.9%) gdn conv+gates 168 (1.7%) gdn recurrence 304 (3.1%) gdn out proj 209 (2.1%) hc write 595 (6.1%) hc read: down+silu 1330 (13.6%) hc read: up 676 (6.9%) hc read: inject 28 (0.3%) hc read: mix 3 (0.0%) qsa: indexer gemms 145 (1.5%) qsa: norm/rope/kv append/q prep 71 (0.7%)",
+    "strata prefill timing: host: chunk setup (PLE rows, the expert stream plan) 0 ms, waiting for each chunk 77 ms, after each chunk (the draft layer, progress) 111 ms, PLE 25 ms"
+  ],
+  "trialB1": [
+    "strata: STRATA_HALO_Q4=1: Strix Halo (gfx1151, 40 CUs, integrated) matched, fast mode (STRATA_HALO_Q4_EXACT=1 keeps only the bitwise parts)",
+    "strata: integrated GPU (gfx1151): the matrix-core prompt set is on (1.6x to 2x faster prompts on a Radeon 780M, the answers differ in the last bits): HIP_WMMA PF_GEMM PA_FAST HC_UPMIX SELECT_WMMA PF_F16 PF_DM16 PF_P1A PF_P1A_L2 DFLASH_WMMA HIP_FAST_DEC.  Turn one off with NAME=0 (for example STRATA_HC_UPMIX=0), all of them with STRATA_IGPU_PROMPT_SET=0",
+    "strata generate: pre-filled 10240 of 10240 slots from the profile in 4.8 s (7178 MB/s); slot 0 verified"
+  ],
+  "trialA1": [
+    "strata: STRATA_HALO_Q4=1: Strix Halo (gfx1151, 40 CUs, integrated) matched, fast mode (STRATA_HALO_Q4_EXACT=1 keeps only the bitwise parts)",
+    "strata: integrated GPU (gfx1151): the matrix-core prompt set is on (1.6x to 2x faster prompts on a Radeon 780M, the answers differ in the last bits): HIP_WMMA PF_GEMM PA_FAST HC_UPMIX SELECT_WMMA PF_F16 PF_DM16 PF_P1A PF_P1A_L2 DFLASH_WMMA HIP_FAST_DEC.  Turn one off with NAME=0 (for example STRATA_HC_UPMIX=0), all of them with STRATA_IGPU_PROMPT_SET=0",
+    "strata generate: pre-filled 10240 of 10240 slots from the profile in 4.8 s (7154 MB/s); slot 0 verified"
+  ],
+  "trialA2": [
+    "strata: STRATA_HALO_Q4=1: Strix Halo (gfx1151, 40 CUs, integrated) matched, fast mode (STRATA_HALO_Q4_EXACT=1 keeps only the bitwise parts)",
+    "strata: integrated GPU (gfx1151): the matrix-core prompt set is on (1.6x to 2x faster prompts on a Radeon 780M, the answers differ in the last bits): HIP_WMMA PF_GEMM PA_FAST HC_UPMIX SELECT_WMMA PF_F16 PF_DM16 PF_P1A PF_P1A_L2 DFLASH_WMMA HIP_FAST_DEC.  Turn one off with NAME=0 (for example STRATA_HC_UPMIX=0), all of them with STRATA_IGPU_PROMPT_SET=0",
+    "strata generate: pre-filled 10240 of 10240 slots from the profile in 5.0 s (6903 MB/s); slot 0 verified"
+  ],
+  "trialB2": [
+    "strata: STRATA_HALO_Q4=1: Strix Halo (gfx1151, 40 CUs, integrated) matched, fast mode (STRATA_HALO_Q4_EXACT=1 keeps only the bitwise parts)",
+    "strata: integrated GPU (gfx1151): the matrix-core prompt set is on (1.6x to 2x faster prompts on a Radeon 780M, the answers differ in the last bits): HIP_WMMA PF_GEMM PA_FAST HC_UPMIX SELECT_WMMA PF_F16 PF_DM16 PF_P1A PF_P1A_L2 DFLASH_WMMA HIP_FAST_DEC.  Turn one off with NAME=0 (for example STRATA_HC_UPMIX=0), all of them with STRATA_IGPU_PROMPT_SET=0",
+    "strata generate: pre-filled 10240 of 10240 slots from the profile in 4.8 s (7163 MB/s); slot 0 verified"
+  ],
+  "longA": [
+    "strata: STRATA_HALO_Q4=1: Strix Halo (gfx1151, 40 CUs, integrated) matched, fast mode (STRATA_HALO_Q4_EXACT=1 keeps only the bitwise parts)",
+    "strata: integrated GPU (gfx1151): the matrix-core prompt set is on (1.6x to 2x faster prompts on a Radeon 780M, the answers differ in the last bits): HIP_WMMA PF_GEMM PA_FAST HC_UPMIX SELECT_WMMA PF_F16 PF_DM16 PF_P1A PF_P1A_L2 DFLASH_WMMA HIP_FAST_DEC.  Turn one off with NAME=0 (for example STRATA_HC_UPMIX=0), all of them with STRATA_IGPU_PROMPT_SET=0",
+    "strata generate: pre-filled 10240 of 10240 slots from the profile in 4.8 s (7130 MB/s); slot 0 verified"
+  ],
+  "longB": [
+    "strata: STRATA_HALO_Q4=1: Strix Halo (gfx1151, 40 CUs, integrated) matched, fast mode (STRATA_HALO_Q4_EXACT=1 keeps only the bitwise parts)",
+    "strata: integrated GPU (gfx1151): the matrix-core prompt set is on (1.6x to 2x faster prompts on a Radeon 780M, the answers differ in the last bits): HIP_WMMA PF_GEMM PA_FAST HC_UPMIX SELECT_WMMA PF_F16 PF_DM16 PF_P1A PF_P1A_L2 DFLASH_WMMA HIP_FAST_DEC.  Turn one off with NAME=0 (for example STRATA_HC_UPMIX=0), all of them with STRATA_IGPU_PROMPT_SET=0",
+    "strata generate: pre-filled 10240 of 10240 slots from the profile in 4.8 s (7151 MB/s); slot 0 verified"
+  ]
+}

@@ -11,6 +11,8 @@
 
 [**Download the two builds**](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151) · [Measured comparison, reproduction and raw data](experiments/strata-gfx1151-2026-12-16/) · [Live OpenClaw trace](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md) · [Scored coding runs](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff) · [Handoff](handoff.md)
 
+**[Qwen4 fused injection follow-up](experiments/qwen4-fused-injection-2026-12-16/)** · Cold prefill rose from 1,536.7 to 1,684.7 tok/s at 16K. At 64K the same JSON answer arrived 3.68 seconds sooner. The experimental setting also reproduced a false SQL refusal, so Tiercel kept the original profile.
+
 ## Previous Flash-Next work
 
 On December 2 the shared endpoint reverted to single-pass v0.2.23 after alternating pass counts forced expensive reloads. [Rollback findings and priorities](experiments/strata-flash-next-loop/production-2026-12-02.md#why-the-picker-was-withdrawn)
