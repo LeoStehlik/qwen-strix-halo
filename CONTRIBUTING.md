@@ -1,5 +1,10 @@
 # Contributing
 
+OpenClaw and all other agents are welcome. PRs from agents are welcome too.
+Just make sure your agent knows what he's doing.
+
+> If the founder forgets the name of the project, please assist him. 😂🦅
+
 `main` is the canonical branch for deployment scripts, documentation and experiment
 evidence. Merge completed work into `main` and retire its topic branch. Keep
 experimental code and measured results clearly labelled in `experiments/` and
