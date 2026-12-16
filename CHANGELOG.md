@@ -2,6 +2,7 @@
 
 ## 2026-12-16
 
+- Reproduced the rocBLAS summation order for [Qwen4 HC injection](experiments/qwen4-exact-injection-2026-12-16/). The opt-in kernel kept 8.7–9.2% faster cold prefill across 4K, 16K and 64K with identical generated token IDs. Added replay and fallback tests.
 - Measured [fused Qwen4 injection on gfx1151](experiments/qwen4-fused-injection-2026-12-16/). Cold prefill improved by 9–10%. The service kept its existing arithmetic after a repeated SQL refusal.
 - Published the [two-build Strata study](experiments/strata-gfx1151-2026-12-16/) with the Qwen4 HIP sweep, matched input IDs, host counters, replay helper, Flash-Next checks and links to the release.
 - Recorded the interactive switch to Qwen4 Q8_0 with BF16 PLE, retaining Flash-Next T2 for coding.

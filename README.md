@@ -11,6 +11,8 @@
 
 [**Download the two builds**](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151) · [Measured comparison, reproduction and raw data](experiments/strata-gfx1151-2026-12-16/) · [Live OpenClaw trace](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md) · [Scored coding runs](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff) · [Handoff](handoff.md)
 
+**[Qwen4 prefill with identical answers](experiments/qwen4-exact-injection-2026-12-16/)** · The experimental HIP kernel raised 16K prefill from 1,533 to 1,675 tok/s and saved 3.66 seconds at 64K. All 40,654,080 checked values matched stock bit for bit. [Source and GPU tests](https://github.com/LeoStehlik/Strata/tree/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49)
+
 **[Qwen4 fused injection follow-up](experiments/qwen4-fused-injection-2026-12-16/)** · Cold prefill rose from 1,536.7 to 1,684.7 tok/s at 16K. At 64K the same JSON answer arrived 3.68 seconds sooner. The experimental setting also reproduced a false SQL refusal, so Tiercel kept the original profile.
 
 ## Previous Flash-Next work

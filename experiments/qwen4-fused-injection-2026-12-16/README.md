@@ -2,6 +2,8 @@
 
 **16 December 2026 | Skeptikal Techie Strata v0.2.32 | STRATA_PF_FUSE_INJECT**
 
+**[Follow-up with the original arithmetic](../qwen4-exact-injection-2026-12-16/)** · A separate kernel saved 3.66 seconds at 64K and matched every checked projection and generated token. The results below describe the first fusion experiment.
+
 **Recommendation — leave fusion off for the Discord operator.** At 16K the change saved 0.94 seconds of cold prefill and 0.80 seconds through the last token. The cached follow-up took 0.31 seconds either way. Both fused trials refused a harmless request to design a database. Both controls began writing SQL. The speed gain is real, but a repeatable false refusal rules out making it the default for now.
 
 On a **65,536-token** request the time to a complete, identical JSON answer fell from **44.60 s to 40.92 s**. Both follow-ups reused 65,560 tokens and finished in 0.31 s. This is a cold-prompt improvement. It does little for a conversation with a warm prefix.
