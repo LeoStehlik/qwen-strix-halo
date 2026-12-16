@@ -1,0 +1,6 @@
+PASS Flash-Next is byte-identical to the original archive
+PASS R2 package, 1191 inner checksums, source, executable and profile
+PASS gfx1151 injection module 264cb19f77ab13ac86eb9cbc997d2aaefe0f1030849db30d07c998767173af22
+PASS all 64 gfx1151 .text sections match the rebuild
+Device gfx1151, rocBLAS 5.5.0.cd957402
+PASS 114 trials, 403584 FP32 outputs bitwise equal, 1368 CPU samples

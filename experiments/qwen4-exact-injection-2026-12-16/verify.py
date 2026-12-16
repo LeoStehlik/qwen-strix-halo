@@ -197,3 +197,31 @@ require(tool["mock_result"] and tool["reference"] == "73192" and tool["final"] =
 gain = after[0]["timings"]["prompt_per_second"] / before[0]["timings"]["prompt_per_second"] - 1
 hit = after[1]["timings"]["cache_n"] / after[1]["usage"]["prompt_tokens"]
 print(f"Live service request hashes matched, prefill {gain:+.1%}, follow-up reuse {hit:.2%}")
+
+# Release check from Tiercel itself. Keep this separate from the Mac mini comparison.
+r2 = read_json(HERE / "r2-live.json")
+require(r2["engine_sha256"] == live["binary_sha256"], "R2 executable")
+require(len(r2["turns"]) == 4 and len(r2["follow_ups"]) == 3, "R2 conversation")
+messages = [dict(role="user", content=content)]
+for i, turn in enumerate(r2["turns"]):
+    body = dict(
+        model=live["model"], messages=messages, temperature=0, reasoning_effort="off",
+        chat_template_kwargs={"enable_thinking": False}, max_tokens=64, stream=False,
+    )
+    require(digest(json.dumps(body).encode()) == turn["body_sha256"], ("R2 request", i + 1))
+    if i < 2:
+        require(turn["body_sha256"] == after[i]["body_sha256"], "R2 input drift")
+    require(turn["answer"] == "73192" and turn["reason"] == "stop", "R2 reference")
+    require(turn["cached"] + turn["fresh"] == turn["prompt_tokens"], "R2 cache accounting")
+    if i < 3:
+        messages += [
+            dict(role="assistant", content=turn["answer"]),
+            dict(role="user", content=r2["follow_ups"][i]),
+        ]
+require(r2["turns"][0]["cached"] == 0, "R2 cold prompt")
+require([t["fresh"] for t in r2["turns"]] == [19144, 21, 22, 24], "R2 read counts")
+require([c["rows"] for c in r2["checks"]] == [4096, 2746], "R2 guard shape")
+require(all(c["mode"] == 1 and c["differing"] == 0 and c["compared"] == c["rows"] * 4
+            for c in r2["checks"]), "R2 guard output")
+seconds = sum(t["seconds"] for t in r2["turns"])
+print(f"R2 service check passed, 1 cold and 3 warm responses in {seconds:.4f} s")

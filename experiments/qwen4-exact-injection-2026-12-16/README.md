@@ -8,7 +8,7 @@ The important result is the arithmetic. We compared **40,654,080 individual FP32
 
 [HIP kernel and guards](https://github.com/LeoStehlik/Strata/blob/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49/engine/src/prefill/halo_inject.inc) · [GPU regression test](https://github.com/LeoStehlik/Strata/blob/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49/engine/tests/hip/halo_inject_parity.cpp) · [Original experiment](../qwen4-fused-injection-2026-12-16/) · [Request data](cases.csv) · [Verification](verify.py)
 
-**[Now live on Tiercel](#live-deployment)** · The 19K service check reached 1,637 tok/s with identical answers and 99.89% follow-up reuse.
+**[Download v0.2.32 R2](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151-r2)** · [Verify the shipped kernel](R2.md) · [Live service](#live-deployment) · The 19K service check reached 1,637 tok/s with identical answers and 99.89% follow-up reuse.
 
 ## What changes for a user
 
@@ -74,7 +74,7 @@ The kernel is restricted to the Halo Qwen4 HIP build, the tested rocBLAS version
 
 ## Live deployment
 
-At **22:03 UTC on 16 December**, Tiercel switched to [the tested build](https://github.com/LeoStehlik/Strata/commit/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49). The running binary matches the SHA-256 of the measured B1 worker. The user service loads it at startup. We restarted the service and verified boot settings without rebooting the host. The original build remains available for rollback. The downloadable v0.2.32 archives still predate this change.
+At **22:03 UTC on 16 December**, Tiercel switched to [the tested build](https://github.com/LeoStehlik/Strata/commit/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49). The running binary matches the SHA-256 of the measured B1 worker. The user service loads it at startup. We restarted the service and verified boot settings without rebooting the host. The original build remains available for rollback. The [original archive](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151) predates this change. [R2](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151-r2) includes the measured binary with the switch enabled in the Qwen4 launcher.
 
 We sent the same synthetic manifest twice from the Mac mini through OpenClaw’s configured Tiercel endpoint, once on each build. Both runs started with 13 cached tokens, read 19,131 new ones and returned the correct reference on both turns. The test used the provider API directly and sent no Discord messages.
 
@@ -91,6 +91,12 @@ We sent the same synthetic manifest twice from the Mac mini through OpenClaw’s
 The live guard matched all 27,984 FP32 values across three checked shapes. A separate streamed request generated the expected function name and arguments, then answered correctly from a simulated tool result. Real session switching remains a separate test.
 
 [Live measurements and settings](live.json) · [Rebuild the request bodies and verify the hashes](verify.py)
+
+## Release verification
+
+We downloaded the GitHub assets and compared the Qwen4 binary with the running process. We also loaded the compiled HIP kernel directly from the archive and checked it against rocBLAS. The 114 trials matched on all 403,584 FP32 results. These are separate checks from the 40.65 million comparisons above.
+
+A later authenticated request from Tiercel itself read all 19,144 tokens in a cold prompt. The request completed in 12.218 s. Three follow-ups took 252, 257 and 285 ms. All four replies contained the correct reference. See [the download checks and client differences](R2.md) and [four-turn data](r2-live.json) before comparing these with the Mac mini timings.
 
 ## How we measured it
 

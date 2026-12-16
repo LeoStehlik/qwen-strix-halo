@@ -1,0 +1,84 @@
+{
+  "profile": "Qwen4 Q8_0 BF16 PLE, R2 executable on existing Tiercel service",
+  "engine_sha256": "48a1e176ff91ef76456ffba8a67c53a63e200a69a88c127201fc780e1c76b008",
+  "endpoint": "local client on the same host, configured service address",
+  "follow_ups": [
+    "Repeat just the reference number, nothing else.",
+    "Give the same five digits again. Only digits.",
+    "Final check. Return the original five digits and nothing else."
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "started": "2026-12-16T23:02:52.171465+00:00",
+      "seconds": 12.2184,
+      "body_sha256": "6ac5684db2e53b1a150fbc7510ad673e5bf8fb9efe2ceb39452b73893b0f805a",
+      "answer": "73192",
+      "reason": "stop",
+      "prompt_tokens": 19144,
+      "cached": 0,
+      "fresh": 19144,
+      "prompt_ms": 12111.0,
+      "predict_ms": 89.6,
+      "output_tokens": 6
+    },
+    {
+      "turn": 2,
+      "started": "2026-12-16T23:03:04.424280+00:00",
+      "seconds": 0.2519,
+      "body_sha256": "8d78e2bff90be8fbe4fb31905a17f5eb3fea2df592d6e1314b3ddeda4231610b",
+      "answer": "73192",
+      "reason": "stop",
+      "prompt_tokens": 19170,
+      "cached": 19149,
+      "fresh": 21,
+      "prompt_ms": 181.2,
+      "predict_ms": 61.4,
+      "output_tokens": 6
+    },
+    {
+      "turn": 3,
+      "started": "2026-12-16T23:03:04.692545+00:00",
+      "seconds": 0.2567,
+      "body_sha256": "21e2aae2434cec0f4ed2d79a67d4aa289fe89169e7911f9413b05bb47c8add3a",
+      "answer": "73192",
+      "reason": "stop",
+      "prompt_tokens": 19197,
+      "cached": 19175,
+      "fresh": 22,
+      "prompt_ms": 185.2,
+      "predict_ms": 61.9,
+      "output_tokens": 6
+    },
+    {
+      "turn": 4,
+      "started": "2026-12-16T23:03:04.965735+00:00",
+      "seconds": 0.2854,
+      "body_sha256": "e9ce312d952aaceee597aee0c7f97e79afe51d3244142e5366fc973d5a60c03c",
+      "answer": "73192",
+      "reason": "stop",
+      "prompt_tokens": 19226,
+      "cached": 19202,
+      "fresh": 24,
+      "prompt_ms": 214.2,
+      "predict_ms": 62.2,
+      "output_tokens": 6
+    }
+  ],
+  "checks": [
+    {
+      "rows": 4096,
+      "stride": 8256,
+      "mode": 1,
+      "differing": 0,
+      "compared": 16384
+    },
+    {
+      "rows": 2746,
+      "stride": 8256,
+      "mode": 1,
+      "differing": 0,
+      "compared": 10984
+    }
+  ]
+}

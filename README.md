@@ -2,7 +2,7 @@
 
 I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx1151`) and 128 GB of unified memory. This is where I keep the measurements, the scripts to check them and the experiments that made things worse.
 
-**[Download the Skeptikal Techie Strata builds](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151)** · [Install them](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.32-gfx1151/docs/SKEPTIKAL_TECHIE.md) · [See what runs on Tiercel](handoff.md)
+**[Download Skeptikal Techie Strata v0.2.32 R2](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151-r2)** · [Install it](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.32-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md) · [Check the binary](experiments/qwen4-exact-injection-2026-12-16/R2.md) · [See what runs on Tiercel](handoff.md)
 
 ## Pick a model
 
@@ -15,9 +15,9 @@ I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx115
 
 ## What’s in the download?
 
-I publish the binaries and checksums in **[LeoStehlik/Strata Releases](https://github.com/LeoStehlik/Strata/releases)**. The v0.2.32 release has separate Linux packages for Qwen4 and Flash-Next. This repository holds the research.
+The [Strata fork](https://github.com/LeoStehlik/Strata/releases) publishes the binaries and checksums. **R2** packages the [Qwen4 engine](https://github.com/LeoStehlik/Strata/commit/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49) running on Tiercel. The [first release](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151) predates exact HC injection. Its Flash-Next archive carries over unchanged.
 
-On 16 December 2026, we deployed a [later Qwen4 source build](https://github.com/LeoStehlik/Strata/commit/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49) on Tiercel. The **v0.2.32 archives do not include** its exact HC injection kernel. On a cold 65,536-token prompt it cut the time through the last token from **44.55 to 40.89 seconds**. The [separate live check](experiments/qwen4-exact-injection-2026-12-16/#live-deployment) reached **1,637 tok/s** on a 19,144-token request. The **99.89% reuse** was on the follow-up.
+On Tiercel, Qwen4 cold prefill improved **8.7–9.2%** across 4K, 16K and 64K. A 65,536-token request finished in **40.89 seconds**, down from **44.55**. [Check the matched runs](experiments/qwen4-exact-injection-2026-12-16/). In a [separate live check](experiments/qwen4-exact-injection-2026-12-16/#live-deployment) the engine reached **1,637 tok/s** on a 19,144-token request and reused **99.89%** on the next turn. [Run the downloaded kernel without loading the model](experiments/qwen4-exact-injection-2026-12-16/R2.md).
 
 ## Check the numbers
 

@@ -2,6 +2,7 @@
 
 ## 2026-12-16
 
+- Published [Skeptikal Techie Strata v0.2.32 R2](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151-r2). The Qwen4 launcher now enables exact HC injection. Flash-Next is byte-identical to the first release. [Check the GPU code in the archive and inspect the four-turn replay](experiments/qwen4-exact-injection-2026-12-16/R2.md).
 - Renamed `qwen3.8-strix-halo` to `qwen-strix-halo`. [Browse the results by model](README.md#pick-a-model). Existing measurement files and replay paths stay in place. The [Strata fork](https://github.com/LeoStehlik/Strata/releases) publishes the binaries.
 - Deployed [exact HC injection on Tiercel](experiments/qwen4-exact-injection-2026-12-16/#live-deployment). The same 19K prompt went from 1,492 to 1,637 tok/s. Follow-up reuse stayed at 99.89%.
 - Reproduced the rocBLAS summation order for [Qwen4 HC injection](experiments/qwen4-exact-injection-2026-12-16/). The opt-in kernel kept 8.7–9.2% faster cold prefill across 4K, 16K and 64K with identical generated token IDs. Added replay and fallback tests.

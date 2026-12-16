@@ -1,5 +1,7 @@
 # Reproducing the Qwen4 HC injection study
 
+To check the released R2 binary without model weights, [start with the download and GPU check](R2.md). Continue here to reproduce the original experiment with the full model.
+
 ## Audit the records offline
 
 Run the following from the directory containing this file in a clone of the research repository. Python 3 and the adjacent [original experiment](../qwen4-fused-injection-2026-12-16/) are sufficient. No GPU or network is needed for this step.

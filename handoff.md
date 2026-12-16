@@ -8,9 +8,9 @@ The canonical repository is [LeoStehlik/qwen-strix-halo](https://github.com/LeoS
 
 Tiercel starts Qwen4-35B-A3B Q8_0 with BF16 PLE on the Skeptikal Techie Strata v0.2.32 build. Use the single-pass Halo fast preset with native INT8 prompt experts. Flash-Next T2 is available separately. Keep the two-pass adapter fixed for an isolated coding window. Use the matching Control, engine and state directory together. Avoid alternating models or pass counts inside a warm session.
 
-The running Qwen4 service uses [commit `7a3dfa8fd`](https://github.com/LeoStehlik/Strata/commit/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49) with `STRATA_HALO_Q4_INJECT_EXACT=1`. Leave `STRATA_PF_FUSE_INJECT` unset. The original release archive predates this patch. See the [startup settings and live results](experiments/qwen4-exact-injection-2026-12-16/#live-deployment).
+The running Qwen4 service uses [commit `7a3dfa8fd`](https://github.com/LeoStehlik/Strata/commit/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49) with `STRATA_HALO_Q4_INJECT_EXACT=1`. Leave `STRATA_PF_FUSE_INJECT` unset. The [R2 Qwen4 archive](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151-r2) includes it. The [download check](experiments/qwen4-exact-injection-2026-12-16/R2.md) matches the executable to the running process. The original archive predates this patch. See the [startup settings and live results](experiments/qwen4-exact-injection-2026-12-16/#live-deployment).
 
-[Download and launch instructions](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.32-gfx1151/docs/SKEPTIKAL_TECHIE.md) · [Evidence and remaining checks](experiments/strata-gfx1151-2026-12-16/) · [Flash-Next verification](experiments/strata-gfx1151-2026-12-16/flash-next.md)
+[Download and launch instructions](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.32-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md) · [Evidence and remaining checks](experiments/strata-gfx1151-2026-12-16/) · [Flash-Next verification](experiments/strata-gfx1151-2026-12-16/flash-next.md)
 
 The dated sections below record earlier deployments. Their commands and defaults refer to those versions.
 
