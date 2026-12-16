@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16
+
+- Published the [two-build Strata study](experiments/strata-gfx1151-2026-12-16/) with the Qwen4 HIP sweep, matched input IDs, host counters, replay helper, Flash-Next checks and links to the release.
+- Recorded the interactive switch to Qwen4 Q8_0 with BF16 PLE, retaining Flash-Next T2 for coding.
+
 ## Unreleased
 
 - Prepared the working deployment as a portable local Git repository.

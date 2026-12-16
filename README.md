@@ -1,22 +1,24 @@
-# Qwen3.8 inference on Strix Halo
+# Qwen3.8 Flash-Next and Qwen4 inference on AMD Strix Halo
 
-Reproducible Qwen3.8 inference on AMD Ryzen AI Max+ 395 / Radeon 8060S systems.
-This repository covers Strata and llama.cpp deployments, long-context
-performance experiments, and OpenClaw integration. It includes both the
-current Flash-Next work and the earlier 27B/DFlash2 deployment.
+**Skeptikal Techie (Leo) · Tiercel · Ryzen AI Max+ 395 · Radeon 8060S · 128 GB.** This repository records the build choices, measurements and deployment history behind our Linux HIP and Vulkan experiments.
 
-## Current work: Flash-Next on Strata
+## December 16 · Two Strata v0.2.32 builds
 
-`main` is the canonical branch for deployment, performance evidence and the
-Francis handoff. The completed deployment and investigation branches have been
-consolidated here and retired.
+| Build | Role on Tiercel | Measured result |
+| --- | --- | --- |
+| Qwen4-35B-A3B Q8_0 and BF16 PLE | Interactive service, single pass, three-token MTP | 1,536.7 tok/s cold prefill at 16K, 62.9 tok/s decode and 14.73 s to return 256 tokens. An immediate 144K tool follow-up reused 99.72% of its input. |
+| Qwen3.8 Flash-Next T2 | Isolated coding option, HIP loop and DFlash2 | 210 hooks loaded. Flash-Next has the stronger historical coding result. A new task score on this release remains open. |
 
-Production uses the original **non-loop Strata v0.2.23** build with cache patches 7382 and 7346. The four-preset picker is retained for research. [Rollback findings and priorities](experiments/strata-flash-next-loop/production-2026-12-02.md#why-the-picker-was-withdrawn)
+[**Download the two builds**](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151) · [Measured comparison, reproduction and raw data](experiments/strata-gfx1151-2026-12-16/) · [Live OpenClaw trace](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md) · [Scored coding runs](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff) · [Handoff](handoff.md)
+
+## Previous Flash-Next work
+
+On December 2 the shared endpoint reverted to single-pass v0.2.23 after alternating pass counts forced expensive reloads. [Rollback findings and priorities](experiments/strata-flash-next-loop/production-2026-12-02.md#why-the-picker-was-withdrawn)
 
 - [December 2 loop picker trial, checkpoint tests and timings](experiments/strata-flash-next-loop/)
 - [December 2 live prefill, tool-call reuse, compaction and next steps](experiments/strata-flash-next-loop/production-2026-12-02.md)
 - [Flash-Next deployment guide](docs/STRATA-FLASH-NEXT.md)
-- [Current handoff and serving state](handoff.md)
+- [Handoff and deployment history](handoff.md)
 - [November 20 ecosystem review and packaged Strata trial](docs/ECOSYSTEM-REVIEW-2026-11-20.md)
 - [Performance objectives and evidence](docs/STRATA-NEXT-TARGETS-2026-11-07.md)
 - [November 11 kernel research and external profiling](docs/STRATA-RESEARCH-PROGRAM-2026-11-11.md)

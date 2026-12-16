@@ -5,6 +5,14 @@ renamed from the earlier 27B/DFlash2-specific name on 7 November. `main` is the
 canonical branch for deployment, experiments, evidence and this handoff. Completed
 topic branches were consolidated into `main` and retired on 8 November.
 
+## December 16 — serving profile and alternative coding build
+
+Tiercel starts Qwen4-35B-A3B Q8_0 with BF16 PLE on the Skeptikal Techie Strata v0.2.32 build. Use the single-pass Halo fast preset with native INT8 prompt experts. Flash-Next T2 is available separately. Keep the two-pass adapter fixed for an isolated coding window. Use the matching Control, engine and state directory together. Avoid alternating models or pass counts inside a warm session.
+
+[Download and launch instructions](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.32-gfx1151/docs/SKEPTIKAL_TECHIE.md) · [Evidence and remaining checks](experiments/strata-gfx1151-2026-12-16/) · [Flash-Next verification](experiments/strata-gfx1151-2026-12-16/flash-next.md)
+
+The dated sections below record earlier deployments. Their commands and defaults refer to those versions.
+
 ## December 2 — original engine restored
 
 Tiercel is serving the original **non-loop Strata v0.2.23** executable with cache

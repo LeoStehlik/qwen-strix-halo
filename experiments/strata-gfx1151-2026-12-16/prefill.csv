@@ -1,0 +1,109 @@
+run,profile,kind,case,input_tokens,read,reused,pp_ms,gen_ms,generated,wall_s,pp_tps,gen_tps,output_sha256_10,fixed_answer_check,first_token_match,kl_nats
+base-2,Strata before patches,full,smoke,28,28,0,261.6,96.4,5,0.365,107.0,51.9,ccaca2d4ff,1,,
+base-2,Strata before patches,full,cold0,4096,4096,0,7921.1,4461.8,256,12.387,517.1,57.4,95aef9a6bd,,,
+base-2,Strata before patches,full,warm0,4377,26,4351,253.2,104.9,6,0.361,102.7,57.2,6ee0f3addc,1,,
+base-2,Strata before patches,full,cold1,4096,4096,0,7651.8,5145.9,256,12.802,535.3,49.7,594598d2f8,,,
+base-2,Strata before patches,full,cold2,4096,4096,0,7649.7,4354.7,256,12.008,535.4,58.8,86016c194b,,,
+base-2,Strata before patches,full,cold3,16384,16384,0,33503.8,5052.1,256,38.561,489.0,50.7,441353df83,,,
+base-2,Strata before patches,full,warm3,16665,26,16639,257.2,109.8,6,0.371,101.1,54.6,e7f63568f3,1,,
+base-2,Strata before patches,full,branch,28,28,0,304.2,56.7,4,0.363,92.0,70.5,825fc1da54,1,,
+pr-1,Strata patched reference,full,smoke,28,28,0,258.1,91.7,5,0.358,108.5,54.5,ccaca2d4ff,1,,
+pr-1,Strata patched reference,full,cold0,4096,4096,0,5851.1,3942.4,256,9.796,700.0,64.9,95aef9a6bd,,,
+pr-1,Strata patched reference,full,warm0,4377,26,4351,225.1,93.3,6,0.321,115.5,64.3,6ee0f3addc,1,,
+pr-1,Strata patched reference,full,cold1,4096,4096,0,5582.4,4550.5,256,10.137,733.7,56.3,594598d2f8,,,
+pr-1,Strata patched reference,full,cold2,4096,4096,0,5571.1,3846.0,256,9.421,735.2,66.6,86016c194b,,,
+pr-1,Strata patched reference,full,cold3,16384,16384,0,22641.1,4361.1,256,27.007,723.6,58.7,441353df83,,,
+pr-1,Strata patched reference,full,warm3,16665,26,16639,227.8,95.7,6,0.327,114.1,62.7,e7f63568f3,1,,
+pr-1,Strata patched reference,full,branch,28,28,0,304.5,55.8,4,0.363,92.0,71.7,825fc1da54,1,,
+vk-2,llama.cpp Vulkan,full,smoke,28,28,0,412.941,60.233,5,0.475,67.8,83.0,ccaca2d4ff,1,,
+vk-2,llama.cpp Vulkan,full,cold0,4096,4096,0,3486.435,2932.707,256,6.435,1174.8,87.3,6ef0c5a56d,,,
+vk-2,llama.cpp Vulkan,full,warm0,4377,26,4351,193.96,80.175,6,0.276,134.0,74.8,6ee0f3addc,1,,
+vk-2,llama.cpp Vulkan,full,cold1,4096,4096,0,3425.177,3976.916,256,7.437,1195.9,64.4,0d9702bda3,,,
+vk-2,llama.cpp Vulkan,full,cold2,4096,4096,0,3471.134,2415.869,169,5.92,1180.0,70.0,b5e6cbe6d1,,,
+vk-2,llama.cpp Vulkan,full,cold3,16384,16384,0,13928.162,3745.719,256,17.712,1176.3,68.3,83bdf8b562,,,
+vk-2,llama.cpp Vulkan,full,warm3,16665,26,16639,382.679,82.776,6,0.47,67.9,72.5,e7f63568f3,1,,
+vk-2,llama.cpp Vulkan,full,branch,28,28,0,184.608,43.673,4,0.331,151.7,91.6,825fc1da54,1,,
+fast1,Halo fast A,full,smoke,28,28,0,240.9,86.8,5,0.334,116.2,57.6,ccaca2d4ff,1,,
+fast1,Halo fast A,full,cold0,4096,4096,0,2883.1,3664.2,256,6.549,1420.7,69.9,45952be694,,,
+fast1,Halo fast A,full,warm0,4377,26,4351,210.7,89.2,6,0.303,123.4,67.3,6ee0f3addc,1,,
+fast1,Halo fast A,full,cold1,4096,4096,0,2865.7,3757.4,256,6.627,1429.3,68.1,6c68ab19d1,,,
+fast1,Halo fast A,full,cold2,4096,4096,0,2805.2,3883.4,256,6.693,1460.1,65.9,c12ba239cd,,,
+fast1,Halo fast A,full,cold3,16384,16384,0,11137.8,4185.3,256,15.328,1471.0,61.2,666b19ffe6,,,
+fast1,Halo fast A,full,warm3,16665,26,16639,213.7,91.2,6,0.309,121.7,65.8,e7f63568f3,1,,
+fast1,Halo fast A,full,branch,28,28,0,293.8,52.6,4,0.349,95.3,76.0,825fc1da54,1,,
+fast2,Halo fast B,full,smoke,28,28,0,243.4,87.1,5,0.337,115.0,57.4,ccaca2d4ff,1,,
+fast2,Halo fast B,full,cold0,4096,4096,0,2988.3,3665.2,256,6.656,1370.7,69.8,45952be694,,0,0.15332834691235583
+fast2,Halo fast B,full,warm0,4377,26,4351,210.4,89.7,6,0.303,123.6,66.9,6ee0f3addc,1,,
+fast2,Halo fast B,full,cold1,4096,4096,0,2838.5,3757.1,256,6.6,1443.0,68.1,6c68ab19d1,,0,0.11618504231426935
+fast2,Halo fast B,full,cold2,4096,4096,0,2778.7,3888.2,256,6.671,1474.1,65.8,c12ba239cd,,0,0.7713508096326964
+fast2,Halo fast B,full,cold3,16384,16384,0,11080.7,4183.9,256,15.27,1478.6,61.2,666b19ffe6,,0,0.19074441420382635
+fast2,Halo fast B,full,warm3,16665,26,16639,213.4,92.0,6,0.309,121.8,65.2,e7f63568f3,1,,
+fast2,Halo fast B,full,branch,28,28,0,292.8,53.2,4,0.35,95.6,75.2,825fc1da54,1,,
+fastfp,"Halo fast, FP16 KV",full,smoke,28,28,0,258.8,122.8,5,0.388,108.2,40.7,ccaca2d4ff,1,,
+fastfp,"Halo fast, FP16 KV",full,cold0,4096,4096,0,3041.7,3350.1,256,6.395,1346.6,76.4,d9de5ba84f,,0,0.18397222904680458
+fastfp,"Halo fast, FP16 KV",full,warm0,4377,26,4351,212.2,90.5,6,0.306,122.5,66.3,6ee0f3addc,1,,
+fastfp,"Halo fast, FP16 KV",full,cold1,4096,4096,0,2987.3,4231.9,256,7.223,1371.1,60.5,f1865625cd,,1,0.012141527503721479
+fastfp,"Halo fast, FP16 KV",full,cold2,4096,4096,0,2938.2,3386.9,256,6.329,1394.1,75.6,464d5c2a9b,,0,0.8298650365026852
+fastfp,"Halo fast, FP16 KV",full,cold3,16384,16384,0,11701.5,4158.8,256,15.865,1400.2,61.6,7d0f5bf9fc,,0,0.1867834861864956
+fastfp,"Halo fast, FP16 KV",full,warm3,16665,26,16639,214.4,92.4,6,0.311,121.3,64.9,e7f63568f3,1,,
+fastfp,"Halo fast, FP16 KV",full,branch,28,28,0,348.4,53.1,4,0.404,80.4,75.3,825fc1da54,1,,
+lean1,Three prompt switches,full,smoke,28,28,0,258.6,92.2,5,0.359,108.3,54.2,ccaca2d4ff,1,,
+lean1,Three prompt switches,full,cold0,4096,4096,0,2887.7,3945.2,256,6.836,1418.4,64.9,e54e8fbd30,,0,0.2838221174270187
+lean1,Three prompt switches,full,warm0,4377,26,4351,224.5,94.7,6,0.322,115.8,63.4,6ee0f3addc,1,,
+lean1,Three prompt switches,full,cold1,4096,4096,0,2851.1,4433.7,256,7.289,1436.6,57.7,897d23b587,,0,0.155666518987569
+lean1,Three prompt switches,full,cold2,4096,4096,0,2808.1,186.7,14,2.999,1458.6,75.0,280a0e0903,,0,0.1999641300043185
+lean1,Three prompt switches,full,cold3,16384,16384,0,11164.8,4269.3,256,15.44,1467.5,60.0,9514b7297a,,0,0.23730651799199526
+lean1,Three prompt switches,full,warm3,16665,26,16639,228.4,95.9,6,0.328,113.8,62.6,e7f63568f3,1,,
+lean1,Three prompt switches,full,branch,28,28,0,312.8,56.3,4,0.373,89.5,71.0,825fc1da54,1,,
+fastplain1,Halo fast + native INT8 A,full,smoke,28,28,0,241.5,87.4,5,0.337,115.9,57.2,ccaca2d4ff,1,,
+fastplain1,Halo fast + native INT8 A,full,cold0,4096,4096,0,2774.9,3933.8,256,6.712,1476.1,65.1,dbc7a8c733,,0,0.3331117503363898
+fastplain1,Halo fast + native INT8 A,full,warm0,4377,26,4351,215.8,89.4,6,0.308,120.5,67.1,6ee0f3addc,1,,
+fastplain1,Halo fast + native INT8 A,full,cold1,4096,4096,0,2716.2,4122.6,256,6.843,1508.0,62.1,44c1c4997f,,0,0.07733755864100979
+fastplain1,Halo fast + native INT8 A,full,cold2,4096,4096,0,2672.5,3895.4,256,6.572,1532.6,65.7,cdff75bac3,,0,0.21980383136381995
+fastplain1,Halo fast + native INT8 A,full,cold3,16384,16384,0,10635.5,4066.2,256,14.707,1540.5,63.0,883187e58e,,0,0.2631431501405286
+fastplain1,Halo fast + native INT8 A,full,warm3,16665,26,16639,213.6,91.8,6,0.309,121.7,65.4,e7f63568f3,1,,
+fastplain1,Halo fast + native INT8 A,full,branch,28,28,0,287.5,53.3,4,0.343,97.4,75.0,825fc1da54,1,,
+fastplain2,Halo fast + native INT8 B,full,smoke,28,28,0,241.4,87.2,5,0.336,116.0,57.3,ccaca2d4ff,1,,
+fastplain2,Halo fast + native INT8 B,full,cold0,4096,4096,0,2763.4,3923.4,256,6.69,1482.2,65.2,dbc7a8c733,,0,0.3331117503363898
+fastplain2,Halo fast + native INT8 B,full,warm0,4377,26,4351,211.2,89.3,6,0.303,123.1,67.2,6ee0f3addc,1,,
+fastplain2,Halo fast + native INT8 B,full,cold1,4096,4096,0,2771.0,4130.4,256,6.905,1478.2,62.0,44c1c4997f,,0,0.07733755864100979
+fastplain2,Halo fast + native INT8 B,full,cold2,4096,4096,0,2696.7,3898.6,256,6.599,1518.9,65.7,cdff75bac3,,0,0.21980383136381995
+fastplain2,Halo fast + native INT8 B,full,cold3,16384,16384,0,10688.0,4068.5,256,14.762,1532.9,62.9,883187e58e,,0,0.2631431501405286
+fastplain2,Halo fast + native INT8 B,full,warm3,16665,26,16639,212.8,91.3,6,0.308,122.2,65.7,e7f63568f3,1,,
+fastplain2,Halo fast + native INT8 B,full,branch,28,28,0,286.4,53.2,4,0.342,97.8,75.2,825fc1da54,1,,
+exact,Patched reference,profiled-short,smoke,28,28,0,258.6,92.5,5,0.358,108.3,54.1,ccaca2d4ff,1,,
+exact,Patched reference,profiled-short,cold0,4096,4096,0,5996.9,522.1,32,6.522,683.0,61.3,045663257d,,,
+exact,Patched reference,profiled-short,cold3,16384,16384,0,23027.7,813.4,32,23.847,711.5,39.3,9af8f7cc72,,,
+exact,Patched reference,profiled-short,warm3,16441,26,16415,241.8,96.7,6,0.343,107.5,62.0,e7f63568f3,1,,
+exact,Patched reference,profiled-short,branch,28,28,0,312.8,56.2,4,0.372,89.5,71.2,825fc1da54,1,,
+attention,Attention only,profiled-short,smoke,28,28,0,259.1,92.4,5,0.359,108.1,54.1,ccaca2d4ff,1,,
+attention,Attention only,profiled-short,cold0,4096,4096,0,5587.7,526.3,32,6.117,733.0,60.8,65b259e623,,,
+attention,Attention only,profiled-short,cold3,16384,16384,0,21132.9,559.9,32,21.698,775.3,57.2,05fe51e61c,,,
+attention,Attention only,profiled-short,warm3,16441,26,16415,227.9,96.0,6,0.328,114.1,62.5,e7f63568f3,1,,
+attention,Attention only,profiled-short,branch,28,28,0,309.4,56.2,4,0.368,90.5,71.2,825fc1da54,1,,
+gemmonly,GEMM only,profiled-short,smoke,28,28,0,258.8,92.1,5,0.36,108.2,54.3,ccaca2d4ff,1,,
+gemmonly,GEMM only,profiled-short,cold0,4096,4096,0,3557.6,598.6,32,4.159,1151.3,53.5,b8f92e9458,,0,0.2775620140732728
+gemmonly,GEMM only,profiled-short,cold3,16384,16384,0,14133.6,582.4,32,14.721,1159.2,54.9,579def38ca,,0,0.14144097533233477
+gemmonly,GEMM only,profiled-short,warm3,16441,26,16415,228.5,96.1,6,0.328,113.8,62.4,e7f63568f3,1,,
+gemmonly,GEMM only,profiled-short,branch,28,28,0,311.7,56.4,4,0.372,89.8,70.9,825fc1da54,1,,
+matrixonly,iGPU prompt set,profiled-short,smoke,28,28,0,258.6,91.9,5,0.359,108.3,54.4,ccaca2d4ff,1,,
+matrixonly,iGPU prompt set,profiled-short,cold0,4096,4096,0,2842.8,462.3,32,3.308,1440.8,69.2,7582fa7f08,,0,0.2842583314464891
+matrixonly,iGPU prompt set,profiled-short,cold3,16384,16384,0,11059.6,553.0,32,11.618,1481.4,57.9,5bdcf85acd,,0,0.18743264737973414
+matrixonly,iGPU prompt set,profiled-short,warm3,16441,26,16415,228.1,96.0,6,0.328,114.0,62.5,e7f63568f3,1,,
+matrixonly,iGPU prompt set,profiled-short,branch,28,28,0,311.0,56.4,4,0.37,90.0,70.9,825fc1da54,1,,
+fast,Halo fast,profiled-short,smoke,28,28,0,241.1,87.0,5,0.335,116.1,57.5,ccaca2d4ff,1,,
+fast,Halo fast,profiled-short,cold0,4096,4096,0,3054.5,511.9,32,3.569,1341.0,62.5,7982e308bf,,,
+fast,Halo fast,profiled-short,cold3,16384,16384,0,11549.7,517.3,32,12.072,1418.6,61.9,cfcfe55f9d,,,
+fast,Halo fast,profiled-short,warm3,16441,26,16415,213.2,90.6,6,0.307,122.0,66.2,e7f63568f3,1,,
+fast,Halo fast,profiled-short,branch,28,28,0,288.7,52.6,4,0.346,97.0,76.0,825fc1da54,1,,
+nofuse,Halo fast + native INT8,profiled-short,smoke,28,28,0,241.4,87.0,5,0.336,116.0,57.5,ccaca2d4ff,1,,
+nofuse,Halo fast + native INT8,profiled-short,cold0,4096,4096,0,2858.2,558.5,32,3.42,1433.1,57.3,d9bafedee2,,,
+nofuse,Halo fast + native INT8,profiled-short,cold3,16384,16384,0,10823.6,549.6,32,11.379,1513.7,58.2,805fbba794,,,
+nofuse,Halo fast + native INT8,profiled-short,warm3,16441,26,16415,212.2,89.5,6,0.305,122.5,67.0,e7f63568f3,1,,
+nofuse,Halo fast + native INT8,profiled-short,branch,28,28,0,285.5,52.7,4,0.341,98.1,75.9,825fc1da54,1,,
+reference,Reference for first-token check,logit-reference,smoke,28,28,0,258.4,92.0,5,0.358,108.4,54.3,ccaca2d4ff,1,,
+reference,Reference for first-token check,logit-reference,cold0,4096,4096,0,5761.0,153.6,8,5.917,711.0,52.1,4889abf1d3,,,
+reference,Reference for first-token check,logit-reference,cold1,4096,4096,0,5541.8,173.0,8,5.719,739.1,46.2,36d90de863,,,
+reference,Reference for first-token check,logit-reference,cold2,4096,4096,0,5481.8,180.4,8,5.667,747.2,44.3,a930d87b75,,,
+reference,Reference for first-token check,logit-reference,cold3,16384,16384,0,22299.6,122.8,8,22.428,734.7,65.1,255ae2a3b6,,,
+reference,Reference for first-token check,logit-reference,branch,28,28,0,296.4,56.6,4,0.356,94.5,70.7,825fc1da54,1,,
