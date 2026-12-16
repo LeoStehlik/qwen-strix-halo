@@ -82,4 +82,4 @@ Run `python3 verify.py` in this directory to recompute the comparisons without a
 - `runs.json` records run order, engine hash, switch, host memory observations and start times in UTC.
 - `cases.csv` lists individual rates, timings, reuse and hashes. `differences.csv` compares outputs and first-token scores. Warm prompts include each engine’s own previous reply.
 - `outputs.json` contains generated text and token IDs. `profiles.json` contains timing and diagnostic lines. `totals.json` summarizes the matched cases.
-- The [earlier benchmark](https://github.com/LeoStehlik/qwen3.8-strix-halo/blob/main/experiments/strata-gfx1151-2026-12-16/prefill.md) provides the original control and fixture. The control matched its 1,045 generated token IDs.
+- The [earlier benchmark](../strata-gfx1151-2026-12-16/prefill.md) provides the original control and fixture. The control matched its 1,045 generated token IDs.

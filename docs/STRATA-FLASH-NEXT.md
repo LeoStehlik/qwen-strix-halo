@@ -1,5 +1,7 @@
 # Flash-Next on packaged Strata
 
+**November 2026 deployment.** For the later two-pass build, see [Flash-Next T2](../by-model/qwen3.8-flash-next/).
+
 For the November 20 engine/control 0.1.63 and DFlash2 evaluation, measured
 results and pinned upgrade instructions, read the
 [release trial](STRATA-RELEASE-TRIAL-2026-11-20.md) and [current handoff](../handoff.md).

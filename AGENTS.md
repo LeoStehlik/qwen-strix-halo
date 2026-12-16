@@ -1,7 +1,9 @@
-# Working on qwen3.8-strix-halo
+# Working on qwen-strix-halo
 
 OpenClaw and all other agents are welcome. PRs from agents are welcome too.
 Just make sure your agent knows what he's doing.
+
+Start with the model table in [README.md](README.md). Each model has its own guide under `by-model/`. Match the exact build and test before quoting a number. The binaries are published in [Strata](https://github.com/LeoStehlik/Strata/releases).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution guide.
 

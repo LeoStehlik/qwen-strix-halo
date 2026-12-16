@@ -1,0 +1,26 @@
+# Qwen3.8 Flash-Next on Strix Halo
+
+[All models](../../README.md) · [Qwen4 for chat](../qwen4-35b-a3b/) · [Earlier Flash-Next research](research.md)
+
+I use Flash-Next for coding in OpenCode. The Skeptikal Techie build runs the UD-Q4_K_XL weights with Alexey Fateev’s loop adapter, two passes (T2) and DFlash2. It’s a separate profile from Qwen4 and from the [dense Qwen3.8-27B setup](../qwen3.8-27b/).
+
+## Run the two-pass build
+
+1. Download the `flash-next-t2` archive and `SHA256SUMS` from [Strata v0.2.32 for gfx1151](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151).
+2. Follow the [Flash-Next T2 instructions](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.32-gfx1151/docs/SKEPTIKAL_TECHIE.md#flash-next-t2) for the base weights, drafter and adapter. Use the matching engine and Control from the package.
+3. Keep the worker on two passes throughout the coding session. In the [mixed-client trial](../../experiments/strata-flash-next-loop/interleaved-clients-2026-12-02.md), changing pass counts forced four reloads of 101–144 seconds each. A tool call could spend minutes waiting for a model switch.
+
+The [December 16 load check](../../experiments/strata-gfx1151-2026-12-16/flash-next.md#live-load-and-remaining-measurements) confirmed 210 active adapter hooks and a correct authenticated response. The restart filled 22,931 slots in 96.9 s. The host wrote 1.60 GiB to swap during that interval. We have no fresh coding score or matched speed comparison for this revision.
+
+## What we measured on earlier builds
+
+| Test | Result |
+| --- | --- |
+| [Two passes vs one](../../experiments/strata-flash-next-loop/) · 2 Dec | On a 4,860-token prompt, prefill went from 996 to 656 tok/s and generation from 42.3 to 30.6 tok/s. One run per setting. |
+| [Tool turns and compaction](../../experiments/strata-flash-next-loop/production-2026-12-02.md) · 2 Dec | The first request after compaction had to read 43,178 tokens. The [turn log](../../experiments/strata-flash-next-loop/production-2026-12-02.csv) separates fresh reads from cache hits. |
+| [Single pass with DFlash2](../../docs/STRATA-RELEASE-TRIAL-2026-11-20.md) · 20 Nov | Cold prefill at 64K / 128K / 192K reached 1,383 / 1,331 / 1,281 tok/s. Generation at 64K / 128K reached 42.1 / 43.1 tok/s. [Raw records](../../evidence/strata-release-2026-11-20/) |
+| [OpenClaw prefix reuse](../../docs/STRATA-CACHE-MISSES-2026-11-08.md) · 8 Nov | Preserving the history checkpoint reduced follow-up latency by 28–42% on the public controls. Captured requests needed 72–84% fewer fresh input tokens. |
+
+For the coding comparison, use [the scored tickets](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff) and [the build map](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff/blob/main/docs/strata-gfx1151-2026-12-16.md). They distinguish time to a correct patch from raw generation speed.
+
+[Kernel experiments, older deployments and rejected changes](research.md) · [Full v0.2.32 verification](../../experiments/strata-gfx1151-2026-12-16/flash-next.md) · [Operating history](../../handoff.md)

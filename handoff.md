@@ -1,9 +1,8 @@
-# Handoff for Francis — Flash-Next on Strix Halo
+# Qwen on Strix Halo · Deployment history
 
-Repository: [Qwen3.8 inference on Strix Halo](https://github.com/LeoStehlik/qwen3.8-strix-halo),
-renamed from the earlier 27B/DFlash2-specific name on 7 November. `main` is the
-canonical branch for deployment, experiments, evidence and this handoff. Completed
-topic branches were consolidated into `main` and retired on 8 November.
+[Model guides](README.md#pick-a-model) · [Qwen4](by-model/qwen4-35b-a3b/) · [Flash-Next](by-model/qwen3.8-flash-next/) · [Dense 27B](by-model/qwen3.8-27b/) · [Qwen3.6](by-model/qwen3.6-35b-a3b/)
+
+The canonical repository is [LeoStehlik/qwen-strix-halo](https://github.com/LeoStehlik/qwen-strix-halo), branch `main`. The 16 December rename preserved the history, evidence paths and service names. The checkout directory on a working machine can stay as it is.
 
 ## December 16 — serving profile and alternative coding build
 

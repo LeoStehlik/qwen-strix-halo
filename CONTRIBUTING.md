@@ -10,11 +10,19 @@ evidence. Merge completed work into `main` and retire its topic branch. Keep
 experimental code and measured results clearly labelled in `experiments/` and
 `evidence/`; merging research does not promote it into the serving deployment.
 
-Benchmark contributions are welcome when they are reproducible. Include:
+## Where to add a result
+
+Update the matching guide under [by-model/](by-model/) and link to the dated study. For a new model, add `by-model/<model-id>/README.md` and a row in the [model table](README.md#pick-a-model). Keep published evidence at its original path so links and replay scripts continue to work. A comparison can appear in both guides with a single set of measurements.
+
+Identify the tested source commit, the downloadable package and any later local changes separately. Link binaries to [Strata Releases](https://github.com/LeoStehlik/Strata/releases). The `models/` directory is for locally downloaded weights.
+
+## Reproducing a benchmark
+
+Include these details where applicable.
 
 - Hardware, installed memory and power policy
 - OS, kernel and GPU driver
-- llama.cpp commit and backend
+- Model, inference engine, exact commit and backend
 - Exact model filenames, sizes and SHA-256 hashes
 - Context, slots, KV types, batch, ubatch and thread counts
 - Complete speculative-decoding settings
@@ -26,10 +34,20 @@ Separate measured facts from interpretation. Do not replace an existing result
 with a number measured under different settings; add another clearly labelled
 row instead.
 
-Before submitting code:
+## Checking a change
+
+Run the offline checks from the repository root for the Qwen4 studies.
 
 ```bash
-bash -n run-router.sh run-server.sh scripts/*.sh
+python3 experiments/strata-gfx1151-2026-12-16/verify.py
+python3 experiments/qwen4-fused-injection-2026-12-16/verify.py
+python3 experiments/qwen4-exact-injection-2026-12-16/verify.py
+```
+
+For the dense Qwen3.8-27B launchers, use the following checks after downloading the runtime and weights.
+
+```bash
+for file in run-router.sh run-server.sh scripts/*.sh; do bash -n "$file"; done
 python3 -m py_compile *.py
 ./scripts/verify-install.sh
 ```

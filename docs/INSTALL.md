@@ -1,5 +1,7 @@
 # Installation cookbook
 
+**Qwen3.8-27B · llama.cpp Vulkan.** For the Strata builds, use the [Qwen4](../by-model/qwen4-35b-a3b/) or [Flash-Next](../by-model/qwen3.8-flash-next/) guide.
+
 This guide reproduces the reference deployment without committing model or
 runtime binaries to Git.
 

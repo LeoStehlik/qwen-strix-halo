@@ -2,6 +2,7 @@
 
 ## 2026-12-16
 
+- Renamed `qwen3.8-strix-halo` to `qwen-strix-halo`. [Browse the results by model](README.md#pick-a-model). Existing measurement files and replay paths stay in place. The [Strata fork](https://github.com/LeoStehlik/Strata/releases) publishes the binaries.
 - Deployed [exact HC injection on Tiercel](experiments/qwen4-exact-injection-2026-12-16/#live-deployment). The same 19K prompt went from 1,492 to 1,637 tok/s. Follow-up reuse stayed at 99.89%.
 - Reproduced the rocBLAS summation order for [Qwen4 HC injection](experiments/qwen4-exact-injection-2026-12-16/). The opt-in kernel kept 8.7–9.2% faster cold prefill across 4K, 16K and 64K with identical generated token IDs. Added replay and fallback tests.
 - Measured [fused Qwen4 injection on gfx1151](experiments/qwen4-fused-injection-2026-12-16/). Cold prefill improved by 9–10%. The service kept its existing arithmetic after a repeated SQL refusal.
