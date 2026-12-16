@@ -8,6 +8,8 @@ The important result is the arithmetic. We compared **40,654,080 individual FP32
 
 [HIP kernel and guards](https://github.com/LeoStehlik/Strata/blob/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49/engine/src/prefill/halo_inject.inc) · [GPU regression test](https://github.com/LeoStehlik/Strata/blob/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49/engine/tests/hip/halo_inject_parity.cpp) · [Original experiment](../qwen4-fused-injection-2026-12-16/) · [Request data](cases.csv) · [Verification](verify.py)
 
+**[Now live on Tiercel](#live-deployment)** · The 19K service check reached 1,637 tok/s with identical answers and 99.89% follow-up reuse.
+
 ## What changes for a user
 
 | Cold prompt | Pairs | Stock tok/s | Exact tok/s | Gain | Prefill, s | Through last token, s | Seconds saved |
@@ -64,11 +66,31 @@ We also tried overlapping injection with the adjacent down projection. In a sepa
 - **Deliberately broken build** changed only the last addition to `s0 + (s1 + s2)`. The guard caught 3,219 differences among 16,356 values on the first eligible call, disabled the fast path for that GEMM instance and reran the library projection. All five responses and first-score buffers matched stock after recovery. See the [negative control](guard.json).
 - **Independent tests** passed 114 GPU cases with 403,584 bitwise comparisons and 1,368 sampled CPU checks. They cover 19 row counts, two strides, cancellation, a wide exponent range and the output boundary. The adjacent FP16 and exact HC-down tests also passed.
 
-## What we would run
+## What runs on Tiercel
 
-**Keep the old fusion off.** The [experimental branch](https://github.com/LeoStehlik/Strata/tree/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49) adds `STRATA_HALO_Q4_INJECT_EXACT`. Use `2` for qualification, then `1` for a trial on this build. Mode 1 compares the first eligible call whenever the chunk length or stride changes. On a mismatch it falls back to the library. It does not compare every subsequent call of the same shape. Unset the variable and restart the worker to return to the original path.
+**Keep the old fusion off.** The [deployed commit](https://github.com/LeoStehlik/Strata/tree/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49) adds `STRATA_HALO_Q4_INJECT_EXACT`. Use `2` for qualification, then `1` for serving on this build. Mode 1 compares the first eligible call whenever the chunk length or stride changes. On a mismatch it falls back to the library. It does not compare every subsequent call of the same shape. Unset the variable and restart the worker to return to the original path.
 
-The kernel is restricted to the Halo Qwen4 HIP build, the tested rocBLAS version and BF16 input with the tested dimensions and strides. Other library versions need fresh evidence. The released archives and Tiercel’s startup configuration remain unchanged. The next useful check is a live operator trial with real tool turns and session switches.
+The kernel is restricted to the Halo Qwen4 HIP build, the tested rocBLAS version and BF16 input with the tested dimensions and strides. Other library versions need fresh evidence.
+
+## Live deployment
+
+At **22:03 UTC on 16 December**, Tiercel switched to [the tested build](https://github.com/LeoStehlik/Strata/commit/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49). The running binary matches the SHA-256 of the measured B1 worker. The user service loads it at startup. We restarted the service and verified boot settings without rebooting the host. The original build remains available for rollback. The downloadable v0.2.32 archives still predate this change.
+
+We sent the same synthetic manifest twice from the Mac mini through OpenClaw’s configured Tiercel endpoint, once on each build. Both runs started with 13 cached tokens, read 19,131 new ones and returned the correct reference on both turns. The test used the provider API directly and sent no Discord messages.
+
+| One matched pair | Previous build | Exact injection |
+| --- | ---: | ---: |
+| Prefill rate | 1,491.9 tok/s | 1,637.3 tok/s |
+| Prefill time | 12.823 s | 11.685 s |
+| Time through the last token | 13.001 s | 11.855 s |
+| Follow-up cache reuse | 19,149 / 19,170 | 19,149 / 19,170 |
+| Follow-up wall time | 0.308 s | 0.845 s |
+
+**Prefill improved 9.7%.** The first follow-up took longer end to end despite similar engine prefill times (173 and 175 ms). Three more follow-ups with slightly different wording took 0.355–0.371 s. This pair does not establish a warm-turn speedup.
+
+The live guard matched all 27,984 FP32 values across three checked shapes. A separate streamed request generated the expected function name and arguments, then answered correctly from a simulated tool result. Real session switching remains a separate test.
+
+[Live measurements and settings](live.json) · [Rebuild the request bodies and verify the hashes](verify.py)
 
 ## How we measured it
 

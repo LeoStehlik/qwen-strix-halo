@@ -1,0 +1,214 @@
+{
+  "source": "https://github.com/LeoStehlik/Strata/commit/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49",
+  "binary_sha256": "48a1e176ff91ef76456ffba8a67c53a63e200a69a88c127201fc780e1c76b008",
+  "previous_binary_sha256": "aba2afb7fc9072a607ca75c715690cca441b1bf6cb7bf51effa662decdf21250",
+  "restart_utc": "2026-12-16T22:03:24Z",
+  "health_and_arithmetic_passed_utc": "2026-12-16T22:03:41Z",
+  "model": "qwen4-35b-a3b-q8_0",
+  "context": 262144,
+  "service_enabled": true,
+  "linger": true,
+  "host_rebooted": false,
+  "engine_flags": {
+    "STRATA_HALO_Q4_INJECT_EXACT": "1",
+    "STRATA_PF_FUSE_INJECT": null,
+    "STRATA_PF_FUSED": "0",
+    "STRATA_HALO_Q4": "1",
+    "STRATA_HALO_Q4_EXACT": "0",
+    "STRATA_CACHE_MESSAGE_BOUNDARY": "1"
+  },
+  "guard_checks": [
+    {
+      "rows": 4096,
+      "stride": 8256,
+      "mode": 1,
+      "different": 0,
+      "values": 16384
+    },
+    {
+      "rows": 2742,
+      "stride": 8256,
+      "mode": 1,
+      "different": 0,
+      "values": 10968
+    },
+    {
+      "rows": 158,
+      "stride": 8256,
+      "mode": 1,
+      "different": 0,
+      "values": 632
+    }
+  ],
+  "before": [
+    {
+      "turn": 1,
+      "started": "2026-12-16T22:02:26.598181+00:00",
+      "seconds": 13.0008,
+      "body_sha256": "6ac5684db2e53b1a150fbc7510ad673e5bf8fb9efe2ceb39452b73893b0f805a",
+      "model": "qwen4-35b-a3b-q8_0",
+      "answer": "73192",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 19144,
+        "completion_tokens": 6,
+        "total_tokens": 19150,
+        "prompt_tokens_details": {
+          "cached_tokens": 13
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 13,
+        "prompt_n": 19131,
+        "prompt_ms": 12822.9,
+        "prompt_per_token_ms": 0.67,
+        "prompt_per_second": 1491.9,
+        "predicted_n": 6,
+        "predicted_ms": 89.1,
+        "predicted_per_token_ms": 14.85,
+        "predicted_per_second": 67.3,
+        "draft_n": 4,
+        "draft_n_accepted": 3
+      }
+    },
+    {
+      "turn": 2,
+      "started": "2026-12-16T22:02:39.600221+00:00",
+      "seconds": 0.3076,
+      "body_sha256": "8d78e2bff90be8fbe4fb31905a17f5eb3fea2df592d6e1314b3ddeda4231610b",
+      "model": "qwen4-35b-a3b-q8_0",
+      "answer": "73192",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 19170,
+        "completion_tokens": 6,
+        "total_tokens": 19176,
+        "prompt_tokens_details": {
+          "cached_tokens": 19149
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 19149,
+        "prompt_n": 21,
+        "prompt_ms": 173.1,
+        "prompt_per_token_ms": 8.243,
+        "prompt_per_second": 121.3,
+        "predicted_n": 6,
+        "predicted_ms": 61.3,
+        "predicted_per_token_ms": 10.217,
+        "predicted_per_second": 97.9,
+        "draft_n": 4,
+        "draft_n_accepted": 4
+      }
+    }
+  ],
+  "after": [
+    {
+      "turn": 1,
+      "started": "2026-12-16T22:03:41.450975+00:00",
+      "seconds": 11.8552,
+      "body_sha256": "6ac5684db2e53b1a150fbc7510ad673e5bf8fb9efe2ceb39452b73893b0f805a",
+      "model": "qwen4-35b-a3b-q8_0",
+      "answer": "73192",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 19144,
+        "completion_tokens": 6,
+        "total_tokens": 19150,
+        "prompt_tokens_details": {
+          "cached_tokens": 13
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 13,
+        "prompt_n": 19131,
+        "prompt_ms": 11684.5,
+        "prompt_per_token_ms": 0.611,
+        "prompt_per_second": 1637.3,
+        "predicted_n": 6,
+        "predicted_ms": 89.1,
+        "predicted_per_token_ms": 14.85,
+        "predicted_per_second": 67.3,
+        "draft_n": 4,
+        "draft_n_accepted": 3
+      }
+    },
+    {
+      "turn": 2,
+      "started": "2026-12-16T22:03:53.306895+00:00",
+      "seconds": 0.8451,
+      "body_sha256": "8d78e2bff90be8fbe4fb31905a17f5eb3fea2df592d6e1314b3ddeda4231610b",
+      "model": "qwen4-35b-a3b-q8_0",
+      "answer": "73192",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 19170,
+        "completion_tokens": 6,
+        "total_tokens": 19176,
+        "prompt_tokens_details": {
+          "cached_tokens": 19149
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 19149,
+        "prompt_n": 21,
+        "prompt_ms": 175.2,
+        "prompt_per_token_ms": 8.343,
+        "prompt_per_second": 119.9,
+        "predicted_n": 6,
+        "predicted_ms": 62.1,
+        "predicted_per_token_ms": 10.35,
+        "predicted_per_second": 96.6,
+        "draft_n": 4,
+        "draft_n_accepted": 4
+      }
+    }
+  ],
+  "additional_tests": {
+    "followups": [
+      {
+        "total_s": 0.371,
+        "cache": 19151,
+        "fresh": 20,
+        "prefill_ms": 228.2,
+        "correct": true
+      },
+      {
+        "total_s": 0.3551,
+        "cache": 19151,
+        "fresh": 18,
+        "prefill_ms": 223.6,
+        "correct": true
+      },
+      {
+        "total_s": 0.3671,
+        "cache": 19151,
+        "fresh": 19,
+        "prefill_ms": 228.8,
+        "correct": true
+      }
+    ],
+    "streamed_tool": {
+      "name": "lookup_manifest",
+      "reference": "73192",
+      "final": "38",
+      "chunks": [
+        12,
+        4
+      ],
+      "mock_result": true
+    }
+  }
+}

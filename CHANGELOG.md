@@ -2,6 +2,7 @@
 
 ## 2026-12-16
 
+- Deployed [exact HC injection on Tiercel](experiments/qwen4-exact-injection-2026-12-16/#live-deployment). The same 19K prompt went from 1,492 to 1,637 tok/s. Follow-up reuse stayed at 99.89%.
 - Reproduced the rocBLAS summation order for [Qwen4 HC injection](experiments/qwen4-exact-injection-2026-12-16/). The opt-in kernel kept 8.7–9.2% faster cold prefill across 4K, 16K and 64K with identical generated token IDs. Added replay and fallback tests.
 - Measured [fused Qwen4 injection on gfx1151](experiments/qwen4-fused-injection-2026-12-16/). Cold prefill improved by 9–10%. The service kept its existing arithmetic after a repeated SQL refusal.
 - Published the [two-build Strata study](experiments/strata-gfx1151-2026-12-16/) with the Qwen4 HIP sweep, matched input IDs, host counters, replay helper, Flash-Next checks and links to the release.

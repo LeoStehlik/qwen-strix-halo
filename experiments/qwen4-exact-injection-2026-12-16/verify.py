@@ -153,3 +153,47 @@ for case, values in guard["cases"].items():
         ("fallback", case),
     )
 print(f"Negative control rejected {differing}/{total} changed values and recovered all five responses")
+
+# Rebuild the public, synthetic request bodies. No network or provider key needed.
+live = read_json(HERE / "live.json")
+require(live["binary_sha256"] == runs["B1"]["engine_sha256"], "unexpected deployed binary")
+require(live["engine_flags"]["STRATA_HALO_Q4_INJECT_EXACT"] == "1", "exact mode")
+require(live["engine_flags"]["STRATA_PF_FUSE_INJECT"] is None, "unsafe fusion enabled")
+require(live["service_enabled"] and live["linger"], "boot configuration")
+require(len(live["guard_checks"]) == 3, "missing guard check")
+require(sum(c["values"] for c in live["guard_checks"]) == 27984, "live guard count")
+for check in live["guard_checks"]:
+    require(check["mode"] == 1 and check["different"] == 0, "deployment mismatch")
+    require(check["values"] == 4 * check["rows"], "unexpected projection shape")
+content = (
+    "Validation reference 73192. This is a synthetic manifest.\n"
+    + "".join(
+        "Shipment %04d | depot %02d | units %03d | status normal.\n" % (i, (i * 17) % 47, (i * 13) % 597)
+        for i in range(830)
+    )
+    + "Return only the five digit validation reference given at the beginning, no explanation."
+)
+messages = [dict(role="user", content=content)]
+before, after = live["before"], live["after"]
+require(len(before) == len(after) == 2, "expected two requests per deployment")
+for old, new in zip(before, after):
+    body = dict(
+        model=live["model"], messages=messages, temperature=0, reasoning_effort="off",
+        chat_template_kwargs={"enable_thinking": False}, max_tokens=64, stream=False,
+    )
+    require(digest(json.dumps(body).encode()) == old["body_sha256"] == new["body_sha256"], "body changed")
+    require(old["usage"] == new["usage"], "different token counts")
+    for record in (old, new):
+        require(record["answer"] == "73192" and record["reason"] == "stop", "reference")
+        t = record["timings"]
+        require(t["cache_n"] + t["prompt_n"] == record["usage"]["prompt_tokens"], "cache accounting")
+        require(t["cache_n"] == record["usage"]["prompt_tokens_details"]["cached_tokens"], "cache count")
+    messages += [
+        dict(role="assistant", content="73192"),
+        dict(role="user", content="Repeat just the reference number, nothing else."),
+    ]
+tool = live["additional_tests"]["streamed_tool"]
+require(tool["mock_result"] and tool["reference"] == "73192" and tool["final"] == "38", "streamed tool")
+gain = after[0]["timings"]["prompt_per_second"] / before[0]["timings"]["prompt_per_second"] - 1
+hit = after[1]["timings"]["cache_n"] / after[1]["usage"]["prompt_tokens"]
+print(f"Live service request hashes matched, prefill {gain:+.1%}, follow-up reuse {hit:.2%}")
