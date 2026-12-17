@@ -6,7 +6,7 @@
 
 I kept **Qwen4-35B-A3B Q8_0 with BF16 PLE, one pass and MTP depth 3** as Tiercel’s default. It matched every one of R2’s 3,795 generated token IDs across 31 paired requests. Flash-Next keeps the Fateev adapter at two passes for coding. It loads on demand.
 
-This is a local deployment and package check. The [R2 release](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151-r2) is a distinct, earlier build. Check the [fork’s release list](https://github.com/LeoStehlik/Strata/releases) for availability of the v0.2.33 files. A source tag alone says nothing about which binaries have been published.
+[Download both v0.2.33 builds and checksums](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.33-gfx1151) · [Setup and source build guide](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.33-gfx1151/docs/SKEPTIKAL_TECHIE.md) · [What we verified after publication](#checking-the-public-release) · [Previous R2 release](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151-r2)
 
 ## The tool turn
 
@@ -26,6 +26,17 @@ We started four separate authenticated HTTP workers from the Qwen4 package, in *
 The two means differ by **3.396 s**. Reuse went from 3.10% to 99.28%. No tool execution time is included. This was an intentionally sensitive input. It measures the cost of one broken prefix. It gives no estimate of how often real clients hit this problem. The [HTTP receipts](http.json) keep the turn counters, timings and request hashes.
 
 As a separate check, we took four written forms through both installed templates and tokenizers. The normal control survived in every configuration. The Boolean, object and mixed cases drifted under [the previous Control](tool-render-old.txt) and [the new Control with the feature off](tool-render-off.txt), giving 2/8 exact histories in both. With [the feature on](tool-render-on.txt), 8/8 were token-identical. This tests history rendering without a running model.
+
+## Both requests together
+
+A user also waits for the first request. The tool follow-up alone took 89.9% less time. How much does that save including the cold call? We added the two recorded HTTP durations for each worker before averaging. A real tool's own run time would add to both totals.
+
+| Preserve arguments | First pair | Second pair | Mean for both requests |
+| --- | ---: | ---: | ---: |
+| Off | 4.4587 + 3.7881 = 8.2468 s | 4.5369 + 3.7697 = 8.3066 s | 8.277 s |
+| On | 4.4764 + 0.3817 = 4.8581 s | 4.4984 + 0.3836 = 4.8820 s | 4.870 s |
+
+That saves **3.407 s, or 41.2%**, on these two HTTP requests. All four follow-ups returned 38. The [raw records](http.json) are `q4-off`, `q4-on`, `q4b-on` and `q4b-off` in chronological order. Each pair starts in its own worker, so these are two observations per setting.
 
 ## Three changes in both builds
 
@@ -98,6 +109,14 @@ The first deployment check stopped and rolled back. The previous Flash-Next pack
 - **Flash-Next** · UD-Q4_K_XL, Fateev HIP loop adapter at T2, 210 hooks, tuned DFlash2 window 8 with confidence 0.35, 16,384-token prefill, INT8 KV and 262,144 context. The packaged recipe is text-only. Tiercel also has local vision files. We did not retest image input.
 - **GPU checks** · 3/3 Qwen4 tests passed, including 114 trials comparing 403,584 FP32 values bit for bit plus 1,368 CPU samples. Runtime guards checked a further 589,152 intermediate values across the raw workers with zero differences. Flash-Next passed 24/24 focused tests and both reference probes with the real adapter. T3 ran only in the adapter probe.
 - **Software checks** · [Test counts and exclusions](checks.json). We corrected hardware-sensitive test fixtures and a test assuming two Unix commands always have different machine code. Unmodified upstream reproduced those failures on this host. We verified the fallback path and the explicit AMD routes. No CUDA, macOS or Windows certification is implied.
+
+## Checking the public release
+
+[Skeptikal Techie Strata v0.2.33](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.33-gfx1151) was published on 17 December 2026 at 12:32 UTC. Its annotated tag points to [`c40f3a3cb`](https://github.com/LeoStehlik/Strata/commit/c40f3a3cb7108eceb4e03d9015995f737737f17a). The [release metadata](public-release.json) records the asset URLs, byte counts and GitHub digests. The [deployment record](deployment.json) pins the archives and the executables inside them.
+
+We downloaded all three public files without signing in. Both archives matched the checksums. Every one of the 1,194 internal checksums per build passed. Both binaries reported `strata 0.1.83` and matched their respective serving records. We also compared the Qwen4 binary directly with the running process.
+
+From each public archive we ran [the argument rendering check](tool_render.py) on both installed tokenizers. Both downloads reproduced [2/8 exact histories with preservation off](tool-render-off.txt) and [8/8 with it on](tool-render-on.txt). This checks the published code without repeating the timed inference experiment.
 
 ## Verify the results
 

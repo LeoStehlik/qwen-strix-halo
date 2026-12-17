@@ -2,11 +2,13 @@
 
 I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx1151`) and 128 GB of unified memory. This is where I keep the measurements, the scripts to check them and the experiments that made things worse.
 
-**[What runs on Tiercel today](experiments/strata-v0.2.33-2026-12-17/)** · [Strata downloads](https://github.com/LeoStehlik/Strata/releases) · [Earlier v0.2.32 R2 package](experiments/qwen4-exact-injection-2026-12-16/R2.md) · [Deployment history](handoff.md)
+**[What runs on Tiercel today](experiments/strata-v0.2.33-2026-12-17/)** · [Download Strata v0.2.33](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.33-gfx1151) · [Earlier v0.2.32 R2 package](experiments/qwen4-exact-injection-2026-12-16/R2.md) · [Deployment history](handoff.md)
 
 ## 17 December · Qwen4 reread 42 tokens instead of 5,681 after a tool call
 
 A Qwen4 tool call came back as slightly different JSON. The engine read 5,681 tokens again to answer with a single number. Preserving how the model wrote the arguments cut that to 42 tokens. **3.779 s → 0.383 s** on the follow-up, two runs each way. [Check the four requests](experiments/strata-v0.2.33-2026-12-17/#the-tool-turn).
+
+Counting the cold request and the follow-up together, mean time fell from **8.277 s to 4.870 s**. That is a 41.2% saving on the two HTTP requests. It excludes tool execution. [Timing breakdown](experiments/strata-v0.2.33-2026-12-17/#both-requests-together) · [Public download checks](experiments/strata-v0.2.33-2026-12-17/#checking-the-public-release).
 
 Both v0.2.33 builds passed on Tiercel. Qwen4 is running and Flash-Next is available on demand. I kept MTP depth 3 on Qwen4. The eight-request run took 34.600 s against R2’s 34.606 s. DFlash2 at window 5 was about 4% faster and changed four answers. [See the same-day comparison](experiments/strata-v0.2.33-2026-12-17/#which-drafter-for-qwen4) and [the two model checks](experiments/strata-v0.2.33-2026-12-17/#live-checks-on-tiercel).
 

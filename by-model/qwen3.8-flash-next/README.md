@@ -8,7 +8,7 @@ I use Flash-Next for coding in OpenCode. The Skeptikal Techie build runs the UD-
 
 Flash-Next stays on demand. The 17 December build keeps the two-pass HIP adapter and DFlash2 window 8. A streamed tool follow-up reused **5,915 of 5,962 tokens** and returned `38` in 1.0225 s. The package now matches the tested service by leaving `STRATA_GDN_CHUNKED` unset. The hardware probe and both template checks passed. We have one live Flash-Next result and no new coding score.
 
-[Live checks and limits](../../experiments/strata-v0.2.33-2026-12-17/#live-checks-on-tiercel) · [Archive digests](../../experiments/strata-v0.2.33-2026-12-17/deployment.json) · [Strata release list](https://github.com/LeoStehlik/Strata/releases)
+[Live checks and limits](../../experiments/strata-v0.2.33-2026-12-17/#live-checks-on-tiercel) · [Archive digests](../../experiments/strata-v0.2.33-2026-12-17/deployment.json) · [Download v0.2.33](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.33-gfx1151) · [Install Flash-Next T2](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.33-gfx1151/docs/SKEPTIKAL_TECHIE.md#flash-next-t2)
 
 ## Earlier v0.2.32 build
 
