@@ -118,6 +118,10 @@ We downloaded all three public files without signing in. Both archives matched t
 
 From each public archive we ran [the argument rendering check](tool_render.py) on both installed tokenizers. Both downloads reproduced [2/8 exact histories with preservation off](tool-render-off.txt) and [8/8 with it on](tool-render-on.txt). This checks the published code without repeating the timed inference experiment.
 
+We also ran the exact injection kernel **from the public Qwen4 download** on the Radeon 8060S. We repeated the 114 synthetic trials above, using the [same host program as R2](../qwen4-exact-injection-2026-12-16/r2-gpu.cpp). All 403,584 FP32 results matched rocBLAS bit for bit and all 1,368 CPU samples passed. These are intermediate values. The separate 3,795 count above measures generated token IDs.
+
+The Qwen4 injection module’s file hash changed between R2 and v0.2.33. Only symbol, string and hash tables differed. Both modules had the same 8,452 bytes of GPU instructions in `.text` (SHA-256 `f64fbd0fd1f420d74d0ec4166281d1fccf72c53cc2551cf622d6f8fa73c6c62c`). The verifier pins v0.2.33’s own module hash.
+
 ## Verify the results
 
 From the repository root, with Python 3.10 or later and no model weights, check the frozen records and sums.
@@ -128,6 +132,18 @@ python3 -B "$d/verify.py"
 (cd "$d" && sha256sum --check SHA256SUMS)
 ```
 
-If you have both archives, run `python3 -B "$d/verify.py" --archives /path/to/archives`. It checks both tarball digests, reads each `BUILD.json` and hashes each embedded executable against the actual serving records. The [deployment record](deployment.json) contains the full hashes. See [REPLAY.md](REPLAY.md) for a fresh hardware run.
+The verifier prints the four fresh-token counts, the 9.88× follow-up ratio and the 41.2% saving across the two HTTP requests. It uses the frozen logs. See [REPLAY.md](REPLAY.md) for a fresh hardware run.
+
+If you have both archives, run `python3 -B "$d/verify.py" --archives /path/to/archives`. It checks the public release metadata, both tarball digests, the optional downloaded `SHA256SUMS`, each `BUILD.json`, the embedded executables against the [serving records](deployment.json) and the Qwen4 injection module. These checks run on CPU.
+
+To run the injection kernel itself, use an idle `gfx1151` GPU with the [pinned runtime](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.33-gfx1151/docs/SKEPTIKAL_TECHIE.md#runtime). Set `ROCM_PATH` to the SDK, `RUNTIME` to the directory containing the runtime libraries and `ARCHIVES` to the download directory. We used GCC 15 and rocBLAS `5.5.0.cd957402`. The probe runs without weights or a server.
+
+```bash
+g++ -O3 -std=c++17 -mfma -D__HIP_PLATFORM_AMD__ \
+  -I"$ROCM_PATH/include" experiments/qwen4-exact-injection-2026-12-16/r2-gpu.cpp \
+  -L"$ROCM_PATH/lib" -lamdhip64 -lrocblas -o injection-probe
+LD_LIBRARY_PATH="$RUNTIME:$ROCM_PATH/lib:$ROCM_PATH/lib/rocm_sysdeps/lib" \
+  python3 -B "$d/verify.py" --archives "$ARCHIVES" --gpu-check ./injection-probe
+```
 
 [Request timings and draft counters](requests.csv) · [Generated IDs and decoded synthetic output](outputs.json) · [Worker telemetry and guard checks](runs.json) · [HTTP receipts](http.json) · [Model switch](switch.csv)

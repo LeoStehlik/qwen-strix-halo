@@ -6,7 +6,10 @@ import csv
 import hashlib
 import json
 import re
+import runpy
+import subprocess
 import tarfile
+import tempfile
 from pathlib import Path
 from statistics import mean
 
@@ -160,8 +163,11 @@ def check_http():
         require(test["turns"][0]["body_sha256"] == expected, "different request " + key)
     hashes = set()
     avgs = {}
+    exchanges = {}
     for mode in ("off", "on"):
         total = []
+        pairs = []
+        fresh = []
         for start in ("q4-", "q4b-"):
             receipt = data[start + mode]
             require(receipt["no_key_models_status"] == 401 and receipt["authed_model"], "auth")
@@ -183,10 +189,18 @@ def check_http():
             require(second["cached"] == (5821 if mode == "on" else 182), "cache")
             require(second["answer"] == "38" and second["finish"] == "stop", "result")
             total.append(second["seconds"])
+            fresh.append(second["fresh"])
+            pairs.append(first["seconds"] + second["seconds"])
         avgs[mode] = mean(total)
-        print(f"argument preservation {mode}  {total}  mean {avgs[mode]:.4f}s")
+        exchanges[mode] = mean(pairs)
+        print(f"argument preservation {mode}  fresh {fresh}  {total}  mean {avgs[mode]:.5f}s")
     require(len(hashes) == 1, "different cold request")
     print(f"Tool follow-up speed ratio {avgs['off'] / avgs['on']:.2f}x")
+    saved = 1 - exchanges["on"] / exchanges["off"]
+    print(
+        f"Both HTTP requests, excluding tool execution: {exchanges['off']:.5f}s to "
+        f"{exchanges['on']:.5f}s, {saved:.1%} less time"
+    )
     if "q4-live" in data:
         live = data["q4-live"]
         original = read("../qwen4-exact-injection-2026-12-16/r2-live.json")
@@ -238,10 +252,51 @@ def check_http():
     print("Both templates, exact round trips: 2/8 before, 2/8 off, 8/8 on")
 
 
-def check_archives(folder):
+def check_injection(engine, probe):
+    # Reuse the bundle reader only. R2's package and module hashes belong to R2.
+    reader = HERE.parent / "qwen4-exact-injection-2026-12-16" / "verify-r2.py"
+    modules = runpy.run_path(str(reader))["modules"]
+    candidates = [obj for obj in modules(engine) if b"halo_inject_gsu3" in obj]
+    require(len(candidates) == 1, "expected one gfx1151 injection module")
+    digest = hashlib.sha256(candidates[0]).hexdigest()
+    require(
+        digest == "fa01b4ec2980043b4dee98369fbfa062a0297eae7d596d86e8e82a6b72eb177d",
+        "Qwen4 v0.2.33 injection module",
+    )
+    print("Qwen4 gfx1151 injection module", digest)
+    if probe is None:
+        return
+    with tempfile.TemporaryDirectory() as temp:
+        module = Path(temp) / "injection.hsaco"
+        module.write_bytes(candidates[0])
+        output = subprocess.check_output(
+            [probe.resolve(strict=True), module], text=True, timeout=120
+        )
+    print(output, end="")
+    require(
+        "PASS 114 trials, 403584 FP32 outputs bitwise equal, 1368 CPU samples" in output.splitlines(),
+        "GPU probe did not report the expected parity result",
+    )
+
+
+def check_archives(folder, probe=None):
     deployment = read("deployment.json")
     checks = read("checks.json")
     commits = checks["commits"]
+    release = read("public-release.json")
+    require(
+        release["tag_name"] == deployment["tag"]
+        and release["target_commitish"] == commits["package"]
+        and not release["draft"]
+        and not release["prerelease"],
+        "public release",
+    )
+    digests = {a["name"]: a["digest"] for a in release["assets"]}
+    expected = {"SHA256SUMS"} | {m["archive"] for m in deployment["models"].values()}
+    require(len(release["assets"]) == len(expected) and set(digests) == expected, "public files")
+    if folder is not None and (folder / "SHA256SUMS").is_file():
+        manifest = hashlib.sha256((folder / "SHA256SUMS").read_bytes()).hexdigest()
+        require(digests["SHA256SUMS"] == "sha256:" + manifest, "public SHA256SUMS")
     require(commits["upstream"] == deployment["upstream"], "upstream pin")
     require(all(v["failed"] == 0 for v in checks["tools_check"].values()), "failed recorded check")
     require(
@@ -256,6 +311,7 @@ def check_archives(folder):
         )
     events = read("http.json")
     for key, model in deployment["models"].items():
+        require(digests[model["archive"]] == "sha256:" + model["archive_sha256"], "public SHA")
         require(model["automatic_start"] == (key == "q4"), "boot default")
         require(
             all(
@@ -294,10 +350,8 @@ def check_archives(folder):
             build = json.loads(get("BUILD.json"))
             for k in ("geometry", "build", "control_source", "engine_source", "binary_sha256"):
                 require(build[k] == model[k], "manifest " + k)
-            require(
-                hashlib.sha256(get("bin/strata")).hexdigest() == model["binary_sha256"],
-                "engine " + key,
-            )
+            engine = get("bin/strata")
+            require(hashlib.sha256(engine).hexdigest() == model["binary_sha256"], "engine " + key)
             cfg = build["launch"]
             require(
                 cfg["think_eos_ban"]
@@ -307,6 +361,7 @@ def check_archives(folder):
             )
             if key == "q4":
                 require(cfg["env"]["STRATA_HALO_Q4_INJECT_EXACT"] == "1", "HC default")
+                check_injection(engine, probe)
             else:
                 require("STRATA_GDN_CHUNKED" not in cfg["env"], "Flash GDN override")
             print("Archive, manifest and serving binary match", key)
@@ -335,7 +390,10 @@ def check_archives(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archives", type=Path, help="Directory with both tarballs, optional")
+    parser.add_argument("--gpu-check", type=Path, help="Host probe built from r2-gpu.cpp (gfx1151)")
     args = parser.parse_args()
+    if args.gpu_check and not args.archives:
+        parser.error("--gpu-check requires --archives")
     check_runs()
     check_http()
-    check_archives(args.archives)
+    check_archives(args.archives, args.gpu_check)
