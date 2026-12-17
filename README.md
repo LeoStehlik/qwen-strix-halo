@@ -2,7 +2,13 @@
 
 I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx1151`) and 128 GB of unified memory. This is where I keep the measurements, the scripts to check them and the experiments that made things worse.
 
-**[Download Skeptikal Techie Strata v0.2.32 R2](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151-r2)** · [Install it](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.32-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md) · [Check the binary](experiments/qwen4-exact-injection-2026-12-16/R2.md) · [See what runs on Tiercel](handoff.md)
+**[What runs on Tiercel today](experiments/strata-v0.2.33-2026-12-17/)** · [Strata downloads](https://github.com/LeoStehlik/Strata/releases) · [Earlier v0.2.32 R2 package](experiments/qwen4-exact-injection-2026-12-16/R2.md) · [Deployment history](handoff.md)
+
+## 17 December · Qwen4 reread 42 tokens instead of 5,681 after a tool call
+
+A Qwen4 tool call came back as slightly different JSON. The engine read 5,681 tokens again to answer with a single number. Preserving how the model wrote the arguments cut that to 42 tokens. **3.779 s → 0.383 s** on the follow-up, two runs each way. [Check the four requests](experiments/strata-v0.2.33-2026-12-17/#the-tool-turn).
+
+Both v0.2.33 builds passed on Tiercel. Qwen4 is running and Flash-Next is available on demand. I kept MTP depth 3 on Qwen4. The eight-request run took 34.600 s against R2’s 34.606 s. DFlash2 at window 5 was about 4% faster and changed four answers. [See the same-day comparison](experiments/strata-v0.2.33-2026-12-17/#which-drafter-for-qwen4) and [the two model checks](experiments/strata-v0.2.33-2026-12-17/#live-checks-on-tiercel).
 
 ## Pick a model
 
@@ -13,9 +19,9 @@ I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx115
 | **[Qwen3.8-27B](by-model/qwen3.8-27b/)** | Earlier dense model on llama.cpp Vulkan. The launch scripts at the root of this repo belong to this setup. | [Install](docs/INSTALL.md) · [Q4 and Q5 measurements](docs/BENCHMARKS.md) |
 | **[Qwen3.6-35B-A3B](by-model/qwen3.6-35b-a3b/)** | Earlier ROCm FP4 and MTP experiments. Retired from daily use. | [Original setup](docs/QWEN36-ROCMFP4-MTP.md) · [Why we stopped using it](https://github.com/LeoStehlik/qwen3.6-35b-a3b-strix-halo/blob/main/docs/OPERATIONAL-SETBACK.md) |
 
-## What’s in the download?
+## Earlier download · v0.2.32 R2
 
-The [Strata fork](https://github.com/LeoStehlik/Strata/releases) publishes the binaries and checksums. **R2** packages the [Qwen4 engine](https://github.com/LeoStehlik/Strata/commit/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49) running on Tiercel. The [first release](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151) predates exact HC injection. Its Flash-Next archive carries over unchanged.
+The [Strata fork](https://github.com/LeoStehlik/Strata/releases) publishes the binaries and checksums. The [R2 release](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151-r2) packages the [Qwen4 engine](https://github.com/LeoStehlik/Strata/commit/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49) used on 16 December. The [first release](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151) predates exact HC injection. R2 kept the original Flash-Next archive. The v0.2.33 study rebuilt both executables.
 
 On Tiercel, Qwen4 cold prefill improved **8.7–9.2%** across 4K, 16K and 64K. A 65,536-token request finished in **40.89 seconds**, down from **44.55**. [Check the matched runs](experiments/qwen4-exact-injection-2026-12-16/). In a [separate live check](experiments/qwen4-exact-injection-2026-12-16/#live-deployment) the engine reached **1,637 tok/s** on a 19,144-token request and reused **99.89%** on the next turn. [Run the downloaded kernel without loading the model](experiments/qwen4-exact-injection-2026-12-16/R2.md).
 
@@ -26,9 +32,10 @@ This checks the Qwen4 measurements, request hashes and recorded outputs with Pyt
 ```sh
 git clone https://github.com/LeoStehlik/qwen-strix-halo.git
 cd qwen-strix-halo
-python3 experiments/qwen4-exact-injection-2026-12-16/verify.py
+python3 -B experiments/strata-v0.2.33-2026-12-17/verify.py
+python3 -B experiments/qwen4-exact-injection-2026-12-16/verify.py
 ```
 
-For a fresh hardware run, follow the [reproduction guide](experiments/qwen4-exact-injection-2026-12-16/REPRODUCE.md). For real workloads, see the [OpenClaw tool call at 144K](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md) and [time to a working patch](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff).
+For a fresh hardware run, follow the [v0.2.33 replay guide](experiments/strata-v0.2.33-2026-12-17/REPLAY.md) or the [R2 reproduction guide](experiments/qwen4-exact-injection-2026-12-16/REPRODUCE.md). For real workloads, see the [OpenClaw tool call at 144K](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md) and [time to a working patch](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff).
 
 [Change log](CHANGELOG.md) · [Contributing measurements](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT licence](LICENSE) for our code and documentation. Model weights and third-party runtimes keep their own licences.

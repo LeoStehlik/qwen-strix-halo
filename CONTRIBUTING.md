@@ -42,6 +42,7 @@ Run the offline checks from the repository root for the Qwen4 studies.
 python3 experiments/strata-gfx1151-2026-12-16/verify.py
 python3 experiments/qwen4-fused-injection-2026-12-16/verify.py
 python3 experiments/qwen4-exact-injection-2026-12-16/verify.py
+python3 -B experiments/strata-v0.2.33-2026-12-17/verify.py
 ```
 
 For the dense Qwen3.8-27B launchers, use the following checks after downloading the runtime and weights.

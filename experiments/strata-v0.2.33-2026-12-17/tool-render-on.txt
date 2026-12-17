@@ -1,0 +1,8 @@
+Qwen4 bool exact tokens 217 217 diverge-at None
+Qwen4 obj exact tokens 225 225 diverge-at None
+Qwen4 mixed exact tokens 230 230 diverge-at None
+Qwen4 normal exact tokens 217 217 diverge-at None
+Flash-Next bool exact tokens 353 353 diverge-at None
+Flash-Next obj exact tokens 361 361 diverge-at None
+Flash-Next mixed exact tokens 366 366 diverge-at None
+Flash-Next normal exact tokens 353 353 diverge-at None

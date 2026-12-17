@@ -4,11 +4,19 @@
 
 The canonical repository is [LeoStehlik/qwen-strix-halo](https://github.com/LeoStehlik/qwen-strix-halo), branch `main`. The 16 December rename preserved the history, evidence paths and service names. The checkout directory on a working machine can stay as it is.
 
+## December 17 · Both profiles on v0.2.33
+
+Qwen4 Q8_0 with BF16 PLE still starts by default on Tiercel. Keep guarded exact HC injection, native INT8 prompt experts and MTP 3. Flash-Next T2 loads for coding with the HIP adapter and DFlash2 window 8. The service runs one model at a time. ACE Music was restored and ready. No chat routes changed. No physical reboot was performed.
+
+[Current local hashes and startup settings](experiments/strata-v0.2.33-2026-12-17/deployment.json) · [HTTP and tool results](experiments/strata-v0.2.33-2026-12-17/#the-tool-turn) · [Memory while switching](experiments/strata-v0.2.33-2026-12-17/#memory-and-the-rollout). The first attempt reverted because the earlier archive enabled chunked GDN while the service cleared it. Keep that option unset. Watch startup swap separately from steady-state serving.
+
+For rollback, keep both v0.2.32 profiles, their matching Control and separate state directories. The R2 tool renderer can lose the previously written argument order. Use the measured [synthetic follow-up](experiments/strata-v0.2.33-2026-12-17/REPLAY.md) after any change.
+
 ## December 16 — serving profile and alternative coding build
 
-Tiercel starts Qwen4-35B-A3B Q8_0 with BF16 PLE on the Skeptikal Techie Strata v0.2.32 build. Use the single-pass Halo fast preset with native INT8 prompt experts. Flash-Next T2 is available separately. Keep the two-pass adapter fixed for an isolated coding window. Use the matching Control, engine and state directory together. Avoid alternating models or pass counts inside a warm session.
+On 16 December, Tiercel started Qwen4-35B-A3B Q8_0 with BF16 PLE on the Skeptikal Techie Strata v0.2.32 build. Use the single-pass Halo fast preset with native INT8 prompt experts. Flash-Next T2 is available separately. Keep the two-pass adapter fixed for an isolated coding window. Use the matching Control, engine and state directory together. Avoid alternating models or pass counts inside a warm session.
 
-The running Qwen4 service uses [commit `7a3dfa8fd`](https://github.com/LeoStehlik/Strata/commit/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49) with `STRATA_HALO_Q4_INJECT_EXACT=1`. Leave `STRATA_PF_FUSE_INJECT` unset. The [R2 Qwen4 archive](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151-r2) includes it. The [download check](experiments/qwen4-exact-injection-2026-12-16/R2.md) matches the executable to the running process. The original archive predates this patch. See the [startup settings and live results](experiments/qwen4-exact-injection-2026-12-16/#live-deployment).
+The 16 December Qwen4 service used [commit `7a3dfa8fd`](https://github.com/LeoStehlik/Strata/commit/7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49) with `STRATA_HALO_Q4_INJECT_EXACT=1`. Leave `STRATA_PF_FUSE_INJECT` unset. The [R2 Qwen4 archive](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151-r2) includes it. The [download check](experiments/qwen4-exact-injection-2026-12-16/R2.md) matches the executable to the running process. The original archive predates this patch. See the [startup settings and live results](experiments/qwen4-exact-injection-2026-12-16/#live-deployment).
 
 [Download and launch instructions](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.32-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md) · [Evidence and remaining checks](experiments/strata-gfx1151-2026-12-16/) · [Flash-Next verification](experiments/strata-gfx1151-2026-12-16/flash-next.md)
 

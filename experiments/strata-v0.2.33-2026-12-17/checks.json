@@ -1,0 +1,225 @@
+{
+  "commits": {
+    "upstream": "4f07a6b1821ddb9f367ed113d68341d7761b1ceb",
+    "baseline": "14f985d86ca08b8ce4fc5b38d03c495282ab8f2e",
+    "9857": "774444b88d69e3a148c455cce29dca04fcc6d5ac",
+    "9998": "caaf06007966947c3cfe0bc863200152a39e3556",
+    "10013": "096d1db112aabe1e56bc61587dd688f95b3b82b1",
+    "exact_hc": "7a3dfa8fd1de783b85afa3d22f2a1f1391f9cd49",
+    "engine": "b4bd0fcae4d0f794a1887889ebec1cac7da0a0e9",
+    "control": "0226ef00085f01da7c6fcedd4830aeced7681c6e",
+    "package": "c40f3a3cb7108eceb4e03d9015995f737737f17a"
+  },
+  "tools_check": {
+    "cmake-cpu": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 223,
+      "failed": 0,
+      "skipped": 3
+    },
+    "cmake-metal": {
+      "status": "not run",
+      "parts": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "reason": "macOS only"
+    },
+    "cuda-compile": {
+      "status": "not run",
+      "parts": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "reason": "CUDA compiler unavailable"
+    },
+    "hip-compile": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "py-serve": {
+      "status": "passed",
+      "parts": 4,
+      "passed": 2892,
+      "failed": 0,
+      "skipped": 27,
+      "files_per_part": [
+        "shard 1/4: 60 of 237 test files",
+        "shard 2/4: 59 of 237 test files",
+        "shard 3/4: 59 of 237 test files",
+        "shard 4/4: 59 of 237 test files"
+      ]
+    },
+    "py-tests": {
+      "status": "passed",
+      "parts": 8,
+      "passed": 6495,
+      "failed": 0,
+      "skipped": 83,
+      "files_per_part": [
+        "shard 1/8: 60 of 474 test files",
+        "shard 2/8: 60 of 474 test files",
+        "shard 3/8: 59 of 474 test files",
+        "shard 4/8: 59 of 474 test files",
+        "shard 5/8: 59 of 474 test files",
+        "shard 6/8: 59 of 474 test files",
+        "shard 7/8: 59 of 474 test files",
+        "shard 8/8: 59 of 474 test files"
+      ]
+    },
+    "py-tools": {
+      "status": "passed",
+      "parts": 6,
+      "passed": 2917,
+      "failed": 0,
+      "skipped": 32,
+      "files_per_part": [
+        "shard 1/6: 40 of 238 test files",
+        "shard 2/6: 40 of 238 test files",
+        "shard 3/6: 40 of 238 test files",
+        "shard 4/6: 40 of 238 test files",
+        "shard 5/6: 39 of 238 test files",
+        "shard 6/6: 39 of 238 test files"
+      ]
+    },
+    "host-typecheck": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host-test": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 2691,
+      "failed": 0,
+      "skipped": 150
+    },
+    "host-build": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "snapshot": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 80,
+      "failed": 0,
+      "skipped": 0
+    },
+    "app-gate": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "docs": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "py-optional": {
+      "status": "not run",
+      "parts": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1,
+      "reason": "Retried with CPU PyTorch. The DFlash2 lab module needs the upstream owner\u2019s Windows lab assets and skipped at collection."
+    }
+  },
+  "additional": {
+    "qwen4_hip_tests_passed": 3,
+    "hip_halo_inject_trials": 114,
+    "fp32_values_equal": 403584,
+    "cpu_samples": 1368,
+    "flash_next_hip_tests_passed": 24,
+    "adapter_probe_passes": [
+      2,
+      3
+    ],
+    "targeted_server_tests_passed": 64,
+    "offline_packaging_tests_passed": 9,
+    "check_python": [
+      "3.12",
+      "3.14"
+    ],
+    "resolved_launcher_smoke": [
+      "HTTP stand-in worker",
+      "stdio stand-in worker"
+    ],
+    "hardware": [
+      "Qwen4 authentication, tool calls and 19K manifest",
+      "Flash-Next T2 authentication, arithmetic and tool calls"
+    ],
+    "repeat_packaging": "Identical tarballs from the two same executables in a clean clone of the local bundle. This is a package reproducibility check only."
+  },
+  "loop_adapter_probe": [
+    "T=2 core=[16,32) coda=8 hooks=210 mode=gated_workspace cd_omega=0.000 fingerprint=99fbc90ba0393e75",
+    "T=3 core=[16,32) coda=8 hooks=350 mode=gated_workspace cd_omega=0.000 fingerprint=99fbc90ba0393e75",
+    "T=2 core=[16,32) coda=8 hooks=210 mode=gated_workspace cd_omega=0.000 fingerprint=99fbc90ba0393e75",
+    "T=2 rows=1 hooks executed=210",
+    "T=2 rows=16 hooks executed=210",
+    "T=3 core=[16,32) coda=8 hooks=350 mode=gated_workspace cd_omega=0.000 fingerprint=99fbc90ba0393e75",
+    "T=3 rows=1 hooks executed=350",
+    "T=3 rows=16 hooks executed=350",
+    "probe.f32: OK",
+    "hook-probe.f32: OK"
+  ],
+  "local_inputs_verified": {
+    "Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf": {
+      "bytes": 38232743776,
+      "sha256": "6c05843b3969dfe5cddd363859390cbd3c945442feee71928c03a15ac539ba04"
+    },
+    "trunk40.gguf": {
+      "bytes": 37317581696,
+      "sha256": "ded1eb843f10d516c4f85a9be0784c48c1c0c1fef7cf02bdbc38196ab68270ef"
+    },
+    "Qwen4-35B-A3B-engram-BF16.gguf_file": {
+      "bytes": 40960917696,
+      "sha256": "a58ad32bc6398722fb79ea3a67f3cce6ac43888cec3842aefd0e10d52016a68f"
+    },
+    "dense.bin": {
+      "bytes": 67713024,
+      "sha256": "fa66b5de96f09ff0bddf25d37d61f9a8318dee7636433536440d6076d0ef6694"
+    },
+    "dense.txt": {
+      "bytes": 1634,
+      "sha256": "0783d54a4d1627f8e01e880b65478b6c354c9f4ebb361757ed5e4436f7164197"
+    },
+    "draft_vocab.bin": {
+      "bytes": 425196,
+      "sha256": "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91"
+    },
+    "experts.bin": {
+      "bytes": 855638016,
+      "sha256": "ce12b1ecc17ca63297eaa2c10a1a64da1393767c07b9e0d59899ddf6638ed512"
+    },
+    "experts.txt": {
+      "bytes": 86,
+      "sha256": "8765f26a2b1733859fac05904299c432a715c48b655ab78bb5e796bd071cb253"
+    },
+    "gfx1151-hipblaslt-100401.txt": {
+      "bytes": 2686,
+      "sha256": "7e9e4e81b2306cab0906936e1e836fdf7f2f4e0805d17ab7596ea398a0946ac9"
+    },
+    "qwen3.8-flash-next-dflash2.strata1.q4_0-selq4.pack": {
+      "bytes": 339694592,
+      "sha256": "4df2e5ab2b47c064afbe662e16e4f06569877125c2d0e2123a4ac755266c664c"
+    },
+    "ckpt_final.safetensors": {
+      "bytes": 280990961,
+      "sha256": "021b46c882468bd623b81a887ebd3ed2dcbc4c3a00a53e1ebb3b7c1d21230602"
+    }
+  },
+  "scope": "Generated from local reports. Counts overlap across focused and full checks. Tools check counts include only the final passing reruns on Linux. No Windows, Metal, CUDA or upstream CI run."
+}

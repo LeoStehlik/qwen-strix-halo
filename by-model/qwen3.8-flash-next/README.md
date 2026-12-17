@@ -4,7 +4,13 @@
 
 I use Flash-Next for coding in OpenCode. The Skeptikal Techie build runs the UD-Q4_K_XL weights with Alexey Fateev’s loop adapter, two passes (T2) and DFlash2. It’s a separate profile from Qwen4 and from the [dense Qwen3.8-27B setup](../qwen3.8-27b/).
 
-## Run the two-pass build
+## Current profile on Tiercel · v0.2.33
+
+Flash-Next stays on demand. The 17 December build keeps the two-pass HIP adapter and DFlash2 window 8. A streamed tool follow-up reused **5,915 of 5,962 tokens** and returned `38` in 1.0225 s. The package now matches the tested service by leaving `STRATA_GDN_CHUNKED` unset. The hardware probe and both template checks passed. We have one live Flash-Next result and no new coding score.
+
+[Live checks and limits](../../experiments/strata-v0.2.33-2026-12-17/#live-checks-on-tiercel) · [Archive digests](../../experiments/strata-v0.2.33-2026-12-17/deployment.json) · [Strata release list](https://github.com/LeoStehlik/Strata/releases)
+
+## Earlier v0.2.32 build
 
 1. Download the `flash-next-t2` archive and `SHA256SUMS` from [Strata v0.2.32 for gfx1151](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151).
 2. Follow the [Flash-Next T2 instructions](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.32-gfx1151/docs/SKEPTIKAL_TECHIE.md#flash-next-t2) for the base weights, drafter and adapter. Use the matching engine and Control from the package.

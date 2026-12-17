@@ -1,0 +1,8 @@
+Qwen4 bool drift tokens 217 217 diverge-at 193
+Qwen4 obj drift tokens 227 225 diverge-at 196
+Qwen4 mixed drift tokens 230 230 diverge-at 190
+Qwen4 normal exact tokens 217 217 diverge-at None
+Flash-Next bool drift tokens 353 353 diverge-at 325
+Flash-Next obj drift tokens 363 361 diverge-at 328
+Flash-Next mixed drift tokens 366 366 diverge-at 322
+Flash-Next normal exact tokens 353 353 diverge-at None

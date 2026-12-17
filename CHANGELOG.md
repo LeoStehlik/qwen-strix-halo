@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17
+
+- Deployed [Skeptikal Techie Strata v0.2.33 on Tiercel](experiments/strata-v0.2.33-2026-12-17/). Both profiles preserve tool histories and include the two thinking recovery changes. Kept Qwen4 at MTP 3 after measuring MTP 4 and DFlash2 window 5. Retained the Flash-Next two-pass adapter and removed the packaging override that differed from the running service.
+- Added the 108-request engine comparison, paired HTTP trial, model-switch trace, archive verifier and [hardware replay instructions](experiments/strata-v0.2.33-2026-12-17/REPLAY.md).
+
 ## 2026-12-16
 
 - Published [Skeptikal Techie Strata v0.2.32 R2](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151-r2). The Qwen4 launcher now enables exact HC injection. Flash-Next is byte-identical to the first release. [Check the GPU code in the archive and inspect the four-turn replay](experiments/qwen4-exact-injection-2026-12-16/R2.md).
