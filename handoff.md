@@ -4,6 +4,14 @@
 
 The canonical repository is [LeoStehlik/qwen-strix-halo](https://github.com/LeoStehlik/qwen-strix-halo), branch `main`. The 16 December rename preserved the history, evidence paths and service names. The checkout directory on a working machine can stay as it is.
 
+## December 18 · Qwen4 v0.2.33 R2
+
+The [R2 release](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.33-gfx1151-r2) packages the [Qwen4 engine](https://github.com/LeoStehlik/Strata/commit/9885c971832080a3eb90472626c9a11f2acd1258) verified on Tiercel. One text slot, Q8_0 and BF16 PLE, INT8 KV, 4,096-token prefill, MTP depth 3 and threshold 0.5. Keep exact injection, the wave32 expert router and 8 GiB of RAM parking. Four conversations can be parked subject to the budget and 16 GiB free-memory floor. The [6,099-ID routing comparison](experiments/qwen4-conversation-cache-2026-12-18/#expert-routing) includes two versions of the kernel build.
+
+Only Tiercel’s private configuration enables SSD persistence by default. In the release launcher use `--persist-conversations`, keep the same private state directory between starts and wait for a clean stop. Images can expose conversation content. This mode caps storage at 16 GiB with a 64 GiB free-space floor. It defers idle writes and can still write on eviction. Keep source messages for cold recovery. [Restart tests, limits and corruption check](experiments/qwen4-conversation-cache-2026-12-18/#saving-a-conversation-on-a-clean-stop)
+
+For comparison, `--no-fused-router` switches off the router and `--conversation-cache-mib 2048` restores the previous size limit. Neither recreates the old executable. For a full rollback, use [the original download](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.33-gfx1151) with its matching launcher and independent state. Flash-Next T2 still has the same archive digest. We tested service restarts. A hardware reboot and simultaneous serving slots were outside this test.
+
 ## December 17 · Both profiles on v0.2.33
 
 Qwen4 Q8_0 with BF16 PLE still starts by default on Tiercel. Keep guarded exact HC injection, native INT8 prompt experts and MTP 3. Flash-Next T2 loads for coding with the HIP adapter and DFlash2 window 8. The service runs one model at a time. ACE Music was restored and ready. No chat routes changed. No physical reboot was performed.

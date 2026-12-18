@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18
+
+- Published [Skeptikal Techie Strata v0.2.33 R2](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.33-gfx1151-r2) with the tested Qwen4 binary, an 8 GiB RAM budget and fused wave32 router. SSD persistence requires explicit opt-in. The original Flash-Next T2 archive is unchanged.
+- Added [conversation tests](experiments/qwen4-conversation-cache-2026-12-18/) with 266 native and 50 HTTP request records including warm-ups and prototypes, service counters, a threshold sweep, two clean restarts, invalidation tests, offline arithmetic and archive checks. A replay utility regenerates 177 deep-context input sequences from the pack tokenizer.
+
 ## 2026-12-17
 
 - Deployed [Skeptikal Techie Strata v0.2.33 on Tiercel](experiments/strata-v0.2.33-2026-12-17/). Both profiles preserve tool histories and include the two thinking recovery changes. Kept Qwen4 at MTP 3 after measuring MTP 4 and DFlash2 window 5. Retained the Flash-Next two-pass adapter and removed the packaging override that differed from the running service.

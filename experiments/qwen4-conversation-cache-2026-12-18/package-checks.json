@@ -1,0 +1,151 @@
+{
+  "source": "65b9b82599332047ce27453d7d77b0609d37c7f4",
+  "peeled_tag": "65b9b82599332047ce27453d7d77b0609d37c7f4",
+  "engine_source": "9885c971832080a3eb90472626c9a11f2acd1258",
+  "engine_ancestor": true,
+  "qwen_engine_sha256": "1befa0851cfc4537c09a23c3db8ceaf260c45fa4b26b528cd2c88a4bc54ecf76",
+  "download_sha256": {
+    "SHA256SUMS": "d60dd370a87dc9e566bc678d7f7eb1f583997751cd09803b69bf618a10a59eb7",
+    "skeptikal-strata-v0.2.33-gfx1151-flash-next-t2.tar.gz": "5b2b144302af99340e9fe95921f263f36bd9816cc43ecbe56314f0ec9d9fec3a",
+    "skeptikal-strata-v0.2.33-gfx1151-r2-qwen4-q8-bf16.tar.gz": "381142e95a9080339781f0694e6580d5d2b41fd3ad82cbd8140380269cab6f88"
+  },
+  "replay_sha256": {
+    "tools/tiercel/test_replay_cache.py": "4b9ff7e1a0418c2c9973c4ddcc236597e0a122a528dbfd3585fd12237f08f65f",
+    "tools/tiercel/replay_cache.py": "9ded3ed83f5872324e273518db16b96c0d34216d33e0316c13d9887d16dba2af"
+  },
+  "module_sha256": {
+    "inject": "c4bc667de7ab156456565f64f66b6dfa9be5e1cfd327d5ad5cb4dbc7041e8e88",
+    "router": "df76d8eb54f1e7d1062f928d5ac029f5917e2c9ecd05997aeb7fbbf6e8ade1f8"
+  },
+  "injection_text": {
+    "bytes": 8452,
+    "sha256": "f64fbd0fd1f420d74d0ec4166281d1fccf72c53cc2551cf622d6f8fa73c6c62c",
+    "matches_first_v0233": true
+  },
+  "gpu_probe": {
+    "trials": 114,
+    "fp32_outputs": 403584,
+    "cpu_samples": 1368,
+    "different": 0
+  },
+  "packaging": {
+    "launcher_tests": 13,
+    "replay_tests": 3,
+    "preflight_python_versions": [
+      "3.12",
+      "3.14"
+    ],
+    "worker_command_capture": {
+      "worker": "stand-in",
+      "HTTP": 4,
+      "stdio": 3
+    },
+    "identical_repack_from_same_executables": [
+      "Tiercel clean checkout",
+      "Kobe clean checkout"
+    ]
+  },
+  "repository": {
+    "app-gate": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cmake-cpu": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 223,
+      "failed": 0,
+      "skipped": 3
+    },
+    "cmake-metal": {
+      "status": "not run",
+      "parts": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "reason": "macOS only"
+    },
+    "cuda-compile": {
+      "status": "not run",
+      "parts": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "reason": "No CUDA toolkit"
+    },
+    "docs": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hip-compile": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host-build": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host-test": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 2691,
+      "failed": 0,
+      "skipped": 150
+    },
+    "host-typecheck": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "py-optional": {
+      "status": "not run",
+      "parts": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1,
+      "reason": "No optional DFlash2 lab data"
+    },
+    "py-serve": {
+      "status": "passed",
+      "parts": 4,
+      "passed": 2893,
+      "failed": 0,
+      "skipped": 27
+    },
+    "py-tests": {
+      "status": "passed",
+      "parts": 8,
+      "passed": 6495,
+      "failed": 0,
+      "skipped": 83
+    },
+    "py-tools": {
+      "status": "passed",
+      "parts": 6,
+      "passed": 2917,
+      "failed": 0,
+      "skipped": 32
+    },
+    "snapshot": {
+      "status": "passed",
+      "parts": 1,
+      "passed": 80,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "description": "Selected numeric service counters for synthetic prompts. Clock times are UTC to whole seconds. Swap deltas cover the indicated requests, excluding engine startup. Omitted CLI values use engine defaults.",
+  "engine_defaults_mib": {
+    "--conversation-cache-min-free-mib": 2560
+  },
+  "default_parked_slots": 4,
+  "ram": {
+    "stock2048": {
+      "explicit_cache_options": {
+        "--prefill": 4096,
+        "--prompt-cache": 6,
+        "--conversation-cache-mib": 2048,
+        "--conversation-cache-min-tokens": 1024
+      },
+      "refused_snapshot_mib": 2659,
+      "reason": "snapshot exceeds available budget",
+      "calls": 6,
+      "swapout_pages": 0
+    },
+    "stock8192": {
+      "explicit_cache_options": {
+        "--prefill": 4096,
+        "--prompt-cache": 6,
+        "--conversation-cache-mib": 8192,
+        "--conversation-cache-min-free-mib": 16384,
+        "--conversation-cache-slots": 4,
+        "--conversation-cache-min-tokens": 1024
+      },
+      "parked_positions": 180034,
+      "save_ms": 300.3,
+      "evictions": 0,
+      "snapshot_bytes": 2788348328,
+      "calls": 10,
+      "swapout_pages": 0
+    },
+    "doublelong": {
+      "calls": 7,
+      "swapout_pages": 0
+    }
+  },
+  "shutdown_images": [
+    {
+      "tokens": 44061,
+      "save_ms": 318.6,
+      "files": 1,
+      "total_mib": 921
+    },
+    {
+      "tokens": 180060,
+      "save_ms": 672.4,
+      "files": 2,
+      "total_mib": 3585
+    },
+    {
+      "tokens": 5865,
+      "save_ms": 69.9,
+      "files": 3,
+      "total_mib": 3847
+    },
+    {
+      "tokens": 19231,
+      "save_ms": 161.4,
+      "files": 4,
+      "total_mib": 4463
+    }
+  ],
+  "first_restart": {
+    "date": "2026-12-17",
+    "start": "23:42:24",
+    "ready": "23:42:41"
+  },
+  "ssd_restores": [
+    {
+      "streamed": 180060,
+      "reused": 180060,
+      "read_verify_transfer_ms": 593.9,
+      "io": "io_uring direct"
+    },
+    {
+      "streamed": 44061,
+      "reused": 44061,
+      "read_verify_transfer_ms": 210.7,
+      "io": "io_uring direct"
+    },
+    {
+      "streamed": 180060,
+      "reused": 180060,
+      "read_verify_transfer_ms": 561.1,
+      "io": "io_uring direct"
+    },
+    {
+      "streamed": 44061,
+      "reused": 44061,
+      "read_verify_transfer_ms": 225.9,
+      "io": "io_uring direct"
+    }
+  ]
+}

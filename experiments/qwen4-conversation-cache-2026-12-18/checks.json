@@ -1,0 +1,138 @@
+{
+  "repository": {
+    "cmake-cpu": {
+      "parts": 1,
+      "status": "passed",
+      "passed": 223,
+      "skipped": 3,
+      "failed": 0
+    },
+    "cmake-metal": {
+      "parts": 1,
+      "status": "not run",
+      "passed": 0,
+      "skipped": 0,
+      "failed": 0,
+      "reason": "macOS only (the Metal engine)"
+    },
+    "cuda-compile": {
+      "parts": 1,
+      "status": "not run",
+      "passed": 0,
+      "skipped": 0,
+      "failed": 0,
+      "reason": "no CUDA toolkit (nvcc is not on PATH and CUDA_PATH / CUDA_HOME name none)"
+    },
+    "hip-compile": {
+      "parts": 1,
+      "status": "passed",
+      "passed": 1,
+      "skipped": 0,
+      "failed": 0
+    },
+    "host-typecheck": {
+      "parts": 1,
+      "status": "passed",
+      "passed": 0,
+      "skipped": 0,
+      "failed": 0
+    },
+    "host-test": {
+      "parts": 1,
+      "status": "passed",
+      "passed": 2691,
+      "skipped": 150,
+      "failed": 0
+    },
+    "host-build": {
+      "parts": 1,
+      "status": "passed",
+      "passed": 0,
+      "skipped": 0,
+      "failed": 0
+    },
+    "snapshot": {
+      "parts": 1,
+      "status": "passed",
+      "passed": 80,
+      "skipped": 0,
+      "failed": 0
+    },
+    "app-gate": {
+      "parts": 1,
+      "status": "passed",
+      "passed": 7,
+      "skipped": 0,
+      "failed": 0
+    },
+    "docs": {
+      "parts": 1,
+      "status": "passed",
+      "passed": 7,
+      "skipped": 0,
+      "failed": 0
+    },
+    "py-optional": {
+      "parts": 1,
+      "status": "not run",
+      "passed": 0,
+      "skipped": 1,
+      "failed": 0,
+      "reason": "pytest collected no tests"
+    },
+    "py-serve": {
+      "parts": 4,
+      "status": "passed",
+      "passed": 2893,
+      "skipped": 27,
+      "failed": 0
+    },
+    "py-tests": {
+      "parts": 8,
+      "status": "passed",
+      "passed": 6495,
+      "skipped": 83,
+      "failed": 0
+    },
+    "py-tools": {
+      "parts": 6,
+      "status": "passed",
+      "passed": 2917,
+      "skipped": 32,
+      "failed": 0
+    }
+  },
+  "selected_hip_route_0": [
+    "hip_gemm_f16_io_parity",
+    "hip_intrinsics",
+    "hip_prefill_hcd_exact_parity",
+    "hip_halo_inject_parity",
+    "hip_router_fast",
+    "route_window_parity",
+    "route_resident_parity",
+    "route_prior_parity",
+    "router_top10_parity",
+    "resident_plan_parity",
+    "bf16_gemv_parity"
+  ],
+  "selected_hip_route_1": [
+    "hip_gemm_f16_io_parity",
+    "hip_intrinsics",
+    "hip_prefill_hcd_exact_parity",
+    "hip_halo_inject_parity",
+    "hip_router_fast",
+    "route_window_parity",
+    "route_resident_parity",
+    "route_prior_parity",
+    "router_top10_parity",
+    "resident_plan_parity",
+    "bf16_gemv_parity"
+  ],
+  "selected_cpu_cache": [
+    "conversation_cache_test",
+    "conversation_spill_test",
+    "conversation_memory_test",
+    "conversation_file_test"
+  ],
+  "note": "Individual test sets can overlap. Compilation is a required pass on this host. Skips and unavailable platforms are counted separately."
+}

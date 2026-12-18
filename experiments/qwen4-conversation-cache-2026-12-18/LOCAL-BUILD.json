@@ -1,0 +1,46 @@
+{
+  "label": "Skeptikal Techie Strata 0.2.33, local Qwen4 handoff build for gfx1151",
+  "date": "2026-12-17",
+  "hardware": "Ryzen AI Max+ 395 / Radeon 8060S / gfx1151 / 128 GB",
+  "model": "qwen4-35b-a3b-q8_0",
+  "base": "c40f3a3cb7108eceb4e03d9015995f737737f17a",
+  "engine_source": "9885c971832080a3eb90472626c9a11f2acd1258",
+  "tip": "278d932cd1838c814566002f4a4049bbd91af5e0",
+  "engine_sha256": "1befa0851cfc4537c09a23c3db8ceaf260c45fa4b26b528cd2c88a4bc54ecf76",
+  "released_engine_sha256": "c059dedb42cc1a276a965f3e4acef66aa29629e2444ce08ed408884892011cea",
+  "launch_flags": {
+    "--spec": "3",
+    "--spec-min-p": "0.5",
+    "--kv": "int8",
+    "--prompt-cache": "6",
+    "--conversation-cache-mib": "8192",
+    "--conversation-cache-min-free-mib": "16384",
+    "--conversation-cache-slots": "4",
+    "--conversation-spill-mib": "16384",
+    "--session-min-free-mib": "65536",
+    "--max-context": "262144",
+    "--conversation-spill-persist": true
+  },
+  "switches": {
+    "STRATA_HALO_Q4_ROUTE_PLAN": "1",
+    "STRATA_HALO_Q4_DEFER_IDLE_SAVE": "1",
+    "STRATA_HALO_Q4_INJECT_EXACT": "1",
+    "STRATA_SESSION_READ": "async",
+    "STRATA_HALO_Q4": "1",
+    "STRATA_HALO_Q4_EXACT": "0",
+    "STRATA_TOOL_ARGS_AS_WRITTEN": "1"
+  },
+  "router_credit": "kk1987, Niko1221/Strata#8346 (03a74c4e893fe5bb8f57fa283d9d7bc60f2d4dd7)",
+  "report": "https://github.com/LeoStehlik/Strata/blob/278d932cd1838c814566002f4a4049bbd91af5e0/docs/QWEN4_TIERCEL_CACHE.md",
+  "commits": [
+    "278d932cd [Docs] Measure Qwen4 RAM returns, durable restores and routing on Tiercel",
+    "f50f66d57 [Benchmark] Replay alternating 180K and 44K threads over Strata Control",
+    "9885c9718 [Engine] Skip duplicate shutdown K/V and short parked extensions",
+    "67fe959a9 [Engine] Defer idle SSD saves to the bounded Qwen4 shutdown drain on request",
+    "447f60806 [Engine] Exercise wave votes and both expert ID ballot paths on HIP",
+    "c7cf6c1b1 [Engine] Bind persistent Qwen4 snapshots to the Halo optimisation settings",
+    "d2fe8127d [Engine] Check narrow and wide routing plans against independent assignments",
+    "9bd80bb50 [Engine] Opt into the wave32 fused expert router on Strix Halo"
+  ],
+  "public_release_at_test": false
+}
