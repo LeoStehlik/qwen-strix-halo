@@ -1,0 +1,24 @@
+{
+  "commit": "965cdee75d99c42a15741f7b9443c39a2497f74e",
+  "archives": {
+    "skeptikal-strata-v0.2.34-gfx1151-flash-next-t2.tar.gz": "3d4135498140ff2bf44cbffb3f2103585f5939a33b4bc22c7e13bca039ca1ce6",
+    "skeptikal-strata-v0.2.34-gfx1151-qwen4-q8-bf16.tar.gz": "a705cac4297360de705dffcd9a781d40f6cb35353ddea17bec0b9134c081139e"
+  },
+  "install": {
+    "q4": {
+      "model": "qwen4-35b-a3b-q8_0",
+      "api_identity_preserved": true,
+      "reasoning_profile_preserved": true
+    },
+    "flash": {
+      "model": "qwen3.8-flash-next-unsloth-ud-q4_k_xl",
+      "api_identity_preserved": true,
+      "reasoning_profile_preserved": true
+    }
+  },
+  "sha256": {
+    "check-summary.json": "c2a8981cf49c5c3f3f86de3def3153b44a46d596a45a1ccafb66f73e6cf67e7d",
+    "measurements.json": "53050dc6f2963c02c8d235669759018c8e79da16dfbd1caed05a3933481d7278",
+    "verification.json": "7e11db24403897aa28b2d0a027e3af71cefcbc0dc7b623ee2c8ef1b42f14b211"
+  }
+}

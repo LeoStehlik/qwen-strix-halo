@@ -2,7 +2,22 @@
 
 I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx1151`) and 128 GB of unified memory. This is where I keep the measurements, the scripts to check them and the experiments that made things worse.
 
-**[What runs on Tiercel today](experiments/qwen4-conversation-cache-2026-12-18/)** · [Download Strata v0.2.33 R2](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.33-gfx1151-r2) · [Earlier v0.2.32 R2 package](experiments/qwen4-exact-injection-2026-12-16/R2.md) · [Deployment history](handoff.md)
+**[Download Skeptikal Techie Strata v0.2.34](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151)** · [Which model?](#pick-a-model) · [Run the verifier](experiments/strata-v0.2.34-2026-12-19/#verify-the-results) · [Deployment history](handoff.md)
+
+## 19 December · Five short jobs and a long conversation
+
+I started a Qwen4 conversation, ran five small jobs and came back. With four parking slots, the oldest conversation was the first one out. Reading it again cost almost 24 seconds. With GDSF, Strata kept the costly one and read **23 fresh tokens out of 37,532**.
+
+| Synthetic HTTP test | First comparison | Reverse order |
+| --- | ---: | ---: |
+| Oldest first, full reply | 23.695 s | 23.533 s |
+| GDSF, full reply | 0.662 s | 0.711 s |
+
+The shipping Qwen4 build also enables short checkpoints. It returned in **0.712 s**. Cold throughput was essentially unchanged. Flash-Next keeps the two-pass adapter and DFlash2. The new HybridSpec option is available for testing.
+
+On a separate **live Discord turn** through OpenClaw, Qwen4 reused 502,414 of 505,703 cumulative input tokens over four calls. The final call needed **400 ms of prefill** and **64.88 s of generation**. The counters include repeated prefixes.
+
+[Five cache runs](experiments/strata-v0.2.34-2026-12-19/#which-conversation-survives) · [Live timings](experiments/strata-v0.2.34-2026-12-19/#live-openclaw-conversation) · [Code case that still fails](experiments/strata-v0.2.34-2026-12-19/#a-correctness-check-that-still-fails) · [Flash-Next results](experiments/strata-v0.2.34-2026-12-19/#flash-next-window-comparison)
 
 ## 18 December · Coming back to a 180K Qwen4 conversation
 
@@ -12,7 +27,7 @@ With an 8 GiB limit it read just **21 and 22 new tokens** on the two returns. Me
 
 [All six requests](experiments/qwen4-conversation-cache-2026-12-18/#coming-back-to-a-long-conversation) · [Restart tests](experiments/qwen4-conversation-cache-2026-12-18/#tiercel-service-check) · [Why I kept the draft threshold at 0.5](experiments/qwen4-conversation-cache-2026-12-18/#tuning-the-draft-threshold) · [Verify the release](experiments/qwen4-conversation-cache-2026-12-18/#verify-the-results)
 
-**R2** enables the new Qwen4 RAM budget and the wave32 expert router. The [SSD option](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.33-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md#switching-conversations) is off in the download. Tiercel uses it. Its 180K first response after a clean restart took **0.889 s** once the service was ready. The restart itself took about 17 seconds. Flash-Next T2 is the same archive as v0.2.33.
+**R2** enables the new Qwen4 RAM budget and the wave32 expert router. The [SSD option](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.33-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md#switching-conversations) is off in the download. Tiercel used it during the R2 experiment and now uses RAM only. Its 180K first response after a clean restart took **0.889 s** once the service was ready. The restart itself took about 17 seconds. Flash-Next T2 is the same archive as v0.2.33.
 
 ## 17 December · Qwen4 reread 42 tokens instead of 5,681 after a tool call
 
@@ -20,14 +35,14 @@ A Qwen4 tool call came back as slightly different JSON. The engine read 5,681 to
 
 Counting the cold request and the follow-up together, mean time fell from **8.277 s to 4.870 s**. That is a 41.2% saving on the two HTTP requests. It excludes tool execution. [Timing breakdown](experiments/strata-v0.2.33-2026-12-17/#both-requests-together) · [Public download checks](experiments/strata-v0.2.33-2026-12-17/#checking-the-public-release).
 
-Both v0.2.33 builds passed on Tiercel. Qwen4 is running and Flash-Next is available on demand. I kept MTP depth 3 on Qwen4. The eight-request run took 34.600 s against R2’s 34.606 s. DFlash2 at window 5 was about 4% faster and changed four answers. [See the same-day comparison](experiments/strata-v0.2.33-2026-12-17/#which-drafter-for-qwen4) and [the two model checks](experiments/strata-v0.2.33-2026-12-17/#live-checks-on-tiercel).
+Both v0.2.33 builds passed on Tiercel. For this run Qwen4 was the default and Flash-Next was available on demand. I kept MTP depth 3 on Qwen4. The eight-request run took 34.600 s against R2’s 34.606 s. DFlash2 at window 5 was about 4% faster and changed four answers. [See the same-day comparison](experiments/strata-v0.2.33-2026-12-17/#which-drafter-for-qwen4) and [the two model checks](experiments/strata-v0.2.33-2026-12-17/#live-checks-on-tiercel).
 
 ## Pick a model
 
 | Model | What I use it for | Where to start |
 | --- | --- | --- |
-| **[Qwen4-35B-A3B](by-model/qwen4-35b-a3b/)** | Francis on Discord through OpenClaw. Q8_0 weights, BF16 per-layer embeddings, one pass. | [Conversation cache](experiments/qwen4-conversation-cache-2026-12-18/) · [Strata vs Vulkan](experiments/strata-gfx1151-2026-12-16/) · [Faster prefill with identical answers](experiments/qwen4-exact-injection-2026-12-16/) |
-| **[Qwen3.8 Flash-Next](by-model/qwen3.8-flash-next/)** | Coding in OpenCode. Two passes with the Fateev adapter and DFlash2, in an isolated coding session. | [Loop tests](experiments/strata-flash-next-loop/) · [Coding results](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff) |
+| **[Qwen4-35B-A3B](by-model/qwen4-35b-a3b/)** | Francis on Discord through OpenClaw. Q8_0 weights, BF16 per-layer embeddings, one pass. | [v0.2.34](experiments/strata-v0.2.34-2026-12-19/) · [180K returns](experiments/qwen4-conversation-cache-2026-12-18/) · [Strata vs Vulkan](experiments/strata-gfx1151-2026-12-16/) · [Faster prefill with identical answers](experiments/qwen4-exact-injection-2026-12-16/) |
+| **[Qwen3.8 Flash-Next](by-model/qwen3.8-flash-next/)** | Coding in OpenCode. Two passes with the Fateev adapter and DFlash2, in an isolated coding session. | [v0.2.34](experiments/strata-v0.2.34-2026-12-19/#flash-next-window-comparison) · [Loop tests](experiments/strata-flash-next-loop/) · [Coding results](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff) |
 | **[Qwen3.8-27B](by-model/qwen3.8-27b/)** | Earlier dense model on llama.cpp Vulkan. The launch scripts at the root of this repo belong to this setup. | [Install](docs/INSTALL.md) · [Q4 and Q5 measurements](docs/BENCHMARKS.md) |
 | **[Qwen3.6-35B-A3B](by-model/qwen3.6-35b-a3b/)** | Earlier ROCm FP4 and MTP experiments. Retired from daily use. | [Original setup](docs/QWEN36-ROCMFP4-MTP.md) · [Why we stopped using it](https://github.com/LeoStehlik/qwen3.6-35b-a3b-strix-halo/blob/main/docs/OPERATIONAL-SETBACK.md) |
 
@@ -44,11 +59,12 @@ This checks the Qwen4 measurements, request hashes and recorded outputs with Pyt
 ```sh
 git clone https://github.com/LeoStehlik/qwen-strix-halo.git
 cd qwen-strix-halo
+python3 -B experiments/strata-v0.2.34-2026-12-19/verify.py
 python3 -B experiments/qwen4-conversation-cache-2026-12-18/verify.py
 python3 -B experiments/strata-v0.2.33-2026-12-17/verify.py
 python3 -B experiments/qwen4-exact-injection-2026-12-16/verify.py
 ```
 
-For a fresh hardware run, try the [two-thread replay](experiments/qwen4-conversation-cache-2026-12-18/#reproducing-the-conversation-test), the [v0.2.33 replay guide](experiments/strata-v0.2.33-2026-12-17/REPLAY.md) or the [R2 reproduction guide](experiments/qwen4-exact-injection-2026-12-16/REPRODUCE.md). For real workloads, see the [OpenClaw tool call at 144K](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md) and [time to a working patch](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff).
+For a fresh hardware run, try the [v0.2.34 fixtures](experiments/strata-v0.2.34-2026-12-19/#repeat-the-tests), the [two-thread replay](experiments/qwen4-conversation-cache-2026-12-18/#reproducing-the-conversation-test), the [v0.2.33 replay guide](experiments/strata-v0.2.33-2026-12-17/REPLAY.md) or the [R2 reproduction guide](experiments/qwen4-exact-injection-2026-12-16/REPRODUCE.md). For real workloads, see the [OpenClaw tool call at 144K](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md) and [time to a working patch](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff).
 
 [Change log](CHANGELOG.md) · [Contributing measurements](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT licence](LICENSE) for our code and documentation. Model weights and third-party runtimes keep their own licences.

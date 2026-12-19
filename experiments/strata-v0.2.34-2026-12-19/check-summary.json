@@ -1,0 +1,292 @@
+[
+  {
+    "suite": "native",
+    "step": "cmake-cpu",
+    "status": "passed",
+    "passed": 261,
+    "failed": 0,
+    "skipped": 3,
+    "log_id": "gate-native",
+    "reason": "strata tests: ON - cpu (gpu tests not registered: neither STRATA_ENABLE_CUDA nor STRATA_ENABLE_HIP is on) (native-expert tests not registered: STRATA_NATIVE_EXPERTS=OFF)"
+  },
+  {
+    "suite": "native",
+    "step": "cmake-metal",
+    "status": "not run",
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "log_id": "gate-native",
+    "reason": "macOS only (the Metal engine)"
+  },
+  {
+    "suite": "native",
+    "step": "cuda-compile",
+    "status": "not run",
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "log_id": "gate-native",
+    "reason": "no CUDA toolkit (nvcc is not on PATH and CUDA_PATH / CUDA_HOME name none)"
+  },
+  {
+    "suite": "native",
+    "step": "hip-compile",
+    "status": "passed",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "log_id": "gate-native",
+    "reason": ""
+  },
+  {
+    "suite": "serve1",
+    "step": "py-serve",
+    "status": "passed",
+    "passed": 629,
+    "failed": 0,
+    "skipped": 4,
+    "log_id": "retest-serve1",
+    "reason": "shard 1/4: 61 of 243 test files"
+  },
+  {
+    "suite": "serve2",
+    "step": "py-serve",
+    "status": "passed",
+    "passed": 554,
+    "failed": 0,
+    "skipped": 15,
+    "log_id": "gate-serve2",
+    "reason": "shard 2/4: 61 of 243 test files"
+  },
+  {
+    "suite": "serve3",
+    "step": "py-serve",
+    "status": "passed",
+    "passed": 1028,
+    "failed": 0,
+    "skipped": 1,
+    "log_id": "gate-serve3",
+    "reason": "shard 3/4: 61 of 243 test files"
+  },
+  {
+    "suite": "serve4",
+    "step": "py-serve",
+    "status": "passed",
+    "passed": 756,
+    "failed": 0,
+    "skipped": 7,
+    "log_id": "gate-serve4",
+    "reason": "shard 4/4: 60 of 243 test files"
+  },
+  {
+    "suite": "cli1",
+    "step": "py-tests",
+    "status": "passed",
+    "passed": 839,
+    "failed": 0,
+    "skipped": 1,
+    "log_id": "gate-cli1",
+    "reason": "shard 1/8: 63 of 499 test files"
+  },
+  {
+    "suite": "cli2",
+    "step": "py-tests",
+    "status": "passed",
+    "passed": 1187,
+    "failed": 0,
+    "skipped": 10,
+    "log_id": "gate-cli2",
+    "reason": "shard 2/8: 63 of 499 test files"
+  },
+  {
+    "suite": "cli3",
+    "step": "py-tests",
+    "status": "passed",
+    "passed": 899,
+    "failed": 0,
+    "skipped": 22,
+    "log_id": "gate-cli3",
+    "reason": "shard 3/8: 63 of 499 test files"
+  },
+  {
+    "suite": "cli4",
+    "step": "py-tests",
+    "status": "passed",
+    "passed": 822,
+    "failed": 0,
+    "skipped": 20,
+    "log_id": "gate-cli4",
+    "reason": "shard 4/8: 62 of 499 test files"
+  },
+  {
+    "suite": "cli5",
+    "step": "py-tests",
+    "status": "passed",
+    "passed": 761,
+    "failed": 0,
+    "skipped": 3,
+    "log_id": "gate-cli5",
+    "reason": "shard 5/8: 62 of 499 test files"
+  },
+  {
+    "suite": "cli6",
+    "step": "py-tests",
+    "status": "passed",
+    "passed": 740,
+    "failed": 0,
+    "skipped": 14,
+    "log_id": "gate-cli6",
+    "reason": "shard 6/8: 62 of 499 test files"
+  },
+  {
+    "suite": "cli7",
+    "step": "py-tests",
+    "status": "passed",
+    "passed": 843,
+    "failed": 0,
+    "skipped": 8,
+    "log_id": "gate-cli7",
+    "reason": "shard 7/8: 62 of 499 test files"
+  },
+  {
+    "suite": "cli8",
+    "step": "py-tests",
+    "status": "passed",
+    "passed": 632,
+    "failed": 0,
+    "skipped": 5,
+    "log_id": "gate-cli8",
+    "reason": "shard 8/8: 62 of 499 test files"
+  },
+  {
+    "suite": "tools1",
+    "step": "py-tools",
+    "status": "passed",
+    "passed": 492,
+    "failed": 0,
+    "skipped": 14,
+    "log_id": "retest-tools1",
+    "reason": "shard 1/6: 41 of 244 test files"
+  },
+  {
+    "suite": "tools2",
+    "step": "py-tools",
+    "status": "passed",
+    "passed": 438,
+    "failed": 0,
+    "skipped": 0,
+    "log_id": "retest-tools2",
+    "reason": "shard 2/6: 41 of 244 test files"
+  },
+  {
+    "suite": "tools3",
+    "step": "py-tools",
+    "status": "passed",
+    "passed": 566,
+    "failed": 0,
+    "skipped": 0,
+    "log_id": "retest-tools3",
+    "reason": "shard 3/6: 41 of 244 test files"
+  },
+  {
+    "suite": "tools4",
+    "step": "py-tools",
+    "status": "passed",
+    "passed": 501,
+    "failed": 0,
+    "skipped": 5,
+    "log_id": "retest-tools4",
+    "reason": "shard 4/6: 41 of 244 test files"
+  },
+  {
+    "suite": "tools5",
+    "step": "py-tools",
+    "status": "passed",
+    "passed": 530,
+    "failed": 0,
+    "skipped": 4,
+    "log_id": "retest-tools5",
+    "reason": "shard 5/6: 40 of 244 test files"
+  },
+  {
+    "suite": "tools6",
+    "step": "py-tools",
+    "status": "passed",
+    "passed": 412,
+    "failed": 0,
+    "skipped": 7,
+    "log_id": "retest-tools6",
+    "reason": "shard 6/6: 40 of 244 test files"
+  },
+  {
+    "suite": "web",
+    "step": "host-typecheck",
+    "status": "passed",
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "log_id": "gate-web",
+    "reason": ""
+  },
+  {
+    "suite": "web",
+    "step": "host-test",
+    "status": "passed",
+    "passed": 2720,
+    "failed": 0,
+    "skipped": 153,
+    "log_id": "gate-web",
+    "reason": ""
+  },
+  {
+    "suite": "web",
+    "step": "host-build",
+    "status": "passed",
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "log_id": "gate-web",
+    "reason": ""
+  },
+  {
+    "suite": "web",
+    "step": "snapshot",
+    "status": "passed",
+    "passed": 80,
+    "failed": 0,
+    "skipped": 0,
+    "log_id": "gate-web",
+    "reason": ""
+  },
+  {
+    "suite": "web",
+    "step": "app-gate",
+    "status": "passed",
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "log_id": "gate-web",
+    "reason": ""
+  },
+  {
+    "suite": "optional",
+    "step": "py-optional",
+    "status": "not run",
+    "passed": 0,
+    "failed": 0,
+    "skipped": 1,
+    "log_id": "gate-optional",
+    "reason": "DFlash2 reference port requires the upstream Windows lab files"
+  },
+  {
+    "suite": "docs",
+    "step": "docs",
+    "status": "passed",
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "log_id": "docs-final",
+    "reason": ""
+  }
+]

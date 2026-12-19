@@ -4,7 +4,15 @@
 
 I use Flash-Next for coding in OpenCode. The Skeptikal Techie build runs the UD-Q4_K_XL weights with Alexey Fateev’s loop adapter, two passes (T2) and DFlash2. It’s a separate profile from Qwen4 and from the [dense Qwen3.8-27B setup](../qwen3.8-27b/).
 
-## Current profile on Tiercel · v0.2.33
+## Current profile on Tiercel · v0.2.34
+
+Flash-Next is available on demand. The new archive uses engine 0.1.84, Alexey Fateev’s two-pass adapter and DFlash2 at a maximum window of eight. A streamed tool follow-up on the installed build reused 309 of 356 input tokens. It completed in 0.976 s. The previous 5,962-token example below used a different prompt.
+
+Use `--hybridspec` to try adaptive windows. Six capped generations took 100.27 s against 105.25 s with the standard controller. All hit the output limit before producing visible text. Standard mode reproduced three of three message hashes and HybridSpec reproduced one. Driver pauses complicated the timings. I kept the standard controller enabled.
+
+[Download v0.2.34](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151) · [Model setup](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.34-gfx1151/docs/SKEPTIKAL_TECHIE.md#flash-next-t2) · [Window comparison](../../experiments/strata-v0.2.34-2026-12-19/#flash-next-window-comparison) · [Offline checks](../../experiments/strata-v0.2.34-2026-12-19/#verify-the-results)
+
+## Previous profile · v0.2.33
 
 Flash-Next stays on demand. The 17 December build keeps the two-pass HIP adapter and DFlash2 window 8. A streamed tool follow-up reused **5,915 of 5,962 tokens** and returned `38` in 1.0225 s. The package now matches the tested service by leaving `STRATA_GDN_CHUNKED` unset. The hardware probe and both template checks passed. We have one live Flash-Next result and no new coding score.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-19
+
+- Published [Skeptikal Techie Strata v0.2.34](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151) for both gfx1151 profiles. Qwen4 enables GDSF and short prefix checkpoints. Flash-Next T2 keeps HybridSpec optional.
+- Added [five cache sequences, 72 tool selections, the binary-search regression and 26 live OpenClaw calls](experiments/strata-v0.2.34-2026-12-19/). Included synthetic fixtures, worker settings, anonymised timing and token counts and an offline verifier for the evidence and both packages.
+
 ## 2026-12-18
 
 - Published [Skeptikal Techie Strata v0.2.33 R2](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.33-gfx1151-r2) with the tested Qwen4 binary, an 8 GiB RAM budget and fused wave32 router. SSD persistence requires explicit opt-in. The original Flash-Next T2 archive is unchanged.

@@ -1,0 +1,249 @@
+{
+  "model": "Qwen4-35B-A3B Q8_0 and BF16 PLE",
+  "engine_sha256": "53b9b2f5a53dc4e441acdaa7426e014e8b8c590c2381b58408dd2f9c8c82cc4a",
+  "turns": [
+    {
+      "turn": "investigation",
+      "tool_calls": 24,
+      "wall_ms": 418366,
+      "calls": [
+        {
+          "prompt": 17774,
+          "reused": 0,
+          "fresh": 17774,
+          "prefill_ms": 11893,
+          "generated": 472,
+          "generation_ms": 6358
+        },
+        {
+          "prompt": 18334,
+          "reused": 18245,
+          "fresh": 89,
+          "prefill_ms": 700,
+          "generated": 247,
+          "generation_ms": 3008
+        },
+        {
+          "prompt": 19735,
+          "reused": 18580,
+          "fresh": 1155,
+          "prefill_ms": 1151,
+          "generated": 191,
+          "generation_ms": 2289
+        },
+        {
+          "prompt": 21057,
+          "reused": 19925,
+          "fresh": 1132,
+          "prefill_ms": 991,
+          "generated": 681,
+          "generation_ms": 8811
+        },
+        {
+          "prompt": 22066,
+          "reused": 21737,
+          "fresh": 329,
+          "prefill_ms": 535,
+          "generated": 172,
+          "generation_ms": 2094
+        },
+        {
+          "prompt": 25588,
+          "reused": 22237,
+          "fresh": 3351,
+          "prefill_ms": 2364,
+          "generated": 1739,
+          "generation_ms": 23961
+        },
+        {
+          "prompt": 37492,
+          "reused": 27326,
+          "fresh": 10166,
+          "prefill_ms": 6689,
+          "generated": 646,
+          "generation_ms": 8066
+        },
+        {
+          "prompt": 42784,
+          "reused": 38137,
+          "fresh": 4647,
+          "prefill_ms": 3205,
+          "generated": 447,
+          "generation_ms": 5612
+        },
+        {
+          "prompt": 48839,
+          "reused": 43230,
+          "fresh": 5609,
+          "prefill_ms": 4222,
+          "generated": 2218,
+          "generation_ms": 30792
+        },
+        {
+          "prompt": 52835,
+          "reused": 51056,
+          "fresh": 1779,
+          "prefill_ms": 1498,
+          "generated": 4472,
+          "generation_ms": 56556
+        },
+        {
+          "prompt": 58988,
+          "reused": 57306,
+          "fresh": 1682,
+          "prefill_ms": 1400,
+          "generated": 4525,
+          "generation_ms": 61946
+        },
+        {
+          "prompt": 64687,
+          "reused": 63512,
+          "fresh": 1175,
+          "prefill_ms": 1060,
+          "generated": 332,
+          "generation_ms": 4261
+        },
+        {
+          "prompt": 66535,
+          "reused": 65018,
+          "fresh": 1517,
+          "prefill_ms": 1202,
+          "generated": 4456,
+          "generation_ms": 59832
+        },
+        {
+          "prompt": 71055,
+          "reused": 70990,
+          "fresh": 65,
+          "prefill_ms": 544,
+          "generated": 2658,
+          "generation_ms": 35693
+        },
+        {
+          "prompt": 73731,
+          "reused": 73712,
+          "fresh": 19,
+          "prefill_ms": 177,
+          "generated": 1447,
+          "generation_ms": 18600
+        }
+      ]
+    },
+    {
+      "turn": "eviction-question",
+      "tool_calls": 4,
+      "wall_ms": 248872,
+      "calls": [
+        {
+          "prompt": 77266,
+          "reused": 73727,
+          "fresh": 3539,
+          "prefill_ms": 2779,
+          "generated": 4944,
+          "generation_ms": 70731
+        },
+        {
+          "prompt": 82382,
+          "reused": 82209,
+          "fresh": 173,
+          "prefill_ms": 355,
+          "generated": 375,
+          "generation_ms": 5226
+        },
+        {
+          "prompt": 83064,
+          "reused": 82756,
+          "fresh": 308,
+          "prefill_ms": 402,
+          "generated": 386,
+          "generation_ms": 4886
+        },
+        {
+          "prompt": 83650,
+          "reused": 83449,
+          "fresh": 201,
+          "prefill_ms": 344,
+          "generated": 8468,
+          "generation_ms": 121087
+        }
+      ]
+    },
+    {
+      "turn": "release-advice",
+      "tool_calls": 0,
+      "wall_ms": 139862,
+      "calls": [
+        {
+          "prompt": 93110,
+          "reused": 92117,
+          "fresh": 993,
+          "prefill_ms": 989,
+          "generated": 8678,
+          "generation_ms": 132073
+        }
+      ]
+    },
+    {
+      "turn": "initial-objection",
+      "tool_calls": 1,
+      "wall_ms": 194235,
+      "calls": [
+        {
+          "prompt": 103785,
+          "reused": 101787,
+          "fresh": 1998,
+          "prefill_ms": 1697,
+          "generated": 5530,
+          "generation_ms": 78682
+        },
+        {
+          "prompt": 110229,
+          "reused": 109314,
+          "fresh": 915,
+          "prefill_ms": 822,
+          "generated": 7080,
+          "generation_ms": 101898
+        }
+      ]
+    },
+    {
+      "turn": "check-the-default",
+      "tool_calls": 4,
+      "wall_ms": 261842,
+      "calls": [
+        {
+          "prompt": 118785,
+          "reused": 117308,
+          "fresh": 1477,
+          "prefill_ms": 1314,
+          "generated": 4458,
+          "generation_ms": 63268
+        },
+        {
+          "prompt": 124510,
+          "reused": 123242,
+          "fresh": 1268,
+          "prefill_ms": 1216,
+          "generated": 4153,
+          "generation_ms": 58366
+        },
+        {
+          "prompt": 128943,
+          "reused": 128662,
+          "fresh": 281,
+          "prefill_ms": 417,
+          "generated": 4260,
+          "generation_ms": 60347
+        },
+        {
+          "prompt": 133465,
+          "reused": 133202,
+          "fresh": 263,
+          "prefill_ms": 400,
+          "generated": 4738,
+          "generation_ms": 64881
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "binary-on": [
+    {
+      "model": "qwen4-35b-a3b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You complete one Python function at a time. Return only the two missing assignment statements, one per line in order. Never explain your work."
+        },
+        {
+          "role": "user",
+          "content": "Here is background registry data for a sorted index. Values do not affect the algorithm.\nRule 0000, lane L000.\nRule 0001, lane L031.\nRule 0002, lane L062.\nRule 0003, lane L004.\nRule 0004, lane L035.\nRule 0005, lane L066.\nRule 0006, lane L008.\nRule 0007, lane L039.\nRule 0008, lane L070.\nRule 0009, lane L012.\nRule 0010, lane L043.\nRule 0011, lane L074.\nRule 0012, lane L016.\nRule 0013, lane L047.\nRule 0014, lane L078.\nRule 0015, lane L020.\nRule 0016, lane L051.\nRule 0017, lane L082.\nRule 0018, lane L024.\nRule 0019, lane L055.\nRule 0020, lane L086.\nRule 0021, lane L028.\nRule 0022, lane L059.\nRule 0023, lane L001.\nRule 0024, lane L032.\nRule 0025, lane L063.\nRule 0026, lane L005.\nRule 0027, lane L036.\nRule 0028, lane L067.\nRule 0029, lane L009.\nRule 0030, lane L040.\nRule 0031, lane L071.\nRule 0032, lane L013.\nRule 0033, lane L044.\nRule 0034, lane L075.\nRule 0035, lane L017.\nRule 0036, lane L048.\nRule 0037, lane L079.\nRule 0038, lane L021.\nRule 0039, lane L052.\nRule 0040, lane L083.\nRule 0041, lane L025.\nRule 0042, lane L056.\nRule 0043, lane L087.\nRule 0044, lane L029.\nRule 0045, lane L060.\nRule 0046, lane L002.\nRule 0047, lane L033.\nRule 0048, lane L064.\nRule 0049, lane L006.\nRule 0050, lane L037.\nRule 0051, lane L068.\nRule 0052, lane L010.\nRule 0053, lane L041.\nRule 0054, lane L072.\nRule 0055, lane L014.\nRule 0056, lane L045.\nRule 0057, lane L076.\nRule 0058, lane L018.\nRule 0059, lane L049.\nRule 0060, lane L080.\nRule 0061, lane L022.\nRule 0062, lane L053.\nRule 0063, lane L084.\nRule 0064, lane L026.\nRule 0065, lane L057.\nRule 0066, lane L088.\nRule 0067, lane L030.\nRule 0068, lane L061.\nRule 0069, lane L003.\nRule 0070, lane L034.\nRule 0071, lane L065.\nRule 0072, lane L007.\nRule 0073, lane L038.\nRule 0074, lane L069.\nRule 0075, lane L011.\nRule 0076, lane L042.\nRule 0077, lane L073.\nRule 0078, lane L015.\nRule 0079, lane L046.\nRule 0080, lane L077.\nRule 0081, lane L019.\nRule 0082, lane L050.\nRule 0083, lane L081.\nRule 0084, lane L023.\nRule 0085, lane L054.\nRule 0086, lane L085.\nRule 0087, lane L027.\nRule 0088, lane L058.\nRule 0089, lane L000.\nRule 0090, lane L031.\nRule 0091, lane L062.\nRule 0092, lane L004.\nRule 0093, lane L035.\nRule 0094, lane L066.\nRule 0095, lane L008.\nRule 0096, lane L039.\nRule 0097, lane L070.\nRule 0098, lane L012.\nRule 0099, lane L043.\nRule 0100, lane L074.\nRule 0101, lane L016.\nRule 0102, lane L047.\nRule 0103, lane L078.\nRule 0104, lane L020.\nRule 0105, lane L051.\nRule 0106, lane L082.\nRule 0107, lane L024.\nRule 0108, lane L055.\nRule 0109, lane L086.\nRule 0110, lane L028.\nRule 0111, lane L059.\nRule 0112, lane L001.\nRule 0113, lane L032.\nRule 0114, lane L063.\nRule 0115, lane L005.\nRule 0116, lane L036.\nRule 0117, lane L067.\nRule 0118, lane L009.\nRule 0119, lane L040.\nRule 0120, lane L071.\nRule 0121, lane L013.\nRule 0122, lane L044.\nRule 0123, lane L075.\nRule 0124, lane L017.\nRule 0125, lane L048.\nRule 0126, lane L079.\nRule 0127, lane L021.\nRule 0128, lane L052.\nRule 0129, lane L083.\nRule 0130, lane L025.\nRule 0131, lane L056.\nRule 0132, lane L087.\nRule 0133, lane L029.\nRule 0134, lane L060.\nRule 0135, lane L002.\nRule 0136, lane L033.\nRule 0137, lane L064.\nRule 0138, lane L006.\nRule 0139, lane L037.\nRule 0140, lane L068.\nRule 0141, lane L010.\nRule 0142, lane L041.\nRule 0143, lane L072.\nRule 0144, lane L014.\nRule 0145, lane L045.\nRule 0146, lane L076.\nRule 0147, lane L018.\n\nWe will implement a half-open interval binary search. Select which function will be implemented first."
+        },
+        {
+          "role": "assistant",
+          "content": "We will implement the first index with value >= x with the comparison <."
+        },
+        {
+          "role": "user",
+          "content": "Complete this binary search on ascending values for the first index with value >= x. O(log n) worst-case. Give exactly the Python assignment for A and then the assignment for B, no comments or extra text.\n\ndef search(values, x):\n    lo, hi = 0, len(values)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if values[mid] < x:\n            # A\n        else:\n            # B\n    return lo"
+        }
+      ],
+      "max_tokens": 1024,
+      "temperature": 0,
+      "seed": 41,
+      "stream": false,
+      "reasoning_effort": "high"
+    },
+    {
+      "model": "qwen4-35b-a3b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You complete one Python function at a time. Return only the two missing assignment statements, one per line in order. Never explain your work."
+        },
+        {
+          "role": "user",
+          "content": "Here is background registry data for a sorted index. Values do not affect the algorithm.\nRule 0000, lane L000.\nRule 0001, lane L031.\nRule 0002, lane L062.\nRule 0003, lane L004.\nRule 0004, lane L035.\nRule 0005, lane L066.\nRule 0006, lane L008.\nRule 0007, lane L039.\nRule 0008, lane L070.\nRule 0009, lane L012.\nRule 0010, lane L043.\nRule 0011, lane L074.\nRule 0012, lane L016.\nRule 0013, lane L047.\nRule 0014, lane L078.\nRule 0015, lane L020.\nRule 0016, lane L051.\nRule 0017, lane L082.\nRule 0018, lane L024.\nRule 0019, lane L055.\nRule 0020, lane L086.\nRule 0021, lane L028.\nRule 0022, lane L059.\nRule 0023, lane L001.\nRule 0024, lane L032.\nRule 0025, lane L063.\nRule 0026, lane L005.\nRule 0027, lane L036.\nRule 0028, lane L067.\nRule 0029, lane L009.\nRule 0030, lane L040.\nRule 0031, lane L071.\nRule 0032, lane L013.\nRule 0033, lane L044.\nRule 0034, lane L075.\nRule 0035, lane L017.\nRule 0036, lane L048.\nRule 0037, lane L079.\nRule 0038, lane L021.\nRule 0039, lane L052.\nRule 0040, lane L083.\nRule 0041, lane L025.\nRule 0042, lane L056.\nRule 0043, lane L087.\nRule 0044, lane L029.\nRule 0045, lane L060.\nRule 0046, lane L002.\nRule 0047, lane L033.\nRule 0048, lane L064.\nRule 0049, lane L006.\nRule 0050, lane L037.\nRule 0051, lane L068.\nRule 0052, lane L010.\nRule 0053, lane L041.\nRule 0054, lane L072.\nRule 0055, lane L014.\nRule 0056, lane L045.\nRule 0057, lane L076.\nRule 0058, lane L018.\nRule 0059, lane L049.\nRule 0060, lane L080.\nRule 0061, lane L022.\nRule 0062, lane L053.\nRule 0063, lane L084.\nRule 0064, lane L026.\nRule 0065, lane L057.\nRule 0066, lane L088.\nRule 0067, lane L030.\nRule 0068, lane L061.\nRule 0069, lane L003.\nRule 0070, lane L034.\nRule 0071, lane L065.\nRule 0072, lane L007.\nRule 0073, lane L038.\nRule 0074, lane L069.\nRule 0075, lane L011.\nRule 0076, lane L042.\nRule 0077, lane L073.\nRule 0078, lane L015.\nRule 0079, lane L046.\nRule 0080, lane L077.\nRule 0081, lane L019.\nRule 0082, lane L050.\nRule 0083, lane L081.\nRule 0084, lane L023.\nRule 0085, lane L054.\nRule 0086, lane L085.\nRule 0087, lane L027.\nRule 0088, lane L058.\nRule 0089, lane L000.\nRule 0090, lane L031.\nRule 0091, lane L062.\nRule 0092, lane L004.\nRule 0093, lane L035.\nRule 0094, lane L066.\nRule 0095, lane L008.\nRule 0096, lane L039.\nRule 0097, lane L070.\nRule 0098, lane L012.\nRule 0099, lane L043.\nRule 0100, lane L074.\nRule 0101, lane L016.\nRule 0102, lane L047.\nRule 0103, lane L078.\nRule 0104, lane L020.\nRule 0105, lane L051.\nRule 0106, lane L082.\nRule 0107, lane L024.\nRule 0108, lane L055.\nRule 0109, lane L086.\nRule 0110, lane L028.\nRule 0111, lane L059.\nRule 0112, lane L001.\nRule 0113, lane L032.\nRule 0114, lane L063.\nRule 0115, lane L005.\nRule 0116, lane L036.\nRule 0117, lane L067.\nRule 0118, lane L009.\nRule 0119, lane L040.\nRule 0120, lane L071.\nRule 0121, lane L013.\nRule 0122, lane L044.\nRule 0123, lane L075.\nRule 0124, lane L017.\nRule 0125, lane L048.\nRule 0126, lane L079.\nRule 0127, lane L021.\nRule 0128, lane L052.\nRule 0129, lane L083.\nRule 0130, lane L025.\nRule 0131, lane L056.\nRule 0132, lane L087.\nRule 0133, lane L029.\nRule 0134, lane L060.\nRule 0135, lane L002.\nRule 0136, lane L033.\nRule 0137, lane L064.\nRule 0138, lane L006.\nRule 0139, lane L037.\nRule 0140, lane L068.\nRule 0141, lane L010.\nRule 0142, lane L041.\nRule 0143, lane L072.\nRule 0144, lane L014.\nRule 0145, lane L045.\nRule 0146, lane L076.\nRule 0147, lane L018.\n\nWe will implement a half-open interval binary search. Select which function will be implemented first."
+        },
+        {
+          "role": "assistant",
+          "content": "We will implement the first index with value > x with the comparison <=."
+        },
+        {
+          "role": "user",
+          "content": "Complete this binary search on ascending values for the first index with value > x. O(log n) worst-case. Give exactly the Python assignment for A and then the assignment for B, no comments or extra text.\n\ndef search(values, x):\n    lo, hi = 0, len(values)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if values[mid] <= x:\n            # A\n        else:\n            # B\n    return lo"
+        }
+      ],
+      "max_tokens": 1024,
+      "temperature": 0,
+      "seed": 41,
+      "stream": false,
+      "reasoning_effort": "high"
+    },
+    {
+      "model": "qwen4-35b-a3b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You complete one Python function at a time. Return only the two missing assignment statements, one per line in order. Never explain your work."
+        },
+        {
+          "role": "user",
+          "content": "Here is background registry data for a sorted index. Values do not affect the algorithm.\nRule 0000, lane L000.\nRule 0001, lane L031.\nRule 0002, lane L062.\nRule 0003, lane L004.\nRule 0004, lane L035.\nRule 0005, lane L066.\nRule 0006, lane L008.\nRule 0007, lane L039.\nRule 0008, lane L070.\nRule 0009, lane L012.\nRule 0010, lane L043.\nRule 0011, lane L074.\nRule 0012, lane L016.\nRule 0013, lane L047.\nRule 0014, lane L078.\nRule 0015, lane L020.\nRule 0016, lane L051.\nRule 0017, lane L082.\nRule 0018, lane L024.\nRule 0019, lane L055.\nRule 0020, lane L086.\nRule 0021, lane L028.\nRule 0022, lane L059.\nRule 0023, lane L001.\nRule 0024, lane L032.\nRule 0025, lane L063.\nRule 0026, lane L005.\nRule 0027, lane L036.\nRule 0028, lane L067.\nRule 0029, lane L009.\nRule 0030, lane L040.\nRule 0031, lane L071.\nRule 0032, lane L013.\nRule 0033, lane L044.\nRule 0034, lane L075.\nRule 0035, lane L017.\nRule 0036, lane L048.\nRule 0037, lane L079.\nRule 0038, lane L021.\nRule 0039, lane L052.\nRule 0040, lane L083.\nRule 0041, lane L025.\nRule 0042, lane L056.\nRule 0043, lane L087.\nRule 0044, lane L029.\nRule 0045, lane L060.\nRule 0046, lane L002.\nRule 0047, lane L033.\nRule 0048, lane L064.\nRule 0049, lane L006.\nRule 0050, lane L037.\nRule 0051, lane L068.\nRule 0052, lane L010.\nRule 0053, lane L041.\nRule 0054, lane L072.\nRule 0055, lane L014.\nRule 0056, lane L045.\nRule 0057, lane L076.\nRule 0058, lane L018.\nRule 0059, lane L049.\nRule 0060, lane L080.\nRule 0061, lane L022.\nRule 0062, lane L053.\nRule 0063, lane L084.\nRule 0064, lane L026.\nRule 0065, lane L057.\nRule 0066, lane L088.\nRule 0067, lane L030.\nRule 0068, lane L061.\nRule 0069, lane L003.\nRule 0070, lane L034.\nRule 0071, lane L065.\nRule 0072, lane L007.\nRule 0073, lane L038.\nRule 0074, lane L069.\nRule 0075, lane L011.\nRule 0076, lane L042.\nRule 0077, lane L073.\nRule 0078, lane L015.\nRule 0079, lane L046.\nRule 0080, lane L077.\nRule 0081, lane L019.\nRule 0082, lane L050.\nRule 0083, lane L081.\nRule 0084, lane L023.\nRule 0085, lane L054.\nRule 0086, lane L085.\nRule 0087, lane L027.\nRule 0088, lane L058.\nRule 0089, lane L000.\nRule 0090, lane L031.\nRule 0091, lane L062.\nRule 0092, lane L004.\nRule 0093, lane L035.\nRule 0094, lane L066.\nRule 0095, lane L008.\nRule 0096, lane L039.\nRule 0097, lane L070.\nRule 0098, lane L012.\nRule 0099, lane L043.\nRule 0100, lane L074.\nRule 0101, lane L016.\nRule 0102, lane L047.\nRule 0103, lane L078.\nRule 0104, lane L020.\nRule 0105, lane L051.\nRule 0106, lane L082.\nRule 0107, lane L024.\nRule 0108, lane L055.\nRule 0109, lane L086.\nRule 0110, lane L028.\nRule 0111, lane L059.\nRule 0112, lane L001.\nRule 0113, lane L032.\nRule 0114, lane L063.\nRule 0115, lane L005.\nRule 0116, lane L036.\nRule 0117, lane L067.\nRule 0118, lane L009.\nRule 0119, lane L040.\nRule 0120, lane L071.\nRule 0121, lane L013.\nRule 0122, lane L044.\nRule 0123, lane L075.\nRule 0124, lane L017.\nRule 0125, lane L048.\nRule 0126, lane L079.\nRule 0127, lane L021.\nRule 0128, lane L052.\nRule 0129, lane L083.\nRule 0130, lane L025.\nRule 0131, lane L056.\nRule 0132, lane L087.\nRule 0133, lane L029.\nRule 0134, lane L060.\nRule 0135, lane L002.\nRule 0136, lane L033.\nRule 0137, lane L064.\nRule 0138, lane L006.\nRule 0139, lane L037.\nRule 0140, lane L068.\nRule 0141, lane L010.\nRule 0142, lane L041.\nRule 0143, lane L072.\nRule 0144, lane L014.\nRule 0145, lane L045.\nRule 0146, lane L076.\nRule 0147, lane L018.\n\nWe will implement a half-open interval binary search. Select which function will be implemented first."
+        },
+        {
+          "role": "assistant",
+          "content": "We will implement the first index with value >= x with the comparison >=."
+        },
+        {
+          "role": "user",
+          "content": "Complete this binary search on ascending values for the first index with value >= x. O(log n) worst-case. Give exactly the Python assignment for A and then the assignment for B, no comments or extra text.\n\ndef search(values, x):\n    lo, hi = 0, len(values)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if values[mid] >= x:\n            # A\n        else:\n            # B\n    return lo"
+        }
+      ],
+      "max_tokens": 1024,
+      "temperature": 0,
+      "seed": 41,
+      "stream": false,
+      "reasoning_effort": "high"
+    },
+    {
+      "model": "qwen4-35b-a3b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You complete one Python function at a time. Return only the two missing assignment statements, one per line in order. Never explain your work."
+        },
+        {
+          "role": "user",
+          "content": "Here is background registry data for a sorted index. Values do not affect the algorithm.\nRule 0000, lane L000.\nRule 0001, lane L031.\nRule 0002, lane L062.\nRule 0003, lane L004.\nRule 0004, lane L035.\nRule 0005, lane L066.\nRule 0006, lane L008.\nRule 0007, lane L039.\nRule 0008, lane L070.\nRule 0009, lane L012.\nRule 0010, lane L043.\nRule 0011, lane L074.\nRule 0012, lane L016.\nRule 0013, lane L047.\nRule 0014, lane L078.\nRule 0015, lane L020.\nRule 0016, lane L051.\nRule 0017, lane L082.\nRule 0018, lane L024.\nRule 0019, lane L055.\nRule 0020, lane L086.\nRule 0021, lane L028.\nRule 0022, lane L059.\nRule 0023, lane L001.\nRule 0024, lane L032.\nRule 0025, lane L063.\nRule 0026, lane L005.\nRule 0027, lane L036.\nRule 0028, lane L067.\nRule 0029, lane L009.\nRule 0030, lane L040.\nRule 0031, lane L071.\nRule 0032, lane L013.\nRule 0033, lane L044.\nRule 0034, lane L075.\nRule 0035, lane L017.\nRule 0036, lane L048.\nRule 0037, lane L079.\nRule 0038, lane L021.\nRule 0039, lane L052.\nRule 0040, lane L083.\nRule 0041, lane L025.\nRule 0042, lane L056.\nRule 0043, lane L087.\nRule 0044, lane L029.\nRule 0045, lane L060.\nRule 0046, lane L002.\nRule 0047, lane L033.\nRule 0048, lane L064.\nRule 0049, lane L006.\nRule 0050, lane L037.\nRule 0051, lane L068.\nRule 0052, lane L010.\nRule 0053, lane L041.\nRule 0054, lane L072.\nRule 0055, lane L014.\nRule 0056, lane L045.\nRule 0057, lane L076.\nRule 0058, lane L018.\nRule 0059, lane L049.\nRule 0060, lane L080.\nRule 0061, lane L022.\nRule 0062, lane L053.\nRule 0063, lane L084.\nRule 0064, lane L026.\nRule 0065, lane L057.\nRule 0066, lane L088.\nRule 0067, lane L030.\nRule 0068, lane L061.\nRule 0069, lane L003.\nRule 0070, lane L034.\nRule 0071, lane L065.\nRule 0072, lane L007.\nRule 0073, lane L038.\nRule 0074, lane L069.\nRule 0075, lane L011.\nRule 0076, lane L042.\nRule 0077, lane L073.\nRule 0078, lane L015.\nRule 0079, lane L046.\nRule 0080, lane L077.\nRule 0081, lane L019.\nRule 0082, lane L050.\nRule 0083, lane L081.\nRule 0084, lane L023.\nRule 0085, lane L054.\nRule 0086, lane L085.\nRule 0087, lane L027.\nRule 0088, lane L058.\nRule 0089, lane L000.\nRule 0090, lane L031.\nRule 0091, lane L062.\nRule 0092, lane L004.\nRule 0093, lane L035.\nRule 0094, lane L066.\nRule 0095, lane L008.\nRule 0096, lane L039.\nRule 0097, lane L070.\nRule 0098, lane L012.\nRule 0099, lane L043.\nRule 0100, lane L074.\nRule 0101, lane L016.\nRule 0102, lane L047.\nRule 0103, lane L078.\nRule 0104, lane L020.\nRule 0105, lane L051.\nRule 0106, lane L082.\nRule 0107, lane L024.\nRule 0108, lane L055.\nRule 0109, lane L086.\nRule 0110, lane L028.\nRule 0111, lane L059.\nRule 0112, lane L001.\nRule 0113, lane L032.\nRule 0114, lane L063.\nRule 0115, lane L005.\nRule 0116, lane L036.\nRule 0117, lane L067.\nRule 0118, lane L009.\nRule 0119, lane L040.\nRule 0120, lane L071.\nRule 0121, lane L013.\nRule 0122, lane L044.\nRule 0123, lane L075.\nRule 0124, lane L017.\nRule 0125, lane L048.\nRule 0126, lane L079.\nRule 0127, lane L021.\nRule 0128, lane L052.\nRule 0129, lane L083.\nRule 0130, lane L025.\nRule 0131, lane L056.\nRule 0132, lane L087.\nRule 0133, lane L029.\nRule 0134, lane L060.\nRule 0135, lane L002.\nRule 0136, lane L033.\nRule 0137, lane L064.\nRule 0138, lane L006.\nRule 0139, lane L037.\nRule 0140, lane L068.\nRule 0141, lane L010.\nRule 0142, lane L041.\nRule 0143, lane L072.\nRule 0144, lane L014.\nRule 0145, lane L045.\nRule 0146, lane L076.\nRule 0147, lane L018.\n\nWe will implement a half-open interval binary search. Select which function will be implemented first."
+        },
+        {
+          "role": "assistant",
+          "content": "We will implement the first index with value > x with the comparison >."
+        },
+        {
+          "role": "user",
+          "content": "Complete this binary search on ascending values for the first index with value > x. O(log n) worst-case. Give exactly the Python assignment for A and then the assignment for B, no comments or extra text.\n\ndef search(values, x):\n    lo, hi = 0, len(values)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if values[mid] > x:\n            # A\n        else:\n            # B\n    return lo"
+        }
+      ],
+      "max_tokens": 1024,
+      "temperature": 0,
+      "seed": 41,
+      "stream": false,
+      "reasoning_effort": "high"
+    }
+  ],
+  "flash2": [
+    {
+      "model": "qwen3.8-flash-next-unsloth-ud-q4_k_xl",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a complete Python SQLite repository class with parameterised batch upserts, explicit null handling and six independent tests of the live API. Explain the assumptions, ordering and results."
+        }
+      ],
+      "max_tokens": 512,
+      "temperature": 0,
+      "seed": 41,
+      "stream": false,
+      "reasoning_effort": "high"
+    },
+    {
+      "model": "qwen3.8-flash-next-unsloth-ud-q4_k_xl",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Compare high-level approaches to keeping a multi-stage film scanner dust free. Include specific sample cleaning logs for a medium format collection, a maintenance cycle and a table of supplies."
+        }
+      ],
+      "max_tokens": 512,
+      "temperature": 0,
+      "seed": 41,
+      "stream": false,
+      "reasoning_effort": "high"
+    },
+    {
+      "model": "qwen3.8-flash-next-unsloth-ud-q4_k_xl",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Give a complete JSON array of 64 synthetic dispatch records with distinct warehouse, id, sku, quantity, status and estimated delivery date fields, sorted by id."
+        }
+      ],
+      "max_tokens": 512,
+      "temperature": 0,
+      "seed": 41,
+      "stream": false,
+      "reasoning_effort": "high"
+    },
+    {
+      "model": "qwen3.8-flash-next-unsloth-ud-q4_k_xl",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is 37 times 83? Output just the number."
+        }
+      ],
+      "max_tokens": 1536,
+      "temperature": 0,
+      "seed": 41,
+      "stream": false,
+      "reasoning_effort": "high"
+    },
+    {
+      "model": "qwen3.8-flash-next-unsloth-ud-q4_k_xl",
+      "messages": [
+        {
+          "role": "user",
+          "content": "SQLite has one row (id=1, a=2, b=3). Three upserts on id=1 are applied in order. Each updates only the explicitly supplied columns. First set a=4, then set a=8 and b=6, then set a=5. What number is 10*a+b at the end? Respond with just that number."
+        }
+      ],
+      "max_tokens": 1536,
+      "temperature": 0,
+      "seed": 41,
+      "stream": false,
+      "reasoning_effort": "high"
+    }
+  ]
+}

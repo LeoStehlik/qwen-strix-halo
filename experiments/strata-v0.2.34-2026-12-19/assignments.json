@@ -1,0 +1,80 @@
+{
+  "binary-reference": [
+    {
+      "i": 0,
+      "syntax_matches": true,
+      "answer": "lo = mid + 1\nhi = mid",
+      "cached": 0
+    },
+    {
+      "i": 1,
+      "syntax_matches": true,
+      "answer": "lo = mid + 1\nhi = mid",
+      "cached": 0
+    },
+    {
+      "i": 2,
+      "syntax_matches": false,
+      "answer": "lo = mid\nhi = mid",
+      "cached": 0
+    },
+    {
+      "i": 3,
+      "syntax_matches": false,
+      "answer": "lo = mid\nhi = mid + 1",
+      "cached": 0
+    }
+  ],
+  "binary-off": [
+    {
+      "i": 0,
+      "syntax_matches": true,
+      "answer": "lo = mid + 1\nhi = mid",
+      "cached": 0
+    },
+    {
+      "i": 1,
+      "syntax_matches": true,
+      "answer": "lo = mid + 1\nhi = mid",
+      "cached": 0
+    },
+    {
+      "i": 2,
+      "syntax_matches": false,
+      "answer": "lo = mid\nhi = mid",
+      "cached": 0
+    },
+    {
+      "i": 3,
+      "syntax_matches": false,
+      "answer": "lo = mid\nhi = mid + 1",
+      "cached": 0
+    }
+  ],
+  "binary-on": [
+    {
+      "i": 0,
+      "syntax_matches": true,
+      "answer": "lo = mid + 1\nhi = mid",
+      "cached": 0
+    },
+    {
+      "i": 1,
+      "syntax_matches": true,
+      "answer": "lo = mid + 1\nhi = mid",
+      "cached": 2159
+    },
+    {
+      "i": 2,
+      "syntax_matches": false,
+      "answer": "lo = mid\nhi = mid",
+      "cached": 2159
+    },
+    {
+      "i": 3,
+      "syntax_matches": true,
+      "answer": "hi = mid\nlo = mid + 1",
+      "cached": 2159
+    }
+  ]
+}

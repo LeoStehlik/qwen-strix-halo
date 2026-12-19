@@ -1,0 +1,320 @@
+{
+  "qwen4": {
+    "short": {
+      "cases": 18,
+      "policies": [
+        {
+          "label": "standard",
+          "hits": 15,
+          "median_s": 0.74792
+        },
+        {
+          "label": "prefix",
+          "hits": 15,
+          "median_s": 0.74608
+        }
+      ],
+      "changed_lengths": 0
+    },
+    "branch": {
+      "cases": 18,
+      "policies": [
+        {
+          "label": "selected",
+          "hits": 0,
+          "median_s": 1.81486
+        },
+        {
+          "label": "joint",
+          "hits": 15,
+          "median_s": 0.70401
+        }
+      ],
+      "changed_lengths": 1
+    },
+    "returns": {
+      "standard": {
+        "seconds": 23.69509,
+        "fresh": 37532,
+        "edited_cached": 0
+      },
+      "gdsf": {
+        "seconds": 0.66163,
+        "fresh": 23,
+        "edited_cached": 32
+      },
+      "joint": {
+        "seconds": 0.71165,
+        "fresh": 23,
+        "edited_cached": 32
+      },
+      "selected": {
+        "seconds": 0.71084,
+        "fresh": 23,
+        "edited_cached": 32
+      },
+      "standard2": {
+        "seconds": 23.53345,
+        "fresh": 37532,
+        "edited_cached": 0
+      }
+    },
+    "binary": {
+      "labels": [
+        "binary-reference",
+        "binary-off",
+        "binary-on"
+      ],
+      "cached": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2159,
+          2159,
+          2159
+        ]
+      ],
+      "correct_by_case": [
+        [
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          false,
+          true
+        ]
+      ],
+      "correct": [
+        2,
+        2,
+        3
+      ],
+      "identical_text": 3,
+      "new_failures": []
+    }
+  },
+  "flash": {
+    "flash": {
+      "wall_s": 51.2358,
+      "aggregate_tok_s": 31.89,
+      "matching_messages": 3,
+      "cached": [
+        0,
+        42,
+        42
+      ]
+    },
+    "hybrid": {
+      "wall_s": 49.3793,
+      "aggregate_tok_s": 33.161,
+      "matching_messages": 0,
+      "cached": [
+        0,
+        42,
+        42
+      ]
+    },
+    "hybrid2": {
+      "wall_s": 50.8865,
+      "aggregate_tok_s": 32.131,
+      "matching_messages": 0,
+      "cached": [
+        0,
+        42,
+        42
+      ]
+    },
+    "flash2": {
+      "wall_s": 54.0124,
+      "aggregate_tok_s": 30.19,
+      "matching_messages": 3,
+      "cached": [
+        0,
+        42,
+        42
+      ]
+    }
+  },
+  "test_summary": {
+    "passed": 15705,
+    "failed": 0,
+    "skipped": 297,
+    "not_run": [
+      "cmake-metal",
+      "cuda-compile",
+      "py-optional"
+    ]
+  },
+  "control_precheck": "73af61f076a64d423bd648dcc854f3752371f5d8",
+  "system": {
+    "flash": {
+      "ready_s": 104.13,
+      "startup_swapout_MiB": 1.76,
+      "request_swapout_MiB": 0.0,
+      "free_at_end_MiB": 20618
+    },
+    "hybrid": {
+      "ready_s": 100.12,
+      "startup_swapout_MiB": 4.68,
+      "request_swapout_MiB": 0.01,
+      "free_at_end_MiB": 21954
+    },
+    "joint": {
+      "ready_s": 15.1,
+      "startup_swapout_MiB": 0.0,
+      "request_swapout_MiB": 0.0,
+      "free_at_end_MiB": 75131
+    },
+    "hybrid2": {
+      "ready_s": 75.11,
+      "startup_swapout_MiB": 3.97,
+      "request_swapout_MiB": 0.0,
+      "free_at_end_MiB": 20136
+    },
+    "flash2": {
+      "ready_s": 106.15,
+      "startup_swapout_MiB": 1688.22,
+      "request_swapout_MiB": 0.0,
+      "free_at_end_MiB": 21356
+    },
+    "selected": {
+      "ready_s": 14.08,
+      "startup_swapout_MiB": 0.0,
+      "request_swapout_MiB": 0.0,
+      "free_at_end_MiB": 75509
+    },
+    "standard2": {
+      "ready_s": 14.07,
+      "startup_swapout_MiB": 0.0,
+      "request_swapout_MiB": 0.0,
+      "free_at_end_MiB": 75713
+    }
+  },
+  "driver_pauses": {
+    "flash": [],
+    "hybrid": [
+      {
+        "ms": 3908,
+        "phase": "between requests"
+      }
+    ],
+    "hybrid2": [
+      {
+        "ms": 4684,
+        "phase": "between requests"
+      }
+    ],
+    "flash2": [
+      {
+        "ms": 253,
+        "phase": "between requests"
+      },
+      {
+        "ms": 1908,
+        "phase": "during this request"
+      },
+      {
+        "ms": 979,
+        "phase": "during this request"
+      }
+    ]
+  },
+  "visible_checks": {
+    "flash": {
+      "short_answers": [],
+      "streamed_turns": 4
+    },
+    "hybrid": {
+      "short_answers": [],
+      "streamed_turns": 0
+    },
+    "hybrid2": {
+      "short_answers": [
+        true,
+        true
+      ],
+      "streamed_turns": 4
+    },
+    "flash2": {
+      "short_answers": [
+        true,
+        true
+      ],
+      "streamed_turns": 4
+    }
+  },
+  "deployed": {
+    "flash": {
+      "build": "flash-next-t2",
+      "geometry": "flash_next",
+      "binary_sha256": "537a85469f044cc36eeab63553f045a2b0753ef545841e8c86ff79778c9f20cf",
+      "control_source": "2b341eb72f3734b8199207f785186db840eeef9c",
+      "engine_source": "d89b7618621b832d855e49e545b89e7d32b5d4be",
+      "model": "qwen3.8-flash-next-unsloth-ud-q4_k_xl",
+      "automatic_start": false,
+      "passes": 2,
+      "spec": 8,
+      "draft": "dflash2",
+      "prefill": 16384,
+      "context": 262144,
+      "api_key_configured": true,
+      "think_eos_ban": true,
+      "reasoning_close_retry": true,
+      "tool_arguments_as_written": true,
+      "policy": {
+        "STRATA_HYBRIDSPEC": "0",
+        "STRATA_CONV_CACHE_GDSF": "0",
+        "STRATA_CACHE_SHORT_PREFIX": "0"
+      },
+      "cache_mib": 31232,
+      "spill_persistent": false
+    },
+    "q4": {
+      "build": "qwen4-q8-bf16",
+      "geometry": "q4_lite",
+      "binary_sha256": "53b9b2f5a53dc4e441acdaa7426e014e8b8c590c2381b58408dd2f9c8c82cc4a",
+      "control_source": "2b341eb72f3734b8199207f785186db840eeef9c",
+      "engine_source": "d89b7618621b832d855e49e545b89e7d32b5d4be",
+      "model": "qwen4-35b-a3b-q8_0",
+      "automatic_start": true,
+      "passes": 1,
+      "spec": 3,
+      "draft": "mtp",
+      "prefill": 4096,
+      "context": 262144,
+      "api_key_configured": true,
+      "think_eos_ban": true,
+      "reasoning_close_retry": true,
+      "tool_arguments_as_written": true,
+      "policy": {
+        "STRATA_HYBRIDSPEC": "0",
+        "STRATA_CONV_CACHE_GDSF": "1",
+        "STRATA_CACHE_SHORT_PREFIX": "1"
+      },
+      "cache_mib": 8192,
+      "spill_persistent": false
+    }
+  },
+  "measurement_sha256": "53050dc6f2963c02c8d235669759018c8e79da16dfbd1caed05a3933481d7278"
+}

@@ -1,0 +1,39 @@
+{
+  "tag": "skeptikal-techie-v0.2.34-gfx1151",
+  "tag_target": "5f626d20f0fac1a3ce5326ea04a0fd69d040291d",
+  "tested_commit": "965cdee75d99c42a15741f7b9443c39a2497f74e",
+  "documentation_only": [
+    "AGENTS.md",
+    "README.md"
+  ],
+  "builds": {
+    "qwen4-q8-bf16": {
+      "binary_sha256": "53b9b2f5a53dc4e441acdaa7426e014e8b8c590c2381b58408dd2f9c8c82cc4a",
+      "control_source": "2b341eb72f3734b8199207f785186db840eeef9c",
+      "engine_source": "d89b7618621b832d855e49e545b89e7d32b5d4be",
+      "files": {
+        "BUILD.json": "016cfbdcd8bfb3914e9372b7919bd1b0939916ebe77c4f392c4e5f66964ca2bf",
+        "start.py": "5338fb30535a4019fb1ab77a044a9f7946ec38f662749cdc9d3cc2d0962e9db5",
+        "README.md": "176065abd5bb77f693047c99ee4470d7659b7526b7e8619612c54a3104acb9df",
+        "SHA256SUMS": "82570e0e600c6bd2b400994e757abb138d502983723e848cea972509b2c54942"
+      },
+      "geometry": "q4_lite",
+      "gpu_modules": {
+        "inject": "6b657d781dc1787ee99d230e1ec3405f19a6357b549f8cf75117b39ff28aa68d",
+        "router": "031f65144af1fd67009e992141b5a4bbf45496bee67e90cb5bb23bd6320593a1"
+      }
+    },
+    "flash-next-t2": {
+      "binary_sha256": "537a85469f044cc36eeab63553f045a2b0753ef545841e8c86ff79778c9f20cf",
+      "control_source": "2b341eb72f3734b8199207f785186db840eeef9c",
+      "engine_source": "d89b7618621b832d855e49e545b89e7d32b5d4be",
+      "files": {
+        "BUILD.json": "8c8fce10a348011b2a9b72606c9bbf83036cc5db66c8d663bc69ecf64eefa6e5",
+        "start.py": "5338fb30535a4019fb1ab77a044a9f7946ec38f662749cdc9d3cc2d0962e9db5",
+        "README.md": "176065abd5bb77f693047c99ee4470d7659b7526b7e8619612c54a3104acb9df",
+        "SHA256SUMS": "908d8b6b3e2b5b332c42a9fdb56d24108f7981200444680de0c0536f47705751"
+      },
+      "geometry": "flash_next"
+    }
+  }
+}

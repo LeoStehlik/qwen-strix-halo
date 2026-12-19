@@ -1,0 +1,205 @@
+{
+  "standard": {
+    "environment": {
+      "STRATA_CONV_CACHE_GDSF": null,
+      "STRATA_CACHE_SHORT_PREFIX": null,
+      "STRATA_HYBRIDSPEC": null
+    },
+    "gdsf_activation_lines": 0,
+    "engine_sha256": "53b9b2f5a53dc4e441acdaa7426e014e8b8c590c2381b58408dd2f9c8c82cc4a",
+    "observed_requests": 30,
+    "workloads": [
+      "edited",
+      "long",
+      "return",
+      "short",
+      "side"
+    ],
+    "burst": true,
+    "max_parked_bytes": 1894125088,
+    "largest_snapshot_bytes": 816024820,
+    "max_parked_count": 4
+  },
+  "prefix": {
+    "environment": {
+      "STRATA_CONV_CACHE_GDSF": null,
+      "STRATA_CACHE_SHORT_PREFIX": "1",
+      "STRATA_HYBRIDSPEC": null
+    },
+    "gdsf_activation_lines": 0,
+    "engine_sha256": "53b9b2f5a53dc4e441acdaa7426e014e8b8c590c2381b58408dd2f9c8c82cc4a",
+    "observed_requests": 18,
+    "workloads": [
+      "short"
+    ],
+    "burst": false
+  },
+  "gdsf": {
+    "environment": {
+      "STRATA_CONV_CACHE_GDSF": "1",
+      "STRATA_CACHE_SHORT_PREFIX": null,
+      "STRATA_HYBRIDSPEC": null
+    },
+    "gdsf_activation_lines": 1,
+    "engine_sha256": "53b9b2f5a53dc4e441acdaa7426e014e8b8c590c2381b58408dd2f9c8c82cc4a",
+    "observed_requests": 8,
+    "workloads": [
+      "edited",
+      "long",
+      "return",
+      "side"
+    ],
+    "burst": true,
+    "max_parked_bytes": 1369925924,
+    "largest_snapshot_bytes": 875623832,
+    "max_parked_count": 4
+  },
+  "joint": {
+    "environment": {
+      "STRATA_CONV_CACHE_GDSF": "1",
+      "STRATA_CACHE_SHORT_PREFIX": "1",
+      "STRATA_HYBRIDSPEC": null
+    },
+    "gdsf_activation_lines": 1,
+    "engine_sha256": "53b9b2f5a53dc4e441acdaa7426e014e8b8c590c2381b58408dd2f9c8c82cc4a",
+    "observed_requests": 30,
+    "workloads": [
+      "branch",
+      "edited",
+      "long",
+      "return",
+      "side"
+    ],
+    "burst": true,
+    "max_parked_bytes": 2138871824,
+    "largest_snapshot_bytes": 875623832,
+    "max_parked_count": 4
+  },
+  "selected": {
+    "environment": {
+      "STRATA_CONV_CACHE_GDSF": "1",
+      "STRATA_CACHE_SHORT_PREFIX": null,
+      "STRATA_HYBRIDSPEC": null
+    },
+    "gdsf_activation_lines": 1,
+    "engine_sha256": "53b9b2f5a53dc4e441acdaa7426e014e8b8c590c2381b58408dd2f9c8c82cc4a",
+    "observed_requests": 30,
+    "workloads": [
+      "branch",
+      "edited",
+      "long",
+      "return",
+      "side"
+    ],
+    "burst": true,
+    "max_parked_bytes": 2020053328,
+    "largest_snapshot_bytes": 875623832,
+    "max_parked_count": 4
+  },
+  "standard2": {
+    "environment": {
+      "STRATA_CONV_CACHE_GDSF": null,
+      "STRATA_CACHE_SHORT_PREFIX": null,
+      "STRATA_HYBRIDSPEC": null
+    },
+    "gdsf_activation_lines": 0,
+    "engine_sha256": "53b9b2f5a53dc4e441acdaa7426e014e8b8c590c2381b58408dd2f9c8c82cc4a",
+    "observed_requests": 8,
+    "workloads": [
+      "edited",
+      "long",
+      "return",
+      "side"
+    ],
+    "burst": true,
+    "max_parked_bytes": 1310326912,
+    "largest_snapshot_bytes": 816024820,
+    "max_parked_count": 4
+  },
+  "binary-off": {
+    "environment": {
+      "STRATA_CONV_CACHE_GDSF": "1",
+      "STRATA_CACHE_SHORT_PREFIX": "0",
+      "STRATA_HYBRIDSPEC": null
+    },
+    "gdsf_activation_lines": 1,
+    "engine_sha256": "53b9b2f5a53dc4e441acdaa7426e014e8b8c590c2381b58408dd2f9c8c82cc4a",
+    "observed_requests": 4,
+    "workloads": [
+      "binary"
+    ],
+    "burst": false
+  },
+  "binary-on": {
+    "environment": {
+      "STRATA_CONV_CACHE_GDSF": "1",
+      "STRATA_CACHE_SHORT_PREFIX": "1",
+      "STRATA_HYBRIDSPEC": null
+    },
+    "gdsf_activation_lines": 1,
+    "engine_sha256": "53b9b2f5a53dc4e441acdaa7426e014e8b8c590c2381b58408dd2f9c8c82cc4a",
+    "observed_requests": 4,
+    "workloads": [
+      "binary"
+    ],
+    "burst": false
+  },
+  "flash": {
+    "environment": {
+      "STRATA_CONV_CACHE_GDSF": null,
+      "STRATA_CACHE_SHORT_PREFIX": null,
+      "STRATA_HYBRIDSPEC": null
+    },
+    "gdsf_activation_lines": 0,
+    "engine_sha256": "537a85469f044cc36eeab63553f045a2b0753ef545841e8c86ff79778c9f20cf",
+    "observed_requests": 7,
+    "workloads": [
+      "decode"
+    ],
+    "burst": false
+  },
+  "hybrid": {
+    "environment": {
+      "STRATA_CONV_CACHE_GDSF": null,
+      "STRATA_CACHE_SHORT_PREFIX": null,
+      "STRATA_HYBRIDSPEC": "1"
+    },
+    "gdsf_activation_lines": 0,
+    "engine_sha256": "537a85469f044cc36eeab63553f045a2b0753ef545841e8c86ff79778c9f20cf",
+    "observed_requests": 3,
+    "workloads": [
+      "decode"
+    ],
+    "burst": false
+  },
+  "flash2": {
+    "environment": {
+      "STRATA_CONV_CACHE_GDSF": null,
+      "STRATA_CACHE_SHORT_PREFIX": null,
+      "STRATA_HYBRIDSPEC": null
+    },
+    "gdsf_activation_lines": 0,
+    "engine_sha256": "537a85469f044cc36eeab63553f045a2b0753ef545841e8c86ff79778c9f20cf",
+    "observed_requests": 9,
+    "workloads": [
+      "answer",
+      "decode"
+    ],
+    "burst": false
+  },
+  "hybrid2": {
+    "environment": {
+      "STRATA_CONV_CACHE_GDSF": null,
+      "STRATA_CACHE_SHORT_PREFIX": null,
+      "STRATA_HYBRIDSPEC": "1"
+    },
+    "gdsf_activation_lines": 0,
+    "engine_sha256": "537a85469f044cc36eeab63553f045a2b0753ef545841e8c86ff79778c9f20cf",
+    "observed_requests": 9,
+    "workloads": [
+      "answer",
+      "decode"
+    ],
+    "burst": false
+  }
+}
