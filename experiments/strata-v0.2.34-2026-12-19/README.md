@@ -141,6 +141,17 @@ python3 -B "$study/verify.py" --archives /path/to/downloads
 - [Build identification](package.json) · [Installation](install.json) · [Per-run switches](switches.json) · [All measured lab cases](measurements.json) · [Computed checks](verification.json) · [Live counters](openclaw.json)
 - [Tag](https://github.com/LeoStehlik/Strata/tree/5f626d20f0fac1a3ce5326ea04a0fd69d040291d) · [Packaged and tested commit](https://github.com/LeoStehlik/Strata/tree/965cdee75d99c42a15741f7b9443c39a2497f74e) · [Engine](https://github.com/LeoStehlik/Strata/commit/d89b7618621b832d855e49e545b89e7d32b5d4be) · [Control](https://github.com/LeoStehlik/Strata/commit/2b341eb72f3734b8199207f785186db840eeef9c). Only the root README and AGENTS guide changed between packaging and tagging.
 
+### Published downloads
+
+GitHub published [the annotated tag and release](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151) on 19 December 2026 at 02:43:43 UTC. The [GitHub record](public-release.json) includes the release ID, commit, asset IDs, sizes, direct URLs and SHA-256 digests.
+
+| Archive | Bytes | Files covered by the internal manifest | SHA-256 |
+| --- | ---: | ---: | --- |
+| Flash-Next T2 | 30,237,466 | 1,208 | `3d4135498140ff2bf44cbffb3f2103585f5939a33b4bc22c7e13bca039ca1ce6` |
+| Qwen4 Q8_0 + BF16 | 30,786,037 | 1,211 | `a705cac4297360de705dffcd9a781d40f6cb35353ddea17bec0b9134c081139e` |
+
+A second machine packaged both tested executables from the tagged source tree and reproduced both tarballs byte for byte. It fetched the drafts and then the public downloads independently. All three public files, including `SHA256SUMS`, matched the originals. The verifier checked the two binary hashes, launch defaults and 2,419 inner files. On Tiercel the compiled injection module from the identical Qwen4 archive passed 114 trials with 403,584 bit-identical FP32 values and 1,368 CPU samples. This verifies the specific kernel on gfx1151. It cannot certify every generated answer.
+
 ### Repeat the tests
 
 To regenerate the synthetic cold inputs, use Python with the package dependencies installed. Set `archive` to the extracted Qwen4 directory and `pack` to the model pack. This step checks the three input hashes before writing any token arrays.

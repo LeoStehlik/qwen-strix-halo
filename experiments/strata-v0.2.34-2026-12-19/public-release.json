@@ -1,0 +1,33 @@
+{
+  "id": 488708702,
+  "name": "Skeptikal Techie Strata v0.2.34 · Keeping Qwen4 conversations warm on Strix Halo",
+  "tag_name": "skeptikal-techie-v0.2.34-gfx1151",
+  "target_commitish": "5f626d20f0fac1a3ce5326ea04a0fd69d040291d",
+  "html_url": "https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-19T02:43:43Z",
+  "assets": [
+    {
+      "id": 904076964,
+      "name": "SHA256SUMS",
+      "size": 240,
+      "digest": "sha256:19de6bda905975a863e519a9ea5956016ad029ba952204e802ce1e29e6afdeab",
+      "browser_download_url": "https://github.com/LeoStehlik/Strata/releases/download/skeptikal-techie-v0.2.34-gfx1151/SHA256SUMS"
+    },
+    {
+      "id": 904076962,
+      "name": "skeptikal-strata-v0.2.34-gfx1151-flash-next-t2.tar.gz",
+      "size": 30237466,
+      "digest": "sha256:3d4135498140ff2bf44cbffb3f2103585f5939a33b4bc22c7e13bca039ca1ce6",
+      "browser_download_url": "https://github.com/LeoStehlik/Strata/releases/download/skeptikal-techie-v0.2.34-gfx1151/skeptikal-strata-v0.2.34-gfx1151-flash-next-t2.tar.gz"
+    },
+    {
+      "id": 904076967,
+      "name": "skeptikal-strata-v0.2.34-gfx1151-qwen4-q8-bf16.tar.gz",
+      "size": 30786037,
+      "digest": "sha256:a705cac4297360de705dffcd9a781d40f6cb35353ddea17bec0b9134c081139e",
+      "browser_download_url": "https://github.com/LeoStehlik/Strata/releases/download/skeptikal-techie-v0.2.34-gfx1151/skeptikal-strata-v0.2.34-gfx1151-qwen4-q8-bf16.tar.gz"
+    }
+  ]
+}
