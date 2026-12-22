@@ -1,0 +1,26 @@
+{
+  "url": "https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2",
+  "tag": "skeptikal-techie-v0.2.34-gfx1151-r2",
+  "commit": "034be6a01f667f8eaf508ac5652f51cf518e7775",
+  "published_at": "2026-12-22T09:52:56Z",
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "bytes": 246,
+      "sha256": "a29e5a573af14e6b41f77f07143871533c7746097d5600330b20165bc2de5cb4",
+      "url": "https://github.com/LeoStehlik/skeptikal-strata/releases/download/skeptikal-techie-v0.2.34-gfx1151-r2/SHA256SUMS"
+    },
+    {
+      "name": "skeptikal-strata-v0.2.34-gfx1151-r2-flash-next-t2.tar.gz",
+      "bytes": 30263281,
+      "sha256": "a8bb7a9e1e455463476a89bb621dca0d36a671bc94afcc612cf29ebaf96ce775",
+      "url": "https://github.com/LeoStehlik/skeptikal-strata/releases/download/skeptikal-techie-v0.2.34-gfx1151-r2/skeptikal-strata-v0.2.34-gfx1151-r2-flash-next-t2.tar.gz"
+    },
+    {
+      "name": "skeptikal-strata-v0.2.34-gfx1151-r2-qwen4-q8-bf16.tar.gz",
+      "bytes": 30809386,
+      "sha256": "6af0168f51a8eb64ced429a9c73e1562c8436d2491b47d200cd59238161ebdd5",
+      "url": "https://github.com/LeoStehlik/skeptikal-strata/releases/download/skeptikal-techie-v0.2.34-gfx1151-r2/skeptikal-strata-v0.2.34-gfx1151-r2-qwen4-q8-bf16.tar.gz"
+    }
+  ]
+}

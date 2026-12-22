@@ -4,11 +4,17 @@
 
 The canonical repository is [LeoStehlik/qwen-strix-halo](https://github.com/LeoStehlik/qwen-strix-halo), branch `main`. The 16 December rename preserved the history, evidence paths and service names. The checkout directory on a working machine can stay as it is.
 
+## December 22 · Qwen R2 release
+
+[Both downloads](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2) · [Setup and rollback](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md#what-changed-in-qwen-r2) · [Tests and hashes](experiments/strata-v0.2.34-r2-2026-12-22/)
+
+We tested R2 in isolated workers and published the two Linux archives. The release left the running model and chat routes unchanged. For Flash-Next use a fresh state directory with the corrected loader. Keep previous binaries with their matching state directories.
+
 ## December 19 · Both models on v0.2.34
 
 [Release](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151) · [Install and run](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.34-gfx1151/docs/SKEPTIKAL_TECHIE.md) · [Measurements](experiments/strata-v0.2.34-2026-12-19/)
 
-Qwen4 boots by default. Flash-Next T2 runs on demand. The Qwen4 download uses GDSF and short prefix checkpoints with the existing 8 GiB budget, four parked slots and a 16 GiB admission floor. **SSD persistence is off on Tiercel.** OpenClaw handles history restoration. Existing model IDs and reasoning profiles were retained.
+On 19 December Qwen4 booted by default and Flash-Next T2 ran on demand. The Qwen4 download uses GDSF and short prefix checkpoints with the existing 8 GiB budget, four parked slots and a 16 GiB admission floor. **SSD persistence was off on Tiercel.** OpenClaw handled history restoration. Existing model IDs and reasoning profiles were retained.
 
 Run `--check` before launching. Use `--no-gdsf` and `--no-short-prefix` independently to compare eviction and prefix reuse. Flash-Next keeps the standard controller unless `--hybridspec` is supplied. To roll back, stop the worker and launch the prior package with its own Control and state directory. Keep the two models separate.
 

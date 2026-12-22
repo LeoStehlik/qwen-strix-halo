@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22
+
+- Published [Skeptikal Strata v0.2.34 R2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2) for both gfx1151 profiles. Flash-Next now maps adapter heads to the correct recurrent state. Use fresh session state.
+- Added [Qwen4 and Flash-Next measurements](experiments/strata-v0.2.34-r2-2026-12-22/), file hashes and offline checks. The 15-request Qwen4 sequence saved 7.90 s. The two Flash-Next layouts tied at 9/12 on short questions.
+
 ## 2026-12-19
 
 - Published [Skeptikal Techie Strata v0.2.34](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151) for both gfx1151 profiles. Qwen4 enables GDSF and short prefix checkpoints. Flash-Next T2 keeps HybridSpec optional.

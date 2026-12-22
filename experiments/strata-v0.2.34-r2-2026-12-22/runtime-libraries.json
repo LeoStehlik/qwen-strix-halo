@@ -1,0 +1,28 @@
+{
+  "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.25/strata-engine-0.1.73-linux-x86_64-hip-halo.tar.gz",
+  "sha256": "0f23bf7e320f691dd4f4ddeaebee827f9d7fa456da57318da94502a2ebb18454",
+  "bytes": 271278018,
+  "shared_objects": {
+    "libLLVM.so.23.0git": "08bc58c5a84a0a9958f543071b408803eafc5b02506029db1d9f1f80ebd75b74",
+    "libamd_comgr.so.3": "1a9fbc3a964bc561a8dc6149051935a5100f25f16ed3de3da82cba2087e072b7",
+    "libamdhip64.so.7": "668e75716f8d938782d7b885f9e62c4be545a2dc562d52fa5aa07602da45f28f",
+    "libclang-cpp.so.23.0git": "6cffbe2951260ff3d6148ba1a6e7156334cdf8190f874b04eb8f6898a171bcc9",
+    "libhipblas.so.3": "591b9b74275db220301927bd870fb7ea816c031c7217d337fba5cc3fd841648d",
+    "libhipblaslt.so.1": "0633000c77ebe53609b48f51cbe6dc21a0a8a3624183b4a75ace827a1dec0ba4",
+    "libhsa-runtime64.so.1": "3c5f6db042cfac693b2e12da40f44793fa1376b3236b98d75bced102967fc4f3",
+    "librocblas.so.5": "5f3ecfd3caf79be931a44eea51c110a2b4eac43207fe4c93e23196c77e990605",
+    "librocm_kpack.so.0": "31c94f3fa8e0e8e63c261750216e6976d844a338b6844fcfff4e3730c1c6c2d8",
+    "librocm_sysdeps_bz2.so": "45e856516dd20b716f272e3ea3b714c695e71abd6d443274ef7d2c9b8eaf1935",
+    "librocm_sysdeps_drm.so.2": "cf203bcf5f42df87c5e292b254ea6cd801c3612027c04e5f29bfc71607877775",
+    "librocm_sysdeps_drm_amdgpu.so.1": "5485dbf004f79fe2ca51a11ff89625299a8602bb46ebc4f2a25471e81825faf5",
+    "librocm_sysdeps_elf.so.1": "cc7c1d8faa3f067072c6496cdaba16ed792d94130c41b2b0d5f01bc6367631f5",
+    "librocm_sysdeps_liblzma.so.5": "711291c95ea3dda5e85d03273d180f870e900f944e62e5be531dd574b83ce881",
+    "librocm_sysdeps_numa.so.1": "817cac141f229bb6cd46d6842ecd2282b4a4051ddafe57298ce3749e989d408c",
+    "librocm_sysdeps_z.so.1": "bfabaa069463745d8a79daf460c865e5cd6095f614094c13fcfac0c5ab1ae3be",
+    "librocm_sysdeps_zstd.so.1": "0e8c079a7d81d42942f7932618581ac62e4d5cc0bcea2881b8dfd6b12a9c7414",
+    "librocprofiler-register.so.0": "197d173d1e5aa1aea1acc655bdf3340888b72ba5a082982e58276761f7080236",
+    "librocroller.so.1": "09e4d81b877e89a26abae58ea3c416540053ddbdff1917b3b89e81190e1ffb5c",
+    "librocsolver.so.0": "37e7cf2b88c77296c75b9969db73075d48730609047b91fba0c0d686e1382688",
+    "libroctx64.so.4": "4323c56427ce0a797ce30b8b4ff1f8321f9ec478d89c2db2d1a59a11dc7ad976"
+  }
+}

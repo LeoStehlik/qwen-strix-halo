@@ -1,0 +1,313 @@
+{
+  "commit": "034be6a01f667f8eaf508ac5652f51cf518e7775",
+  "platform": "Linux HIP gfx1151",
+  "stages": [
+    {
+      "step": "app-gate",
+      "status": "passed",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 58.3
+    },
+    {
+      "step": "cmake-cpu",
+      "status": "passed",
+      "passed": 261,
+      "failed": 0,
+      "skipped": 3,
+      "seconds": 151.6
+    },
+    {
+      "step": "cmake-metal",
+      "status": "not run",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 0.0,
+      "reason": "Metal requires a different host"
+    },
+    {
+      "step": "cuda-compile",
+      "status": "not run",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 0.0,
+      "reason": "CUDA toolchain unavailable on this host"
+    },
+    {
+      "step": "docs",
+      "status": "passed",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 4.8
+    },
+    {
+      "step": "hip-compile",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 336.4
+    },
+    {
+      "step": "host-build",
+      "status": "passed",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 3.8
+    },
+    {
+      "step": "host-test",
+      "status": "passed",
+      "passed": 2720,
+      "failed": 0,
+      "skipped": 153,
+      "seconds": 64.9
+    },
+    {
+      "step": "host-typecheck",
+      "status": "passed",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 5.5
+    },
+    {
+      "step": "py-optional",
+      "status": "not run",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1,
+      "seconds": 0.3,
+      "reason": "External DFlash2 lab fixtures absent"
+    },
+    {
+      "step": "py-serve",
+      "status": "passed",
+      "passed": 2985,
+      "failed": 0,
+      "skipped": 27,
+      "seconds": 906.3
+    },
+    {
+      "step": "py-tests",
+      "status": "passed",
+      "passed": 6723,
+      "failed": 0,
+      "skipped": 83,
+      "seconds": 1953.7
+    },
+    {
+      "step": "py-tools",
+      "status": "passed",
+      "passed": 2939,
+      "failed": 0,
+      "skipped": 30,
+      "seconds": 503.7
+    },
+    {
+      "step": "snapshot",
+      "status": "passed",
+      "passed": 80,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 449.7
+    }
+  ],
+  "summary": {
+    "passed": 15723,
+    "failed": 0,
+    "skipped": 297
+  },
+  "hardware": {
+    "q4": {
+      "passed": 8,
+      "failed": 0,
+      "worker_sha256": "d71f9a5952a5189046d24ea5f4d9a9212bd3afaa38c2c4d2a670e1020f18702d",
+      "tests": [
+        {
+          "name": "hip_halo_inject_parity",
+          "seconds": 2.02
+        },
+        {
+          "name": "hip_halo_inject_verify",
+          "seconds": 2.05
+        },
+        {
+          "name": "hip_halo_down_parity",
+          "seconds": 0.91
+        },
+        {
+          "name": "hip_halo_down_verify",
+          "seconds": 0.95
+        },
+        {
+          "name": "hip_select_long_parity",
+          "seconds": 1.43
+        },
+        {
+          "name": "hip_select_long_parity_n3",
+          "seconds": 1.43
+        },
+        {
+          "name": "hip_attn_v3_parity_0",
+          "seconds": 1.01
+        },
+        {
+          "name": "hip_attn_v3_parity_1",
+          "seconds": 1.01
+        }
+      ]
+    },
+    "flash": {
+      "passed": 26,
+      "failed": 0,
+      "worker_sha256": "bd978cd973f1829beaee11bb023973a2272dcf16e9c84e29dfd621d2ee2934a5",
+      "tests": [
+        {
+          "name": "conversation_cache_test",
+          "seconds": 0.22
+        },
+        {
+          "name": "conversation_cache_publication_test",
+          "seconds": 0.19
+        },
+        {
+          "name": "conversation_segment_pool_test",
+          "seconds": 0.27
+        },
+        {
+          "name": "conversation_buffer_pool_test",
+          "seconds": 0.6
+        },
+        {
+          "name": "park_pool_policy_test",
+          "seconds": 0.0
+        },
+        {
+          "name": "conversation_spill_test",
+          "seconds": 1.15
+        },
+        {
+          "name": "prompt_checkpoint_grid_test",
+          "seconds": 0.0
+        },
+        {
+          "name": "conversation_split_failure_test",
+          "seconds": 0.0
+        },
+        {
+          "name": "conversation_memory_test",
+          "seconds": 0.0
+        },
+        {
+          "name": "conversation_file_test",
+          "seconds": 1.0
+        },
+        {
+          "name": "session_save_reclaim_test",
+          "seconds": 0.0
+        },
+        {
+          "name": "loop_adapter_test",
+          "seconds": 0.03
+        },
+        {
+          "name": "file_expert_source_test",
+          "seconds": 0.24
+        },
+        {
+          "name": "conversation_snapshot_test",
+          "seconds": 1.57
+        },
+        {
+          "name": "conversation_snapshot_test_ckpt_async",
+          "seconds": 2.47
+        },
+        {
+          "name": "conversation_snapshot_test_ckpt_vram_slots",
+          "seconds": 2.37
+        },
+        {
+          "name": "conversation_ckpt_race_test",
+          "seconds": 3.2
+        },
+        {
+          "name": "conversation_ckpt_race_test_vram_slots",
+          "seconds": 3.19
+        },
+        {
+          "name": "conversation_validation_test",
+          "seconds": 0.11
+        },
+        {
+          "name": "hip_select_long_parity",
+          "seconds": 1.4
+        },
+        {
+          "name": "hip_select_long_parity_n3",
+          "seconds": 1.4
+        },
+        {
+          "name": "hip_attn_v3_parity_0",
+          "seconds": 1.13
+        },
+        {
+          "name": "hip_attn_v3_parity_1",
+          "seconds": 1.13
+        },
+        {
+          "name": "conversation_copy_streams_test",
+          "seconds": 0.13
+        },
+        {
+          "name": "auto_cache_test",
+          "seconds": 0.0
+        },
+        {
+          "name": "conv_cache_test",
+          "seconds": 0.95
+        }
+      ]
+    }
+  },
+  "offline_tests": {
+    "test_release": 19,
+    "test_qwen_r2_report": 20
+  },
+  "observations": [
+    {
+      "stage": "py-serve",
+      "test": "serve/test_serve_robustness.py::BlockedConsole",
+      "description": "The deliberate full-pipe control leaves its writer blocked. Closing the read end produces a BrokenPipeError in that test thread.",
+      "isolated": [
+        {
+          "commit": "5f626d20f0fac1a3ce5326ea04a0fd69d040291d",
+          "passed": 3,
+          "warnings": 1,
+          "test_sha256": "2fb67e49863259c35f9286cb9d39c884c7a5d729390f83c2d0ce5a5d4ba7e370"
+        },
+        {
+          "commit": "034be6a01f667f8eaf508ac5652f51cf518e7775",
+          "passed": 3,
+          "warnings": 1,
+          "test_sha256": "2fb67e49863259c35f9286cb9d39c884c7a5d729390f83c2d0ce5a5d4ba7e370"
+        }
+      ]
+    },
+    {
+      "stage": "py-tests",
+      "test": "terminal/tests/terminal/test_private_files.py",
+      "description": "Two Python invalid escape syntax warnings in the existing test fixture."
+    },
+    {
+      "stage": "py-tests",
+      "test": "terminal/tests/terminal/test_lifecycle_matrix.py",
+      "description": "Three Python pseudo-terminal fork deprecation warnings during the existing lifecycle tests."
+    }
+  ]
+}
