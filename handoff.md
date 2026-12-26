@@ -4,6 +4,12 @@
 
 The canonical repository is [LeoStehlik/qwen-strix-halo](https://github.com/LeoStehlik/qwen-strix-halo), branch `main`. The 16 December rename preserved the history, evidence paths and service names. The checkout directory on a working machine can stay as it is.
 
+## December 25–26 · Qwen packages and the active service
+
+[Qwen R2.2 downloads](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Worker hashes, server changes and replay limits](experiments/strix-maintenance-2026-12-26/)
+
+Qwen4 kept the R2 executable through the Qwen4-only R2.1 archive and R2.2. The two-pass Flash-Next R2.2 worker includes the image-aware draft check. At the 26 December check the active service was native Glimmer R5.3. Both Qwen services were idle. The release table describes the downloadable packages. It is not a record of Qwen traffic on that service.
+
 ## December 22 · Qwen R2 release
 
 [Both downloads](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2) · [Setup and rollback](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md#what-changed-in-qwen-r2) · [Tests and hashes](experiments/strata-v0.2.34-r2-2026-12-22/)

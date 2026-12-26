@@ -1,0 +1,784 @@
+{
+  "release_tag": "skeptikal-techie-v0.2.34-glimmer-1.5-gfx1151-r5.3",
+  "control_source": "f55a28b7fa34eba6270416e3033d5db2b338b1b2",
+  "platform": "AMD Ryzen AI Max+ 395, Radeon 8060S, gfx1151, 128 GB. Ubuntu Linux x86-64. ROCm 7.14.1.",
+  "report": "https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-glimmer-1.5-gfx1151-r5.3/docs/bench-results/2026-12-26-strix-api/README.md",
+  "archives": {
+    "skeptikal-strata-v0.2.34-gfx1151-glimmer-1.5-int4-r5.3.tar.gz": {
+      "bytes": 4519266,
+      "sha256": "7c058b68aec3f9e4e0f43dc5e1891373bbde2221d09d6983b2b84348134298cf",
+      "internal_file_count": 866,
+      "engine_source": "3dd34d9d1d9389c81460211bc4edb6700811d42b",
+      "worker_sha256": "6bd448028c0390f40f7aa8a0514758ad1d42964c5b5d02669cad0ae947aa3791",
+      "archive_repeat_byte_match": true,
+      "package_tests": {
+        "revision": "r5.3",
+        "control": "f55a28b7fa34eba6270416e3033d5db2b338b1b2",
+        "workers": 1,
+        "glimmer": {
+          "text_cases": 28,
+          "numeric_cases": 7,
+          "feeds_per_case": 8
+        },
+        "server": {
+          "streams": [
+            "chat/completions",
+            "messages",
+            "responses"
+          ],
+          "queue_order": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "keepalives": [
+            "1"
+          ]
+        }
+      },
+      "http_scope": "Packaged native launcher, 131072 context, DFlash-2. Explicit cold reads and stream completion on loopback. Timings are diagnostic.",
+      "model_smoke": {
+        "model": "muse-glimmer-1.5-30b-int4",
+        "binary_sha256": "6bd448028c0390f40f7aa8a0514758ad1d42964c5b5d02669cad0ae947aa3791",
+        "requests": [
+          {
+            "label": "initial",
+            "wall_s": 5.421,
+            "first_content_s": null,
+            "finish": "stop",
+            "prompt_tokens": 2010,
+            "cached_tokens": 0,
+            "generated_tokens": 170,
+            "answer": "ORANGE"
+          },
+          {
+            "label": "repeat",
+            "wall_s": 2.625,
+            "first_content_s": null,
+            "finish": "stop",
+            "prompt_tokens": 2010,
+            "cached_tokens": 2010,
+            "generated_tokens": 170,
+            "answer": "ORANGE"
+          },
+          {
+            "label": "cold",
+            "wall_s": 5.337,
+            "first_content_s": null,
+            "finish": "stop",
+            "prompt_tokens": 2010,
+            "cached_tokens": 0,
+            "generated_tokens": 170,
+            "answer": "ORANGE"
+          },
+          {
+            "label": "warm",
+            "wall_s": 2.616,
+            "first_content_s": null,
+            "finish": "stop",
+            "prompt_tokens": 2010,
+            "cached_tokens": 2010,
+            "generated_tokens": 170,
+            "answer": "ORANGE"
+          },
+          {
+            "label": "cold-no-save",
+            "wall_s": 5.291,
+            "first_content_s": null,
+            "finish": "stop",
+            "prompt_tokens": 2010,
+            "cached_tokens": 0,
+            "generated_tokens": 170,
+            "answer": "ORANGE"
+          },
+          {
+            "label": "return",
+            "wall_s": 2.63,
+            "first_content_s": null,
+            "finish": "stop",
+            "prompt_tokens": 2010,
+            "cached_tokens": 2010,
+            "generated_tokens": 170,
+            "answer": "ORANGE"
+          },
+          {
+            "label": "stream",
+            "wall_s": 1.308,
+            "first_content_s": 1.307,
+            "finish": "stop",
+            "prompt_tokens": 166,
+            "cached_tokens": 0,
+            "generated_tokens": 83,
+            "answer": "391"
+          },
+          {
+            "label": "strict",
+            "wall_s": 3.85,
+            "first_content_s": null,
+            "finish": "stop",
+            "prompt_tokens": 255,
+            "cached_tokens": 0,
+            "generated_tokens": 204,
+            "answer": {
+              "outcome": "hold"
+            }
+          }
+        ],
+        "context": 131072,
+        "draft": "DFlash-2",
+        "video_status": 400
+      }
+    }
+  },
+  "repository_checks": {
+    "passed": 15758,
+    "failed": 0,
+    "skipped": 292,
+    "steps": [
+      {
+        "step": "cmake-cpu",
+        "status": "passed",
+        "passed": 261,
+        "failed": 0,
+        "skipped": 3,
+        "seconds": 192.8
+      },
+      {
+        "step": "cmake-metal",
+        "status": "not run",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.0,
+        "reason": "Requires a Mac."
+      },
+      {
+        "step": "cuda-compile",
+        "status": "not run",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.0,
+        "reason": "Requires CUDA tooling."
+      },
+      {
+        "step": "hip-compile",
+        "status": "passed",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 384.8
+      },
+      {
+        "step": "py-tests",
+        "status": "passed",
+        "passed": 6724,
+        "failed": 0,
+        "skipped": 83,
+        "seconds": 2282.6
+      },
+      {
+        "step": "py-serve",
+        "status": "passed",
+        "passed": 3018,
+        "failed": 0,
+        "skipped": 23,
+        "seconds": 932.8
+      },
+      {
+        "step": "py-tools",
+        "status": "passed",
+        "passed": 2940,
+        "failed": 0,
+        "skipped": 30,
+        "seconds": 511.7
+      },
+      {
+        "step": "py-optional",
+        "status": "not run",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.0,
+        "reason": "No PyTorch in the clean test environment. The external DFlash-2 lab script also needs its author’s Windows fixtures."
+      },
+      {
+        "step": "host-typecheck",
+        "status": "passed",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 5.4
+      },
+      {
+        "step": "host-test",
+        "status": "passed",
+        "passed": 2720,
+        "failed": 0,
+        "skipped": 153,
+        "seconds": 64.8
+      },
+      {
+        "step": "host-build",
+        "status": "passed",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 3.8
+      },
+      {
+        "step": "snapshot",
+        "status": "passed",
+        "passed": 80,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 441.7
+      },
+      {
+        "step": "docs",
+        "status": "passed",
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 4.8
+      },
+      {
+        "step": "app-gate",
+        "status": "passed",
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 58.3
+      }
+    ],
+    "scope": "Linux x86-64 tools/check. Server and engine sources unchanged from 506af77acf0c2f9461bdfafe96e19551ad239b51. Counted each step once, including final py-tools and docs on the tag. GPU, archive, additional interpreter and negative controls are separate.",
+    "notes": "A supplemental tools run exposed a test that still expected a pre-pin installation to add only zstandard and truststore. We corrected that expectation and tested the pinned upgrade and a repeat installation. No runtime source changed in that test commit. The count uses the final tools run once. A real offline upgrade from the previous release on Python 3.12 retained all 16 installed distributions (including pip), installed exactly six new dependencies and needed no second installation."
+  },
+  "python310_server": {
+    "python": "3.10.13",
+    "runner": "unittest discover -s serve -t .",
+    "requirements_sha256": "7eb4439cce001550c7e0063f8544cd0831fe5548baf1884fb2efdf7b03a42078",
+    "passed": 2906,
+    "skipped": 92,
+    "failed": 0,
+    "seconds": 985.491,
+    "scope": "Independent CPU server suite in a clean Python 3.10.13 runtime. Same server tree. The suite emitted ResourceWarnings about files left open by tests. Additional checks excluded from the repository total."
+  },
+  "requirements_sha256": "7eb4439cce001550c7e0063f8544cd0831fe5548baf1884fb2efdf7b03a42078",
+  "api_cases": "Scripted loopback tests, separate from the real worker checks above. Status list order: valid, wrong type, missing field, unknown verdict, extra field, incomplete. Streamed order: valid, wrong type. Missing validator checks use non-stream, stream.",
+  "api_checks": {
+    "json_tools": {
+      "total": 480,
+      "ordered": 480,
+      "deltas": 804,
+      "immediate": 804
+    },
+    "plain_tools": {
+      "total": 480,
+      "ordered": 480,
+      "deltas": 804,
+      "immediate": 804
+    },
+    "schemas": {
+      "chat/completions": {
+        "status": [
+          200,
+          502,
+          502,
+          502,
+          502,
+          502
+        ],
+        "streamed": [
+          "delivered",
+          "rejected"
+        ],
+        "strict_without_validator": [
+          400,
+          400
+        ]
+      },
+      "responses": {
+        "status": [
+          200,
+          502,
+          502,
+          502,
+          502,
+          502
+        ],
+        "streamed": [
+          "delivered",
+          "rejected"
+        ],
+        "strict_without_validator": [
+          400,
+          400
+        ]
+      }
+    },
+    "glimmer": [
+      [],
+      [],
+      [
+        "cache_prompt=0"
+      ],
+      [
+        "ckpt=0"
+      ],
+      [
+        "cache_prompt=0",
+        "ckpt=0"
+      ]
+    ]
+  },
+  "without_validator": {
+    "json_tools": {
+      "total": 480,
+      "ordered": 480,
+      "deltas": 804,
+      "immediate": 804
+    },
+    "plain_tools": {
+      "total": 480,
+      "ordered": 480,
+      "deltas": 804,
+      "immediate": 804
+    },
+    "schemas": {
+      "chat/completions": {
+        "status": [
+          400,
+          400,
+          400,
+          400,
+          400,
+          400
+        ],
+        "streamed": [
+          400,
+          400
+        ],
+        "strict_without_validator": [
+          400,
+          400
+        ]
+      },
+      "responses": {
+        "status": [
+          400,
+          400,
+          400,
+          400,
+          400,
+          400
+        ],
+        "streamed": [
+          400,
+          400
+        ],
+        "strict_without_validator": [
+          400,
+          400
+        ]
+      }
+    },
+    "glimmer": [
+      [],
+      [],
+      [
+        "cache_prompt=0"
+      ],
+      [
+        "ckpt=0"
+      ],
+      [
+        "cache_prompt=0",
+        "ckpt=0"
+      ]
+    ]
+  },
+  "api_test_runtimes": "Clean runtime requirements on Python 3.12.16 and 3.10.13. Also checked each packaged API with two existing interpreters lacking jsonschema.",
+  "scope": "Maintenance on the v0.2.34 fork. Lab isolation. No live rollout, model quality score or speed guarantee.",
+  "extra_http_matrix": {
+    "scope": "Scripted loopback in each archive. Rule keys give strict=True, strict=False, omitted or plain json_object. Status order is valid verdict, wrong field type, array. The mixed sequence uses a mock function, checks final items in both modes and compares streamed completion and item indices. No function is executed.",
+    "installed": {
+      "validator": true,
+      "rules": {
+        "responses / True": [
+          200,
+          502,
+          502
+        ],
+        "responses / False": [
+          200,
+          502,
+          502
+        ],
+        "responses / None": [
+          200,
+          502,
+          502
+        ],
+        "responses / json_object": [
+          200,
+          200,
+          502
+        ],
+        "chat/completions / True": [
+          200,
+          502,
+          502
+        ],
+        "chat/completions / False": [
+          200,
+          502,
+          502
+        ],
+        "chat/completions / None": [
+          200,
+          502,
+          502
+        ],
+        "chat/completions / json_object": [
+          200,
+          200,
+          502
+        ]
+      },
+      "responses": [
+        {
+          "mode": "text",
+          "streamed": true,
+          "items": [
+            [
+              "text",
+              "before"
+            ],
+            [
+              "call",
+              "one"
+            ],
+            [
+              "text",
+              "mezi 🌊"
+            ],
+            [
+              "call",
+              "two"
+            ],
+            [
+              "text",
+              "after"
+            ]
+          ]
+        },
+        {
+          "mode": "text",
+          "streamed": false,
+          "items": [
+            [
+              "text",
+              "before"
+            ],
+            [
+              "call",
+              "one"
+            ],
+            [
+              "text",
+              "mezi 🌊"
+            ],
+            [
+              "call",
+              "two"
+            ],
+            [
+              "text",
+              "after"
+            ]
+          ]
+        },
+        {
+          "mode": "json_schema",
+          "streamed": true,
+          "items": [
+            [
+              "text",
+              "before"
+            ],
+            [
+              "call",
+              "one"
+            ],
+            [
+              "text",
+              "mezi 🌊"
+            ],
+            [
+              "call",
+              "two"
+            ],
+            [
+              "text",
+              "after"
+            ]
+          ]
+        },
+        {
+          "mode": "json_schema",
+          "streamed": false,
+          "items": [
+            [
+              "text",
+              "before"
+            ],
+            [
+              "call",
+              "one"
+            ],
+            [
+              "text",
+              "mezi 🌊"
+            ],
+            [
+              "call",
+              "two"
+            ],
+            [
+              "text",
+              "after"
+            ]
+          ]
+        }
+      ]
+    },
+    "absent": {
+      "validator": false,
+      "rules": {
+        "responses / True": [
+          400,
+          400,
+          400
+        ],
+        "responses / False": [
+          200,
+          200,
+          502
+        ],
+        "responses / None": [
+          200,
+          200,
+          502
+        ],
+        "responses / json_object": [
+          200,
+          200,
+          502
+        ],
+        "chat/completions / True": [
+          400,
+          400,
+          400
+        ],
+        "chat/completions / False": [
+          200,
+          200,
+          502
+        ],
+        "chat/completions / None": [
+          200,
+          200,
+          502
+        ],
+        "chat/completions / json_object": [
+          200,
+          200,
+          502
+        ]
+      },
+      "responses": []
+    }
+  },
+  "extra_cpu": "Manually built the CPU trellis encoder. test_tqenc_py.py passed. test_blockldl.py completed separately. Neither counts toward tools/check.",
+  "upgrade_test": {
+    "python": "3.12.16",
+    "previous": "483ec223db2e9d01476873f40cd1fb4979241864",
+    "old_requirement_sha256": "2fbe610581e37e1ff2e000edacee5de1d14d7e1303e98220bceda8a98cc81309",
+    "existing_distributions_preserved": {
+      "certifi": "2026.10.19",
+      "charset-normalizer": "3.5.1",
+      "idna": "3.20",
+      "jinja2": "3.1.6",
+      "markupsafe": "3.0.3",
+      "numpy": "2.5.3",
+      "pillow": "13.0.0",
+      "pip": "26.2.2",
+      "psutil": "7.2.2",
+      "pyyaml": "6.0.3",
+      "regex": "2026.9.10",
+      "requests": "2.34.2",
+      "tqdm": "4.70.1",
+      "truststore": "0.10.5",
+      "urllib3": "2.8.0",
+      "zstandard": "0.25.0"
+    },
+    "added": {
+      "attrs": "26.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "typing-extensions": "4.16.0"
+    },
+    "pip_check": true,
+    "repeated_without_install": true
+  },
+  "hip_tests": {
+    "native_ctests_per_pack": 13,
+    "archive_repeat": true,
+    "native_only": true,
+    "worker": "Same native executable digest as R5.2."
+  },
+  "native_projection": {
+    "binary_sha256": "6bd448028c0390f40f7aa8a0514758ad1d42964c5b5d02669cad0ae947aa3791",
+    "scope": "Compiler metadata from the packaged AMD code object (llvm-readelf -n), and fields from the same two rocprofv3 cold-read captures reported in the study. These are resource counts, not measured occupancy or a speed projection.",
+    "records": {
+      "8192": {
+        "GemmKernel<128, false>": {
+          "calls": 648,
+          "total_ns": 4874223509,
+          "grid_x_dispatches": {
+            "278528": 204,
+            "212992": 428,
+            "131072": 8,
+            "65536": 4,
+            "16384": 4
+          },
+          "compiler": {
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 31,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 231,
+            "vgpr_spill_count": 0,
+            "wavefront_size": 32
+          },
+          "trace": {
+            "reported_vgpr": 232,
+            "workgroup_x": 256,
+            "lds_bytes": 19456,
+            "scratch_bytes": 0
+          }
+        },
+        "GemmKernel<128, true>": {
+          "calls": 204,
+          "total_ns": 5780241425,
+          "grid_x_dispatches": {
+            "1277952": 204
+          },
+          "compiler": {
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 23,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 214,
+            "vgpr_spill_count": 0,
+            "wavefront_size": 32
+          },
+          "trace": {
+            "reported_vgpr": 216,
+            "workgroup_x": 256,
+            "lds_bytes": 19456,
+            "scratch_bytes": 0
+          }
+        }
+      },
+      "65536": {
+        "GemmKernel<128, false>": {
+          "calls": 5184,
+          "total_ns": 36049425335,
+          "grid_x_dispatches": {
+            "278528": 1632,
+            "212992": 3424,
+            "131072": 64,
+            "65536": 32,
+            "16384": 32
+          },
+          "compiler": {
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 31,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 231,
+            "vgpr_spill_count": 0,
+            "wavefront_size": 32
+          },
+          "trace": {
+            "reported_vgpr": 232,
+            "workgroup_x": 256,
+            "lds_bytes": 19456,
+            "scratch_bytes": 0
+          }
+        },
+        "GemmKernel<128, true>": {
+          "calls": 1632,
+          "total_ns": 42647787795,
+          "grid_x_dispatches": {
+            "1277952": 1632
+          },
+          "compiler": {
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 23,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 214,
+            "vgpr_spill_count": 0,
+            "wavefront_size": 32
+          },
+          "trace": {
+            "reported_vgpr": 216,
+            "workgroup_x": 256,
+            "lds_bytes": 19456,
+            "scratch_bytes": 0
+          }
+        }
+      }
+    }
+  },
+  "client_roundtrip": {
+    "scope": "OpenAI Python client against each packaged local server with scripted replies and retries disabled. No hosted inference. All three archives produced the same results. 12 answer checks and two ordered tool-turn checks per package. Invalid stream content was withheld. The tool entries show argument values with surrounding text. No function was executed.",
+    "version": "2.54.0",
+    "strict": {
+      "responses/normal/valid": "completed",
+      "responses/normal/bad_field": "HTTP 502",
+      "responses/normal/incomplete": "HTTP 502",
+      "responses/stream/valid": "response.completed",
+      "responses/stream/bad_field": "response.failed",
+      "responses/stream/incomplete": "response.failed",
+      "chat/normal/valid": "stop",
+      "chat/normal/bad_field": "HTTP 502",
+      "chat/normal/incomplete": "HTTP 502",
+      "chat/stream/valid": "stop",
+      "chat/stream/bad_field": "APIError",
+      "chat/stream/incomplete": "APIError"
+    },
+    "tool_sequence": {
+      "normal": [
+        "before",
+        "one",
+        "mezi 🌊",
+        "two",
+        "after"
+      ],
+      "stream": [
+        "before",
+        "one",
+        "mezi 🌊",
+        "two",
+        "after"
+      ]
+    }
+  },
+  "negative_checks": "A copied installation of each archive rejected a different expected source and a worker with extra bytes. The offline evidence verifier rejected eight altered inputs, including a changed token ID, the omission of the observed Flash mismatch, a stale Glimmer cold read and a reused Qwen4 prompt.",
+  "upgrade_instructions": "Tested the documented venv installation and checks in fresh folders under Python 3.12 with a local wheel directory."
+}

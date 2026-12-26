@@ -1,0 +1,157 @@
+{
+  "r2": {
+    "assets": [
+      {
+        "digest": "sha256:a29e5a573af14e6b41f77f07143871533c7746097d5600330b20165bc2de5cb4",
+        "name": "SHA256SUMS",
+        "size": 246
+      },
+      {
+        "digest": "sha256:a8bb7a9e1e455463476a89bb621dca0d36a671bc94afcc612cf29ebaf96ce775",
+        "name": "skeptikal-strata-v0.2.34-gfx1151-r2-flash-next-t2.tar.gz",
+        "size": 30263281
+      },
+      {
+        "digest": "sha256:6af0168f51a8eb64ced429a9c73e1562c8436d2491b47d200cd59238161ebdd5",
+        "name": "skeptikal-strata-v0.2.34-gfx1151-r2-qwen4-q8-bf16.tar.gz",
+        "size": 30809386
+      }
+    ],
+    "id": 492546886,
+    "pre": false,
+    "tag": "skeptikal-techie-v0.2.34-gfx1151-r2",
+    "uri": "https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2",
+    "when": "2026-12-22T09:52:56Z",
+    "commit": "034be6a01f667f8eaf508ac5652f51cf518e7775"
+  },
+  "r2.1": {
+    "assets": [
+      {
+        "digest": "sha256:7dcf97846b0a461fc7feeb5569b489bdd376ac639cde6bf7fc2381a49dde3bd3",
+        "name": "maintenance-checks.json",
+        "size": 10511
+      },
+      {
+        "digest": "sha256:f8e0d94e1aa70a1b11f280c277a8e9fcbfc2af92fb1ad3b2e26a18df744aa415",
+        "name": "SHA256SUMS",
+        "size": 215
+      },
+      {
+        "digest": "sha256:d4c9b0f20b3dd4953c6bad188d5b11b349a09a8e7a7ba4fe8b41adeb323e4833",
+        "name": "skeptikal-strata-v0.2.34-gfx1151-r2.1-qwen4-q8-bf16.tar.gz",
+        "size": 30384157
+      }
+    ],
+    "id": 496897058,
+    "pre": false,
+    "tag": "skeptikal-techie-v0.2.34-gfx1151-r2.1",
+    "uri": "https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.1",
+    "when": "2026-12-25T03:43:14Z",
+    "commit": "8f37183ea06e3095ac77922c6e1efdf74a5703a0"
+  },
+  "r2.2": {
+    "assets": [
+      {
+        "digest": "sha256:bf0b1adc5cdc5c0e05250e512c0731a9c5e5fc3a3fa24c6236e9644e93554ae2",
+        "name": "maintenance-checks.json",
+        "size": 26583
+      },
+      {
+        "digest": "sha256:bf11253184f0a10b8143548998b80bfd89f84410bc44a6f79357cc26d1f3fa19",
+        "name": "SHA256SUMS",
+        "size": 340
+      },
+      {
+        "digest": "sha256:9d93e413def56dc1019175b52cfa03b4d86373c240ace32ee0baf83eb5d7e8a8",
+        "name": "skeptikal-strata-v0.2.34-gfx1151-r2.2-flash-next-t2.tar.gz",
+        "size": 29845235
+      },
+      {
+        "digest": "sha256:2f9e30f551ead5797702db9faf610ed8a8a5cde886ab2e6000e46874d0e9a1b5",
+        "name": "skeptikal-strata-v0.2.34-gfx1151-r2.2-qwen4-q8-bf16.tar.gz",
+        "size": 30388851
+      }
+    ],
+    "id": 497983360,
+    "pre": false,
+    "tag": "skeptikal-techie-v0.2.34-gfx1151-r2.2",
+    "uri": "https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2",
+    "when": "2026-12-26T03:07:34Z",
+    "commit": "f55a28b7fa34eba6270416e3033d5db2b338b1b2"
+  },
+  "r5.1": {
+    "assets": [
+      {
+        "digest": "sha256:aea27b73d257cc2f49cd434f0dc08fac73658ebfdd44dde36e59cf005cd6f78f",
+        "name": "maintenance-checks.json",
+        "size": 14020
+      },
+      {
+        "digest": "sha256:ff5dd68dc5336bb47827a3d5877126dc587cdb7ce9fb7f5047e57e74753a08a9",
+        "name": "SHA256SUMS",
+        "size": 218
+      },
+      {
+        "digest": "sha256:eb022d67662b01184a1d91ced92c9c354bd14ceb45adc74b8770ed8261084efa",
+        "name": "skeptikal-strata-v0.2.34-gfx1151-glimmer-1.5-int4-r5.1.tar.gz",
+        "size": 4941280
+      }
+    ],
+    "id": 496896980,
+    "pre": true,
+    "tag": "skeptikal-techie-v0.2.34-glimmer-1.5-gfx1151-r5.1",
+    "uri": "https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-glimmer-1.5-gfx1151-r5.1",
+    "when": "2026-12-25T03:43:11Z",
+    "commit": "8f37183ea06e3095ac77922c6e1efdf74a5703a0"
+  },
+  "r5.2": {
+    "assets": [
+      {
+        "digest": "sha256:6f8adb67bbe1373b8d19a59bf5e43fc09cf3e41dfb837f6a2fd02bb0725d116d",
+        "name": "maintenance-checks.json",
+        "size": 16773
+      },
+      {
+        "digest": "sha256:b65ee8f6dda448650987050d6b3e8f2270c44c5c38355fd18a39f85fd1b51f1b",
+        "name": "SHA256SUMS",
+        "size": 218
+      },
+      {
+        "digest": "sha256:2bf2e68a682295259e69ba797d75691604035b0c45f3a6f2cc46a3e882b197c8",
+        "name": "skeptikal-strata-v0.2.34-gfx1151-glimmer-1.5-int4-r5.2.tar.gz",
+        "size": 4513735
+      }
+    ],
+    "id": 497791560,
+    "pre": true,
+    "tag": "skeptikal-techie-v0.2.34-glimmer-1.5-gfx1151-r5.2",
+    "uri": "https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-glimmer-1.5-gfx1151-r5.2",
+    "when": "2026-12-25T22:37:23Z",
+    "commit": "483ec223db2e9d01476873f40cd1fb4979241864"
+  },
+  "r5.3": {
+    "assets": [
+      {
+        "digest": "sha256:3e57e45e52212deb79b16eff832fa69cca931b2ff2e32b9c2e035c597eca0e06",
+        "name": "maintenance-checks.json",
+        "size": 20783
+      },
+      {
+        "digest": "sha256:52919a8ca71e9e07112d601d397fee389bebbe66696328cf8a1dea527e530c3b",
+        "name": "SHA256SUMS",
+        "size": 218
+      },
+      {
+        "digest": "sha256:7c058b68aec3f9e4e0f43dc5e1891373bbde2221d09d6983b2b84348134298cf",
+        "name": "skeptikal-strata-v0.2.34-gfx1151-glimmer-1.5-int4-r5.3.tar.gz",
+        "size": 4519266
+      }
+    ],
+    "id": 497983183,
+    "pre": true,
+    "tag": "skeptikal-techie-v0.2.34-glimmer-1.5-gfx1151-r5.3",
+    "uri": "https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-glimmer-1.5-gfx1151-r5.3",
+    "when": "2026-12-26T03:07:31Z",
+    "commit": "f55a28b7fa34eba6270416e3033d5db2b338b1b2"
+  }
+}

@@ -46,6 +46,8 @@ python3 -B experiments/strata-v0.2.33-2026-12-17/verify.py
 python3 -B experiments/qwen4-conversation-cache-2026-12-18/verify.py
 python3 -B experiments/strata-v0.2.34-2026-12-19/verify.py
 python3 -B experiments/strata-v0.2.34-r2-2026-12-22/verify.py
+python3 -B experiments/qwen4-yukon-2026-12-22/verify.py
+python3 -B experiments/strix-maintenance-2026-12-26/verify.py
 ```
 
 For the dense Qwen3.8-27B launchers, use the following checks after downloading the runtime and weights.

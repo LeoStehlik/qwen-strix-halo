@@ -1,0 +1,44 @@
+{
+  "id": "77d09dd8-f1a7-4dcb-bffe-35cd655d748c",
+  "solverUsername": "akki-rock05",
+  "officialScore": 7.1156424995787,
+  "officialScoreExact": null,
+  "submissionCommitSha": "32585ef18ba389b864f7157a3432f76af0d49db4",
+  "evaluatedCommitSha": null,
+  "promotedSourceRef": "2b8a1ee6c8ae333b216c66273ae08a62ca27d05c",
+  "recorded_on": "2026-12-22",
+  "details": {
+    "commit": "32585ef18ba389b864f7157a3432f76af0d49db4",
+    "case_count": 2,
+    "contract_sha256": "22ba61776e7a870e258c9fcfae0ad3bb492de77392e1b6dfc693e868376d0ba9",
+    "weights_hash": "408dfb7957ebbb78244b2067a461748f186d87a3948c741ca6be5244b178a667",
+    "decode_speedup": 11.98280849323759,
+    "prefill_speedup": 1.8448205223238865
+  },
+  "pairs": [
+    {
+      "pair": 1,
+      "prompt_sha256": "223f2909c9cdff73f42fbf9926894f9a701dd9d8a360799540d566a71f04b192",
+      "control_decode_seconds_per_token": 0.0075616204375,
+      "candidate_decode_seconds_per_token": 0.0041752750625,
+      "control_prefill_seconds_per_token": 0.0002714146328125,
+      "candidate_prefill_seconds_per_token": 0.0001473345546875
+    },
+    {
+      "pair": 2,
+      "prompt_sha256": "41a73fd319fff961b5bb10c4c7e57ede40443b119429572731f1a356dd8da783",
+      "control_decode_seconds_per_token": 0.0075538356171875,
+      "candidate_decode_seconds_per_token": 0.0005292298125,
+      "control_prefill_seconds_per_token": 0.000271273275390625,
+      "candidate_prefill_seconds_per_token": 0.00014710302734375
+    },
+    {
+      "pair": 3,
+      "prompt_sha256": "8a95d3207f0716161781e16bd83c9637ecdba68f75f6e7e50b157a398edf09c2",
+      "control_decode_seconds_per_token": 0.00756053353125,
+      "candidate_decode_seconds_per_token": 0.000380612625,
+      "control_prefill_seconds_per_token": 0.0002696015625,
+      "candidate_prefill_seconds_per_token": 0.000145873126953125
+    }
+  ]
+}

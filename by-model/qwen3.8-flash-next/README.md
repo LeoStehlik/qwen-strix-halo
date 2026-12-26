@@ -4,11 +4,17 @@
 
 I use Flash-Next for coding in OpenCode. The Skeptikal Techie build runs the UD-Q4_K_XL weights with Alexey Fateev’s loop adapter, two passes (T2) and DFlash2. It’s a separate profile from Qwen4 and from the [dense Qwen3.8-27B setup](../qwen3.8-27b/).
 
+## Qwen R2.2 · Matching the image
+
+[Download Qwen R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Tests and hashes](../../experiments/strix-maintenance-2026-12-26/#verify-the-records)
+
+Flash-Next uses the corrected two-pass adapter. [The draft worker now checks image content](../../experiments/strix-maintenance-2026-12-26/#why-flash-next-needed-a-new-executable) before reusing old rows. Five alternating red and blue requests answered correctly. In a separate short text comparison one order matched **3/7** replies and the reverse order matched **7/7**. The candidate alone produced both variants. [Read the controls](../../experiments/strix-maintenance-2026-12-26/#we-couldnt-explain-four-short-replies) before assuming identical text output. R2.1 shipped a Qwen4 archive only.
+
 ## Qwen R2 · Corrected head order
 
 The model and the adapter numbered 46 of the 48 recurrent value heads differently. The [R2 loader](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2) puts the factors in the base model’s order. Keep the existing adapter and start with a fresh state directory. Keep old saved sessions with the previous build.
 
-We compared all 17,918,976 GPU values per layout. Both layouts got 9 of 12 short questions right. The earlier coding scores below used the original loader. We have no matched coding result for R2.
+We compared all 17,918,976 GPU values per layout. Both layouts got 9 of 12 short questions right. The earlier coding scores below used the original loader. The [later R2 coding run](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff/blob/1c4b78ecc4730f2ad2a318c8674e7748430a759e/docs/glimmer-r5-qwen4-r2.md) passed 14/14 on partial upserts and 13/15 on schema changes. The runs do not isolate the effect of the loader.
 
 [Measurements](../../experiments/strata-v0.2.34-r2-2026-12-22/#flash-next-head-order) · [Setup](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md#flash-next-t2) · [Long-context results](../../experiments/strata-v0.2.34-r2-2026-12-22/#long-contexts-on-both-profiles)
 

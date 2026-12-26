@@ -1,0 +1,568 @@
+{
+  "release_tag": "skeptikal-techie-v0.2.34-glimmer-1.5-gfx1151-r5.2",
+  "control_source": "483ec223db2e9d01476873f40cd1fb4979241864",
+  "engine_source": "3dd34d9d1d9389c81460211bc4edb6700811d42b",
+  "revision": "r5.2",
+  "platform": "Linux x86_64, AMD Ryzen AI Max+ 395, Radeon 8060S gfx1151, ROCm 7.14.1",
+  "archive": {
+    "name": "skeptikal-strata-v0.2.34-gfx1151-glimmer-1.5-int4-r5.2.tar.gz",
+    "bytes": 4513735,
+    "sha256": "2bf2e68a682295259e69ba797d75691604035b0c45f3a6f2cc46a3e882b197c8",
+    "checksummed_files": 865,
+    "files_verified_against_git": 859,
+    "independent_builds": 2,
+    "identical_archive_bytes": true
+  },
+  "worker": {
+    "path": "bin/strata-muse-glimmer",
+    "sha256": "6bd448028c0390f40f7aa8a0514758ad1d42964c5b5d02669cad0ae947aa3791",
+    "identical_to": "R5.1 bin/strata-muse-glimmer-native",
+    "version": "e88cc56961804482520df82a85ec7bebe83a6dea",
+    "default_precision": "native",
+    "gdsf": true,
+    "cache_slots": 4,
+    "cache_mib": 4096,
+    "edit_checkpoints": false
+  },
+  "release_ctest": {
+    "passed": 13,
+    "failed": 0,
+    "tests": [
+      "muse.attention_wave",
+      "muse.attention_stage",
+      "muse.input",
+      "muse.cache_decode",
+      "muse.cache_gdsf",
+      "muse.config",
+      "muse.draft_policy",
+      "muse.weights",
+      "muse.projection",
+      "muse.attention",
+      "muse.executor",
+      "muse.drafter",
+      "muse.vision_encoder"
+    ]
+  },
+  "repository_checks": {
+    "summary": {
+      "passed": 15747,
+      "skipped": 297,
+      "failed": 0
+    },
+    "steps": [
+      {
+        "step": "cmake-cpu",
+        "status": "passed",
+        "passed": 261,
+        "failed": 0,
+        "skipped": 3
+      },
+      {
+        "step": "cmake-metal",
+        "status": "not run",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "reason": "macOS only"
+      },
+      {
+        "step": "cuda-compile",
+        "status": "not run",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "reason": "No CUDA toolkit on the HIP host"
+      },
+      {
+        "step": "hip-compile",
+        "status": "passed",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "step": "host-typecheck",
+        "status": "passed",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "step": "host-test",
+        "status": "passed",
+        "passed": 2720,
+        "failed": 0,
+        "skipped": 153
+      },
+      {
+        "step": "host-build",
+        "status": "passed",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "step": "app-gate",
+        "status": "passed",
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "step": "snapshot",
+        "status": "passed",
+        "passed": 80,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "step": "py-optional",
+        "status": "not run",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 1,
+        "reason": "No separate DFlash2 lab fixture on this machine"
+      },
+      {
+        "step": "docs",
+        "status": "passed",
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "step": "py-tests",
+        "status": "passed",
+        "shards": 9,
+        "passed": 6724,
+        "failed": 0,
+        "skipped": 83
+      },
+      {
+        "step": "py-serve",
+        "status": "passed",
+        "shards": 9,
+        "passed": 3008,
+        "failed": 0,
+        "skipped": 27
+      },
+      {
+        "step": "py-tools",
+        "status": "passed",
+        "shards": 6,
+        "passed": 2939,
+        "failed": 0,
+        "skipped": 30
+      }
+    ],
+    "scope": "Final tools/check counts on Linux. No repeat runs, package, focused or extra GPU checks added to this total. Some suites overlap.",
+    "tested_sources": [
+      "d4b0f4e273cb206d8882090c5f4e59a1f994c880",
+      "483ec223db2e9d01476873f40cd1fb4979241864"
+    ],
+    "provenance": "The broad suites started before the final documentation, evidence and launcher changes. Engine, server, app and tools/check are identical across those revisions. The final tree passed the focused suite, offline verifiers and documentation checks.",
+    "reruns": [
+      "One SIGINT benchmark shutdown test exceeded its 60 s timeout during the parallel run. Its full shard passed on an isolated rerun with no code changes.",
+      "Two documentation checks ran while the evidence page and index were being written. The complete tools suite passed after both were in place. The final shard sets were compared with unsharded test inventories.",
+      "An initial Python 3.10 profile run caught a conflict between explicit --precision native and --exe. The launcher was fixed, tests for both argument orders passed and the final archive was rebuilt twice."
+    ]
+  },
+  "focused_unittests": {
+    "passed": 130,
+    "failed": 0,
+    "python": [
+      "3.10.13",
+      "3.12"
+    ],
+    "same_tests_counted_once": true
+  },
+  "package_tests": {
+    "revision": "r5.2",
+    "control": "483ec223db2e9d01476873f40cd1fb4979241864",
+    "workers": 1,
+    "glimmer": {
+      "text_cases": 28,
+      "numeric_cases": 7,
+      "feeds_per_case": 8
+    },
+    "server": {
+      "streams": [
+        "chat/completions",
+        "messages",
+        "responses"
+      ],
+      "queue_order": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "keepalives": [
+        "1"
+      ]
+    }
+  },
+  "tokenizer": {
+    "tokenizer": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d",
+    "template": "ea996e9c9830d740c1527fbd51a3dd88ef2633bbfce9a6e969b2d617af5f5be3",
+    "special": 2048,
+    "splits": 60089,
+    "roles": {
+      "system": {
+        "tested": 8,
+        "vendor_changed": 7
+      },
+      "user": {
+        "tested": 8,
+        "vendor_changed": 7
+      },
+      "assistant": {
+        "tested": 8,
+        "vendor_changed": 7
+      },
+      "tool": {
+        "tested": 8,
+        "vendor_changed": 7
+      }
+    },
+    "media": 6
+  },
+  "launch_checks": [
+    "Default matches explicit native and the old native plan except for the executable path.",
+    "The retired mixed argument and old mixed executable are refused.",
+    "The build rejects the retired A4 and split switches.",
+    "A second host verified the archive using Python 3.10 without weights."
+  ],
+  "native_replay": {
+    "native_reference": "R5.1 native. Fresh synthetic prompts with two fixed tool results each. Greedy with DFlash-2 and no cache. Per-question comparison by prompt SHA-256, output token SHA-256, token count, final answer, expected answer and finish reason.",
+    "scope": "Rebuilt worker on real weights, before packaging. The worker inside both checked archives has identical bytes. The reference uses native arithmetic. No new coding score, throughput benchmark or chat quality claim.",
+    "direct": {
+      "rows_matched": 72,
+      "matched_generated_token_ids": 198,
+      "correct": 60,
+      "eos": 72,
+      "input_digest": "e809471dd660650eb4ce165fc40abd9c18e150c5785f505d4394a713cf2b5389",
+      "outcome_digest": "eda332c8c49e9959f81733452bb44322df9caa92af6317715d1b3cef7b06963c"
+    },
+    "xhigh": {
+      "rows_matched": 72,
+      "matched_generated_token_ids": 13647,
+      "correct": 72,
+      "eos": 72,
+      "input_digest": "58fd3c825f1d4c857557d5ea4cfe1bb86dd618226bced5b203558ebc1cac952b",
+      "outcome_digest": "99531426b28e8d7eeb4e2672f89d315163a4f8c23ef43d2c23a8ca14d7345680"
+    }
+  },
+  "inference_checks": {
+    "scope": "Unpacked R5.2, local HTTP on temporary ports with the real INT4 target and assistant, default xhigh. Neither test set a precision flag. One active slot. Standard run with images. The default text run also exercises --long-reuse --followup-max-tokens 4096. No live chat data.",
+    "default": {
+      "passed": true,
+      "requests": [
+        {
+          "label": "stream",
+          "finish": "stop",
+          "prompt_tokens": 165,
+          "cached_tokens": 0,
+          "generated_tokens": 94
+        },
+        {
+          "label": "forced",
+          "finish": "tool_calls",
+          "prompt_tokens": 701,
+          "cached_tokens": 0,
+          "generated_tokens": 25
+        },
+        {
+          "label": "forced_result",
+          "finish": "stop",
+          "prompt_tokens": 758,
+          "cached_tokens": 725,
+          "generated_tokens": 58
+        },
+        {
+          "label": "automatic",
+          "finish": "tool_calls",
+          "prompt_tokens": 682,
+          "cached_tokens": 0,
+          "generated_tokens": 191
+        },
+        {
+          "label": "automatic_result",
+          "finish": "stop",
+          "prompt_tokens": 758,
+          "cached_tokens": 682,
+          "generated_tokens": 51
+        },
+        {
+          "label": "choose_read_auto",
+          "finish": "tool_calls",
+          "prompt_tokens": 724,
+          "cached_tokens": 0,
+          "generated_tokens": 102
+        },
+        {
+          "label": "choose_read_required",
+          "finish": "tool_calls",
+          "prompt_tokens": 739,
+          "cached_tokens": 724,
+          "generated_tokens": 29
+        },
+        {
+          "label": "messages",
+          "finish": "end_turn",
+          "prompt_tokens": 161,
+          "cached_tokens": 0,
+          "generated_tokens": 148
+        },
+        {
+          "label": "long_A",
+          "finish": "stop",
+          "prompt_tokens": 19090,
+          "cached_tokens": 0,
+          "generated_tokens": 160,
+          "correct": true
+        },
+        {
+          "label": "long_B",
+          "finish": "stop",
+          "prompt_tokens": 19090,
+          "cached_tokens": 0,
+          "generated_tokens": 251,
+          "correct": true
+        },
+        {
+          "label": "long_A_parked",
+          "finish": "stop",
+          "prompt_tokens": 19090,
+          "cached_tokens": 19090,
+          "generated_tokens": 160,
+          "correct": true
+        },
+        {
+          "label": "long_A_followup",
+          "finish": "stop",
+          "prompt_tokens": 19120,
+          "cached_tokens": 19090,
+          "generated_tokens": 3082,
+          "correct": true
+        },
+        {
+          "label": "long_B_parked",
+          "finish": "stop",
+          "prompt_tokens": 19090,
+          "cached_tokens": 19090,
+          "generated_tokens": 251,
+          "correct": true
+        }
+      ],
+      "binary_sha256": "6bd448028c0390f40f7aa8a0514758ad1d42964c5b5d02669cad0ae947aa3791",
+      "effort": "xhigh",
+      "context": 131072,
+      "prompt_lookup": false,
+      "vision": false,
+      "chunk": 2048,
+      "draft": true,
+      "followup_max_tokens": 4096
+    },
+    "vision": {
+      "passed": true,
+      "requests": [
+        {
+          "label": "stream",
+          "finish": "stop",
+          "prompt_tokens": 165,
+          "cached_tokens": 0,
+          "generated_tokens": 94
+        },
+        {
+          "label": "forced",
+          "finish": "tool_calls",
+          "prompt_tokens": 701,
+          "cached_tokens": 0,
+          "generated_tokens": 25
+        },
+        {
+          "label": "forced_result",
+          "finish": "stop",
+          "prompt_tokens": 758,
+          "cached_tokens": 725,
+          "generated_tokens": 58
+        },
+        {
+          "label": "automatic",
+          "finish": "tool_calls",
+          "prompt_tokens": 682,
+          "cached_tokens": 0,
+          "generated_tokens": 191
+        },
+        {
+          "label": "automatic_result",
+          "finish": "stop",
+          "prompt_tokens": 758,
+          "cached_tokens": 682,
+          "generated_tokens": 51
+        },
+        {
+          "label": "choose_read_auto",
+          "finish": "tool_calls",
+          "prompt_tokens": 724,
+          "cached_tokens": 0,
+          "generated_tokens": 102
+        },
+        {
+          "label": "choose_read_required",
+          "finish": "tool_calls",
+          "prompt_tokens": 739,
+          "cached_tokens": 724,
+          "generated_tokens": 29
+        },
+        {
+          "label": "messages",
+          "finish": "end_turn",
+          "prompt_tokens": 161,
+          "cached_tokens": 0,
+          "generated_tokens": 148
+        },
+        {
+          "label": "red",
+          "finish": "stop",
+          "prompt_tokens": 425,
+          "cached_tokens": 0,
+          "generated_tokens": 306
+        },
+        {
+          "label": "blue",
+          "finish": "stop",
+          "prompt_tokens": 425,
+          "cached_tokens": 0,
+          "generated_tokens": 232
+        },
+        {
+          "label": "red_return",
+          "finish": "stop",
+          "prompt_tokens": 425,
+          "cached_tokens": 425,
+          "generated_tokens": 306
+        }
+      ],
+      "binary_sha256": "6bd448028c0390f40f7aa8a0514758ad1d42964c5b5d02669cad0ae947aa3791",
+      "effort": "xhigh",
+      "context": 131072,
+      "prompt_lookup": false,
+      "vision": true,
+      "chunk": 2048,
+      "draft": true
+    },
+    "literals": [
+      {
+        "label": "literal-0",
+        "finish": "tool_calls",
+        "prompt_tokens": 706,
+        "cached_tokens": 0,
+        "generated_tokens": 38,
+        "correct_call": true,
+        "exact": true,
+        "matches_vendor_escaping": false
+      },
+      {
+        "label": "literal-1",
+        "finish": "tool_calls",
+        "prompt_tokens": 697,
+        "cached_tokens": 0,
+        "generated_tokens": 30,
+        "correct_call": true,
+        "exact": true,
+        "matches_vendor_escaping": false
+      }
+    ],
+    "optional_long_reuse": {
+      "passed": false,
+      "case": "long_A_followup",
+      "initial_run": "Optional tools/tiercel/glimmer_http_check.py --long-reuse failed its exact answer assertion after 19,090 reused tokens. Both standard HTTP checks passed separately.",
+      "control": "Same synthetic follow-up, direct HTTP, temperature zero, assistant enabled. Cold sends only the follow-up as the first request. Warm sends A, B, A again, the follow-up and B again on a fresh instance. All four A/B checks in each warm control answered correctly. To repeat the larger limit, add --followup-max-tokens 4096 to --long-reuse on a fresh instance. The case and the 1536-token assertion in the release tree are unchanged. Timing excluded because device traffic was not controlled.",
+      "date": "2026-12-25",
+      "expected": "RUBY",
+      "messages_sha256": "4662fcb420ad485dba54d98b5f8d16108a5cb538177954bc96cb1277e141b481",
+      "measurements": [
+        {
+          "revision": "r5.2",
+          "native": true,
+          "mode": "cold",
+          "prompt_tokens": 19120,
+          "cached_tokens": 0,
+          "max_tokens": 1536,
+          "output_tokens": 1035,
+          "answer": "ORANGE",
+          "correct": false,
+          "finish": "stop",
+          "reasoning_limits_hit_in_run": [
+            1024
+          ]
+        },
+        {
+          "revision": "r5.2",
+          "native": true,
+          "mode": "warm",
+          "prompt_tokens": 19120,
+          "cached_tokens": 19090,
+          "max_tokens": 1536,
+          "output_tokens": 1035,
+          "answer": "ORANGE",
+          "correct": false,
+          "finish": "stop",
+          "reasoning_limits_hit_in_run": [
+            1024
+          ]
+        },
+        {
+          "revision": "r5.2",
+          "native": true,
+          "mode": "cold",
+          "prompt_tokens": 19120,
+          "cached_tokens": 0,
+          "max_tokens": 4096,
+          "output_tokens": 3082,
+          "answer": "RUBY",
+          "correct": true,
+          "finish": "stop",
+          "reasoning_limits_hit_in_run": [
+            3072
+          ]
+        },
+        {
+          "revision": "r5.1",
+          "native": true,
+          "mode": "warm",
+          "prompt_tokens": 19120,
+          "cached_tokens": 19090,
+          "max_tokens": 1536,
+          "output_tokens": 1035,
+          "answer": "ORANGE",
+          "correct": false,
+          "finish": "stop",
+          "reasoning_limits_hit_in_run": [
+            1024
+          ]
+        },
+        {
+          "revision": "r5.2",
+          "native": true,
+          "mode": "warm",
+          "prompt_tokens": 19120,
+          "cached_tokens": 19090,
+          "max_tokens": 4096,
+          "output_tokens": 3082,
+          "answer": "RUBY",
+          "correct": true,
+          "finish": "stop",
+          "reasoning_limits_hit_in_run": [
+            3072
+          ]
+        }
+      ],
+      "provenance": "On 25 December with the same worker, server and launch plan as R5.2. The four input controls and additional warm 4096 check were run during packaging. The final package repeated the larger warm control with the new CLI switch."
+    }
+  }
+}

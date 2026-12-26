@@ -2,7 +2,15 @@
 
 I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx1151`) and 128 GB of unified memory. This is where I keep the measurements, the scripts to check them and the experiments that made things worse.
 
-**[Download Skeptikal Strata v0.2.34 R2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2)** · [Which model?](#pick-a-model) · [Run the verifier](experiments/strata-v0.2.34-r2-2026-12-22/#verify-the-results) · [Deployment history](handoff.md)
+**[Download Skeptikal Strata v0.2.34 R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2)** · [Which model?](#pick-a-model) · [Run the verifier](experiments/strix-maintenance-2026-12-26/#verify-the-records) · [Deployment history](handoff.md)
+
+## 26 December · Which answers could we trust?
+
+**[A server accepted an integer as a merge verdict](experiments/strix-maintenance-2026-12-26/)**. R2.2 enforces the requested schema and preserves text after tool calls. Flash-Next now checks the image as well as its placeholder tokens before reusing draft history. We kept the [unexplained 3/7 short replay](experiments/strix-maintenance-2026-12-26/#we-couldnt-explain-four-short-replies) in the results.
+
+**[28% less GPU routing time saved 48 ms across six Qwen4 replies](experiments/strix-maintenance-2026-12-26/router.md)**. The candidate matched 11,991,040 router scores. Its 0.41% elapsed advantage was too small to replace the R2 executable. The release includes the server changes.
+
+[Qwen4 and two-pass Flash-Next coding results](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff/blob/1c4b78ecc4730f2ad2a318c8674e7748430a759e/docs/glimmer-r5-qwen4-r2.md) · [API, image and queue tests](experiments/strix-maintenance-2026-12-26/#verify-the-records) · [Earlier builds](handoff.md)
 
 ## 22 December · Faster Qwen4 prefill and a Flash-Next correction
 
@@ -11,6 +19,10 @@ I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx115
 The Flash-Next adapter and the model numbered 46 of 48 value heads differently. R2 corrects the order when loading the adapter. Both layouts scored **9/12** on the short probes. Use fresh session state for the new layout. Earlier coding results belong to the old one.
 
 [Measurements and files](experiments/strata-v0.2.34-r2-2026-12-22/) · [Head order](experiments/strata-v0.2.34-r2-2026-12-22/#flash-next-head-order) · [Long-context checks](experiments/strata-v0.2.34-r2-2026-12-22/#long-contexts-on-both-profiles) · [Setup and rollback](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md#what-changed-in-qwen-r2)
+
+## 22 December · Reading a 590 tok/s Qwen4 result
+
+[Three equal-length answers and one 611.6% competition score](experiments/qwen4-yukon-2026-12-22/). We recomputed a public Apple M5 Max run and looked at what the Radeon could borrow. The slowest prompt consumed 82% of generation time. These numbers belong to the Mac.
 
 ## 19 December · Five short jobs and a long conversation
 
@@ -49,8 +61,8 @@ Both v0.2.33 builds passed on Tiercel. For this run Qwen4 was the default and Fl
 
 | Model | What I use it for | Where to start |
 | --- | --- | --- |
-| **[Qwen4-35B-A3B](by-model/qwen4-35b-a3b/)** | Chat through OpenClaw. Q8_0 weights, BF16 per-layer embeddings, one pass. | [R2 prefill](experiments/strata-v0.2.34-r2-2026-12-22/#qwen4-through-the-packaged-launcher) · [v0.2.34](experiments/strata-v0.2.34-2026-12-19/) · [180K returns](experiments/qwen4-conversation-cache-2026-12-18/) · [Strata vs Vulkan](experiments/strata-gfx1151-2026-12-16/) · [Faster prefill with identical answers](experiments/qwen4-exact-injection-2026-12-16/) |
-| **[Qwen3.8 Flash-Next](by-model/qwen3.8-flash-next/)** | Coding in OpenCode. Two passes with the Fateev adapter and DFlash2, in an isolated coding session. | [R2 adapter](experiments/strata-v0.2.34-r2-2026-12-22/#flash-next-head-order) · [v0.2.34](experiments/strata-v0.2.34-2026-12-19/#flash-next-window-comparison) · [Loop tests](experiments/strata-flash-next-loop/) · [Coding results](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff) |
+| **[Qwen4-35B-A3B](by-model/qwen4-35b-a3b/)** | Chat through OpenClaw. Q8_0 weights, BF16 per-layer embeddings, one pass. | [R2.2 server](experiments/strix-maintenance-2026-12-26/) · [R2 prefill](experiments/strata-v0.2.34-r2-2026-12-22/#qwen4-through-the-packaged-launcher) · [v0.2.34](experiments/strata-v0.2.34-2026-12-19/) · [180K returns](experiments/qwen4-conversation-cache-2026-12-18/) · [Strata vs Vulkan](experiments/strata-gfx1151-2026-12-16/) · [Faster prefill with identical answers](experiments/qwen4-exact-injection-2026-12-16/) |
+| **[Qwen3.8 Flash-Next](by-model/qwen3.8-flash-next/)** | Coding in OpenCode. Two passes with the Fateev adapter and DFlash2, in an isolated coding session. | [R2.2 image check](experiments/strix-maintenance-2026-12-26/#why-flash-next-needed-a-new-executable) · [R2 adapter](experiments/strata-v0.2.34-r2-2026-12-22/#flash-next-head-order) · [v0.2.34](experiments/strata-v0.2.34-2026-12-19/#flash-next-window-comparison) · [Loop tests](experiments/strata-flash-next-loop/) · [Coding results](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff) |
 | **[Qwen3.8-27B](by-model/qwen3.8-27b/)** | Earlier dense model on llama.cpp Vulkan. The launch scripts at the root of this repo belong to this setup. | [Install](docs/INSTALL.md) · [Q4 and Q5 measurements](docs/BENCHMARKS.md) |
 | **[Qwen3.6-35B-A3B](by-model/qwen3.6-35b-a3b/)** | Earlier ROCm FP4 and MTP experiments. Retired from daily use. | [Original setup](docs/QWEN36-ROCMFP4-MTP.md) · [Why we stopped using it](https://github.com/LeoStehlik/qwen3.6-35b-a3b-strix-halo/blob/main/docs/OPERATIONAL-SETBACK.md) |
 
@@ -68,6 +80,8 @@ These scripts check the Qwen measurements, request hashes and recorded outputs w
 git clone https://github.com/LeoStehlik/qwen-strix-halo.git
 cd qwen-strix-halo
 python3 -B experiments/strata-v0.2.34-r2-2026-12-22/verify.py
+python3 -B experiments/qwen4-yukon-2026-12-22/verify.py
+python3 -B experiments/strix-maintenance-2026-12-26/verify.py
 python3 -B experiments/strata-v0.2.34-2026-12-19/verify.py
 python3 -B experiments/qwen4-conversation-cache-2026-12-18/verify.py
 python3 -B experiments/strata-v0.2.33-2026-12-17/verify.py

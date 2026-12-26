@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26
+
+- Added the [Qwen R2.1 and R2.2 maintenance study](experiments/strix-maintenance-2026-12-26/), including the cross-model API checks, Flash-Next image control and short text disagreement.
+- Published the [Qwen4 routing experiment](experiments/strix-maintenance-2026-12-26/router.md), [M5 Max timing reconstruction](experiments/qwen4-yukon-2026-12-22/) and offline checks. The extra routing change remains experimental.
+
 ## 2026-12-22
 
 - Published [Skeptikal Strata v0.2.34 R2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2) for both gfx1151 profiles. Flash-Next now maps adapter heads to the correct recurrent state. Use fresh session state.

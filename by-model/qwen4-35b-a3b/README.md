@@ -2,14 +2,22 @@
 
 [All models](../../README.md) · [Flash-Next for coding](../qwen3.8-flash-next/) · [Deployment history](../../handoff.md)
 
-The [Qwen R2 build](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2) targets Strix Halo on Linux. One pass, Q8_0 weights, BF16 per-layer embeddings (PLE), INT8 KV cache, native INT8 prompt experts and three-token MTP. The context limit is 262,144 tokens.
+The [Qwen R2.2 build](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) targets Strix Halo on Linux. One pass, Q8_0 weights, BF16 per-layer embeddings (PLE), INT8 KV cache, native INT8 prompt experts and three-token MTP. The context limit is 262,144 tokens.
 
-The Qwen4 download uses an 8 GiB RAM cache with four slots for parked conversations, a 16 GiB admission floor and a fused expert router. GDSF and short checkpoints are on. The 19 December deployment used RAM only and left history restoration to OpenClaw. Use `--persist-conversations` only in a private state directory. The cache can contain recoverable tokens. [Settings, overrides and rollback](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md#switching-conversations)
+The Qwen4 download uses an 8 GiB RAM cache with four slots for parked conversations, a 16 GiB admission floor and a fused expert router. GDSF and short checkpoints are on. The 19 December deployment used RAM only and left history restoration to OpenClaw. Use `--persist-conversations` only in a private state directory. The cache can contain recoverable tokens. [Settings, overrides and rollback](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151-r2.2/docs/SKEPTIKAL_TECHIE.md#switching-conversations)
+
+## December 26 · What made the cut
+
+[Qwen R2.2](../../experiments/strix-maintenance-2026-12-26/) retains the measured R2 worker. The new server enforces strict verdicts and preserves response order across tool calls. The shipped router already combines expert selection and planning. [Adding the projection](../../experiments/strix-maintenance-2026-12-26/router.md) saved 47.65 ms across six replies in a separate trial. We left that change out.
+
+[The Apple M5 Max comparison](../../experiments/qwen4-yukon-2026-12-22/) measures a different device and verification strategy. [OpenCode on Strix Halo](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff/blob/1c4b78ecc4730f2ad2a318c8674e7748430a759e/docs/glimmer-r5-qwen4-r2.md) measures the time to finish a real job.
 
 ## Which build?
 
 | Build | How to get it | What we measured |
 | --- | --- | --- |
+| **v0.2.34 R2.2** · 26 December | [Release](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Verify](../../experiments/strix-maintenance-2026-12-26/#verify-the-records) | [Strict verdicts and stream order](../../experiments/strix-maintenance-2026-12-26/). The worker is still `d71f9a5952a5…`. |
+| **v0.2.34 R2.1** · 25 December | [Release](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.1) | [Queue age across keep-alives](../../experiments/strix-maintenance-2026-12-26/#why-the-first-caller-went-fifth) and literal tool text. |
 | **v0.2.34 R2** · 22 December | [Release](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2) · [Setup](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md#qwen4-q8-with-bf16) · [Check the files](../../experiments/strata-v0.2.34-r2-2026-12-22/#verify-the-results) | [15 packaged worker requests](../../experiments/strata-v0.2.34-r2-2026-12-22/#qwen4-through-the-packaged-launcher) took 192.81 s with the new paths and 200.72 s with the previous ones. All 240 generated IDs per run matched. |
 | **v0.2.34** · 19 December | [Release](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151) · [Setup](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151/docs/SKEPTIKAL_TECHIE.md#qwen4-q8-with-bf16) · [Verify](../../experiments/strata-v0.2.34-2026-12-19/#verify-the-results) | [Returning to a 37K conversation](../../experiments/strata-v0.2.34-2026-12-19/#which-conversation-survives) after five short jobs took 0.712 s with shipping defaults. [A live Discord turn](../../experiments/strata-v0.2.34-2026-12-19/#live-openclaw-conversation) reused 99.35% of cumulative input over four calls. |
 | **v0.2.33 R2** · earlier release | [Release](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.33-gfx1151-r2) · [Setup](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.33-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md#qwen4-q8-with-bf16) · [Check the files](../../experiments/qwen4-conversation-cache-2026-12-18/#verify-the-results) | [180K returns](../../experiments/qwen4-conversation-cache-2026-12-18/) fell from 119.478 s to 0.447 s on average when the larger RAM budget could hold the snapshot. The SSD run reached first content in 0.889 s after service readiness. |
@@ -34,7 +42,7 @@ The Qwen4 download uses an 8 GiB RAM cache with four slots for parked conversati
 
 ## Verify the studies
 
-Run these offline checks from the repository root, from the original HIP comparison through R2.
+Run these offline checks from the repository root, from the original HIP comparison through R2.2.
 
 ```sh
 python3 experiments/strata-gfx1151-2026-12-16/verify.py
@@ -44,4 +52,6 @@ python3 -B experiments/strata-v0.2.33-2026-12-17/verify.py
 python3 -B experiments/qwen4-conversation-cache-2026-12-18/verify.py
 python3 -B experiments/strata-v0.2.34-2026-12-19/verify.py
 python3 -B experiments/strata-v0.2.34-r2-2026-12-22/verify.py
+python3 -B experiments/qwen4-yukon-2026-12-22/verify.py
+python3 -B experiments/strix-maintenance-2026-12-26/verify.py
 ```

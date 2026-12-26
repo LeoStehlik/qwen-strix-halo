@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "release_tag": "skeptikal-techie-v0.2.34-gfx1151-r2.1",
+  "repository": "LeoStehlik/skeptikal-strata",
+  "control_source": "8f37183ea06e3095ac77922c6e1efdf74a5703a0",
+  "engine_source": "027fa4393a3d00d089a2e84ecd2ea1702274fc77",
+  "base": "v0.2.34",
+  "platform": "Linux x86_64, Ryzen AI Max+ 395, Radeon 8060S (gfx1151), 128 GB",
+  "archive": {
+    "name": "skeptikal-strata-v0.2.34-gfx1151-r2.1-qwen4-q8-bf16.tar.gz",
+    "verified": true,
+    "bytes": 30384157,
+    "sha256": "d4c9b0f20b3dd4953c6bad188d5b11b349a09a8e7a7ba4fe8b41adeb323e4833",
+    "internal_files": 1217,
+    "source_files_compared": 1214,
+    "two_packaging_runs_identical": true,
+    "independent_packaging": {
+      "source": "clean checkout and published Qwen4 R2 worker",
+      "r2_archive_sha256": "6af0168f51a8eb64ced429a9c73e1562c8436d2491b47d200cd59238161ebdd5",
+      "same_archive_bytes": true
+    }
+  },
+  "workers": {
+    "binary_sha256": "d71f9a5952a5189046d24ea5f4d9a9212bd3afaa38c2c4d2a670e1020f18702d"
+  },
+  "profile": "R2 Q8_0 and BF16 PLE, one pass, MTP depth 3.",
+  "regression_baseline": {
+    "version": "published R2",
+    "queue_order": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "1",
+      "6"
+    ],
+    "scope": "Six arrivals at 0, 1.8, 4, 6, 9 and 10.15 s. Single slot released at about 10.8 s. The first client waits through a keepalive at ten seconds.",
+    "xml": {
+      "cases": 192,
+      "correct": 72,
+      "stream_cases": 96,
+      "stream_ok": 36
+    }
+  },
+  "package_tests": {
+    "revision": "r2.1",
+    "control": "8f37183ea06e3095ac77922c6e1efdf74a5703a0",
+    "workers": 1,
+    "qwen4": {
+      "completed": 192,
+      "streamed_subset": 96
+    },
+    "server": {
+      "streams": [
+        "chat/completions",
+        "messages",
+        "responses"
+      ],
+      "queue_order": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "keepalives": [
+        "1"
+      ]
+    }
+  },
+  "client_tests": {
+    "scope": "Separate test homes and temporary files. Actual CLI clients and read tools. Scripted model responses through the packaged Python server. One completed interaction and one interrupted stream per client. No Discord traffic.",
+    "tests": {
+      "OpenCode 2.6.7": {
+        "streams_ended": 3,
+        "keepalive_events": 2,
+        "file_read_seen_on_return": true,
+        "utf8_reply_received": true,
+        "midstream_disconnect": {
+          "reached_stream": true,
+          "observed_cancel": true,
+          "released": true,
+          "no_waiters": true,
+          "kill_result": 0
+        }
+      },
+      "OpenClaw 2026.12.12-beta.1": {
+        "streams_ended": 2,
+        "keepalive_events": 1,
+        "file_read_seen_on_return": true,
+        "utf8_reply_received": true,
+        "midstream_disconnect": {
+          "reached_stream": true,
+          "observed_cancel": true,
+          "released": true,
+          "no_waiters": true,
+          "kill_result": 0
+        }
+      }
+    }
+  },
+  "sdk_replies": {
+    "openai": "3.76.1",
+    "anthropic": "2.25.0",
+    "verified_responses": [
+      "chat_json",
+      "chat_stream",
+      "responses_json",
+      "responses_stream",
+      "messages_json",
+      "messages_stream"
+    ],
+    "reply_matched": true,
+    "scope": "Fresh loopback instance of the packaged server. Scripted UTF-8 reply in each route. No external API or inference used."
+  },
+  "supplemental": {
+    "anthropic_base_url_detok_responses_structured": {
+      "passed": 116,
+      "skipped": 0,
+      "failed": 0,
+      "subtests": 100
+    },
+    "tools/tiercel": {
+      "passed": 124,
+      "skipped": 0,
+      "failed": 0,
+      "subtests": 133
+    },
+    "scope": "Counted separately. The SDK rerun with the tokenizer, Anthropic SDK and jsonschema covers 13 cases the main server suite skipped."
+  },
+  "release_ctest": {
+    "passed": 8,
+    "failed": 0,
+    "tests": [
+      "hip_halo_inject_parity",
+      "hip_halo_inject_verify",
+      "hip_halo_down_parity",
+      "hip_halo_down_verify",
+      "hip_select_long_parity",
+      "hip_select_long_parity_n3",
+      "hip_attn_v3_parity_0",
+      "hip_attn_v3_parity_1"
+    ]
+  },
+  "inference_checks": {
+    "qwen": {
+      "profile": {
+        "model": "qwen4-35b-a3b-q8_0",
+        "max_context": 8192,
+        "kv": "int8",
+        "expert_slots": 512,
+        "experts": 10240,
+        "expert_cache_mib": 1632,
+        "drafting": "mtp",
+        "conversation_cache_mib": 8192,
+        "prefill_cap": 1024
+      },
+      "binary_sha256": "d71f9a5952a5189046d24ea5f4d9a9212bd3afaa38c2c4d2a670e1020f18702d",
+      "passed": true,
+      "requests": [
+        {
+          "label": "stream",
+          "finish": "stop",
+          "prompt_tokens": 37,
+          "cached_tokens": 0,
+          "generated_tokens": 17
+        },
+        {
+          "label": "xml",
+          "finish": "tool_calls",
+          "prompt_tokens": 222,
+          "cached_tokens": 0,
+          "generated_tokens": 71
+        },
+        {
+          "label": "receipt",
+          "finish": "stop",
+          "prompt_tokens": 315,
+          "cached_tokens": 162,
+          "generated_tokens": 20
+        }
+      ],
+      "launcher_check_only": {
+        "max_context": 262144,
+        "expert_cache": "auto",
+        "prefill": 4096
+      },
+      "expected_and_observed": [
+        "391",
+        "save_xml with the entire four-line file",
+        "611487 from a simulated tool response"
+      ]
+    },
+    "scope": "Authenticated loopback on a shared Strix Halo host with real weights. Functional tests only. No throughput, coding benchmark or long-running workload claims.",
+    "memory_test": {
+      "scope": "System-wide. A separate Qwen4 service stayed resident. The harness stops the private worker if host swap grows by more than 96 MiB from its launch reading. This guard is external to the packages.",
+      "earlier_stops": "Two Qwen4 trials with 1024 expert slots reached the swap guard, one during teardown. The final run used 512 slots, 1024 prefill and 8192 context.",
+      "completed_with_original_guard": true
+    }
+  },
+  "repository_checks": {
+    "tools/check": [
+      {
+        "step": "cmake-cpu",
+        "status": "passed",
+        "passed": 261,
+        "failed": 0,
+        "skipped": 3,
+        "source_at_start": "691707104b56c03d944c4e8a148f8d8d82f8176e"
+      },
+      {
+        "step": "cmake-metal",
+        "status": "not run",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "source_at_start": "691707104b56c03d944c4e8a148f8d8d82f8176e",
+        "reason": "Requires a Mac."
+      },
+      {
+        "step": "cuda-compile",
+        "status": "not run",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "source_at_start": "691707104b56c03d944c4e8a148f8d8d82f8176e",
+        "reason": "No CUDA toolkit on the AMD host."
+      },
+      {
+        "step": "hip-compile",
+        "status": "passed",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "source_at_start": "691707104b56c03d944c4e8a148f8d8d82f8176e"
+      },
+      {
+        "step": "host-typecheck",
+        "status": "passed",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "source_at_start": "691707104b56c03d944c4e8a148f8d8d82f8176e"
+      },
+      {
+        "step": "host-test",
+        "status": "passed",
+        "passed": 2720,
+        "failed": 0,
+        "skipped": 153,
+        "source_at_start": "691707104b56c03d944c4e8a148f8d8d82f8176e"
+      },
+      {
+        "step": "host-build",
+        "status": "passed",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "source_at_start": "691707104b56c03d944c4e8a148f8d8d82f8176e"
+      },
+      {
+        "step": "snapshot",
+        "status": "passed",
+        "passed": 80,
+        "failed": 0,
+        "skipped": 0,
+        "source_at_start": "691707104b56c03d944c4e8a148f8d8d82f8176e"
+      },
+      {
+        "step": "app-gate",
+        "status": "passed",
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "source_at_start": "691707104b56c03d944c4e8a148f8d8d82f8176e"
+      },
+      {
+        "step": "py-serve",
+        "status": "passed",
+        "passed": 3008,
+        "failed": 0,
+        "skipped": 27,
+        "source_at_start": "349373d0a4df06fc729887d4e0a6addc4766f48e"
+      },
+      {
+        "step": "py-tests",
+        "status": "passed",
+        "passed": 6724,
+        "failed": 0,
+        "skipped": 83,
+        "source_at_start": "691707104b56c03d944c4e8a148f8d8d82f8176e"
+      },
+      {
+        "step": "py-tools",
+        "status": "passed",
+        "passed": 2939,
+        "failed": 0,
+        "skipped": 30,
+        "source_at_start": "8f37183ea06e3095ac77922c6e1efdf74a5703a0"
+      },
+      {
+        "step": "docs",
+        "status": "passed",
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "source_at_start": "8f37183ea06e3095ac77922c6e1efdf74a5703a0"
+      },
+      {
+        "step": "py-optional",
+        "status": "not run",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 1,
+        "source_at_start": "691707104b56c03d944c4e8a148f8d8d82f8176e",
+        "reason": "No DFlash2 lab fixture for the optional test on this host."
+      }
+    ],
+    "summary": {
+      "passed": 15747,
+      "skipped": 297,
+      "failed": 0
+    },
+    "scope": "Counts as reported by tools/check on Linux. No additional GPU, Python 3.10 or client runs added to the total. The checks overlap.",
+    "warnings": "The Terminal suite reported Windows-path escape warnings and POSIX pty deprecations. The second Python 3.10 run logged ResourceWarnings about open file handles in tests. No failures remained in the selected results.",
+    "rerun": "Three streaming subtests in two tests exposed a test helper comparing an entire Content-Type string. The rerun checks the media type and verifies UTF-8 separately. A test worker also received explicit cleanup. Server and engine code stayed unchanged throughout these suites.",
+    "minimum_runtime": {
+      "python": "3.10.13",
+      "requirements_sha256": "2fbe610581e37e1ff2e000edacee5de1d14d7e1303e98220bceda8a98cc81309",
+      "tests_run": 60,
+      "passed": true,
+      "actual_gpu_engine": false,
+      "optional_packages_visible": {
+        "rich": false,
+        "textual": false
+      }
+    },
+    "independent_server_suite": {
+      "python": "3.10.13",
+      "runner": "unittest",
+      "passed": 2964,
+      "skipped": 28,
+      "failed": 0
+    }
+  }
+}
