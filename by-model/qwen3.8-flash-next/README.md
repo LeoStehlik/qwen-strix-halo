@@ -14,7 +14,7 @@ Flash-Next uses the corrected two-pass adapter. [The draft worker now checks ima
 
 The model and the adapter numbered 46 of the 48 recurrent value heads differently. The [R2 loader](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2) puts the factors in the base model’s order. Keep the existing adapter and start with a fresh state directory. Keep old saved sessions with the previous build.
 
-We compared all 17,918,976 GPU values per layout. Both layouts got 9 of 12 short questions right. The earlier coding scores below used the original loader. The [later R2 coding run](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff/blob/1c4b78ecc4730f2ad2a318c8674e7748430a759e/docs/glimmer-r5-qwen4-r2.md) passed 14/14 on partial upserts and 13/15 on schema changes. The runs do not isolate the effect of the loader.
+We compared all 17,918,976 GPU values per layout. Both layouts got 9 of 12 short questions right. The earlier coding scores below used the original loader. The [later R2 coding run](https://github.com/LeoStehlik/local-llm-coding-bakeoff/blob/1c4b78ecc4730f2ad2a318c8674e7748430a759e/docs/glimmer-r5-qwen4-r2.md) passed 14/14 on partial upserts and 13/15 on schema changes. The runs do not isolate the effect of the loader.
 
 [Measurements](../../experiments/strata-v0.2.34-r2-2026-12-22/#flash-next-head-order) · [Setup](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md#flash-next-t2) · [Long-context results](../../experiments/strata-v0.2.34-r2-2026-12-22/#long-contexts-on-both-profiles)
 
@@ -51,6 +51,6 @@ The [December 16 load check](../../experiments/strata-gfx1151-2026-12-16/flash-n
 | [Single pass with DFlash2](../../docs/STRATA-RELEASE-TRIAL-2026-11-20.md) · 20 Nov | Cold prefill at 64K / 128K / 192K reached 1,383 / 1,331 / 1,281 tok/s. Generation at 64K / 128K reached 42.1 / 43.1 tok/s. [Raw records](../../evidence/strata-release-2026-11-20/) |
 | [OpenClaw prefix reuse](../../docs/STRATA-CACHE-MISSES-2026-11-08.md) · 8 Nov | Preserving the history checkpoint reduced follow-up latency by 28–42% on the public controls. Captured requests needed 72–84% fewer fresh input tokens. |
 
-For the coding comparison, use [the scored tickets](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff) and [the build map](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff/blob/main/docs/strata-gfx1151-2026-12-16.md). They distinguish time to a correct patch from raw generation speed.
+For the coding comparison, use [the scored tickets](https://github.com/LeoStehlik/local-llm-coding-bakeoff) and [the build map](https://github.com/LeoStehlik/local-llm-coding-bakeoff/blob/main/docs/strata-gfx1151-2026-12-16.md). They distinguish time to a correct patch from raw generation speed.
 
 [Kernel experiments, older deployments and rejected changes](research.md) · [Full v0.2.32 verification](../../experiments/strata-gfx1151-2026-12-16/flash-next.md) · [Operating history](../../handoff.md)

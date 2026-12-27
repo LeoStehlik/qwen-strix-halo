@@ -10,7 +10,7 @@ The Qwen4 download uses an 8 GiB RAM cache with four slots for parked conversati
 
 [Qwen R2.2](../../experiments/strix-maintenance-2026-12-26/) retains the measured R2 worker. The new server enforces strict verdicts and preserves response order across tool calls. The shipped router already combines expert selection and planning. [Adding the projection](../../experiments/strix-maintenance-2026-12-26/router.md) saved 47.65 ms across six replies in a separate trial. We left that change out.
 
-[The Apple M5 Max comparison](../../experiments/qwen4-yukon-2026-12-22/) measures a different device and verification strategy. [OpenCode on Strix Halo](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff/blob/1c4b78ecc4730f2ad2a318c8674e7748430a759e/docs/glimmer-r5-qwen4-r2.md) measures the time to finish a real job.
+[The Apple M5 Max comparison](../../experiments/qwen4-yukon-2026-12-22/) measures a different device and verification strategy. [OpenCode on Strix Halo](https://github.com/LeoStehlik/local-llm-coding-bakeoff/blob/1c4b78ecc4730f2ad2a318c8674e7748430a759e/docs/glimmer-r5-qwen4-r2.md) measures the time to finish a real job.
 
 ## Which build?
 
@@ -38,7 +38,7 @@ The Qwen4 download uses an 8 GiB RAM cache with four slots for parked conversati
 | What did exact injection add? | [Matched pairs at 4K, 16K and 64K](../../experiments/qwen4-exact-injection-2026-12-16/#what-changes-for-a-user) · [Per-request data](../../experiments/qwen4-exact-injection-2026-12-16/cases.csv). The 16K pair went from 1,533.3 to 1,674.9 prompt tok/s. Both arms used the same rebuilt executable. |
 | What happened through the live endpoint? | [Deployment check](../../experiments/qwen4-exact-injection-2026-12-16/#live-deployment) · [Request hashes and timings](../../experiments/qwen4-exact-injection-2026-12-16/live.json). A synthetic 19,144-token request reached 1,637.3 tok/s. The next request reused 19,149 of 19,170 tokens. |
 | What about a real tool call? | [OpenClaw trace](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md). The earlier build read 143,066 tokens cold, then only 403 new tokens after the tool returned. |
-| Does that make a better coding agent? | [Scored tasks and engine versions](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff/blob/main/docs/strata-gfx1151-2026-12-16.md). A throughput measurement cannot answer that question. |
+| Does that make a better coding agent? | [Scored tasks and engine versions](https://github.com/LeoStehlik/local-llm-coding-bakeoff/blob/main/docs/strata-gfx1151-2026-12-16.md). A throughput measurement cannot answer that question. |
 
 ## Verify the studies
 

@@ -2,7 +2,7 @@
 
 **Skeptikal Techie Strata v0.2.32** now ships two builds for the same 128 GB Ryzen AI Max+ 395 (Radeon 8060S, gfx1151). Qwen4 Q8_0 with BF16 PLE is the interactive deployment. Qwen3.8 Flash-Next with the Fateev adapter stays available for isolated coding. Each package includes its own HIP engine, matching Control code and a fixed launch profile.
 
-[Release and checksums](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151) · [Installation](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.32-gfx1151/docs/SKEPTIKAL_TECHIE.md) · [Live OpenClaw trace](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md) · [Scored tasks on earlier engines](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff/blob/main/docs/strata-gfx1151-2026-12-16.md)
+[Release and checksums](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151) · [Installation](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.32-gfx1151/docs/SKEPTIKAL_TECHIE.md) · [Live OpenClaw trace](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md) · [Scored tasks on earlier engines](https://github.com/LeoStehlik/local-llm-coding-bakeoff/blob/main/docs/strata-gfx1151-2026-12-16.md)
 
 ## Why the choice changed
 
