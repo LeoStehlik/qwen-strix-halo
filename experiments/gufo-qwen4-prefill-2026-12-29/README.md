@@ -8,6 +8,8 @@ All 10,240 routed experts were in Strata's GPU cache before we started the clock
 
 [Reproduce the experiment](REPLAY.md) · [Check the numbers offline](verify.py) · [HIP kernels](qwen4-prefill.patch) · [Second queue](side.patch) · [Resident experts](resident.patch)
 
+**[Release follow-up](RELEASE.md)** · The combined worker is now the default in 2026.12.4. We checked upstream v0.2.45 with the same Q8_0 weights and measured returns through the serving proxy.
+
 ## What the user waits for
 
 Cold prompt processing in seconds. Each cell is the mean of two first reads at that length. Throughput divides tokens by mean time. All prompts used the same token IDs across engines, with zero prefix reuse. These are native worker and HTTP server prompt timings. They exclude loading and generation. They say nothing about decode speed.
@@ -96,7 +98,7 @@ Strata's pack [converts 303 Q8_0 and 80 F32 tensors](rounded.json) to BF16. The 
 
 ## What is available
 
-The [released Qwen4 worker](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.3) remains the reference. These are research patches, separate from the download. The Qwen4 two-pass experiment is closed. This study uses one pass and leaves drafting and the serving defaults alone.
+The [2026.12.3 worker](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.3) is the baseline throughout this study. [2026.12.4](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.4) now includes the measured combined worker. The Qwen4 two-pass experiment is closed.
 
 * [All native calls](strata.jsonl), [Gufo requests](gufo.jsonl), [launch settings and startup fills](runs.json), [file hashes](files.json) and [input hashes](prompts.json).
 * [Source and timing replay](REPLAY.md), [expert checks](expert-checks.json), [whole-layer checks](resident-checks.json), [test summary](tests.json), [phase records](phases.json), [kernel summaries](kernels.json) and [trace arithmetic](timeline.py).

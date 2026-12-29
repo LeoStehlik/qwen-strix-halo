@@ -2,13 +2,13 @@
 
 I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx1151`) and 128 GB of unified memory. This is where I keep the measurements, the scripts to check them and the experiments that made things worse.
 
-**[Download Skeptikal Strata v0.2.34 R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2)** · [Which model?](#pick-a-model) · [Run the verifier](experiments/strix-maintenance-2026-12-26/#verify-the-records) · [Deployment history](handoff.md)
+**[Download Qwen4 2026.12.4](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.4)** · [Flash-Next R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Which model?](#pick-a-model) · [Deployment history](handoff.md)
 
 ## 29 December · All 10,240 experts fit. Why does Gufo still read Qwen4 faster?
 
 [We tested the memory hypothesis on Tiercel](experiments/gufo-qwen4-prefill-2026-12-29/). A 131,072-token read took **79.32 s** on Skeptikal Strata 2026.12.3, **68.48 s** with two new HIP kernels and a second GPU queue, and **39.71 s** on Gufo 0.45.0. All the routed experts already fit. Bypassing the groups of 16 saved about 1% at 32K.
 
-The two Strata prototypes matched the release on all 131 calls, including 55 spacers. [Research patches and replay instructions](experiments/gufo-qwen4-prefill-2026-12-29/REPLAY.md) are available separately from the release. We closed the Qwen4 two-pass experiment and kept single-pass inference.
+**[2026.12.4 is live on Tiercel](experiments/gufo-qwen4-prefill-2026-12-29/RELEASE.md).** The combined path reads 32K at 2,044 tok/s, 16.1% faster than 2026.12.3. We verified the public binary against the measured worker. [Check cold reads and the serving proxy test](experiments/gufo-qwen4-prefill-2026-12-29/recheck.py). Single-pass Qwen4 remains the default for this model.
 
 ## 29 December · 900 updates and a very long first edit
 
@@ -104,6 +104,7 @@ python3 -ISB experiments/qwen4-replay-2026-12-28/verify.py
 python3 -ISB experiments/qwen4-t2-2026-12-29/verify.py
 python3 -ISB experiments/qwen4-t2-2026-12-29/continuation/verify.py
 python3 -ISB experiments/gufo-qwen4-prefill-2026-12-29/verify.py
+python3 -ISB experiments/gufo-qwen4-prefill-2026-12-29/recheck.py
 python3 -B experiments/strata-v0.2.34-2026-12-19/verify.py
 python3 -B experiments/qwen4-conversation-cache-2026-12-18/verify.py
 python3 -B experiments/strata-v0.2.33-2026-12-17/verify.py

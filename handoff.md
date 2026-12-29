@@ -4,6 +4,12 @@
 
 The canonical repository is [LeoStehlik/qwen-strix-halo](https://github.com/LeoStehlik/qwen-strix-halo), branch `main`. The 16 December rename preserved the history, evidence paths and service names. The checkout directory on a working machine can stay as it is.
 
+## December 29 · Qwen4 2026.12.4
+
+[Linux gfx1151 release](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.4) · [Source at df2be964](https://github.com/LeoStehlik/skeptikal-strata/tree/df2be964422154e92fc39b765070727326ba4300) · [Numbers and verifier](experiments/gufo-qwen4-prefill-2026-12-29/RELEASE.md)
+
+Tiercel's picker runs the measured `4b473d30` worker. Cold prefill reached 2,044 tok/s at 32K and 1,914 at 128K. The public download, fresh rebuild and running process matched. The one-pass Q8_0 and BF16 PLE profile retains ordered replay, MTP depth 3, 262,144 context and the 8 GiB parking budget. The separate vision helper passed a live two-colour check. Use `--prefill-mode reference` to turn off all four new switches in the release launcher.
+
 ## December 28–29 · Ordered replay and an isolated adapter
 
 [2026.12.3](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.3) is a Qwen4 single-pass preview. Its [padded replay](experiments/qwen4-replay-2026-12-28/) matched 17 fresh sequences with three full rereads. We tested the [900-update two-pass candidate](experiments/qwen4-t2-2026-12-29/) separately with an isolated endpoint. Long OpenCode sessions repeated large parts of their output. There is no public two-pass Qwen4 download from this study. A [72-update continuation](experiments/qwen4-t2-2026-12-29/continuation/) passed one new caption task. The [SQLite repeat](https://github.com/LeoStehlik/local-llm-coding-bakeoff/tree/main/results/qwen4-t2-2026-12-29/retry) finished in 18m26s with one acceptance failure. We restored single pass after the trial.

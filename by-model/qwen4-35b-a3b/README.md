@@ -2,7 +2,7 @@
 
 [All models](../../README.md) · [Flash-Next for coding](../qwen3.8-flash-next/) · [Deployment history](../../handoff.md)
 
-The [Qwen R2.2 build](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) targets Strix Halo on Linux. One pass, Q8_0 weights, BF16 per-layer embeddings (PLE), INT8 KV cache, native INT8 prompt experts and three-token MTP. The context limit is 262,144 tokens.
+The [Qwen4 2026.12.4 build](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.4) targets Strix Halo on Linux. One pass, Q8_0 weights, BF16 per-layer embeddings (PLE), INT8 KV cache, native INT8 prompt experts and three-token MTP. The context limit is 262,144 tokens.
 
 The Qwen4 download uses an 8 GiB RAM cache with four slots for parked conversations, a 16 GiB admission floor and a fused expert router. GDSF and short checkpoints are on. The 19 December deployment used RAM only and left history restoration to OpenClaw. Use `--persist-conversations` only in a private state directory. The cache can contain recoverable tokens. [Settings, overrides and rollback](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151-r2.2/docs/SKEPTIKAL_TECHIE.md#switching-conversations)
 
@@ -10,9 +10,9 @@ The Qwen4 download uses an 8 GiB RAM cache with four slots for parked conversati
 
 [Read the Gufo comparison](../../experiments/gufo-qwen4-prefill-2026-12-29/) · [Rebuild the four experimental paths](../../experiments/gufo-qwen4-prefill-2026-12-29/REPLAY.md)
 
-At 32,768 tokens the 2026.12.3 release averaged 1,760 tok/s. The Q8 expert and BF16 projection changes reached 2,003. Overlapping the independent work brought it to 2,044. Gufo reached 3,468 on the same input IDs. At 131,072 tokens the combined prototype saved 10.84 seconds over the release. All 21 cold/return pairs matched, of which 17 reused a prefix.
+At 32,768 tokens the 2026.12.3 release averaged 1,760 tok/s. The Q8 expert and BF16 projection changes reached 2,003. Overlapping the independent work brought it to 2,044. Gufo reached 3,468 on the same input IDs. At 131,072 tokens 2026.12.4 saved 10.84 seconds over 2026.12.3. All 21 cold/return pairs matched, of which 17 reused a prefix.
 
-These are two reads per length on one Strix Halo. Both prototypes use single-pass Qwen4. The Qwen4 two-pass experiment has ended. The release and its defaults remain unchanged.
+Two cold reads per length on one Strix Halo. [Release results, upstream comparison and returns](../../experiments/gufo-qwen4-prefill-2026-12-29/RELEASE.md) · [Setup and fallback modes](https://github.com/LeoStehlik/skeptikal-strata/blob/v2026.12.4/docs/QWEN4_PREFILL.md). The Qwen4 two-pass experiment has ended.
 
 ## December 28–29 · One preview and one training experiment
 
