@@ -6,6 +6,14 @@ The [Qwen R2.2 build](https://github.com/LeoStehlik/skeptikal-strata/releases/ta
 
 The Qwen4 download uses an 8 GiB RAM cache with four slots for parked conversations, a 16 GiB admission floor and a fused expert router. GDSF and short checkpoints are on. The 19 December deployment used RAM only and left history restoration to OpenClaw. Use `--persist-conversations` only in a private state directory. The cache can contain recoverable tokens. [Settings, overrides and rollback](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151-r2.2/docs/SKEPTIKAL_TECHIE.md#switching-conversations)
 
+## December 29 · Qwen4 prefill with all experts resident
+
+[Read the Gufo comparison](../../experiments/gufo-qwen4-prefill-2026-12-29/) · [Rebuild the four experimental paths](../../experiments/gufo-qwen4-prefill-2026-12-29/REPLAY.md)
+
+At 32,768 tokens the 2026.12.3 release averaged 1,760 tok/s. The Q8 expert and BF16 projection changes reached 2,003. Overlapping the independent work brought it to 2,044. Gufo reached 3,468 on the same input IDs. At 131,072 tokens the combined prototype saved 10.84 seconds over the release. All 21 cold/return pairs matched, of which 17 reused a prefix.
+
+These are two reads per length on one Strix Halo. Both prototypes use single-pass Qwen4. The Qwen4 two-pass experiment has ended. The release and its defaults remain unchanged.
+
 ## December 28–29 · One preview and one training experiment
 
 The [2026.12.3 preview](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.3) still uses one pass and MTP. It reproduces [17/17 fresh reads](../../experiments/qwen4-replay-2026-12-28/) with an ordered prefill schedule. Total primer and replay time rose 18.9%.

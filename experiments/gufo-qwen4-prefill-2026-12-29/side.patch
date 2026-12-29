@@ -1,0 +1,213 @@
+diff --git a/engine/src/prefill/prefill.cpp b/engine/src/prefill/prefill.cpp
+index c8207ecfd..718fb611a 100644
+--- a/engine/src/prefill/prefill.cpp
++++ b/engine/src/prefill/prefill.cpp
+@@ -1757,7 +1757,72 @@ struct PrefillWarmer {
+     }
+ };
+
++#if defined(STRATA_HALO_Q8_PREFILL)
++// One private BLAS handle and dequantisation buffer. Reuse the two events only
++// after the corresponding waits were queued. The projections never alias the
++// main stream's scratch, even when they take the dequant + rocBLAS fallback.
++struct HaloAux {
++    cudaStream_t cs = nullptr;
++    cudaEvent_t ready = nullptr, done = nullptr;
++    std::unique_ptr<Gemm> gm;
++    bool valid = false;
++    bool start(std::string& err) {
++        if (valid) return true;
++        if (cs || cudaStreamCreateWithFlags(&cs, cudaStreamNonBlocking) != cudaSuccess ||
++            cudaEventCreateWithFlags(&ready, cudaEventDisableTiming) != cudaSuccess ||
++            cudaEventCreateWithFlags(&done, cudaEventDisableTiming) != cudaSuccess) {
++            err = "prefill: HIP auxiliary stream unavailable";
++            return false;
++        }
++        gm.reset(new Gemm);
++        valid = gm->init(cs, 4096LL * 2112, err);
++        return valid;
++    }
++    ~HaloAux() {
++        if (cs) cudaStreamSynchronize(cs);
++        gm.reset();
++        if (done) cudaEventDestroy(done);
++        if (ready) cudaEventDestroy(ready);
++        if (cs) cudaStreamDestroy(cs);
++    }
++};
++struct HaloFork {
++    HaloAux& aux;
++    cudaStream_t main;
++    bool pending = false;
++    bool begin(std::string& err) {
++        if (!aux.start(err)) return false;
++        pending = true;
++        if (cudaEventRecord(aux.ready, main) != cudaSuccess ||
++            cudaStreamWaitEvent(aux.cs, aux.ready, 0) != cudaSuccess) {
++            err = "prefill: failed to order auxiliary inputs";
++            return false;
++        }
++        return true;
++    }
++    bool seal(std::string& err) {
++        if (cudaEventRecord(aux.done, aux.cs) == cudaSuccess) return true;
++        err = "prefill: failed to record auxiliary projection";
++        return false;
++    }
++    bool join(std::string& err) {
++        if (!pending) return true;
++        if (cudaStreamWaitEvent(main, aux.done, 0) != cudaSuccess) {
++            err = "prefill: failed to order auxiliary output";
++            return false;
++        }
++        pending = false;
++        return true;
++    }
++    // Drain in case an error interrupted the usual join.
++    ~HaloFork() { if (pending) cudaStreamSynchronize(aux.cs); }
++};
++#endif
++
+ struct Prefill::Impl {
++#if defined(STRATA_HALO_Q8_PREFILL)
++    HaloAux aux;
++#endif
+     operations::SelectorOp selector_op{};
+ #if defined(STRATA_MOE_PROVIDER) && STRATA_MOE_PROVIDER
+     operations::PrefillSchedule schedule{};
+@@ -6584,6 +6649,21 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+                         qkvz_cat_done = m.gemm.native_bf16_cat2(m.mixed_bf, wqkv->native_type, wqkv->native_data,
+                                                                 wg->native_type, wg->native_data, m.qkv, T, C, ZV, N);
+                     }
++#endif
++#if defined(STRATA_HALO_Q8_PREFILL)
++                    HaloFork z_job{m.aux, m.cs};
++                    static const bool aux_z = core::halo_q4_env("STRATA_HALO_Q4_SIDE_Z") && core::halo_q4_active();
++                    if (aux_z && T >= 1024 && T <= 4096 && N == 2048 && !kva_state_only &&
++#ifdef STRATA_WITH_LOOP
++                        !loop_on &&
++#endif
++                        !qkvz_cat_done && !z_is_bf16 && m.mixed_h && wg->native_type == 8 &&
++                        wg->native_data && wg->ne0 == N && wg->ne1 == ZV && ZV <= 4096) {
++                        if (!z_job.begin(err) ||
++                            !native_proj(*m.aux.gm, wg, m.mixed_h, m.z, T, v.name("attn_gate.weight"),
++                                         err, 0, 0, m.mixed_bf) ||
++                            !z_job.seal(err)) return false;
++                    }
+ #endif
+                     if (!qkvz_cat_done) {
+                         if (!qkv_is_bf16 && !native_proj(m.gemm, wqkv, m.mixed_h, m.qkv, T, v.name("attn_qkv.weight"), err, 0, 0, m.mixed_bf)) return false;
+@@ -6591,6 +6671,9 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+                         if (loop_on) strata::kernels::loop_lora_add(m.mixed, (int) N, m.qkv, (int) C, pass, l, strata::kernels::LoopTarget::kGdnQkv, (int) T, m.cs);
+ #endif
+                         if (!z_is_bf16 && (!kva_state_only || kva_gdn_norm) &&
++#if defined(STRATA_HALO_Q8_PREFILL)
++                            !z_job.pending &&
++#endif
+                             !native_proj(m.gemm, wg, m.mixed_h, m.z, T, v.name("attn_gate.weight"), err, 0, 0, m.mixed_bf)) return false;
+                     }
+ #ifdef STRATA_WITH_LOOP
+@@ -6623,6 +6706,9 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+                     pt.mark(kPfGdnConv, cs);   // "gdn" is the projections in; the rest on their own lines
+                     gdn_gates(m.ab, (const float*) wdt->data, (const float*) wsa->data, m.gate, m.beta, T, m.cs);
+                     const int64_t ld_y = pf_pad() && T >= std::max<int64_t>(pf_switch_min_t(), strata::halo_replay::narrow ? 1 : 64) ? ZV + ZV_PAD : 0;
++#if defined(STRATA_HALO_Q8_PREFILL)
++                    if (!z_job.join(err)) return false;
++#endif
+                     bool fused_gdn = false;
+                     bool gdn_y_bf16 = false;
+ #if defined(STRATA_USE_HIP)
+@@ -7317,6 +7403,9 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+                     }
+                     // the shared expert and its scalar gate
+                     // Run m.sg first while m.mixed_bf is still warm in L2 from gr_upmix + router (bit-exact reorder).
++#if defined(STRATA_HALO_Q8_PREFILL)
++                    HaloFork shared_job{m.aux, m.cs};
++#endif
+                     auto shared_expert = [&]() -> bool {
+                         if (wgi->kind != core::WeightKind::Bf16InF32) { err = "prefill: shared gate is not BF16"; return false; }
+                         bool sg_done = rsh_cat_done && rsh_sg_pad > 0;
+@@ -7328,10 +7417,28 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+                             m.gemm.bf16(m.mixed_bf, (const uint16_t*) wgi->data, m.sg, T, 1, N);
+                             if (m.mixed_bf_lo) m.gemm.bf16(m.mixed_bf_lo, (const uint16_t*) wgi->data, m.sg, T, 1, N, 0, 1.0f);
+                         }
++#if defined(STRATA_HALO_Q8_PREFILL)
++                        static const bool aux_shared = core::halo_q4_env("STRATA_HALO_Q4_SIDE_SHARED") && core::halo_q4_active();
++                        if (aux_shared && T >= 1024 && T <= 4096 && N == 2048 && kFF == 512 &&
++#ifdef STRATA_WITH_LOOP
++                            !loop_on &&
++#endif
++                            m.mixed_h && !rsh_cat_done && wsg->native_data && wsu->native_data && wsd->native_data &&
++                            wsg->native_type == 8 && wsu->native_type == 8 && wsd->native_type == 8 &&
++                            wsg->ne0 == N && wsu->ne0 == N && wsd->ne0 == kFF &&
++                            wsg->ne1 == kFF && wsu->ne1 == kFF && wsd->ne1 == N) {
++                            if (!shared_job.begin(err)) return false;
++                        }
++                        Gemm& sh_gemm = shared_job.pending ? *m.aux.gm : m.gemm;
++                        const auto sh_cs = shared_job.pending ? m.aux.cs : m.cs;
++#else
++                        Gemm& sh_gemm = m.gemm;
++                        const auto sh_cs = m.cs;
++#endif
+                         bool sh_bf16 = false;
+                         bool sh_cat_done = false;
+                         if (rsh_cat_done) {
+-                            swiglu_pair_interleaved(m.Dm, m.sh_h, T, m.cs, &sh_bf16, rsh_ld, 256,
++                            swiglu_pair_interleaved(m.Dm, m.sh_h, T, sh_cs, &sh_bf16, rsh_ld, 256,
+                                                     rsh_sg_pad > 0 ? m.sg : nullptr, 256 + 2 * kFF);
+                             sh_cat_done = true;
+                         }
+@@ -7341,30 +7448,33 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+                             !loop_on &&
+ #endif
+                             wsg->native_data && wsu->native_data && wsg->ne1 == kFF && wsu->ne1 == kFF && wsg->ne0 == N && wsu->ne0 == N) {
+-                            sh_cat_done = m.gemm.native_bf16_cat2(m.mixed_bf, wsg->native_type, wsg->native_data,
++                            sh_cat_done = sh_gemm.native_bf16_cat2(m.mixed_bf, wsg->native_type, wsg->native_data,
+                                                                   wsu->native_type, wsu->native_data, m.sgate, T, kFF, kFF, N);
+-                            if (sh_cat_done) swiglu_pair_interleaved(m.sgate, m.sh_h, T, m.cs, &sh_bf16);
++                            if (sh_cat_done) swiglu_pair_interleaved(m.sgate, m.sh_h, T, sh_cs, &sh_bf16);
+                         }
+ #endif
+                         if (sh_cat_done) {
+                         } else {
+-                            if (!native_proj(m.gemm, wsg, m.mixed_h, m.sgate, T, v.name("ffn_gate_shexp.weight"), err, 0, 0, m.mixed_bf)) return false;
++                            if (!native_proj(sh_gemm, wsg, m.mixed_h, m.sgate, T, v.name("ffn_gate_shexp.weight"), err, 0, 0, m.mixed_bf)) return false;
+ #ifdef STRATA_WITH_LOOP
+-                            if (loop_on) strata::kernels::loop_lora_add(m.mixed, (int) N, m.sgate, kFF, pass, l, strata::kernels::LoopTarget::kShGate, (int) T, m.cs);
++                            if (loop_on) strata::kernels::loop_lora_add(m.mixed, (int) N, m.sgate, kFF, pass, l, strata::kernels::LoopTarget::kShGate, (int) T, sh_cs);
+ #endif
+-                            if (!native_proj(m.gemm, wsu, m.mixed_h, m.sup, T, v.name("ffn_up_shexp.weight"), err, 0, 0, m.mixed_bf)) return false;
++                            if (!native_proj(sh_gemm, wsu, m.mixed_h, m.sup, T, v.name("ffn_up_shexp.weight"), err, 0, 0, m.mixed_bf)) return false;
+ #ifdef STRATA_WITH_LOOP
+-                            if (loop_on) strata::kernels::loop_lora_add(m.mixed, (int) N, m.sup, kFF, pass, l, strata::kernels::LoopTarget::kShUp, (int) T, m.cs);
++                            if (loop_on) strata::kernels::loop_lora_add(m.mixed, (int) N, m.sup, kFF, pass, l, strata::kernels::LoopTarget::kShUp, (int) T, sh_cs);
+ #endif
+ #ifdef STRATA_WITH_LOOP
+-                            swiglu_pair(m.sgate, m.sup, m.sh_h, T, m.cs, loop_on ? nullptr : &sh_bf16);
++                            swiglu_pair(m.sgate, m.sup, m.sh_h, T, sh_cs, loop_on ? nullptr : &sh_bf16);
+ #else
+-                            swiglu_pair(m.sgate, m.sup, m.sh_h, T, m.cs, &sh_bf16);
++                            swiglu_pair(m.sgate, m.sup, m.sh_h, T, sh_cs, &sh_bf16);
+ #endif
+                         }
+-                        if (!native_proj(m.gemm, wsd, m.sh_h, m.shared, T, v.name("ffn_down_shexp.weight"), err, 0, 0, sh_bf16 ? m.sh_h : nullptr)) return false;
++                        if (!native_proj(sh_gemm, wsd, m.sh_h, m.shared, T, v.name("ffn_down_shexp.weight"), err, 0, 0, sh_bf16 ? m.sh_h : nullptr)) return false;
+ #ifdef STRATA_WITH_LOOP
+-                        if (loop_on) strata::kernels::loop_lora_add_f16(m.sh_h, kFF, m.shared, (int) N, pass, l, strata::kernels::LoopTarget::kShDown, (int) T, m.cs);
++                        if (loop_on) strata::kernels::loop_lora_add_f16(m.sh_h, kFF, m.shared, (int) N, pass, l, strata::kernels::LoopTarget::kShDown, (int) T, sh_cs);
++#endif
++#if defined(STRATA_HALO_Q8_PREFILL)
++                        if (shared_job.pending && !shared_job.seal(err)) return false;
+ #endif
+                         return true;
+                     };
+@@ -9696,6 +9806,9 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+                             }
+                         }
+                     }
++#if defined(STRATA_HALO_Q8_PREFILL)
++                    if (!shared_job.join(err)) return false;
++#endif
+                     pt.mark(kPfCombine, cs);
+                     if (cpu_fut.valid()) {   // set_cpu_pool: the CPU's rows into Dm's tail, row_sd 1 (s_down is in them)
+                         if (cpu_share_env() < 0.0) cudaEventRecord(m.cpu_ev[1], m.cs);   // after the GPU's expert work

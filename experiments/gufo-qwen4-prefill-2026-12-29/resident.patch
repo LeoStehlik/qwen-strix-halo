@@ -1,0 +1,232 @@
+diff --git a/engine/include/strata/prefill/halo_q8.hpp b/engine/include/strata/prefill/halo_q8.hpp
+index 53530fa18..c3d73310d 100644
+--- a/engine/include/strata/prefill/halo_q8.hpp
++++ b/engine/include/strata/prefill/halo_q8.hpp
+@@ -7,4 +7,8 @@ namespace strata::prefill {
+ bool halo_q8_prefill(const kernels::NativeExpertLayout& layout, const uint8_t* const* blobs,
+                      const int* offsets, int groups, const int* token, const void* input,
+                      void* scratch, float* output, void* stream);
++// One launch pair across all routed experts. Fully resident layers only.
++bool halo_q8_layer(const kernels::NativeExpertLayout& layout, const uint8_t* const* blobs,
++                     const int* offsets, int groups, const int* token, const void* input,
++                     void* scratch, float* output, void* stream);
+ }
+diff --git a/engine/src/prefill/halo_q8.cu b/engine/src/prefill/halo_q8.cu
+index 73bae694d..b4d7c48e9 100644
+--- a/engine/src/prefill/halo_q8.cu
++++ b/engine/src/prefill/halo_q8.cu
+@@ -2,6 +2,8 @@
+ // applying the original scales once and in the original sequence. Keep
+ // SwiGLU, quantization and the intermediate block layout of i8_expert.cuh.
+ #include "strata/prefill/halo_q8.hpp"
++#include <algorithm>
++#include <type_traits>
+ #include <hip/hip_runtime.h>
+ #include <hip/hip_fp16.h>
+ #include <cmath>
+@@ -19,6 +21,14 @@ struct Batch {
+     int first[group_limit + 1], tile[group_limit + 1], count;
+ };
+
++// A resident layer has at most 65,536 routed rows at the largest
++// supported prompt chunk. Each expert adds at most one partial tile.
++// Each word names an expert, its first row and the number of active rows.
++struct Layer {
++    const unsigned char* weight[256];
++    uint32_t plan[768];
++};
++
+ using Frag = int __attribute__((ext_vector_type(4)));
+ using Acc = int __attribute__((ext_vector_type(8)));
+ // Exact integer to FP32 conversion. A block sum can move the mantissa
+@@ -69,8 +79,8 @@ template <int N> struct Shared {
+     }
+ };
+
+-template <bool GU>
+-__global__ void __launch_bounds__(M * 2) q8_tile(Batch batch, const int* __restrict__ tok, const Block* __restrict__ input,
++template <bool GU, class Plan>
++__global__ void __launch_bounds__(M * 2) q8_tile(Plan batch, const int* __restrict__ tok, const Block* __restrict__ input,
+                                                  Block* __restrict__ mid, float* __restrict__ output) {
+ #if defined(__HIP_DEVICE_COMPILE__) && !defined(__gfx1151__)
+ #error This kernel is only built for gfx1151.
+@@ -83,10 +93,17 @@ __global__ void __launch_bounds__(M * 2) q8_tile(Batch batch, const int* __restr
+     __shared__ Shared<M * BK> acts;
+     // Grid Y walks a concatenation of per-expert tile ranges.
+     // Counters strictly bound the last tile, including partial groups.
+-    int group = 0;
+-    while (batch.tile[group + 1] <= int(blockIdx.y)) ++group;
+-    const int base = batch.first[group] + (int(blockIdx.y) - batch.tile[group]) * M;
+-    const int live = min(M, batch.first[group + 1] - base);
++    int group = 0, base, live;
++    if constexpr (std::is_same_v<Plan, Layer>) {
++        const uint32_t tile = batch.plan[blockIdx.y];
++        group = int(tile >> 24);
++        base = int(tile & 0xffffu);
++        live = 1 + int((tile >> 16) & 127u);
++    } else {
++        while (batch.tile[group + 1] <= int(blockIdx.y)) ++group;
++        base = batch.first[group] + (int(blockIdx.y) - batch.tile[group]) * M;
++        live = min(M, batch.first[group + 1] - base);
++    }
+     const int t = threadIdx.x, wave = t / 32, lo = t & 15, hi = (t >> 4) & 1;
+     const int nbase = blockIdx.x * 128;
+     const int w = t / BK;
+@@ -185,6 +202,33 @@ void launch(Batch& b, const int* token, const Block* input, Block* mid, float* o
+ }
+ } // namespace
+
++bool halo_q8_layer(const kernels::NativeExpertLayout& l, const uint8_t* const* blobs, const int* offsets, int groups,
++                     const int* token, const void* input, void* scratch, float* output, void* stream) {
++    if (!blobs || !offsets || !token || !input || !scratch || !output || l.gu_type != 8 || l.d_type != 8 || l.n_embd != hidden ||
++        l.n_ff != width || l.gu_row != hidden / 32 * 34 || l.d_row != width / 32 * 34 || l.up_off != l.gu_row * width ||
++        l.down_off != l.up_off * 2 || l.bytes != l.down_off + hidden * l.d_row || l.tail_off || l.had_block || l.gu_nib || l.d_signs ||
++        groups < 1 || groups > 256 || offsets[0] != 0 || offsets[groups] <= 0 || offsets[groups] > 65536)
++        return false;
++    Layer layer{};
++    int count = 0;
++    for (int i = 0; i < groups; ++i) {
++        if (!blobs[i] || offsets[i + 1] < offsets[i] || offsets[i+1] > offsets[groups]) return false;
++        layer.weight[i] = blobs[i];
++        for (int row = offsets[i]; row < offsets[i+1]; row += M) {
++            const int live = std::min(M, offsets[i+1] - row);
++            if (count >= 768) return false;
++            layer.plan[count++] = (uint32_t(i) << 24) | (uint32_t(live - 1) << 16) | uint32_t(row);
++        }
++    }
++    auto s = static_cast<hipStream_t>(stream);
++    auto* mid = static_cast<Block*>(scratch);
++    q8_tile<true><<<dim3(width / 64, count), M * 2, 0, s>>>(layer, token, static_cast<const Block*>(input), mid, nullptr);
++    check_launch();
++    q8_tile<false><<<dim3(hidden / 128, count), M * 2, 0, s>>>(layer, nullptr, mid, nullptr, output);
++    check_launch();
++    return true;
++}
++
+ bool halo_q8_prefill(const kernels::NativeExpertLayout& l, const uint8_t* const* blobs, const int* offsets, int groups,
+                      const int* token, const void* input, void* scratch, float* output, void* stream) {
+     if (!blobs || !offsets || !token || !input || !scratch || !output || l.gu_type != 8 || l.d_type != 8 || l.n_embd != hidden ||
+diff --git a/engine/src/prefill/prefill.cpp b/engine/src/prefill/prefill.cpp
+index c8207ecfd..2fd729031 100644
+--- a/engine/src/prefill/prefill.cpp
++++ b/engine/src/prefill/prefill.cpp
+@@ -9571,6 +9571,43 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+                             }
+                             return true;
+                         };
++#endif
++#if defined(STRATA_HALO_Q8_PREFILL)
++                        // A fully-resident Qwen4 layer has no ring to wait for or return.
++                        // Validate the entire plan before dispatch. A rejected layer takes
++                        // the normal group walk, including any streaming and peer events.
++                        auto halo_resident_layer = [&]() -> bool {
++                            static const bool enabled = strata::core::halo_q4_env("STRATA_HALO_Q4_RESIDENT") &&
++                                strata::core::halo_q4_env("STRATA_HALO_Q4_EXPERT_WMMA") && strata::core::halo_q4_active();
++                            if (!enabled || ws_layer || !i8_l || i8_few || !m.cache || !m.host_res || N != 2048 ||
++                                !order_peer.empty() || rows_cpu || order.empty() || order.size() > 256 ||
++                                rows_local < int64_t(order.size()) * 48 || rows_local > 65536 || kFF2 < 144) return false;
++                            if (stream_all) {
++#ifdef STRATA_WITH_LOOP
++                                if (seq_start[sidx] != seq_start[sidx + 1]) return false;
++#else
++                                if (seq_start[size_t(l)] != seq_start[size_t(l) + 1]) return false;
++#endif
++                            }
++                            const uint8_t* blobs[256];
++                            int bounds[257] = {};
++                            for (size_t j = 0; j < order.size(); ++j) {
++                                const int e = order[j];
++                                if (e < 0 || e >= m.g->n_expert || (!stream_all && stage_of[j] >= 0)) return false;
++                                const int slot = m.host_res[size_t(l) * m.g->n_expert + e];
++                                if (slot < 0 || m.off[e] != bounds[j] || m.cnt[e] <= 0 || m.cnt[e] > rows_local - bounds[j]) return false;
++                                blobs[j] = m.cache->device_slot(slot);
++                                bounds[j + 1] = bounds[j] + m.cnt[e];
++                            }
++                            if (bounds[order.size()] != rows_local) return false;
++                            pt.mark(kPfGemmGU, cs);
++                            return strata::prefill::halo_q8_layer(i8_L, blobs, bounds, int(order.size()),
++                                m.src_dev, m.fr_xq, m.GU, m.Dm, m.cs);
++                        };
++                        if (halo_resident_layer()) {
++                            stats_.experts_resident += int64_t(order.size());
++                            if (stream_all && group_gather) give_back(consumed);
++                        } else
+ #endif
+                         if (ws_layer) {
+                             // STRATA_MMQ_WS: the layer's gate/up in one launch, H of all its rows in one pass, its down
+diff --git a/engine/tests/hip/halo_q8_parity.cpp b/engine/tests/hip/halo_q8_parity.cpp
+index 9f6d0a9dc..9514235a3 100644
+--- a/engine/tests/hip/halo_q8_parity.cpp
++++ b/engine/tests/hip/halo_q8_parity.cpp
+@@ -3,6 +3,7 @@
+ #include "strata/prefill/halo_q8.hpp"
+ #include <hip/hip_runtime.h>
+ #include <algorithm>
++#include <algorithm>
+ #include <array>
+ #include <cmath>
+ #include <cstdio>
+@@ -72,12 +73,30 @@ void run(const std::vector<int>& counts, uint8_t* blobs, size_t blob_bytes, size
+     Buffer<unsigned long long> ptr(gpu_ptr);
+     Buffer<float> input(x), ref(size_t(rows) * H + 64), got(size_t(rows) * H + 64);
+     size_t hsize = size_t(rows) * F / 32 * 36;
+-    Buffer<uint8_t> xq(size_t(rows) * H / 32 * 36), old(k::native_expert_i8_scratch_bytes(rows, groups, F)), scratch(hsize + 64);
++    Buffer<uint8_t> xq(size_t(rows) * H / 32 * 36), old(groups > 16 ? hsize : k::native_expert_i8_scratch_bytes(rows, groups, F)),
++        scratch(hsize + 64);
+     GPU(hipMemset(got.p, 0x55, (size_t(rows) * H + 64) * 4));
+     GPU(hipMemset(scratch.p, 0x55, hsize + 64));
+     GPU(hipMemset(ref.p, 0x55, (size_t(rows) * H + 64) * 4));
+     k::native_expert_i8_quantize(input.p, rows, H, xq.p, nullptr);
+     auto call = [&](bool wave) {
++        if (groups > 16) {
++            if (wave) {
++                REQUIRE(strata::prefill::halo_q8_layer(layout, host_ptr.data(), offsets.data(), groups, ti.p, xq.p, scratch.p, got.p,
++                                                       nullptr));
++            } else {
++                // Use the independently verified group path with local row indices.
++                for (int first = 0; first < groups; first += 16) {
++                    const int base = offsets[first], n = std::min(groups - first, 16);
++                    int rel[17];
++                    for (int j = 0; j <= n; ++j) rel[j] = offsets[first + j] - base;
++                    if (!rel[n]) continue;
++                    REQUIRE(strata::prefill::halo_q8_prefill(layout, host_ptr.data() + first, rel, n, ti.p + base, xq.p,
++                                                             old.p + size_t(base) * F / 32 * 36, ref.p + size_t(base) * H, nullptr));
++                }
++            }
++            return;
++        }
+         if (wave) {
+             REQUIRE(strata::prefill::halo_q8_prefill(layout, host_ptr.data(), offsets.data(), groups, ti.p, xq.p, scratch.p, got.p,
+                                                      nullptr));
+@@ -104,6 +123,13 @@ void run(const std::vector<int>& counts, uint8_t* blobs, size_t blob_bytes, size
+         REQUIRE(!accepts(layout, offsets.data(), 17));
+         REQUIRE(!accepts(layout, offsets.data(), 0));
+         REQUIRE(!accepts(layout, nullptr, groups));
++        auto resident = [&](const int* ends, int ne) {
++            return strata::prefill::halo_q8_layer(layout, host_ptr.data(), ends, ne, ti.p, xq.p, scratch.p, got.p, nullptr);
++        };
++        REQUIRE(!resident(offsets.data(), 257));
++        REQUIRE(!resident(backwards.data(), groups));
++        backwards.back() = 65537;
++        REQUIRE(!resident(backwards.data(), groups));
+     }
+     call(false);
+     call(true);
+@@ -161,4 +187,17 @@ int main(int argc, char** argv) {
+     run({2, 3, 33, 17, 15, 17, 1025}, blobs.p, size, 11, reps);
+     run({0, 128, 0, 48, 0, 63, 0}, blobs.p, size, 6, reps);
+     for (int n : {24, 32, 48, 64, 80, 96, 112, 129, 160, 192, 224, 256}) run(std::vector<int>(16, n), blobs.p, size, n, reps);
++    run(std::vector<int>(17, 127), blobs.p, size, 123, reps);
++    run(std::vector<int>(255, 128), blobs.p, size, 124, reps);
++    run(std::vector<int>(256, 256), blobs.p, size, 125, reps);
++    std::vector<int> ragged(256, 129);
++    for (int i = 0; i < 256; i += 4) {
++        ragged[i] = 0;
++        ragged[i + 1] = 1;
++        ragged[i + 2] = 257;
++    }
++    run(ragged, blobs.p, size, 126, reps);
++    std::vector<int> crowded(256, 129);
++    crowded.back() = 65536 - 255 * 129;
++    run(crowded, blobs.p, size, 127, reps);
+ }

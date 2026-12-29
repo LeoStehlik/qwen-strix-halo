@@ -1,0 +1,56 @@
+{
+  "backbone": {
+    "checked_sha256": "ffceaf6c49c5234c36094c453b4635014735456f87790df727f1ffa76ca35ddf",
+    "excluded_from_B": [
+      "blk.40.attn_k.weight",
+      "blk.40.attn_k_norm.weight",
+      "blk.40.attn_output.weight",
+      "blk.40.attn_q.weight",
+      "blk.40.attn_q_norm.weight",
+      "blk.40.attn_v.weight",
+      "blk.40.ffn_down_exps.weight",
+      "blk.40.ffn_down_shexp.weight",
+      "blk.40.ffn_gate_exps.weight",
+      "blk.40.ffn_gate_inp.weight",
+      "blk.40.ffn_gate_inp_shexp.weight",
+      "blk.40.ffn_gate_shexp.weight",
+      "blk.40.ffn_up_exps.weight",
+      "blk.40.ffn_up_shexp.weight",
+      "blk.40.hc_attn_down_inject.weight",
+      "blk.40.hc_attn_norm.weight",
+      "blk.40.hc_attn_up.weight",
+      "blk.40.hc_ffn_down_inject.weight",
+      "blk.40.hc_ffn_norm.weight",
+      "blk.40.hc_ffn_up.weight",
+      "blk.40.indexer.k_norm.weight",
+      "blk.40.indexer.k_proj.weight",
+      "blk.40.indexer.q_norm.weight",
+      "blk.40.indexer.q_proj.weight",
+      "blk.40.nextn.eh_proj.weight",
+      "blk.40.nextn.enorm.weight",
+      "blk.40.nextn.hc_head_down.weight",
+      "blk.40.nextn.hc_head_norm.weight",
+      "blk.40.nextn.hc_head_up.weight",
+      "blk.40.nextn.hnorm.weight"
+    ],
+    "expanded": 140,
+    "payload_bytes": 37306569216,
+    "tensor_count": 1021,
+    "types": {
+      "0": 324,
+      "1": 1,
+      "8": 676,
+      "30": 20
+    }
+  },
+  "ple": {
+    "checked_sha256": "ccfcafe0a6d55248e7378a3b0530b956c6453fb109aeba33631b5370a45d68c3",
+    "excluded_from_B": [],
+    "expanded": 0,
+    "payload_bytes": 40960917504,
+    "tensor_count": 1,
+    "types": {
+      "30": 1
+    }
+  }
+}

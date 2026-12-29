@@ -1,0 +1,4088 @@
+{
+  "prof-release": [
+    {
+      "name": "void i8b_kernel<8, true>",
+      "calls": 961,
+      "total_ns": 785442506,
+      "vgpr": 168,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "pfg::kernel_bk64",
+      "calls": 310,
+      "total_ns": 744024945,
+      "vgpr": 248,
+      "scratch_bytes": 0,
+      "lds_bytes": 55296
+    },
+    {
+      "name": "void i8b_kernel<8, false>",
+      "calls": 961,
+      "total_ns": 461380022,
+      "vgpr": 168,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void prompt_attn_wmma_kernel<false, true, true, 2, false>",
+      "calls": 20,
+      "total_ns": 425466475,
+      "vgpr": 184,
+      "scratch_bytes": 0,
+      "lds_bytes": 15360
+    },
+    {
+      "name": "strata::prefill::halo_down_tile",
+      "calls": 160,
+      "total_ns": 417017350,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 12288
+    },
+    {
+      "name": "strata::prefill::gr_upmix_kernel",
+      "calls": 160,
+      "total_ns": 336981163,
+      "vgpr": 128,
+      "scratch_bytes": 0,
+      "lds_bytes": 33792
+    },
+    {
+      "name": "Cijk_Alik_Bljk_BSS_BH_MT64x32x8_SE_1LDSB0_AMAS2_BL1_BS1_EPS0_GLVWA2_GLVWB1_GRVW2_GSU1_GSUASB_ISA000_IU1_K1_KLS_LBSPPA0_LBSPPB0_LPA0_LPB0_LRVW2_MIAV0_MMFSC_NLCA1_NLCB1_PGR0_PLR1_SIA1_SS0_SU32_SUS256_SVW4_TT4_2_TLDS0_UMLDSA0_UMLDSB0_USFGROn1_VAW1_VSn1_VW2_VWB2_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8",
+      "calls": 132,
+      "total_ns": 289775848,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "strata::prefill::gr_write_norm_rs_kernel",
+      "calls": 156,
+      "total_ns": 263815469,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 8704
+    },
+    {
+      "name": "__amd_rocclr_fillBufferAligned",
+      "calls": 417,
+      "total_ns": 210321776,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "Cijk_Alik_Bljk_BSS_BH_MT128x32x16_SE_1LDSB0_AMAS0_BL1_BS1_EPS0_GLVWA1_GLVWB1_GRVW1_GSU3_GSUAMB_ISA000_IU1_K1_KLS_LBSPPA0_LBSPPB0_LPA0_LPB0_LRVW1_MIAV0_MMFSC_NLCA1_NLCB1_PGR0_PLR1_SIA1_SS0_SU32_SUS256_SVW4_TT8_2_TLDS0_UMLDSA0_UMLDSB0_USFGROn1_VAW1_VSn1_VW1_VWB1_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8",
+      "calls": 202,
+      "total_ns": 206887876,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 5120
+    },
+    {
+      "name": "pfg::kernel<128, 32>",
+      "calls": 208,
+      "total_ns": 196375523,
+      "vgpr": 224,
+      "scratch_bytes": 0,
+      "lds_bytes": 40960
+    },
+    {
+      "name": "void i8_kernel<8, true, 4, false, false>",
+      "calls": 254,
+      "total_ns": 120151668,
+      "vgpr": 136,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "strata::prefill::moe_combine4_kernel",
+      "calls": 80,
+      "total_ns": 119868381,
+      "vgpr": 56,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "strata::prefill::gdn_wmma_scan_kernel",
+      "calls": 60,
+      "total_ns": 93563766,
+      "vgpr": 256,
+      "scratch_bytes": 0,
+      "lds_bytes": 31744
+    },
+    {
+      "name": "strata::prefill::gdn_conv_l2_kernel",
+      "calls": 60,
+      "total_ns": 83086468,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void i8_kernel<8, false, 4, false, false>",
+      "calls": 254,
+      "total_ns": 68523629,
+      "vgpr": 136,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "native_gu_fused_kernel<8, 256, false, false, false, 4, 99999>",
+      "calls": 442,
+      "total_ns": 61958416,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "strata::prefill::gdn_wmma_prep_kernel",
+      "calls": 60,
+      "total_ns": 60183489,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 2560
+    },
+    {
+      "name": "strata::prefill::halo_inject_gsu3",
+      "calls": 160,
+      "total_ns": 57690872,
+      "vgpr": 88,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<1>",
+      "calls": 1029,
+      "total_ns": 40330560,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "native_down_lds_kernel<8, 256, false, false, true, 4, false, 99999>",
+      "calls": 442,
+      "total_ns": 33744190,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<3>",
+      "calls": 517,
+      "total_ns": 26647994,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void strata::prefill::rms_rope_rows_kernel<false>",
+      "calls": 60,
+      "total_ns": 26613345,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "block_scores_wmma_kernel",
+      "calls": 320,
+      "total_ns": 24413506,
+      "vgpr": 248,
+      "scratch_bytes": 0,
+      "lds_bytes": 52736
+    },
+    {
+      "name": "i8_quantize_kernel",
+      "calls": 80,
+      "total_ns": 24377997,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "block_topk_kernel",
+      "calls": 320,
+      "total_ns": 20396106,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 3584
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<5>",
+      "calls": 345,
+      "total_ns": 17973978,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "gr_dequant_q8_0_kernel",
+      "calls": 320,
+      "total_ns": 16170539,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void dequant_kernel<8, H16, false>",
+      "calls": 255,
+      "total_ns": 14412910,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "strata::prefill::kv_append_kernel",
+      "calls": 24,
+      "total_ns": 9694626,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<4>",
+      "calls": 177,
+      "total_ns": 8998386,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<2>",
+      "calls": 172,
+      "total_ns": 8755065,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void i8_kernel<8, true, 3, false, false>",
+      "calls": 29,
+      "total_ns": 8434390,
+      "vgpr": 120,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "rms_rep_kernel",
+      "calls": 6,
+      "total_ns": 7888912,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "strata::prefill::gr_norm_rs_kernel",
+      "calls": 8,
+      "total_ns": 7035551,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<1, 1>",
+      "calls": 324,
+      "total_ns": 5662950,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<1, 1, true>",
+      "calls": 324,
+      "total_ns": 5533064,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 4608
+    },
+    {
+      "name": "strata::prefill::gr_write_kernel",
+      "calls": 4,
+      "total_ns": 5073989,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<3, 1>",
+      "calls": 243,
+      "total_ns": 5064256,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 5120
+    },
+    {
+      "name": "void strata::prefill::swiglu_pair4_kernel<false>",
+      "calls": 80,
+      "total_ns": 4880907,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "conv_residual_batch_kernel",
+      "calls": 2,
+      "total_ns": 4811907,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<3, 4, true>",
+      "calls": 243,
+      "total_ns": 4772675,
+      "vgpr": 200,
+      "scratch_bytes": 0,
+      "lds_bytes": 12800
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<5, 1>",
+      "calls": 162,
+      "total_ns": 4611343,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 8192
+    },
+    {
+      "name": "void i8_kernel<8, false, 3, false, false>",
+      "calls": 29,
+      "total_ns": 4509278,
+      "vgpr": 120,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<5, 4, true>",
+      "calls": 162,
+      "total_ns": 4168731,
+      "vgpr": 256,
+      "scratch_bytes": 0,
+      "lds_bytes": 20992
+    },
+    {
+      "name": "__amd_rocclr_copyBuffer",
+      "calls": 775,
+      "total_ns": 3775975,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "i8_tiles_kernel",
+      "calls": 1251,
+      "total_ns": 3740197,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "strata::prefill::gr_mix_r_kernel",
+      "calls": 4,
+      "total_ns": 3378759,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_step_split_kernel<true>",
+      "calls": 210,
+      "total_ns": 3286631,
+      "vgpr": 144,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "strata::prefill::rms_rows_kernel",
+      "calls": 12,
+      "total_ns": 3141043,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "attn_chunk_q8_v3_kernel",
+      "calls": 112,
+      "total_ns": 3053959,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 10752
+    },
+    {
+      "name": "void bf16_f32_mmvf_rows_kernel<256, 4, 4, true, true>",
+      "calls": 200,
+      "total_ns": 2998413,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "strata::prefill::to_f16_kernel",
+      "calls": 10,
+      "total_ns": 2809671,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "add_streams_broadcast_kernel",
+      "calls": 9,
+      "total_ns": 2802941,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "wait_flag_ge_kernel",
+      "calls": 11,
+      "total_ns": 2723797,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "i8_put_record_kernel",
+      "calls": 1251,
+      "total_ns": 2714642,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gather_rows_kernel<HIP_vector_type<unsigned int, 4u> >",
+      "calls": 1,
+      "total_ns": 2498864,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "gate_kernel",
+      "calls": 31,
+      "total_ns": 2479265,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void bf16_f32_mmvf_rows_kernel<256, 4, 4, true, false>",
+      "calls": 105,
+      "total_ns": 2392712,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "void strata::prefill::route_kernel<8>",
+      "calls": 80,
+      "total_ns": 2360484,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_state_replay_kernel<8>",
+      "calls": 90,
+      "total_ns": 2217782,
+      "vgpr": 168,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<4, 1>",
+      "calls": 81,
+      "total_ns": 1990575,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 6656
+    },
+    {
+      "name": "void gdn_step_norm_multi_kernel<false, true>",
+      "calls": 120,
+      "total_ns": 1904449,
+      "vgpr": 176,
+      "scratch_bytes": 0,
+      "lds_bytes": 6656
+    },
+    {
+      "name": "strata::prefill::gr_silu4_kernel",
+      "calls": 164,
+      "total_ns": 1820734,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "broadcast_batch_kernel",
+      "calls": 2,
+      "total_ns": 1757504,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "strata::prefill::gr_broadcast_kernel",
+      "calls": 2,
+      "total_ns": 1747325,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<4, 4, true>",
+      "calls": 81,
+      "total_ns": 1706608,
+      "vgpr": 224,
+      "scratch_bytes": 0,
+      "lds_bytes": 16896
+    },
+    {
+      "name": "void native_mmvq_multi_kernel<SmallTraits<Q80Block, 8>, 3, 4, 1, true, true>",
+      "calls": 121,
+      "total_ns": 1573844,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<2, 1>",
+      "calls": 81,
+      "total_ns": 1552608,
+      "vgpr": 56,
+      "scratch_bytes": 0,
+      "lds_bytes": 3584
+    },
+    {
+      "name": "void combine<true, true>",
+      "calls": 440,
+      "total_ns": 1458920,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "sampler_greedy_kernel",
+      "calls": 13,
+      "total_ns": 1393596,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void route_and_plan_256x8_m4_kernel<false>",
+      "calls": 200,
+      "total_ns": 1353242,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<2, 4, true>",
+      "calls": 81,
+      "total_ns": 1328479,
+      "vgpr": 168,
+      "scratch_bytes": 0,
+      "lds_bytes": 8704
+    },
+    {
+      "name": "void bf16_f32_mmvf_rows_kernel<256, 8, 4, true, true>",
+      "calls": 80,
+      "total_ns": 1317862,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 4096
+    },
+    {
+      "name": "bf16_f32_mmvf_aux1_kernel<256>",
+      "calls": 160,
+      "total_ns": 1223570,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "block_scores_tail_kernel",
+      "calls": 320,
+      "total_ns": 1195673,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_multi_kernel<1024, 8, false>",
+      "calls": 48,
+      "total_ns": 1189062,
+      "vgpr": 56,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void bf16_f32_mmvf_rows_kernel<256, 8, 4, true, false>",
+      "calls": 42,
+      "total_ns": 1165979,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 4096
+    },
+    {
+      "name": "gdn_conv_l2_multi_kernel",
+      "calls": 330,
+      "total_ns": 1158759,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "strata::prefill::copy_i32_kernel",
+      "calls": 240,
+      "total_ns": 1095883,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void native_mmvq_multi_kernel<SmallTraits<Q80Block, 8>, 5, 4, 1, true, true>",
+      "calls": 81,
+      "total_ns": 1082543,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "void bf16_f32_mmvf_kernel<256>",
+      "calls": 88,
+      "total_ns": 1026206,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void block_topk_wide_kernel<false>",
+      "calls": 110,
+      "total_ns": 956831,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 33280
+    },
+    {
+      "name": "native_quantize_q8_1_kernel",
+      "calls": 587,
+      "total_ns": 951432,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "block_scores_multi_kernel",
+      "calls": 110,
+      "total_ns": 860977,
+      "vgpr": 48,
+      "scratch_bytes": 48,
+      "lds_bytes": 16896
+    },
+    {
+      "name": "void route_and_plan_256x8_t1_kernel<false>",
+      "calls": 160,
+      "total_ns": 783155,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void i8_kernel<8, true, 2, true, false>",
+      "calls": 7,
+      "total_ns": 765083,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "attn_merge_kernel",
+      "calls": 112,
+      "total_ns": 763157,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "Cijk_S_PostGSU3_VW2",
+      "calls": 122,
+      "total_ns": 666693,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "embed_rows_kernel",
+      "calls": 22,
+      "total_ns": 624949,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<5, true>",
+      "calls": 60,
+      "total_ns": 624020,
+      "vgpr": 168,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<3, true>",
+      "calls": 90,
+      "total_ns": 583591,
+      "vgpr": 120,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void norm<256>",
+      "calls": 337,
+      "total_ns": 582188,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void apply<false>",
+      "calls": 343,
+      "total_ns": 570091,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void append_blocks<false, 0, false>",
+      "calls": 20,
+      "total_ns": 554496,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "void gdn_out_norm_kernel<true>",
+      "calls": 210,
+      "total_ns": 537463,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "strata::prefill::to_bf16_kernel",
+      "calls": 2,
+      "total_ns": 535503,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<1, true>",
+      "calls": 120,
+      "total_ns": 534698,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "native_swiglu_quantize_q8_1_kernel",
+      "calls": 442,
+      "total_ns": 523242,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void native_mmvq_multi_kernel<SmallTraits<Q80Block, 8>, 4, 4, 1, true, true>",
+      "calls": 40,
+      "total_ns": 522878,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "void route_and_plan_256x8_m8_kernel<false>",
+      "calls": 80,
+      "total_ns": 518953,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "void native_mmvq_multi_kernel<SmallTraits<Q80Block, 8>, 2, 4, 1, true, true>",
+      "calls": 40,
+      "total_ns": 512782,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "void gr_up_multi_kernel<8, false, false>",
+      "calls": 12,
+      "total_ns": 437565,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 10752
+    },
+    {
+      "name": "void i8_kernel<8, false, 2, true, false>",
+      "calls": 7,
+      "total_ns": 397048,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void append<false>",
+      "calls": 110,
+      "total_ns": 370230,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "rdna_q80_wmma_t8_kernel",
+      "calls": 3,
+      "total_ns": 364388,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "copy_from_mapped_kernel",
+      "calls": 150,
+      "total_ns": 357052,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "strata::prefill::gdn_gates4_kernel",
+      "calls": 60,
+      "total_ns": 341386,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void kv_append_q8_kernel<true>",
+      "calls": 115,
+      "total_ns": 322559,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void rdna_gr_down<1, 2>",
+      "calls": 15,
+      "total_ns": 300192,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 4608
+    },
+    {
+      "name": "void rdna_gr_up<1, false, false>",
+      "calls": 15,
+      "total_ns": 270537,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<4, true>",
+      "calls": 30,
+      "total_ns": 251223,
+      "vgpr": 120,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_gr_down<3, 2>",
+      "calls": 9,
+      "total_ns": 216997,
+      "vgpr": 136,
+      "scratch_bytes": 0,
+      "lds_bytes": 12800
+    },
+    {
+      "name": "gdn_conv_commit_kernel",
+      "calls": 90,
+      "total_ns": 215919,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "gr_norm_multi_kernel",
+      "calls": 32,
+      "total_ns": 203812,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "gate",
+      "calls": 112,
+      "total_ns": 202412,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_up_multi_kernel<3, true, false>",
+      "calls": 10,
+      "total_ns": 201251,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 4096
+    },
+    {
+      "name": "void gr_up_multi_kernel<4, true, false>",
+      "calls": 10,
+      "total_ns": 200089,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 5632
+    },
+    {
+      "name": "void rdna_gr_up<3, false, false>",
+      "calls": 9,
+      "total_ns": 186944,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 4096
+    },
+    {
+      "name": "void rdna_gr_down<4, 2>",
+      "calls": 8,
+      "total_ns": 183778,
+      "vgpr": 136,
+      "scratch_bytes": 0,
+      "lds_bytes": 16896
+    },
+    {
+      "name": "void gr_up_multi_kernel<2, true, false>",
+      "calls": 10,
+      "total_ns": 175963,
+      "vgpr": 56,
+      "scratch_bytes": 0,
+      "lds_bytes": 3072
+    },
+    {
+      "name": "void rdna_gr_up<4, false, false>",
+      "calls": 8,
+      "total_ns": 175043,
+      "vgpr": 112,
+      "scratch_bytes": 0,
+      "lds_bytes": 5632
+    },
+    {
+      "name": "void weighted_rms_norm<1024>",
+      "calls": 87,
+      "total_ns": 171113,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "Cijk_S_PostGSU3",
+      "calls": 80,
+      "total_ns": 166952,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_gr_down<2, 2>",
+      "calls": 8,
+      "total_ns": 154604,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 8704
+    },
+    {
+      "name": "strata::prefill::gdn_conv_hist_kernel",
+      "calls": 60,
+      "total_ns": 142061,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_up_multi_kernel<1, true, false>",
+      "calls": 10,
+      "total_ns": 137573,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<2, true>",
+      "calls": 30,
+      "total_ns": 136771,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_up_multi_kernel<6, true, false>",
+      "calls": 6,
+      "total_ns": 129597,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 8192
+    },
+    {
+      "name": "copy_rows_strided_kernel",
+      "calls": 70,
+      "total_ns": 123667,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_gr_up<2, false, false>",
+      "calls": 8,
+      "total_ns": 122145,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 3072
+    },
+    {
+      "name": "logits_nonfinite_kernel",
+      "calls": 11,
+      "total_ns": 117257,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gr_up_multi_kernel<5, true, false>",
+      "calls": 6,
+      "total_ns": 115052,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 6656
+    },
+    {
+      "name": "copy_i32_from_mapped_kernel",
+      "calls": 45,
+      "total_ns": 103991,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "gr_norm_split_kernel",
+      "calls": 32,
+      "total_ns": 97778,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gr_down_staged_kernel<8, false>",
+      "calls": 4,
+      "total_ns": 95254,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "__amd_rocclr_copyBufferRectAligned",
+      "calls": 42,
+      "total_ns": 73697,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void norm<1024>",
+      "calls": 10,
+      "total_ns": 66082,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "conv_residual_kernel",
+      "calls": 29,
+      "total_ns": 59588,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "history_advance_kernel",
+      "calls": 29,
+      "total_ns": 57465,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "post",
+      "calls": 22,
+      "total_ns": 50132,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void strata::prefill::rope_kernel<false>",
+      "calls": 4,
+      "total_ns": 42839,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_staged_kernel<6, true>",
+      "calls": 2,
+      "total_ns": 42197,
+      "vgpr": 144,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_staged_kernel<5, true>",
+      "calls": 2,
+      "total_ns": 37629,
+      "vgpr": 136,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "append_tail",
+      "calls": 20,
+      "total_ns": 33943,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "row_top_prob_kernel",
+      "calls": 2,
+      "total_ns": 33862,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void rdna_gr_down<5, 2>",
+      "calls": 1,
+      "total_ns": 33822,
+      "vgpr": 136,
+      "scratch_bytes": 0,
+      "lds_bytes": 20992
+    },
+    {
+      "name": "void gr_down_staged_kernel<4, true>",
+      "calls": 2,
+      "total_ns": 32540,
+      "vgpr": 128,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "mtp_select_kernel",
+      "calls": 2,
+      "total_ns": 32219,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void append_first<false, 0, false>",
+      "calls": 10,
+      "total_ns": 32057,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "void rdna_gr_up<5, false, false>",
+      "calls": 1,
+      "total_ns": 30135,
+      "vgpr": 112,
+      "scratch_bytes": 0,
+      "lds_bytes": 6656
+    },
+    {
+      "name": "broadcast_kernel",
+      "calls": 29,
+      "total_ns": 29218,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_up_kernel<false>",
+      "calls": 2,
+      "total_ns": 26930,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "void gr_down_staged_kernel<3, true>",
+      "calls": 2,
+      "total_ns": 26569,
+      "vgpr": 128,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "broadcast_streams_kernel",
+      "calls": 11,
+      "total_ns": 22642,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_staged_kernel<2, true>",
+      "calls": 2,
+      "total_ns": 21119,
+      "vgpr": 112,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void append_layers<false>",
+      "calls": 3,
+      "total_ns": 19837,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "void gr_down_kernel<false>",
+      "calls": 2,
+      "total_ns": 19796,
+      "vgpr": 224,
+      "scratch_bytes": 0,
+      "lds_bytes": 33280
+    },
+    {
+      "name": "void gr_down_staged_kernel<1, true>",
+      "calls": 2,
+      "total_ns": 16109,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "copy_indexed_kernel",
+      "calls": 3,
+      "total_ns": 14746,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "group_resident_kernel",
+      "calls": 2,
+      "total_ns": 7454,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 3072
+    },
+    {
+      "name": "void route_topk_logits<256, 8>",
+      "calls": 2,
+      "total_ns": 7093,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "copy_from_mapped_multi_kernel",
+      "calls": 2,
+      "total_ns": 6011,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "history_batch_kernel",
+      "calls": 2,
+      "total_ns": 5050,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "window_ids_kernel",
+      "calls": 2,
+      "total_ns": 3767,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "map_ids_kernel",
+      "calls": 2,
+      "total_ns": 3727,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void combine_k_vec4<false, false>",
+      "calls": 2,
+      "total_ns": 3646,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "sigmoid_scale_rows_vec4_kernel",
+      "calls": 2,
+      "total_ns": 3446,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "mmq::",
+      "calls": 1,
+      "total_ns": 3166,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    }
+  ],
+  "prof-final": [
+    {
+      "name": "pfg::kernel_bk64",
+      "calls": 310,
+      "total_ns": 717512688,
+      "vgpr": 248,
+      "scratch_bytes": 0,
+      "lds_bytes": 55296
+    },
+    {
+      "name": "void strata::prefill::q8_tile<true>",
+      "calls": 1232,
+      "total_ns": 597058135,
+      "vgpr": 192,
+      "scratch_bytes": 0,
+      "lds_bytes": 18432
+    },
+    {
+      "name": "void strata::prefill::halo_down_tile<8192, 8256>",
+      "calls": 160,
+      "total_ns": 406660517,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 12288
+    },
+    {
+      "name": "void prompt_attn_wmma_kernel<false, true, true, 2, false>",
+      "calls": 20,
+      "total_ns": 389967934,
+      "vgpr": 184,
+      "scratch_bytes": 0,
+      "lds_bytes": 15360
+    },
+    {
+      "name": "strata::prefill::gr_upmix_kernel",
+      "calls": 160,
+      "total_ns": 338592449,
+      "vgpr": 128,
+      "scratch_bytes": 0,
+      "lds_bytes": 33792
+    },
+    {
+      "name": "void strata::prefill::q8_tile<false>",
+      "calls": 1232,
+      "total_ns": 302010407,
+      "vgpr": 192,
+      "scratch_bytes": 0,
+      "lds_bytes": 18432
+    },
+    {
+      "name": "strata::prefill::gr_write_norm_rs_kernel",
+      "calls": 156,
+      "total_ns": 262912783,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 8704
+    },
+    {
+      "name": "__amd_rocclr_fillBufferAligned",
+      "calls": 417,
+      "total_ns": 211096897,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "pfg::kernel<128, 32>",
+      "calls": 208,
+      "total_ns": 191564685,
+      "vgpr": 224,
+      "scratch_bytes": 0,
+      "lds_bytes": 40960
+    },
+    {
+      "name": "void strata::prefill::halo_down_tile<2048, 2048>",
+      "calls": 120,
+      "total_ns": 130965250,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 12288
+    },
+    {
+      "name": "strata::prefill::moe_combine4_kernel",
+      "calls": 80,
+      "total_ns": 119066503,
+      "vgpr": 56,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "strata::prefill::gdn_wmma_scan_kernel",
+      "calls": 60,
+      "total_ns": 95820256,
+      "vgpr": 256,
+      "scratch_bytes": 0,
+      "lds_bytes": 31744
+    },
+    {
+      "name": "strata::prefill::halo_gate::gates",
+      "calls": 120,
+      "total_ns": 92774914,
+      "vgpr": 168,
+      "scratch_bytes": 0,
+      "lds_bytes": 18432
+    },
+    {
+      "name": "strata::prefill::gdn_conv_l2_kernel",
+      "calls": 60,
+      "total_ns": 83213049,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "native_gu_fused_kernel<8, 256, false, false, false, 4, 99999>",
+      "calls": 442,
+      "total_ns": 61951371,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "Cijk_Alik_Bljk_BSS_BH_MT64x32x8_SE_1LDSB0_AMAS2_BL1_BS1_EPS0_GLVWA2_GLVWB1_GRVW2_GSU1_GSUASB_ISA000_IU1_K1_KLS_LBSPPA0_LBSPPB0_LPA0_LPB0_LRVW2_MIAV0_MMFSC_NLCA1_NLCB1_PGR0_PLR1_SIA1_SS0_SU32_SUS256_SVW4_TT4_2_TLDS0_UMLDSA0_UMLDSB0_USFGROn1_VAW1_VSn1_VW2_VWB2_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8",
+      "calls": 18,
+      "total_ns": 60759219,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "strata::prefill::gdn_wmma_prep_kernel",
+      "calls": 60,
+      "total_ns": 59282227,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 2560
+    },
+    {
+      "name": "strata::prefill::halo_inject_gsu3",
+      "calls": 160,
+      "total_ns": 58371485,
+      "vgpr": 88,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<1>",
+      "calls": 1029,
+      "total_ns": 40356715,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "native_down_lds_kernel<8, 256, false, false, true, 4, false, 99999>",
+      "calls": 442,
+      "total_ns": 33748399,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<3>",
+      "calls": 517,
+      "total_ns": 26637381,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void strata::prefill::rms_rope_rows_kernel<false>",
+      "calls": 60,
+      "total_ns": 26446915,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "i8_quantize_kernel",
+      "calls": 80,
+      "total_ns": 24220552,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "block_scores_wmma_kernel",
+      "calls": 320,
+      "total_ns": 24059109,
+      "vgpr": 248,
+      "scratch_bytes": 0,
+      "lds_bytes": 52736
+    },
+    {
+      "name": "block_topk_kernel",
+      "calls": 320,
+      "total_ns": 20052190,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 3584
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<5>",
+      "calls": 345,
+      "total_ns": 17943919,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "gr_dequant_q8_0_kernel",
+      "calls": 320,
+      "total_ns": 16531408,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void dequant_kernel<8, H16, false>",
+      "calls": 255,
+      "total_ns": 14566282,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "Cijk_Alik_Bljk_BSS_BH_MT128x32x16_SE_1LDSB0_AMAS0_BL1_BS1_EPS0_GLVWA1_GLVWB1_GRVW1_GSU3_GSUAMB_ISA000_IU1_K1_KLS_LBSPPA0_LBSPPB0_LPA0_LPB0_LRVW1_MIAV0_MMFSC_NLCA1_NLCB1_PGR0_PLR1_SIA1_SS0_SU32_SUS256_SVW4_TT8_2_TLDS0_UMLDSA0_UMLDSB0_USFGROn1_VAW1_VSn1_VW1_VWB1_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8",
+      "calls": 6,
+      "total_ns": 10833192,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 5120
+    },
+    {
+      "name": "strata::prefill::kv_append_kernel",
+      "calls": 24,
+      "total_ns": 10236980,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<4>",
+      "calls": 177,
+      "total_ns": 9037661,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<2>",
+      "calls": 172,
+      "total_ns": 8749890,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "rms_rep_kernel",
+      "calls": 6,
+      "total_ns": 7895363,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "strata::prefill::gr_norm_rs_kernel",
+      "calls": 8,
+      "total_ns": 7027612,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<1, 1>",
+      "calls": 324,
+      "total_ns": 5681106,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<1, 1, true>",
+      "calls": 324,
+      "total_ns": 5617470,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 4608
+    },
+    {
+      "name": "strata::prefill::gr_write_kernel",
+      "calls": 4,
+      "total_ns": 5195650,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<3, 1>",
+      "calls": 243,
+      "total_ns": 5177374,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 5120
+    },
+    {
+      "name": "void strata::prefill::swiglu_pair4_kernel<false>",
+      "calls": 80,
+      "total_ns": 5042727,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "conv_residual_batch_kernel",
+      "calls": 2,
+      "total_ns": 4834588,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<3, 4, true>",
+      "calls": 243,
+      "total_ns": 4796406,
+      "vgpr": 200,
+      "scratch_bytes": 0,
+      "lds_bytes": 12800
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<5, 1>",
+      "calls": 162,
+      "total_ns": 4616030,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 8192
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<5, 4, true>",
+      "calls": 162,
+      "total_ns": 4166124,
+      "vgpr": 256,
+      "scratch_bytes": 0,
+      "lds_bytes": 20992
+    },
+    {
+      "name": "void i8_kernel<8, true, 3, false, false>",
+      "calls": 12,
+      "total_ns": 3819085,
+      "vgpr": 120,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "__amd_rocclr_copyBuffer",
+      "calls": 775,
+      "total_ns": 3800815,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "strata::prefill::gr_mix_r_kernel",
+      "calls": 4,
+      "total_ns": 3386734,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_step_split_kernel<true>",
+      "calls": 210,
+      "total_ns": 3275209,
+      "vgpr": 144,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "strata::prefill::halo_gate::single",
+      "calls": 80,
+      "total_ns": 3212931,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "attn_chunk_q8_v3_kernel",
+      "calls": 112,
+      "total_ns": 3067997,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 10752
+    },
+    {
+      "name": "strata::prefill::rms_rows_kernel",
+      "calls": 12,
+      "total_ns": 3067748,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void bf16_f32_mmvf_rows_kernel<256, 4, 4, true, true>",
+      "calls": 200,
+      "total_ns": 3012850,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "strata::prefill::to_f16_kernel",
+      "calls": 10,
+      "total_ns": 2868823,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "add_streams_broadcast_kernel",
+      "calls": 9,
+      "total_ns": 2792564,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gather_rows_kernel<HIP_vector_type<unsigned int, 4u> >",
+      "calls": 1,
+      "total_ns": 2498784,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "gate_kernel",
+      "calls": 31,
+      "total_ns": 2486882,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void bf16_f32_mmvf_rows_kernel<256, 4, 4, true, false>",
+      "calls": 105,
+      "total_ns": 2431303,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "void strata::prefill::route_kernel<8>",
+      "calls": 80,
+      "total_ns": 2342015,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_state_replay_kernel<8>",
+      "calls": 90,
+      "total_ns": 2223561,
+      "vgpr": 168,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "strata::prefill::gr_silu4_kernel",
+      "calls": 164,
+      "total_ns": 2119920,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<4, 1>",
+      "calls": 81,
+      "total_ns": 2053493,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 6656
+    },
+    {
+      "name": "void i8_kernel<8, false, 3, false, false>",
+      "calls": 12,
+      "total_ns": 2033009,
+      "vgpr": 120,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_step_norm_multi_kernel<false, true>",
+      "calls": 120,
+      "total_ns": 1898203,
+      "vgpr": 176,
+      "scratch_bytes": 0,
+      "lds_bytes": 6656
+    },
+    {
+      "name": "strata::prefill::gr_broadcast_kernel",
+      "calls": 2,
+      "total_ns": 1794252,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "broadcast_batch_kernel",
+      "calls": 2,
+      "total_ns": 1780665,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<4, 4, true>",
+      "calls": 81,
+      "total_ns": 1705007,
+      "vgpr": 224,
+      "scratch_bytes": 0,
+      "lds_bytes": 16896
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<2, 1>",
+      "calls": 81,
+      "total_ns": 1585431,
+      "vgpr": 56,
+      "scratch_bytes": 0,
+      "lds_bytes": 3584
+    },
+    {
+      "name": "void native_mmvq_multi_kernel<SmallTraits<Q80Block, 8>, 3, 4, 1, true, true>",
+      "calls": 121,
+      "total_ns": 1580049,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "void combine<true, true>",
+      "calls": 440,
+      "total_ns": 1422850,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "sampler_greedy_kernel",
+      "calls": 13,
+      "total_ns": 1382055,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<2, 4, true>",
+      "calls": 81,
+      "total_ns": 1370679,
+      "vgpr": 168,
+      "scratch_bytes": 0,
+      "lds_bytes": 8704
+    },
+    {
+      "name": "void bf16_f32_mmvf_rows_kernel<256, 8, 4, true, true>",
+      "calls": 80,
+      "total_ns": 1318852,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 4096
+    },
+    {
+      "name": "void route_and_plan_256x8_m4_kernel<false>",
+      "calls": 200,
+      "total_ns": 1306034,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gr_down_multi_kernel<1024, 8, false>",
+      "calls": 48,
+      "total_ns": 1235784,
+      "vgpr": 56,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "bf16_f32_mmvf_aux1_kernel<256>",
+      "calls": 160,
+      "total_ns": 1219923,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "block_scores_tail_kernel",
+      "calls": 320,
+      "total_ns": 1174105,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void bf16_f32_mmvf_rows_kernel<256, 8, 4, true, false>",
+      "calls": 42,
+      "total_ns": 1161932,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 4096
+    },
+    {
+      "name": "gdn_conv_l2_multi_kernel",
+      "calls": 330,
+      "total_ns": 1154437,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "strata::prefill::copy_i32_kernel",
+      "calls": 240,
+      "total_ns": 1133926,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void native_mmvq_multi_kernel<SmallTraits<Q80Block, 8>, 5, 4, 1, true, true>",
+      "calls": 81,
+      "total_ns": 1087794,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "void bf16_f32_mmvf_kernel<256>",
+      "calls": 88,
+      "total_ns": 1026599,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void block_topk_wide_kernel<false>",
+      "calls": 110,
+      "total_ns": 956636,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 33280
+    },
+    {
+      "name": "native_quantize_q8_1_kernel",
+      "calls": 587,
+      "total_ns": 951467,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "block_scores_multi_kernel",
+      "calls": 110,
+      "total_ns": 868956,
+      "vgpr": 48,
+      "scratch_bytes": 48,
+      "lds_bytes": 16896
+    },
+    {
+      "name": "attn_merge_kernel",
+      "calls": 112,
+      "total_ns": 757788,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void route_and_plan_256x8_t1_kernel<false>",
+      "calls": 160,
+      "total_ns": 756074,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void i8_kernel<8, true, 2, true, false>",
+      "calls": 7,
+      "total_ns": 754984,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<5, true>",
+      "calls": 60,
+      "total_ns": 625264,
+      "vgpr": 168,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "embed_rows_kernel",
+      "calls": 22,
+      "total_ns": 607960,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void norm<256>",
+      "calls": 337,
+      "total_ns": 588557,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void apply<false>",
+      "calls": 343,
+      "total_ns": 586470,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<3, true>",
+      "calls": 90,
+      "total_ns": 584957,
+      "vgpr": 120,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void append_blocks<false, 0, false>",
+      "calls": 20,
+      "total_ns": 570689,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "strata::prefill::to_bf16_kernel",
+      "calls": 2,
+      "total_ns": 551131,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_out_norm_kernel<true>",
+      "calls": 210,
+      "total_ns": 547715,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<1, true>",
+      "calls": 120,
+      "total_ns": 532898,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "native_swiglu_quantize_q8_1_kernel",
+      "calls": 442,
+      "total_ns": 524398,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void native_mmvq_multi_kernel<SmallTraits<Q80Block, 8>, 4, 4, 1, true, true>",
+      "calls": 40,
+      "total_ns": 523638,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "void native_mmvq_multi_kernel<SmallTraits<Q80Block, 8>, 2, 4, 1, true, true>",
+      "calls": 40,
+      "total_ns": 513221,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "strata::prefill::gdn_gates4_kernel",
+      "calls": 60,
+      "total_ns": 486050,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void route_and_plan_256x8_m8_kernel<false>",
+      "calls": 80,
+      "total_ns": 468611,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "void gr_up_multi_kernel<8, false, false>",
+      "calls": 12,
+      "total_ns": 451953,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 10752
+    },
+    {
+      "name": "void i8_kernel<8, false, 2, true, false>",
+      "calls": 7,
+      "total_ns": 388474,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void append<false>",
+      "calls": 110,
+      "total_ns": 372889,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "rdna_q80_wmma_t8_kernel",
+      "calls": 3,
+      "total_ns": 364549,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "copy_from_mapped_kernel",
+      "calls": 150,
+      "total_ns": 359253,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void kv_append_q8_kernel<true>",
+      "calls": 115,
+      "total_ns": 323877,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void rdna_gr_down<1, 2>",
+      "calls": 15,
+      "total_ns": 303875,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 4608
+    },
+    {
+      "name": "void rdna_gr_up<1, false, false>",
+      "calls": 15,
+      "total_ns": 268894,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<4, true>",
+      "calls": 30,
+      "total_ns": 245371,
+      "vgpr": 120,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_up_multi_kernel<3, true, false>",
+      "calls": 10,
+      "total_ns": 222290,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 4096
+    },
+    {
+      "name": "void rdna_gr_down<3, 2>",
+      "calls": 9,
+      "total_ns": 221648,
+      "vgpr": 136,
+      "scratch_bytes": 0,
+      "lds_bytes": 12800
+    },
+    {
+      "name": "gdn_conv_commit_kernel",
+      "calls": 90,
+      "total_ns": 218602,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_gr_up<3, false, false>",
+      "calls": 9,
+      "total_ns": 213993,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 4096
+    },
+    {
+      "name": "gr_norm_multi_kernel",
+      "calls": 32,
+      "total_ns": 213752,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gr_up_multi_kernel<4, true, false>",
+      "calls": 10,
+      "total_ns": 209987,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 5632
+    },
+    {
+      "name": "gate",
+      "calls": 112,
+      "total_ns": 204333,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_up_multi_kernel<2, true, false>",
+      "calls": 10,
+      "total_ns": 191632,
+      "vgpr": 56,
+      "scratch_bytes": 0,
+      "lds_bytes": 3072
+    },
+    {
+      "name": "void rdna_gr_down<4, 2>",
+      "calls": 8,
+      "total_ns": 180611,
+      "vgpr": 136,
+      "scratch_bytes": 0,
+      "lds_bytes": 16896
+    },
+    {
+      "name": "void weighted_rms_norm<1024>",
+      "calls": 87,
+      "total_ns": 171239,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void rdna_gr_up<4, false, false>",
+      "calls": 8,
+      "total_ns": 165022,
+      "vgpr": 112,
+      "scratch_bytes": 0,
+      "lds_bytes": 5632
+    },
+    {
+      "name": "void rdna_gr_down<2, 2>",
+      "calls": 8,
+      "total_ns": 149875,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 8704
+    },
+    {
+      "name": "void gr_up_multi_kernel<1, true, false>",
+      "calls": 10,
+      "total_ns": 146310,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<2, true>",
+      "calls": 30,
+      "total_ns": 135568,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "strata::prefill::gdn_conv_hist_kernel",
+      "calls": 60,
+      "total_ns": 133647,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_gr_up<2, false, false>",
+      "calls": 8,
+      "total_ns": 132803,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 3072
+    },
+    {
+      "name": "void gr_up_multi_kernel<5, true, false>",
+      "calls": 6,
+      "total_ns": 127714,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 6656
+    },
+    {
+      "name": "copy_rows_strided_kernel",
+      "calls": 70,
+      "total_ns": 126955,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_up_multi_kernel<6, true, false>",
+      "calls": 6,
+      "total_ns": 125110,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 8192
+    },
+    {
+      "name": "logits_nonfinite_kernel",
+      "calls": 11,
+      "total_ns": 115052,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "copy_i32_from_mapped_kernel",
+      "calls": 45,
+      "total_ns": 108802,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "gr_norm_split_kernel",
+      "calls": 32,
+      "total_ns": 98301,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gr_down_staged_kernel<8, false>",
+      "calls": 4,
+      "total_ns": 97098,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void norm<1024>",
+      "calls": 10,
+      "total_ns": 77383,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "__amd_rocclr_copyBufferRectAligned",
+      "calls": 42,
+      "total_ns": 75500,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_gr_down<5, 2>",
+      "calls": 1,
+      "total_ns": 66963,
+      "vgpr": 136,
+      "scratch_bytes": 0,
+      "lds_bytes": 20992
+    },
+    {
+      "name": "conv_residual_kernel",
+      "calls": 29,
+      "total_ns": 59711,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "history_advance_kernel",
+      "calls": 29,
+      "total_ns": 53372,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "i8_tiles_kernel",
+      "calls": 19,
+      "total_ns": 50529,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "post",
+      "calls": 22,
+      "total_ns": 49051,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void strata::prefill::rope_kernel<false>",
+      "calls": 4,
+      "total_ns": 43679,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "i8_put_record_kernel",
+      "calls": 19,
+      "total_ns": 42919,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_staged_kernel<5, true>",
+      "calls": 2,
+      "total_ns": 40834,
+      "vgpr": 136,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_staged_kernel<6, true>",
+      "calls": 2,
+      "total_ns": 40193,
+      "vgpr": 144,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_gr_up<5, false, false>",
+      "calls": 1,
+      "total_ns": 36346,
+      "vgpr": 112,
+      "scratch_bytes": 0,
+      "lds_bytes": 6656
+    },
+    {
+      "name": "row_top_prob_kernel",
+      "calls": 2,
+      "total_ns": 34824,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gr_down_staged_kernel<4, true>",
+      "calls": 2,
+      "total_ns": 34022,
+      "vgpr": 128,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "append_tail",
+      "calls": 20,
+      "total_ns": 33142,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "mtp_select_kernel",
+      "calls": 2,
+      "total_ns": 32060,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_staged_kernel<3, true>",
+      "calls": 2,
+      "total_ns": 31978,
+      "vgpr": 128,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_up_kernel<false>",
+      "calls": 2,
+      "total_ns": 31618,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "void append_first<false, 0, false>",
+      "calls": 10,
+      "total_ns": 31254,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "broadcast_kernel",
+      "calls": 29,
+      "total_ns": 29176,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_staged_kernel<2, true>",
+      "calls": 2,
+      "total_ns": 28692,
+      "vgpr": 112,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "broadcast_streams_kernel",
+      "calls": 11,
+      "total_ns": 22482,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_kernel<false>",
+      "calls": 2,
+      "total_ns": 21921,
+      "vgpr": 224,
+      "scratch_bytes": 0,
+      "lds_bytes": 33280
+    },
+    {
+      "name": "wait_flag_ge_kernel",
+      "calls": 11,
+      "total_ns": 21039,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void append_layers<false>",
+      "calls": 3,
+      "total_ns": 20678,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "void gr_down_staged_kernel<1, true>",
+      "calls": 2,
+      "total_ns": 15788,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "Cijk_S_PostGSU3_VW2",
+      "calls": 4,
+      "total_ns": 15628,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "copy_indexed_kernel",
+      "calls": 3,
+      "total_ns": 13746,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "group_resident_kernel",
+      "calls": 2,
+      "total_ns": 7574,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 3072
+    },
+    {
+      "name": "void route_topk_logits<256, 8>",
+      "calls": 2,
+      "total_ns": 7053,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "copy_from_mapped_multi_kernel",
+      "calls": 2,
+      "total_ns": 5610,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "history_batch_kernel",
+      "calls": 2,
+      "total_ns": 5049,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "Cijk_S_PostGSU3",
+      "calls": 2,
+      "total_ns": 4689,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "window_ids_kernel",
+      "calls": 2,
+      "total_ns": 3808,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "map_ids_kernel",
+      "calls": 2,
+      "total_ns": 3807,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void combine_k_vec4<false, false>",
+      "calls": 2,
+      "total_ns": 3687,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "sigmoid_scale_rows_vec4_kernel",
+      "calls": 2,
+      "total_ns": 3446,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "mmq::",
+      "calls": 1,
+      "total_ns": 3206,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    }
+  ],
+  "prof-pitch": [
+    {
+      "name": "void strata::prefill::q8_tile<true>",
+      "calls": 1232,
+      "total_ns": 646021759,
+      "vgpr": 192,
+      "scratch_bytes": 0,
+      "lds_bytes": 18432
+    },
+    {
+      "name": "pfg::kernel_bk64",
+      "calls": 310,
+      "total_ns": 630299922,
+      "vgpr": 248,
+      "scratch_bytes": 0,
+      "lds_bytes": 55296
+    },
+    {
+      "name": "void strata::prefill::halo_down_tile<8192, 8256>",
+      "calls": 160,
+      "total_ns": 562185968,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 12288
+    },
+    {
+      "name": "void prompt_attn_wmma_kernel<false, true, true, 2, false>",
+      "calls": 20,
+      "total_ns": 391205892,
+      "vgpr": 184,
+      "scratch_bytes": 0,
+      "lds_bytes": 15360
+    },
+    {
+      "name": "strata::prefill::gr_upmix_kernel",
+      "calls": 160,
+      "total_ns": 341466280,
+      "vgpr": 128,
+      "scratch_bytes": 0,
+      "lds_bytes": 33792
+    },
+    {
+      "name": "void strata::prefill::q8_tile<false>",
+      "calls": 1232,
+      "total_ns": 304442990,
+      "vgpr": 192,
+      "scratch_bytes": 0,
+      "lds_bytes": 18432
+    },
+    {
+      "name": "strata::prefill::gr_write_norm_rs_kernel",
+      "calls": 156,
+      "total_ns": 263388332,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 8704
+    },
+    {
+      "name": "__amd_rocclr_fillBufferAligned",
+      "calls": 417,
+      "total_ns": 210714084,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "pfg::kernel<128, 32>",
+      "calls": 208,
+      "total_ns": 194932712,
+      "vgpr": 224,
+      "scratch_bytes": 0,
+      "lds_bytes": 40960
+    },
+    {
+      "name": "strata::prefill::gdn_conv_l2_kernel",
+      "calls": 60,
+      "total_ns": 140287306,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void strata::prefill::halo_down_tile<2048, 2048>",
+      "calls": 120,
+      "total_ns": 136023647,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 12288
+    },
+    {
+      "name": "strata::prefill::moe_combine4_kernel",
+      "calls": 80,
+      "total_ns": 119311757,
+      "vgpr": 56,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "strata::prefill::gdn_wmma_scan_kernel",
+      "calls": 60,
+      "total_ns": 95141052,
+      "vgpr": 256,
+      "scratch_bytes": 0,
+      "lds_bytes": 31744
+    },
+    {
+      "name": "strata::prefill::halo_gate::gates",
+      "calls": 120,
+      "total_ns": 92874734,
+      "vgpr": 168,
+      "scratch_bytes": 0,
+      "lds_bytes": 18432
+    },
+    {
+      "name": "Cijk_Alik_Bljk_BSS_BH_MT64x32x8_SE_1LDSB0_AMAS2_BL1_BS1_EPS0_GLVWA2_GLVWB1_GRVW2_GSU1_GSUASB_ISA000_IU1_K1_KLS_LBSPPA0_LBSPPB0_LPA0_LPB0_LRVW2_MIAV0_MMFSC_NLCA1_NLCB1_PGR0_PLR1_SIA1_SS0_SU32_SUS256_SVW4_TT4_2_TLDS0_UMLDSA0_UMLDSB0_USFGROn1_VAW1_VSn1_VW2_VWB2_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8",
+      "calls": 18,
+      "total_ns": 76396764,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "strata::prefill::gdn_wmma_prep_kernel",
+      "calls": 60,
+      "total_ns": 64659020,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 2560
+    },
+    {
+      "name": "native_gu_fused_kernel<8, 256, false, false, false, 4, 99999>",
+      "calls": 442,
+      "total_ns": 62105978,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "strata::prefill::halo_inject_gsu3",
+      "calls": 160,
+      "total_ns": 58879046,
+      "vgpr": 88,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<1>",
+      "calls": 1029,
+      "total_ns": 40399165,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "native_down_lds_kernel<8, 256, false, false, true, 4, false, 99999>",
+      "calls": 442,
+      "total_ns": 33819086,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<3>",
+      "calls": 517,
+      "total_ns": 26674070,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void strata::prefill::rms_rope_rows_kernel<false>",
+      "calls": 60,
+      "total_ns": 26663430,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "i8_quantize_kernel",
+      "calls": 80,
+      "total_ns": 24467405,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "block_scores_wmma_kernel",
+      "calls": 320,
+      "total_ns": 24197624,
+      "vgpr": 248,
+      "scratch_bytes": 0,
+      "lds_bytes": 52736
+    },
+    {
+      "name": "block_topk_kernel",
+      "calls": 320,
+      "total_ns": 20267104,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 3584
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<5>",
+      "calls": 345,
+      "total_ns": 18094032,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "gr_dequant_q8_0_kernel",
+      "calls": 320,
+      "total_ns": 16651481,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "strata::prefill::halo_pitch_rows",
+      "calls": 147,
+      "total_ns": 16613910,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void dequant_kernel<8, H16, false>",
+      "calls": 255,
+      "total_ns": 16459503,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "Cijk_Alik_Bljk_BSS_BH_MT128x32x16_SE_1LDSB0_AMAS0_BL1_BS1_EPS0_GLVWA1_GLVWB1_GRVW1_GSU3_GSUAMB_ISA000_IU1_K1_KLS_LBSPPA0_LBSPPB0_LPA0_LPB0_LRVW1_MIAV0_MMFSC_NLCA1_NLCB1_PGR0_PLR1_SIA1_SS0_SU32_SUS256_SVW4_TT8_2_TLDS0_UMLDSA0_UMLDSB0_USFGROn1_VAW1_VSn1_VW1_VWB1_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8",
+      "calls": 6,
+      "total_ns": 10779174,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 5120
+    },
+    {
+      "name": "strata::prefill::kv_append_kernel",
+      "calls": 24,
+      "total_ns": 10276371,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<4>",
+      "calls": 177,
+      "total_ns": 9006754,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_q80_dpp_kernel<2>",
+      "calls": 172,
+      "total_ns": 8732458,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "rms_rep_kernel",
+      "calls": 6,
+      "total_ns": 7864626,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "strata::prefill::gr_norm_rs_kernel",
+      "calls": 8,
+      "total_ns": 7102069,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<1, 1>",
+      "calls": 324,
+      "total_ns": 5750668,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<1, 1, true>",
+      "calls": 324,
+      "total_ns": 5699487,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 4608
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<3, 1>",
+      "calls": 243,
+      "total_ns": 5218212,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 5120
+    },
+    {
+      "name": "strata::prefill::gr_write_kernel",
+      "calls": 4,
+      "total_ns": 5193968,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void strata::prefill::swiglu_pair4_kernel<false>",
+      "calls": 80,
+      "total_ns": 5096660,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "conv_residual_batch_kernel",
+      "calls": 2,
+      "total_ns": 4824611,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<3, 4, true>",
+      "calls": 243,
+      "total_ns": 4802246,
+      "vgpr": 200,
+      "scratch_bytes": 0,
+      "lds_bytes": 12800
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<5, 1>",
+      "calls": 162,
+      "total_ns": 4678784,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 8192
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<5, 4, true>",
+      "calls": 162,
+      "total_ns": 4181635,
+      "vgpr": 256,
+      "scratch_bytes": 0,
+      "lds_bytes": 20992
+    },
+    {
+      "name": "__amd_rocclr_copyBuffer",
+      "calls": 775,
+      "total_ns": 3881047,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void i8_kernel<8, true, 3, false, false>",
+      "calls": 12,
+      "total_ns": 3833231,
+      "vgpr": 120,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "strata::prefill::gr_mix_r_kernel",
+      "calls": 4,
+      "total_ns": 3382124,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_step_split_kernel<true>",
+      "calls": 210,
+      "total_ns": 3296366,
+      "vgpr": 144,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "strata::prefill::rms_rows_kernel",
+      "calls": 12,
+      "total_ns": 3200792,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "strata::prefill::halo_gate::single",
+      "calls": 80,
+      "total_ns": 3143240,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "attn_chunk_q8_v3_kernel",
+      "calls": 112,
+      "total_ns": 3139688,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 10752
+    },
+    {
+      "name": "void bf16_f32_mmvf_rows_kernel<256, 4, 4, true, true>",
+      "calls": 200,
+      "total_ns": 3001466,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "strata::prefill::to_f16_kernel",
+      "calls": 10,
+      "total_ns": 2852673,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "add_streams_broadcast_kernel",
+      "calls": 9,
+      "total_ns": 2829708,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gather_rows_kernel<HIP_vector_type<unsigned int, 4u> >",
+      "calls": 1,
+      "total_ns": 2479629,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "gate_kernel",
+      "calls": 31,
+      "total_ns": 2463237,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void strata::prefill::route_kernel<8>",
+      "calls": 80,
+      "total_ns": 2445966,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void bf16_f32_mmvf_rows_kernel<256, 4, 4, true, false>",
+      "calls": 105,
+      "total_ns": 2430334,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "void gdn_state_replay_kernel<8>",
+      "calls": 90,
+      "total_ns": 2235497,
+      "vgpr": 168,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<4, 1>",
+      "calls": 81,
+      "total_ns": 2104987,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 6656
+    },
+    {
+      "name": "void i8_kernel<8, false, 3, false, false>",
+      "calls": 12,
+      "total_ns": 2034253,
+      "vgpr": 120,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "strata::prefill::gr_silu4_kernel",
+      "calls": 164,
+      "total_ns": 1949575,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_step_norm_multi_kernel<false, true>",
+      "calls": 120,
+      "total_ns": 1905667,
+      "vgpr": 176,
+      "scratch_bytes": 0,
+      "lds_bytes": 6656
+    },
+    {
+      "name": "strata::prefill::gr_broadcast_kernel",
+      "calls": 2,
+      "total_ns": 1777501,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "broadcast_batch_kernel",
+      "calls": 2,
+      "total_ns": 1763355,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<4, 4, true>",
+      "calls": 81,
+      "total_ns": 1722003,
+      "vgpr": 224,
+      "scratch_bytes": 0,
+      "lds_bytes": 16896
+    },
+    {
+      "name": "void gr_up_q8_q32_kernel<2, 1>",
+      "calls": 81,
+      "total_ns": 1596886,
+      "vgpr": 56,
+      "scratch_bytes": 0,
+      "lds_bytes": 3584
+    },
+    {
+      "name": "void native_mmvq_multi_kernel<SmallTraits<Q80Block, 8>, 3, 4, 1, true, true>",
+      "calls": 121,
+      "total_ns": 1586164,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "void combine<true, true>",
+      "calls": 440,
+      "total_ns": 1428775,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "sampler_greedy_kernel",
+      "calls": 13,
+      "total_ns": 1396923,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gr_down_q8_fast_kernel<2, 4, true>",
+      "calls": 81,
+      "total_ns": 1387027,
+      "vgpr": 168,
+      "scratch_bytes": 0,
+      "lds_bytes": 8704
+    },
+    {
+      "name": "void bf16_f32_mmvf_rows_kernel<256, 8, 4, true, true>",
+      "calls": 80,
+      "total_ns": 1326117,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 4096
+    },
+    {
+      "name": "void route_and_plan_256x8_m4_kernel<false>",
+      "calls": 200,
+      "total_ns": 1315294,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gr_down_multi_kernel<1024, 8, false>",
+      "calls": 48,
+      "total_ns": 1254583,
+      "vgpr": 56,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "bf16_f32_mmvf_aux1_kernel<256>",
+      "calls": 160,
+      "total_ns": 1214996,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "block_scores_tail_kernel",
+      "calls": 320,
+      "total_ns": 1171032,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void bf16_f32_mmvf_rows_kernel<256, 8, 4, true, false>",
+      "calls": 42,
+      "total_ns": 1167503,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 4096
+    },
+    {
+      "name": "gdn_conv_l2_multi_kernel",
+      "calls": 330,
+      "total_ns": 1161814,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void native_mmvq_multi_kernel<SmallTraits<Q80Block, 8>, 5, 4, 1, true, true>",
+      "calls": 81,
+      "total_ns": 1088196,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "strata::prefill::copy_i32_kernel",
+      "calls": 240,
+      "total_ns": 1038429,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void bf16_f32_mmvf_kernel<256>",
+      "calls": 88,
+      "total_ns": 1025083,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void block_topk_wide_kernel<false>",
+      "calls": 110,
+      "total_ns": 964044,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 33280
+    },
+    {
+      "name": "native_quantize_q8_1_kernel",
+      "calls": 587,
+      "total_ns": 929674,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "block_scores_multi_kernel",
+      "calls": 110,
+      "total_ns": 880779,
+      "vgpr": 48,
+      "scratch_bytes": 48,
+      "lds_bytes": 16896
+    },
+    {
+      "name": "void route_and_plan_256x8_t1_kernel<false>",
+      "calls": 160,
+      "total_ns": 780591,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "attn_merge_kernel",
+      "calls": 112,
+      "total_ns": 761162,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void i8_kernel<8, true, 2, true, false>",
+      "calls": 7,
+      "total_ns": 751217,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<5, true>",
+      "calls": 60,
+      "total_ns": 637451,
+      "vgpr": 168,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "embed_rows_kernel",
+      "calls": 22,
+      "total_ns": 619697,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<3, true>",
+      "calls": 90,
+      "total_ns": 587480,
+      "vgpr": 120,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void apply<false>",
+      "calls": 343,
+      "total_ns": 574903,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void norm<256>",
+      "calls": 337,
+      "total_ns": 562262,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "strata::prefill::to_bf16_kernel",
+      "calls": 2,
+      "total_ns": 561470,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void append_blocks<false, 0, false>",
+      "calls": 20,
+      "total_ns": 559507,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "void gdn_out_norm_kernel<true>",
+      "calls": 210,
+      "total_ns": 545763,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<1, true>",
+      "calls": 120,
+      "total_ns": 534733,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "native_swiglu_quantize_q8_1_kernel",
+      "calls": 442,
+      "total_ns": 529654,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void native_mmvq_multi_kernel<SmallTraits<Q80Block, 8>, 4, 4, 1, true, true>",
+      "calls": 40,
+      "total_ns": 523199,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "void native_mmvq_multi_kernel<SmallTraits<Q80Block, 8>, 2, 4, 1, true, true>",
+      "calls": 40,
+      "total_ns": 510942,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "strata::prefill::gdn_gates4_kernel",
+      "calls": 60,
+      "total_ns": 502319,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void route_and_plan_256x8_m8_kernel<false>",
+      "calls": 80,
+      "total_ns": 472027,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 2048
+    },
+    {
+      "name": "void gr_up_multi_kernel<8, false, false>",
+      "calls": 12,
+      "total_ns": 458961,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 10752
+    },
+    {
+      "name": "void i8_kernel<8, false, 2, true, false>",
+      "calls": 7,
+      "total_ns": 388032,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void append<false>",
+      "calls": 110,
+      "total_ns": 377814,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "copy_from_mapped_kernel",
+      "calls": 150,
+      "total_ns": 359817,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "rdna_q80_wmma_t8_kernel",
+      "calls": 3,
+      "total_ns": 323474,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "void kv_append_q8_kernel<true>",
+      "calls": 115,
+      "total_ns": 322116,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void rdna_gr_down<1, 2>",
+      "calls": 15,
+      "total_ns": 299232,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 4608
+    },
+    {
+      "name": "void rdna_gr_up<1, false, false>",
+      "calls": 15,
+      "total_ns": 271900,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<4, true>",
+      "calls": 30,
+      "total_ns": 246853,
+      "vgpr": 120,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_up_multi_kernel<4, true, false>",
+      "calls": 10,
+      "total_ns": 231344,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 5632
+    },
+    {
+      "name": "void gr_up_multi_kernel<3, true, false>",
+      "calls": 10,
+      "total_ns": 220845,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 4096
+    },
+    {
+      "name": "void rdna_gr_down<3, 2>",
+      "calls": 9,
+      "total_ns": 220203,
+      "vgpr": 136,
+      "scratch_bytes": 0,
+      "lds_bytes": 12800
+    },
+    {
+      "name": "gdn_conv_commit_kernel",
+      "calls": 90,
+      "total_ns": 206973,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "gr_norm_multi_kernel",
+      "calls": 32,
+      "total_ns": 205781,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "gate",
+      "calls": 112,
+      "total_ns": 201210,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_gr_up<3, false, false>",
+      "calls": 9,
+      "total_ns": 196679,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 4096
+    },
+    {
+      "name": "void gr_up_multi_kernel<2, true, false>",
+      "calls": 10,
+      "total_ns": 187824,
+      "vgpr": 56,
+      "scratch_bytes": 0,
+      "lds_bytes": 3072
+    },
+    {
+      "name": "void rdna_gr_down<4, 2>",
+      "calls": 8,
+      "total_ns": 184858,
+      "vgpr": 136,
+      "scratch_bytes": 0,
+      "lds_bytes": 16896
+    },
+    {
+      "name": "void rdna_gr_up<4, false, false>",
+      "calls": 8,
+      "total_ns": 172076,
+      "vgpr": 112,
+      "scratch_bytes": 0,
+      "lds_bytes": 5632
+    },
+    {
+      "name": "void weighted_rms_norm<1024>",
+      "calls": 87,
+      "total_ns": 169912,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "strata::prefill::gdn_conv_hist_kernel",
+      "calls": 60,
+      "total_ns": 163426,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_gr_down<2, 2>",
+      "calls": 8,
+      "total_ns": 157529,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 8704
+    },
+    {
+      "name": "void gr_up_multi_kernel<1, true, false>",
+      "calls": 10,
+      "total_ns": 143705,
+      "vgpr": 48,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "void gr_up_multi_kernel<6, true, false>",
+      "calls": 6,
+      "total_ns": 143304,
+      "vgpr": 96,
+      "scratch_bytes": 0,
+      "lds_bytes": 8192
+    },
+    {
+      "name": "void gdn_ab_multi_kernel<2, true>",
+      "calls": 30,
+      "total_ns": 136649,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_up_multi_kernel<5, true, false>",
+      "calls": 6,
+      "total_ns": 128035,
+      "vgpr": 80,
+      "scratch_bytes": 0,
+      "lds_bytes": 6656
+    },
+    {
+      "name": "void rdna_gr_up<2, false, false>",
+      "calls": 8,
+      "total_ns": 126513,
+      "vgpr": 64,
+      "scratch_bytes": 0,
+      "lds_bytes": 3072
+    },
+    {
+      "name": "copy_rows_strided_kernel",
+      "calls": 70,
+      "total_ns": 124185,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "logits_nonfinite_kernel",
+      "calls": 11,
+      "total_ns": 123909,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "copy_i32_from_mapped_kernel",
+      "calls": 45,
+      "total_ns": 102551,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_staged_kernel<8, false>",
+      "calls": 4,
+      "total_ns": 98182,
+      "vgpr": 72,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "gr_norm_split_kernel",
+      "calls": 32,
+      "total_ns": 97579,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void norm<1024>",
+      "calls": 10,
+      "total_ns": 93051,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "__amd_rocclr_copyBufferRectAligned",
+      "calls": 42,
+      "total_ns": 74977,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void rdna_gr_down<5, 2>",
+      "calls": 1,
+      "total_ns": 69367,
+      "vgpr": 136,
+      "scratch_bytes": 0,
+      "lds_bytes": 20992
+    },
+    {
+      "name": "conv_residual_kernel",
+      "calls": 29,
+      "total_ns": 58907,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "history_advance_kernel",
+      "calls": 29,
+      "total_ns": 53177,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "post",
+      "calls": 22,
+      "total_ns": 49449,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "i8_tiles_kernel",
+      "calls": 19,
+      "total_ns": 48931,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "void gr_down_staged_kernel<6, true>",
+      "calls": 2,
+      "total_ns": 45283,
+      "vgpr": 144,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void strata::prefill::rope_kernel<false>",
+      "calls": 4,
+      "total_ns": 43840,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_staged_kernel<4, true>",
+      "calls": 2,
+      "total_ns": 41155,
+      "vgpr": 128,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_staged_kernel<5, true>",
+      "calls": 2,
+      "total_ns": 41034,
+      "vgpr": 136,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "i8_put_record_kernel",
+      "calls": 19,
+      "total_ns": 40715,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "append_tail",
+      "calls": 20,
+      "total_ns": 35505,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "row_top_prob_kernel",
+      "calls": 2,
+      "total_ns": 35225,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 512
+    },
+    {
+      "name": "void rdna_gr_up<5, false, false>",
+      "calls": 1,
+      "total_ns": 34222,
+      "vgpr": 112,
+      "scratch_bytes": 0,
+      "lds_bytes": 6656
+    },
+    {
+      "name": "mtp_select_kernel",
+      "calls": 2,
+      "total_ns": 32019,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void append_first<false, 0, false>",
+      "calls": 10,
+      "total_ns": 31900,
+      "vgpr": 24,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "void gr_down_staged_kernel<3, true>",
+      "calls": 2,
+      "total_ns": 31498,
+      "vgpr": 128,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "broadcast_kernel",
+      "calls": 29,
+      "total_ns": 29375,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_staged_kernel<2, true>",
+      "calls": 2,
+      "total_ns": 29335,
+      "vgpr": 112,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_up_kernel<false>",
+      "calls": 2,
+      "total_ns": 27169,
+      "vgpr": 32,
+      "scratch_bytes": 0,
+      "lds_bytes": 1536
+    },
+    {
+      "name": "wait_flag_ge_kernel",
+      "calls": 11,
+      "total_ns": 23481,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "broadcast_streams_kernel",
+      "calls": 11,
+      "total_ns": 22403,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_kernel<false>",
+      "calls": 2,
+      "total_ns": 21279,
+      "vgpr": 224,
+      "scratch_bytes": 0,
+      "lds_bytes": 33280
+    },
+    {
+      "name": "void append_layers<false>",
+      "calls": 3,
+      "total_ns": 20197,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 1024
+    },
+    {
+      "name": "copy_indexed_kernel",
+      "calls": 3,
+      "total_ns": 18153,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "Cijk_S_PostGSU3_VW2",
+      "calls": 4,
+      "total_ns": 16751,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void gr_down_staged_kernel<1, true>",
+      "calls": 2,
+      "total_ns": 16029,
+      "vgpr": 104,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "group_resident_kernel",
+      "calls": 2,
+      "total_ns": 7494,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 3072
+    },
+    {
+      "name": "void route_topk_logits<256, 8>",
+      "calls": 2,
+      "total_ns": 7254,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "copy_from_mapped_multi_kernel",
+      "calls": 2,
+      "total_ns": 5529,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "Cijk_S_PostGSU3",
+      "calls": 2,
+      "total_ns": 5090,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "history_batch_kernel",
+      "calls": 2,
+      "total_ns": 4970,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "void combine_k_vec4<false, false>",
+      "calls": 2,
+      "total_ns": 3848,
+      "vgpr": 40,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "window_ids_kernel",
+      "calls": 2,
+      "total_ns": 3767,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "map_ids_kernel",
+      "calls": 2,
+      "total_ns": 3687,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "sigmoid_scale_rows_vec4_kernel",
+      "calls": 2,
+      "total_ns": 3407,
+      "vgpr": 16,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    },
+    {
+      "name": "mmq::",
+      "calls": 1,
+      "total_ns": 3046,
+      "vgpr": 8,
+      "scratch_bytes": 0,
+      "lds_bytes": 0
+    }
+  ]
+}

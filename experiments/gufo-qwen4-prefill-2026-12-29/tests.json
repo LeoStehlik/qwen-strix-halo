@@ -1,0 +1,16 @@
+{
+  "ctest": [
+    "hip_halo_inject_parity",
+    "hip_halo_inject_verify",
+    "hip_halo_q8_parity",
+    "hip_halo_gates_parity",
+    "hip_halo_down_parity",
+    "hip_halo_down_verify",
+    "hip_select_long_parity",
+    "hip_select_long_parity_n3",
+    "hip_attn_v3_parity_0",
+    "hip_attn_v3_parity_1"
+  ],
+  "pitch": "56563712 FP32 outputs matched, including fallbacks. Input pitch and padding verified.",
+  "gates": "28642928 FP32 elements identical, including fallback calls. Padding untouched."
+}

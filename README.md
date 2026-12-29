@@ -4,6 +4,12 @@ I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx115
 
 **[Download Skeptikal Strata v0.2.34 R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2)** · [Which model?](#pick-a-model) · [Run the verifier](experiments/strix-maintenance-2026-12-26/#verify-the-records) · [Deployment history](handoff.md)
 
+## 29 December · All 10,240 experts fit. Why does Gufo still read Qwen4 faster?
+
+[We tested the memory hypothesis on Tiercel](experiments/gufo-qwen4-prefill-2026-12-29/). A 131,072-token read took **79.32 s** on Skeptikal Strata 2026.12.3, **68.48 s** with two new HIP kernels and a second GPU queue, and **39.71 s** on Gufo 0.45.0. All the routed experts already fit. Bypassing the groups of 16 saved about 1% at 32K.
+
+The two Strata prototypes matched the release on all 131 calls, including 55 spacers. [Research patches and replay instructions](experiments/gufo-qwen4-prefill-2026-12-29/REPLAY.md) are available separately from the release. We closed the Qwen4 two-pass experiment and kept single-pass inference.
+
 ## 29 December · 900 updates and a very long first edit
 
 [We trained a Qwen4 two-pass adapter on one Strix Halo](experiments/qwen4-t2-2026-12-29/). On 14 short coding tasks it solved 12, up from 10 with both drafters off. On a real OpenCode ticket it took **57m54s to make its first edit**. We found a gap in the 3,600 training examples. Every one began the answer with reasoning already closed.
@@ -97,6 +103,7 @@ python3 -B experiments/strix-maintenance-2026-12-26/verify.py
 python3 -ISB experiments/qwen4-replay-2026-12-28/verify.py
 python3 -ISB experiments/qwen4-t2-2026-12-29/verify.py
 python3 -ISB experiments/qwen4-t2-2026-12-29/continuation/verify.py
+python3 -ISB experiments/gufo-qwen4-prefill-2026-12-29/verify.py
 python3 -B experiments/strata-v0.2.34-2026-12-19/verify.py
 python3 -B experiments/qwen4-conversation-cache-2026-12-18/verify.py
 python3 -B experiments/strata-v0.2.33-2026-12-17/verify.py

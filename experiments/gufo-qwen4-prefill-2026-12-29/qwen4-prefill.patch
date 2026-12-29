@@ -1,0 +1,806 @@
+diff --git a/engine/cmake/strata_gpu_engine.cmake b/engine/cmake/strata_gpu_engine.cmake
+index bc43d1049..de3fcb09f 100644
+--- a/engine/cmake/strata_gpu_engine.cmake
++++ b/engine/cmake/strata_gpu_engine.cmake
+@@ -534,6 +534,11 @@ if(STRATA_ENABLE_CUDA OR STRATA_ENABLE_HIP)
+   if(STRATA_ENABLE_HIP)
+     # #313: the RDNA3 WMMA GEMMs include hip_runtime.h: AMD builds only (a CUDA build never sees this file)
+     target_sources(strata_prefill PRIVATE src/prefill/wmma_gemm.cu)
++    if(STRATA_HALO_Q4_BUILD AND NOT STRATA_GEOMETRY_FILE AND STRATA_GEOMETRY STREQUAL "q4_lite" AND CMAKE_HIP_ARCHITECTURES STREQUAL "gfx1151")
++      set_source_files_properties(src/prefill/halo_q8.cu PROPERTIES LANGUAGE HIP)
++      target_sources(strata_prefill PRIVATE src/prefill/halo_q8.cu)
++      set_property(SOURCE src/prefill/prefill.cpp APPEND PROPERTY COMPILE_DEFINITIONS STRATA_HALO_Q8_PREFILL=1)
++    endif()
+   endif()
+   target_include_directories(strata_prefill PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include ${_strata_gpu_include_directories})
+   target_link_libraries(strata_prefill PUBLIC strata_engine ${_strata_gpu_blas_target} ${_strata_gpu_runtime_target})
+@@ -771,6 +776,21 @@ if(STRATA_ENABLE_CUDA OR STRATA_ENABLE_HIP)
+       set_tests_properties(hip_halo_inject_verify PROPERTIES ENVIRONMENT "STRATA_HALO_Q4=1;STRATA_HALO_Q4_INJECT_EXACT=2")
+       list(APPEND _strata_hip_tests hip_halo_inject_parity hip_halo_inject_verify)
+
++      if(CMAKE_HIP_ARCHITECTURES STREQUAL "gfx1151")
++        add_executable(hip_halo_q8_parity tests/hip/halo_q8_parity.cpp)
++        target_link_libraries(hip_halo_q8_parity PRIVATE strata_prefill strata_hip_runtime)
++        add_test(NAME hip_halo_q8_parity COMMAND hip_halo_q8_parity)
++        set_tests_properties(hip_halo_q8_parity PROPERTIES SKIP_RETURN_CODE 77)
++        list(APPEND _strata_hip_tests hip_halo_q8_parity)
++        if(STRATA_ROCBLAS_AVAILABLE)
++          add_executable(hip_halo_gates_parity tests/hip/halo_gates_parity.cpp)
++          target_link_libraries(hip_halo_gates_parity PRIVATE strata_prefill strata_hip_runtime roc::rocblas)
++          add_test(NAME hip_halo_gates_parity COMMAND hip_halo_gates_parity)
++          set_tests_properties(hip_halo_gates_parity PROPERTIES ENVIRONMENT "STRATA_HALO_Q4=1;STRATA_HALO_Q4_GATES=1"
++                               FAIL_REGULAR_EXPRESSION "mismatch" SKIP_RETURN_CODE 77)
++          list(APPEND _strata_hip_tests hip_halo_gates_parity)
++        endif()
++      endif()
+       add_executable(hip_halo_down_parity tests/hip/halo_down_parity.cpp)
+       target_link_libraries(hip_halo_down_parity PRIVATE strata_prefill strata_hip_runtime)
+       add_test(NAME hip_halo_down_parity COMMAND hip_halo_down_parity)
+diff --git a/engine/include/strata/prefill/gemm.hpp b/engine/include/strata/prefill/gemm.hpp
+index d946622b5..738dbde54 100644
+--- a/engine/include/strata/prefill/gemm.hpp
++++ b/engine/include/strata/prefill/gemm.hpp
+@@ -126,6 +126,7 @@ public:
+
+ private:
+ #if defined(STRATA_HALO_Q4_BUILD)
++    unsigned gates_checked_ = 0, gates_skipped_ = 0;  // one bit per (T, N) shape
+     int down_check_ = 0;    // bit per verified shape, negative disables the entire down path
+     int inject_shape_ = 0;  // 0 unchecked, negative disabled, otherwise last verified (T, stride)
+ #endif
+diff --git a/engine/include/strata/prefill/halo_q8.hpp b/engine/include/strata/prefill/halo_q8.hpp
+new file mode 100644
+index 000000000..53530fa18
+--- /dev/null
++++ b/engine/include/strata/prefill/halo_q8.hpp
+@@ -0,0 +1,10 @@
++#pragma once
++#include "strata/kernels/iq_kernels.hpp"
++
++namespace strata::prefill {
++// Only the prompt path has a CPU routing table. The input and the intermediate
++// use the native i8 expert format (32 signed codes, FP32 activation scale).
++bool halo_q8_prefill(const kernels::NativeExpertLayout& layout, const uint8_t* const* blobs,
++                     const int* offsets, int groups, const int* token, const void* input,
++                     void* scratch, float* output, void* stream);
++}
+diff --git a/engine/include/strata/prefill/i8_group.hpp b/engine/include/strata/prefill/i8_group.hpp
+index aca7e3fef..ca3863257 100644
+--- a/engine/include/strata/prefill/i8_group.hpp
++++ b/engine/include/strata/prefill/i8_group.hpp
+@@ -14,6 +14,10 @@
+ #pragma once
+
+ #include "strata/kernels/iq_kernels.hpp"
++#if defined(STRATA_HALO_Q8_PREFILL)
++#include "strata/core/halo_q4.hpp"
++#include "strata/prefill/halo_q8.hpp"
++#endif
+
+ #include <cstddef>
+ #include <cstdint>
+@@ -87,9 +91,18 @@ bool run(const strata::kernels::NativeExpertLayout& L, const Group& g, const int
+                                                ids_identity, src_dev + r0, ne, nr, x_q8_1, (void*) gu_scratch, dm + r0 * dm_row_floats, stream);
+         return true;
+     }
+-    if (nr <= 0 || strata::kernels::native_expert_i8_scratch_bytes(nr, ne, L.n_ff) > (size_t) nr * (size_t) gu_row_floats * sizeof(float) ||
+-        !upload((const void*) rec_h, kRecBytes))
+-        return false;
++    if (nr <= 0 || strata::kernels::native_expert_i8_scratch_bytes(nr, ne, L.n_ff) > (size_t) nr * (size_t) gu_row_floats * sizeof(float)) return false;
++#if defined(STRATA_HALO_Q8_PREFILL)
++    static const bool wave = strata::core::halo_q4_env("STRATA_HALO_Q4_EXPERT_WMMA") && strata::core::halo_q4_active();
++    // Small buckets waste most of a 128-token tile. Keep the existing kernels.
++    if (wave && dm_row_floats == 2048 && nr >= int64_t(ne) * 48) {
++        int bounds[kGroupMax + 1];
++        std::memcpy(bounds, rec_h + kRecStart, sizeof(bounds));
++        if (halo_q8_prefill(L, g.blob + g.first, bounds, ne, src_dev + r0, x_q8_1, gu_scratch + r0 * gu_row_floats,
++                            dm + r0 * dm_row_floats, stream)) return true;
++    }
++#endif
++    if (!upload((const void*) rec_h, kRecBytes)) return false;
+     strata::kernels::native_expert_i8(L, (const unsigned long long*) rec_dev, (const int32_t*) (rec_dev + kRecStart), (const int32_t*) (rec_dev + kRecN),
+                                       ids_identity, src_dev + r0, ne, nr, x_q8_1, (void*) (gu_scratch + r0 * gu_row_floats), dm + r0 * dm_row_floats, stream);
+     return true;
+diff --git a/engine/src/prefill/gemm.cu b/engine/src/prefill/gemm.cu
+index 2e57e3b98..1e4345c23 100644
+--- a/engine/src/prefill/gemm.cu
++++ b/engine/src/prefill/gemm.cu
+@@ -1188,6 +1188,7 @@ void gemm_set_dense_f32(int) {}
+ #if defined(STRATA_HALO_Q4_BUILD)
+ #include "halo_inject.inc"
+ #include "halo_down.inc"
++#include "halo_gates.inc"
+ #endif
+
+ bool Gemm::bf16_hcd_exact(const uint16_t* X, int64_t ldx, const uint16_t* W, float* Y, int64_t T, int64_t N, int64_t K) {
+@@ -1484,12 +1485,20 @@ void Gemm::bf16(const uint16_t* X, const uint16_t* W, float* Y, int64_t T, int64
+     if (!x_f16 && N >= 8192 && strata::core::r9700_pf_sub("STRATA_R9700_Q4_PF_GEMM_BF16", true) &&
+         r9700_gemm::try_launch<true>(X, ldx ? ldx : K, W, Y, ldy, T, N, K, beta, stream_)) return;
+ #endif
+-    // Column-major view: Y^T[N, T] = W[N, K] (stored K x N col-major, transposed) . X^T[K, T].
+-    ck(cublasGemmEx((cublasHandle_t) handle_, CUBLAS_OP_T, CUBLAS_OP_N, (int) N, (int) T, (int) K, &alpha, W,
+-                    CUDA_R_16BF, (int) K, X, CUDA_R_16BF, (int) (ldx ? ldx : K), &beta, Y, CUDA_R_32F, (int) ldy,
+-                    CUBLAS_COMPUTE_32F, CUBLAS_GEMM_DEFAULT),
+-       "cublasGemmEx");
+-    STRATA_ABSORB_HIPBLAS_STICKY("cublasGemmEx");
++    auto library = [&] {
++        // Column-major view: Y^T[N, T] = W[N, K] (stored K x N col-major, transposed) . X^T[K, T].
++        ck(cublasGemmEx((cublasHandle_t) handle_, CUBLAS_OP_T, CUBLAS_OP_N, (int) N, (int) T, (int) K, &alpha, W,
++                        CUDA_R_16BF, (int) K, X, CUDA_R_16BF, (int) (ldx ? ldx : K), &beta, Y, CUDA_R_32F, (int) ldy,
++                        CUBLAS_COMPUTE_32F, CUBLAS_GEMM_DEFAULT),
++           "cublasGemmEx");
++        STRATA_ABSORB_HIPBLAS_STICKY("cublasGemmEx");
++    };
++#if defined(STRATA_HALO_Q4_BUILD)
++    if (!x_f16 && !f16_io_ && beta == 0.f && !ldx && K == 2048 &&
++        halo_gate::run(X, W, Y, T, N, ldy, static_cast<hipStream_t>(stream_), gates_checked_, gates_skipped_, library))
++        return;
++#endif
++    library();
+ }
+
+ bool Gemm::bf16_mxfp8_prequant(const uint8_t* X_fp8, const uint8_t* X_sf, const uint16_t* W, float* Y,
+diff --git a/engine/src/prefill/halo_down.inc b/engine/src/prefill/halo_down.inc
+index 8bf71e1d0..e54819e29 100644
+--- a/engine/src/prefill/halo_down.inc
++++ b/engine/src/prefill/halo_down.inc
+@@ -8,9 +8,9 @@ using DownX = uint32_t __attribute__((ext_vector_type(4), may_alias));
+ using DownW = uint32_t __attribute__((ext_vector_type(2), may_alias));
+ using Down4 = float __attribute__((ext_vector_type(4), may_alias));
+
++template <int k, int ld>
+ __global__ void __launch_bounds__(256) halo_down_tile(const uint16_t* __restrict__ x,
+-                                                      const uint16_t* __restrict__ w, float* __restrict__ y, int rows) {
+-    constexpr int k = 8192, ld = k + 64, cols = 256;
++                                                      const uint16_t* __restrict__ w, float* __restrict__ y, int rows, int cols) {
+     const int tid = threadIdx.x;
+     // Two neighbouring blocks reuse one weight stripe. A group of eight
+     // blocks consumes the same 256 input rows across all four stripes.
+@@ -115,7 +115,7 @@ Gemm::Projection Gemm::halo_down(const uint16_t* x, int64_t ld, const uint16_t*
+             return Projection::error;
+         }
+     }
+-    halo_down_tile<<<dim3(8, (int(t) + 255) / 256), 256, 0, stream>>>(x, w, y, int(t));
++    halo_down_tile<8192, 8256><<<dim3(8, (int(t) + 255) / 256), 256, 0, stream>>>(x, w, y, int(t), 256);
+     if (const auto rc = hipGetLastError(); rc != hipSuccess) {
+         err = std::string("prefill: HIP launch for HC down: ") + hipGetErrorString(rc);
+         return Projection::error;
+diff --git a/engine/src/prefill/halo_gates.inc b/engine/src/prefill/halo_gates.inc
+new file mode 100644
+index 000000000..499f4ffe5
+--- /dev/null
++++ b/engine/src/prefill/halo_gates.inc
+@@ -0,0 +1,161 @@
++// Included inside strata::prefill with the other gfx1151 projection paths.
++// For 2,048 BF16 features, the reference routes one and 32 columns to the
++// 128-column GSU3 solution. Preserve all three sums and their final order.
++// A shared expert gate needs one result per row. The two SSM projections
++// each fill one 32-column half of a 64-column destination.
++namespace {
++namespace halo_gate {
++using V4 = uint32_t __attribute__((ext_vector_type(4), may_alias));
++using Vec = float __attribute__((ext_vector_type(4), may_alias));
++__global__ void single(const uint16_t* __restrict__ x, const uint16_t* __restrict__ w, float* __restrict__ out, int rows) {
++    __shared__ float part[2][64];
++    int row = threadIdx.x / 3, z = threadIdx.x % 3, t = blockIdx.x * 64 + row;
++    const uint16_t* a = x + min(t, rows - 1) * 2048;
++    float v = 0;
++#pragma unroll 2
++    for (int k = z * 16; k < 2048; k += 48) {
++#pragma unroll
++        for (int p = 0; p < 16; p += 8) {
++            V4 xx = *(const V4*)(a + k + p), ww = *(const V4*)(w + k + p);
++#pragma unroll
++            for (int j = 0; j < 4; ++j) {
++                v = __fmaf_rn(__uint_as_float(xx[j] << 16), __uint_as_float(ww[j] << 16), v);
++                v = __fmaf_rn(__uint_as_float(xx[j] & 0xffff0000u), __uint_as_float(ww[j] & 0xffff0000u), v);
++            }
++        }
++    }
++    if (z < 2) part[z][row] = v;
++    __syncthreads();
++    if (z == 2 && t < rows) out[t] = __fadd_rn(__fadd_rn(part[0][row], part[1][row]), v);
++}
++__global__ void __launch_bounds__(192)
++    gates(const uint16_t* __restrict__ x, const uint16_t* __restrict__ w, float* __restrict__ out, int rows) {
++    __shared__ union {
++        struct {
++            float sx[3][16][64], sw[3][16][32];
++        } tile;
++        float part[2][64][32];
++    } s;
++    int lane = threadIdx.x % 64, z = threadIdx.x / 64, base = blockIdx.x * 64;
++    int m = lane / 4 * 4, n = lane % 4 * 8;
++    const auto* a = x + min(base + lane, rows - 1) * 2048;
++    const auto* b = w + (lane % 32) * 2048 + (lane / 32) * 8;
++    float v[4][8] = {};
++    V4 xx0 = *(const V4*)(a + z * 16), xx1 = *(const V4*)(a + z * 16 + 8), ww = *(const V4*)(b + z * 16);
++#pragma unroll 1
++    for (int k = 0; k < 2048; k += 48) {
++        if (k) __syncthreads();
++#pragma unroll
++        for (int i = 0; i < 4; i++) {
++            s.tile.sx[z][2 * i][lane] = __uint_as_float(xx0[i] << 16);
++            s.tile.sx[z][2 * i + 1][lane] = __uint_as_float(xx0[i] & 0xffff0000u);
++            s.tile.sx[z][2 * i + 8][lane] = __uint_as_float(xx1[i] << 16);
++            s.tile.sx[z][2 * i + 9][lane] = __uint_as_float(xx1[i] & 0xffff0000u);
++            s.tile.sw[z][2 * i + 8 * (lane / 32)][lane % 32] = __uint_as_float(ww[i] << 16);
++            s.tile.sw[z][2 * i + 1 + 8 * (lane / 32)][lane % 32] = __uint_as_float(ww[i] & 0xffff0000u);
++        }
++        __syncthreads();
++        int next = min(2032, k + 48 + z * 16);
++        xx0 = *(const V4*)(a + next);
++        xx1 = *(const V4*)(a + next + 8);
++        ww = *(const V4*)(b + next);
++        if (k + z * 16 < 2048) {
++#pragma unroll
++            for (int p = 0; p < 16; p++) {
++                const Vec xv = *(const Vec*)(&s.tile.sx[z][p][m]);
++#pragma unroll
++                for (int j = 0; j < 2; j++) {
++                    const Vec wv = *(const Vec*)(&s.tile.sw[z][p][n + 4 * j]);
++#pragma unroll
++                    for (int i = 0; i < 4; i++) {
++#pragma unroll
++                        for (int q = 0; q < 4; q++) v[i][j * 4 + q] = __fmaf_rn(xv[i], wv[q], v[i][j * 4 + q]);
++                    }
++                }
++            }
++        }
++    }
++    __syncthreads();
++    if (z < 2) {
++#pragma unroll
++        for (int i = 0; i < 4; i++) {
++#pragma unroll
++            for (int j = 0; j < 8; j++) s.part[z][m + i][n + j] = v[i][j];
++        }
++    }
++    __syncthreads();
++    if (z == 2) {
++#pragma unroll
++        for (int i = 0; i < 4; i++)
++            if (base + m + i < rows) {
++#pragma unroll
++                for (int j = 0; j < 8; j++)
++                    out[(base + m + i) * 64 + n + j] = __fadd_rn(__fadd_rn(s.part[0][m + i][n + j], s.part[1][m + i][n + j]), v[i][j]);
++            }
++    }
++}
++
++// An id is assigned only to a measured shape. The wider projections use the
++// 64-column reduction order already used by HC down, with a shorter K.
++int index(int64_t rows, int64_t cols, int64_t stride) {
++    const int r = rows == 4096 ? 0 : rows == 4089 ? 1 : rows == 1024 ? 2 : rows == 2048 ? 3 : rows == 3072 ? 4 : -1;
++    if (r < 0 || stride != (cols == 32 ? 64 : cols)) return -1;
++    const int c = cols == 1 ? 0 : cols == 32 ? 1 : cols == 128 ? 2 : cols == 256 ? 3 : cols == 512 ? 4 : -1;
++    return c < 0 ? -1 : 5 * r + c;
++}
++
++template <class Library>
++bool run(const uint16_t* x, const uint16_t* w, float* y, int64_t t, int64_t n, int64_t stride, hipStream_t stream, unsigned& checked,
++         unsigned& skipped, Library&& library) {
++    static const int mode = halo_projection_mode(std::getenv("STRATA_HALO_Q4_GATES"), "Qwen4 gates");
++    if (!mode || !x || !w || !y || ((uintptr_t(x) | uintptr_t(w) | uintptr_t(y)) & 15u)) return false;
++    int id = index(t, n, stride);
++    if (id < 0) return false;
++    unsigned bit = 1u << id;
++    if (skipped & bit) return false;
++    const bool check = mode == 2 || !(checked & bit);
++    std::vector<float> want;
++    auto require = [](hipError_t err) {
++        if (err != hipSuccess) {
++            std::fprintf(stderr, "prefill: HIP gate projection: %s\n", hipGetErrorString(err));
++            std::exit(1);
++        }
++    };
++    auto read = [&](std::vector<float>& values) {
++        values.resize(size_t(t) * n);
++        // Stride 64 can have Y pointing at column 32. Only copy the live half.
++        require(hipMemcpy2DAsync(values.data(), n * sizeof(float), y, stride * sizeof(float), n * sizeof(float), t,
++                                 hipMemcpyDeviceToHost, stream));
++        require(hipStreamSynchronize(stream));
++    };
++    if (check) {
++        hipStreamCaptureStatus capture{};
++        require(hipStreamIsCapturing(stream, &capture));
++        if (capture != hipStreamCaptureStatusNone) return false;
++        library();
++        read(want);
++    }
++    const int blocks = (int(t) + 63) / 64;
++    if (n == 1)
++        single<<<blocks, 192, 0, stream>>>(x, w, y, int(t));
++    else if (n == 32)
++        gates<<<blocks, 192, 0, stream>>>(x, w, y, int(t));
++    else
++        halo_down_tile<2048, 2048><<<dim3(2 * int(n) / 64, (int(t) + 255) / 256), 256, 0, stream>>>(x, w, y, int(t), int(n));
++    require(hipGetLastError());
++    if (check) {
++        std::vector<float> got;
++        read(got);
++        bool match = !std::memcmp(want.data(), got.data(), got.size() * sizeof(float));
++        std::fprintf(stderr, "strata: Halo gate T=%d N=%d tested %zu FP32 values: %s\n", int(t), int(n), got.size(),
++                     match ? "matched" : "mismatch, reverting shape to rocBLAS");
++        if (!match) {
++            skipped |= bit;
++            return false;
++        }
++        checked |= bit;
++    }
++    return true;
++}
++} // namespace halo_gate
++} // namespace
+diff --git a/engine/src/prefill/halo_q8.cu b/engine/src/prefill/halo_q8.cu
+new file mode 100644
+index 000000000..73bae694d
+--- /dev/null
++++ b/engine/src/prefill/halo_q8.cu
+@@ -0,0 +1,208 @@
++// Qwen4 Q8_0, Strix Halo. Use integer WMMA for each exact 32-value dot,
++// applying the original scales once and in the original sequence. Keep
++// SwiGLU, quantization and the intermediate block layout of i8_expert.cuh.
++#include "strata/prefill/halo_q8.hpp"
++#include <hip/hip_runtime.h>
++#include <hip/hip_fp16.h>
++#include <cmath>
++#include <cstdio>
++#include <cstdlib>
++
++// Inspired by Gufo v0.45.0's 128-token expert tiles and the FP32 bias
++// identity in its W8A8 GEMM. This kernel retains Strata's signed activations,
++// block layout, operation order and expert accumulation semantics.
++namespace strata::prefill {
++namespace {
++constexpr int hidden = 2048, width = 512, group_limit = 16, M = 128;
++struct Batch {
++    const unsigned char* weight[group_limit];
++    int first[group_limit + 1], tile[group_limit + 1], count;
++};
++
++using Frag = int __attribute__((ext_vector_type(4)));
++using Acc = int __attribute__((ext_vector_type(8)));
++// Exact integer to FP32 conversion. A block sum can move the mantissa
++// by at most 2^19 steps, starting at its midpoint with exponent 23.
++__device__ __forceinline__ float unbias(int bits) {
++#pragma clang fp reassociate(off) contract(off)
++    return __int_as_float(bits) - 0x1.8p23f;
++}
++struct Block {
++    float scale;
++    signed char code[32];
++};
++static_assert(sizeof(Block) == 36);
++struct Slice {
++    Frag a, b;
++    float d;
++};
++__device__ __forceinline__ Slice load_w(const unsigned char* p) {
++    Slice x;
++    __half h;
++    __builtin_memcpy(&h, p, 2);
++    x.d = __half2float(h);
++    __builtin_memcpy(&x.a, p + 2, 16);
++    __builtin_memcpy(&x.b, p + 18, 16);
++    return x;
++}
++__device__ __forceinline__ Slice load_a(const Block* p) {
++    Slice x;
++    x.d = p->scale;
++    __builtin_memcpy(&x.a, p->code, 16);
++    __builtin_memcpy(&x.b, p->code + 16, 16);
++    return x;
++}
++// Adjacent lanes read adjacent K32 blocks of a row. Split their LDS
++// destinations into two planes to keep wave fragment reads contiguous.
++template <int N> struct Shared {
++    Frag a[N], b[N];
++    float scale[N];
++    __device__ __forceinline__ void put(int i, Slice x) {
++        const int j = i / 2 + (i & 1) * (N / 2);
++        a[j] = x.a;
++        b[j] = x.b;
++        scale[j] = x.d;
++    }
++    __device__ __forceinline__ Slice get(int i) const {
++        const int j = i / 2 + (i & 1) * (N / 2);
++        return {a[j], b[j], scale[j]};
++    }
++};
++
++template <bool GU>
++__global__ void __launch_bounds__(M * 2) q8_tile(Batch batch, const int* __restrict__ tok, const Block* __restrict__ input,
++                                                 Block* __restrict__ mid, float* __restrict__ output) {
++#if defined(__HIP_DEVICE_COMPILE__) && !defined(__gfx1151__)
++#error This kernel is only built for gfx1151.
++#endif
++    // Each wave owns 32 tokens x 64 rows. Gate and up share token loads.
++    // 128 rows of Q8_0, staging two 32-code blocks on the 128-token path.
++    constexpr int BK = 2;
++    constexpr int K = GU ? hidden : width, blocks = K / 32;
++    __shared__ Shared<128 * BK> weights;
++    __shared__ Shared<M * BK> acts;
++    // Grid Y walks a concatenation of per-expert tile ranges.
++    // Counters strictly bound the last tile, including partial groups.
++    int group = 0;
++    while (batch.tile[group + 1] <= int(blockIdx.y)) ++group;
++    const int base = batch.first[group] + (int(blockIdx.y) - batch.tile[group]) * M;
++    const int live = min(M, batch.first[group + 1] - base);
++    const int t = threadIdx.x, wave = t / 32, lo = t & 15, hi = (t >> 4) & 1;
++    const int nbase = blockIdx.x * 128;
++    const int w = t / BK;
++    // Two 64-row stripes, each with 32 gates followed by 32 ups.
++    const int feature = GU ? (nbase / 2 + (w & 31) + (w / 64) * 32 + ((w / 32) & 1) * width) : nbase + w;
++    const auto* wp = batch.weight[group] + (GU ? 0 : 2 * width * (hidden / 32) * 34) + (feature * blocks + t % BK) * 34;
++    const int a = w;
++    const bool active = a < live;
++    const int token = active ? (GU ? tok[base + a] : base + a) : 0;
++    const Block* ap = input + token * blocks + t % BK;
++    const int local = (wave / 2) * 32;
++    const int col = (wave % 2) * 64;
++    float sum[2][4][8] = {};
++    Slice wg = load_w(wp), ag{};
++    if (active) ag = load_a(ap);
++#pragma unroll 1
++    for (int k = 0; k < blocks; k += BK) {
++        if (k) __syncthreads();
++        weights.put(t, wg);
++        acts.put(t, ag);
++        if (k + BK < blocks) {
++            wg = load_w(wp + (k + BK) * 34);
++            if (active) ag = load_a(ap + k + BK);
++        }
++        __syncthreads();
++        if (local < live) {
++#pragma unroll 1
++            for (int step = 0; step < BK; ++step) {
++                // Keep one K32 step live. Unrolling both stages exhausted
++                // the vector register file on the original prototype.
++                Slice wf[4];
++#pragma unroll
++                for (int f = 0; f < 4; ++f) wf[f] = weights.get((col + 16 * f + lo) * BK + step);
++#pragma unroll
++                for (int r = 0; r < 2; ++r) {
++                    const Slice x = acts.get((local + 16 * r + lo) * BK + step);
++                    float dx[8];
++#pragma unroll
++                    for (int i = 0; i < 8; ++i) dx[i] = __shfl(x.d, 2 * i + hi);
++#pragma unroll
++                    for (int f = 0; f < 4; ++f) {
++                        const Acc start = static_cast<Acc>(0x4b400000);
++                        auto v = __builtin_amdgcn_wmma_i32_16x16x16_iu8_w32(true, x.a, true, wf[f].a, start, false);
++                        v = __builtin_amdgcn_wmma_i32_16x16x16_iu8_w32(true, x.b, true, wf[f].b, v, false);
++#pragma unroll
++                        for (int i = 0; i < 8; ++i) sum[r][f][i] = fmaf(unbias(v[i]), dx[i] * wf[f].d, sum[r][f][i]);
++                    }
++                    // Limit overlap between the two 16-row accumulators.
++                    __builtin_amdgcn_sched_barrier(0);
++                }
++            }
++        }
++    }
++    if (local >= live) return;
++#pragma unroll
++    for (int r = 0; r < 2; ++r) {
++#pragma unroll
++        for (int i = 0; i < 8; ++i) {
++            const int pos = local + 16 * r + 2 * i + hi;
++            const int dst = base + pos;
++            if constexpr (GU) {
++                const float g = sum[r][0][i], h = sum[r][1][i];
++                const float u = (g / (1.f + __expf(-g))) * sum[r][2][i];
++                const float v = (h / (1.f + __expf(-h))) * sum[r][3][i];
++                float peak = fmaxf(fabsf(u), fabsf(v));
++#pragma unroll
++                for (int d = 8; d > 0; d >>= 1) peak = fmaxf(peak, __shfl_xor(peak, d));
++                if (pos < live) {
++                    const float inv = 127.f / peak;
++                    Block& b = mid[dst * (width / 32) + (nbase + col) / 64];
++                    b.code[lo] = peak == 0 ? 0 : (signed char)roundf(u * inv);
++                    b.code[lo + 16] = peak == 0 ? 0 : (signed char)roundf(v * inv);
++                    if (!lo) b.scale = peak == 0 ? 0.f : 1.f / inv;
++                }
++            } else if (pos < live) {
++#pragma unroll
++                for (int f = 0; f < 4; ++f) output[dst * hidden + nbase + col + f * 16 + lo] = sum[r][f][i];
++            }
++        }
++    }
++}
++
++void check_launch() {
++    if (auto error = hipGetLastError(); error != hipSuccess) {
++        std::fprintf(stderr, "halo_q8_prefill: %s\n", hipGetErrorString(error));
++        std::exit(1);
++    }
++}
++void launch(Batch& b, const int* token, const Block* input, Block* mid, float* output, hipStream_t stream) {
++    b.tile[0] = 0;
++    for (int i = 0; i < b.count; ++i) b.tile[i + 1] = b.tile[i] + (b.first[i + 1] - b.first[i] + M - 1) / M;
++    q8_tile<true><<<dim3(width / 64, b.tile[b.count]), M * 2, 0, stream>>>(b, token, input, mid, nullptr);
++    check_launch();
++    q8_tile<false><<<dim3(hidden / 128, b.tile[b.count]), M * 2, 0, stream>>>(b, nullptr, mid, nullptr, output);
++    check_launch();
++}
++} // namespace
++
++bool halo_q8_prefill(const kernels::NativeExpertLayout& l, const uint8_t* const* blobs, const int* offsets, int groups,
++                     const int* token, const void* input, void* scratch, float* output, void* stream) {
++    if (!blobs || !offsets || !token || !input || !scratch || !output || l.gu_type != 8 || l.d_type != 8 || l.n_embd != hidden ||
++        l.n_ff != width || l.gu_row != hidden / 32 * 34 || l.d_row != width / 32 * 34 || l.up_off != l.gu_row * width ||
++        l.down_off != l.up_off * 2 || l.bytes != l.down_off + hidden * l.d_row || l.tail_off || l.had_block || l.gu_nib || l.d_signs ||
++        groups < 1 || groups > group_limit || offsets[0] != 0 || offsets[groups] <= 0 || offsets[groups] > 1048575)
++        return false;
++    Batch b{};
++    // Size is bounded above so dst * hidden and all tile arithmetic
++    // fit in signed 32 bits even for ragged expert buckets.
++    b.count = groups;
++    for (int i = 0; i < groups; ++i) {
++        if (!blobs[i] || offsets[i + 1] < offsets[i]) return false;
++        b.weight[i] = blobs[i];
++        b.first[i + 1] = offsets[i + 1];
++    }
++    launch(b, token, static_cast<const Block*>(input), static_cast<Block*>(scratch), output, static_cast<hipStream_t>(stream));
++
++    return true;
++}
++} // namespace strata::prefill
+diff --git a/engine/tests/hip/halo_gates_parity.cpp b/engine/tests/hip/halo_gates_parity.cpp
+new file mode 100644
+index 000000000..07f8e6cba
+--- /dev/null
++++ b/engine/tests/hip/halo_gates_parity.cpp
+@@ -0,0 +1,82 @@
++// Compare Strix Halo prompt-only BF16 projections with rocBLAS on the same
++// stream. Include a second call with new inputs, an offset output, padded
++// rows and a short case that would have used a different reduction order.
++#include <hip/hip_runtime.h>
++#include <rocblas/rocblas.h>
++#include "strata/prefill/gemm.hpp"
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <random>
++#include <vector>
++
++#define OK(call)                                                                                                                      \
++    do {                                                                                                                              \
++        if ((call) != 0) {                                                                                                            \
++            std::fprintf(stderr, "%s failed at line %d\n", #call, __LINE__);                                                          \
++            return 1;                                                                                                                 \
++        }                                                                                                                             \
++    } while (0)
++int main() {
++    hipDeviceProp_t prop{};
++    char version[128] = {};
++    if (hipGetDeviceProperties(&prop, 0) != hipSuccess || std::strncmp(prop.gcnArchName, "gfx1151", 7) != 0 ||
++        rocblas_get_version_string(version, sizeof(version)) != rocblas_status_success || std::strcmp(version, "5.5.0.cd957402"))
++        return 77;
++    constexpr int K = 2048, max_t = 4096, max_n = 512;
++    rocblas_handle h;
++    OK(rocblas_create_handle(&h));
++    hipStream_t stream{};
++    OK(hipStreamCreate(&stream));
++    OK(rocblas_set_stream(h, stream));
++    uint16_t *x, *w;
++    float *ref, *out;
++    OK(hipMalloc(&x, size_t(K) * max_t * sizeof(*x)));
++    OK(hipMalloc(&w, size_t(max_n) * K * sizeof(*w)));
++    OK(hipMalloc(&ref, size_t(max_t) * max_n * sizeof(*ref) + 256));
++    OK(hipMalloc(&out, size_t(max_t) * max_n * sizeof(*out) + 256));
++    std::mt19937 g(184);
++    std::vector<uint16_t> in(max_t * K);
++    for (auto& v : in) v = uint16_t(((g() & 1) << 15) | ((112 + g() % 30) << 7) | (g() & 127));
++    OK(hipMemcpy(x, in.data(), in.size() * sizeof(*x), hipMemcpyHostToDevice));
++    float a = 1, b = 0;
++    uint64_t count = 0;
++    {
++        strata::prefill::Gemm engine;
++        std::string err;
++        if (!engine.init(stream, 0, err)) {
++            std::fprintf(stderr, "%s\n", err.c_str());
++            return 1;
++        }
++        for (int n : {1, 32, 128, 256, 512})
++            for (int r : {64, 1023, 1024, 2048, 3072, 4089, 4096})
++                for (int turn : {0, 1}) {
++                    const int ld = n == 32 ? 64 : n, offset = n == 32 ? turn * 32 : 0;
++                    size_t bytes = (size_t(ld) * r + 64) * sizeof(float);
++                    std::vector<float> l(bytes / sizeof(float)), got(l.size());
++                    OK(hipMemcpyAsync(w, in.data() + 64 + 512 * turn, n * K * sizeof(*w), hipMemcpyHostToDevice, stream));
++                    OK(hipMemsetAsync(out, 0x55, bytes, stream));
++                    OK(hipMemsetAsync(ref, 0x55, bytes, stream));
++                    OK(rocblas_gemm_ex(h, rocblas_operation_transpose, rocblas_operation_none, n, r, K, &a, w, rocblas_datatype_bf16_r,
++                                       K, x, rocblas_datatype_bf16_r, K, &b, ref + offset, rocblas_datatype_f32_r, ld, ref + offset,
++                                       rocblas_datatype_f32_r, ld, rocblas_datatype_f32_r, rocblas_gemm_algo_standard, 0, 0));
++                    engine.bf16(x, w, out + offset, r, n, K, ld, 0.f);
++                    OK(hipMemcpyAsync(l.data(), ref, bytes, hipMemcpyDeviceToHost, stream));
++                    OK(hipMemcpyAsync(got.data(), out, bytes, hipMemcpyDeviceToHost, stream));
++                    OK(hipStreamSynchronize(stream));
++                    if (std::memcmp(l.data(), got.data(), bytes)) {
++                        std::fprintf(stderr, "mismatch at %d x %d turn %d\n", r, n, turn);
++                        return 1;
++                    }
++                    count += uint64_t(r) * n;
++                }
++    }
++    std::printf("%llu FP32 elements identical, including fallback calls. Padding untouched.\n",
++                static_cast<unsigned long long>(count));
++    OK(hipFree(x));
++    OK(hipFree(w));
++    OK(hipFree(ref));
++    OK(hipFree(out));
++    OK(rocblas_destroy_handle(h));
++    OK(hipStreamDestroy(stream));
++}
+diff --git a/engine/tests/hip/halo_q8_parity.cpp b/engine/tests/hip/halo_q8_parity.cpp
+new file mode 100644
+index 000000000..9f6d0a9dc
+--- /dev/null
++++ b/engine/tests/hip/halo_q8_parity.cpp
+@@ -0,0 +1,164 @@
++// Qwen4 expert prompt projection, same input blocks and pointer order as the
++// serving engine. Compare both intermediate codes/scales and final FP32 bits.
++#include "strata/prefill/halo_q8.hpp"
++#include <hip/hip_runtime.h>
++#include <algorithm>
++#include <array>
++#include <cmath>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <numeric>
++#include <random>
++#include <vector>
++
++namespace k = strata::kernels;
++#define REQUIRE(c)                                                                                                                    \
++    do {                                                                                                                              \
++        if (!(c)) {                                                                                                                   \
++            std::fprintf(stderr, "%d: %s\n", __LINE__, #c);                                                                           \
++            std::exit(1);                                                                                                             \
++        }                                                                                                                             \
++    } while (0)
++#define GPU(c) REQUIRE((c) == hipSuccess)
++
++namespace {
++template <class T> struct Buffer {
++    T* p = nullptr;
++    explicit Buffer(size_t n) { GPU(hipMalloc(&p, n * sizeof(T))); }
++    explicit Buffer(const std::vector<T>& src) : Buffer(src.size()) {
++        GPU(hipMemcpy(p, src.data(), src.size() * sizeof(T), hipMemcpyHostToDevice));
++    }
++    Buffer(const Buffer&) = delete;
++    Buffer& operator=(const Buffer&) = delete;
++    ~Buffer() { GPU(hipFree(p)); }
++};
++
++template <class T> bool compare(const char* label, T* left, T* right, size_t count) {
++    std::vector<T> a(count), b(count);
++    GPU(hipMemcpy(a.data(), left, count * sizeof(T), hipMemcpyDeviceToHost));
++    GPU(hipMemcpy(b.data(), right, count * sizeof(T), hipMemcpyDeviceToHost));
++    size_t bad = 0;
++    for (size_t i = 0; i < count; ++i) {
++        if (std::memcmp(&a[i], &b[i], sizeof(T)) != 0) {
++            if (bad == 0)
++                std::fprintf(stderr, "%s first mismatch %zu, reference %.11g, candidate %.11g\n", label, i, double(a[i]),
++                             double(b[i]));
++            ++bad;
++        }
++    }
++    std::printf(" %s=%zu/%zu", label, count - bad, count);
++    return bad == 0;
++}
++constexpr int H = 2048, F = 512;
++void run(const std::vector<int>& counts, uint8_t* blobs, size_t blob_bytes, size_t seed, int reps) {
++    const auto layout = k::native_expert_layout(8, 8, H, F);
++    const int groups = int(counts.size()), rows = std::accumulate(counts.begin(), counts.end(), 0);
++    std::mt19937 rng(seed);
++    std::vector<int> offsets(groups + 1), index(rows), token(rows);
++    std::partial_sum(counts.begin(), counts.end(), offsets.begin() + 1);
++    std::iota(index.begin(), index.end(), 0);
++    for (auto& t : token) t = int(rng() % rows);
++    token[0] = 0;
++    std::vector<const uint8_t*> host_ptr;
++    std::vector<unsigned long long> gpu_ptr;
++    for (int i = 0; i < groups; ++i) {
++        host_ptr.push_back(blobs + ((i * 7 + 1) % 16) * blob_bytes);
++        gpu_ptr.push_back(reinterpret_cast<uintptr_t>(host_ptr.back()));
++    }
++    std::vector<float> x(size_t(rows) * H);
++    for (size_t i = H; i < x.size(); ++i) x[i] = float(int(rng() % 2001) - 1000) / 1000.f;
++    Buffer<int> ti(token), dst(index), off(offsets), ng(std::vector<int>{groups});
++    Buffer<unsigned long long> ptr(gpu_ptr);
++    Buffer<float> input(x), ref(size_t(rows) * H + 64), got(size_t(rows) * H + 64);
++    size_t hsize = size_t(rows) * F / 32 * 36;
++    Buffer<uint8_t> xq(size_t(rows) * H / 32 * 36), old(k::native_expert_i8_scratch_bytes(rows, groups, F)), scratch(hsize + 64);
++    GPU(hipMemset(got.p, 0x55, (size_t(rows) * H + 64) * 4));
++    GPU(hipMemset(scratch.p, 0x55, hsize + 64));
++    GPU(hipMemset(ref.p, 0x55, (size_t(rows) * H + 64) * 4));
++    k::native_expert_i8_quantize(input.p, rows, H, xq.p, nullptr);
++    auto call = [&](bool wave) {
++        if (wave) {
++            REQUIRE(strata::prefill::halo_q8_prefill(layout, host_ptr.data(), offsets.data(), groups, ti.p, xq.p, scratch.p, got.p,
++                                                     nullptr));
++        } else {
++            k::native_expert_i8(layout, ptr.p, off.p, ng.p, dst.p, ti.p, groups, rows, xq.p, old.p, ref.p, nullptr);
++        }
++    };
++    if (groups == 16 && seed == 4) {
++        auto accepts = [&](auto layout, const int* ends, int ne) {
++            return strata::prefill::halo_q8_prefill(layout, host_ptr.data(), ends, ne, ti.p, xq.p, scratch.p, got.p, nullptr);
++        };
++        auto invalid = layout;
++        invalid.d_type = 1;
++        REQUIRE(!accepts(invalid, offsets.data(), groups));
++        invalid = layout;
++        invalid.up_off += 2;
++        REQUIRE(!accepts(invalid, offsets.data(), groups));
++        invalid = layout;
++        invalid.bytes--;
++        REQUIRE(!accepts(invalid, offsets.data(), groups));
++        auto backwards = offsets;
++        backwards[2] = backwards[1] - 1;
++        REQUIRE(!accepts(layout, backwards.data(), groups));
++        REQUIRE(!accepts(layout, offsets.data(), 17));
++        REQUIRE(!accepts(layout, offsets.data(), 0));
++        REQUIRE(!accepts(layout, nullptr, groups));
++    }
++    call(false);
++    call(true);
++    GPU(hipDeviceSynchronize());
++    std::printf("rows=%d groups=%d", rows, groups);
++    const bool match = compare("mid_bytes", old.p, scratch.p, hsize);
++    const bool floats = compare("output", ref.p, got.p, size_t(rows) * H);
++    std::array<uint8_t, 64> pad{};
++    GPU(hipMemcpy(pad.data(), scratch.p + hsize, pad.size(), hipMemcpyDeviceToHost));
++    for (auto v : pad) REQUIRE(v == 0x55);
++    GPU(hipMemcpy(pad.data(), got.p + size_t(rows) * H, pad.size(), hipMemcpyDeviceToHost));
++    for (auto v : pad) REQUIRE(v == 0x55);
++    REQUIRE(match && floats);
++    if (reps > 0) {
++        hipEvent_t a, b;
++        GPU(hipEventCreate(&a));
++        GPU(hipEventCreate(&b));
++        for (bool wave : {false, true}) {
++            GPU(hipEventRecord(a));
++            for (int i = 0; i < reps; ++i) call(wave);
++            GPU(hipEventRecord(b));
++            GPU(hipEventSynchronize(b));
++            float ms;
++            GPU(hipEventElapsedTime(&ms, a, b));
++            std::printf(" %s=%.4f", wave ? "wave_ms" : "dot_ms", ms / reps);
++        }
++        GPU(hipEventDestroy(a));
++        GPU(hipEventDestroy(b));
++    }
++    std::puts("");
++    std::fflush(stdout);
++}
++} // namespace
++int main(int argc, char** argv) {
++    hipDeviceProp_t prop{};
++    if (hipGetDeviceProperties(&prop, 0) != hipSuccess || std::strncmp(prop.gcnArchName, "gfx1151", 7) != 0) return 77;
++    int reps = argc == 2 ? std::atoi(argv[1]) : 0;
++    const auto layout = k::native_expert_layout(8, 8, H, F);
++    const size_t size = layout.bytes;
++    std::vector<uint8_t> weights(16 * size);
++    std::mt19937 rng(17019);
++    for (size_t j = 0; j < weights.size(); j += 34) {
++        const uint16_t scale = uint16_t((rng() & 0x8000) | (0x0800u + rng() % 0x1200u));
++        std::memcpy(&weights[j], &scale, 2);
++        for (int i = 2; i < 34; i += 4) {
++            const uint32_t v = rng();
++            std::memcpy(&weights[j + i], &v, 4);
++        }
++    }
++    Buffer<uint8_t> blobs(weights);
++    run({1, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 128, 129, 255, 256, 257}, blobs.p, size, 4, reps);
++    run({17}, blobs.p, size, 7, reps);
++    run({65, 128, 221, 77, 104, 197, 101, 98, 57, 112, 112, 115, 300, 129, 81, 35}, blobs.p, size, 8, reps);
++    run(std::vector<int>(16, 128), blobs.p, size, 9, reps);
++    run({2, 3, 33, 17, 15, 17, 1025}, blobs.p, size, 11, reps);
++    run({0, 128, 0, 48, 0, 63, 0}, blobs.p, size, 6, reps);
++    for (int n : {24, 32, 48, 64, 80, 96, 112, 129, 160, 192, 224, 256}) run(std::vector<int>(16, n), blobs.p, size, n, reps);
++}

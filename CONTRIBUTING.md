@@ -51,6 +51,7 @@ python3 -B experiments/strix-maintenance-2026-12-26/verify.py
 python3 -ISB experiments/qwen4-replay-2026-12-28/verify.py
 python3 -ISB experiments/qwen4-t2-2026-12-29/verify.py
 python3 -ISB experiments/qwen4-t2-2026-12-29/continuation/verify.py
+python3 -ISB experiments/gufo-qwen4-prefill-2026-12-29/verify.py
 ```
 
 For the dense Qwen3.8-27B launchers, use the following checks after downloading the runtime and weights.

@@ -1,0 +1,176 @@
+diff --git a/engine/cmake/strata_gpu_engine.cmake b/engine/cmake/strata_gpu_engine.cmake
+index de3fcb09f..7732cb89c 100644
+--- a/engine/cmake/strata_gpu_engine.cmake
++++ b/engine/cmake/strata_gpu_engine.cmake
+@@ -777,6 +777,12 @@ if(STRATA_ENABLE_CUDA OR STRATA_ENABLE_HIP)
+       list(APPEND _strata_hip_tests hip_halo_inject_parity hip_halo_inject_verify)
+
+       if(CMAKE_HIP_ARCHITECTURES STREQUAL "gfx1151")
++        add_executable(hip_halo_pitch_parity tests/hip/halo_pitch_parity.cpp)
++        target_link_libraries(hip_halo_pitch_parity PRIVATE strata_prefill strata_hip_runtime)
++        add_test(NAME hip_halo_pitch_parity COMMAND hip_halo_pitch_parity)
++        set_tests_properties(hip_halo_pitch_parity PROPERTIES SKIP_RETURN_CODE 77
++                             ENVIRONMENT "STRATA_HALO_Q4=1;STRATA_HALO_Q4_PITCH=1;STRATA_PF_GEMM=1;STRATA_PF_PAD=1")
++        list(APPEND _strata_hip_tests hip_halo_pitch_parity)
+         add_executable(hip_halo_q8_parity tests/hip/halo_q8_parity.cpp)
+         target_link_libraries(hip_halo_q8_parity PRIVATE strata_prefill strata_hip_runtime)
+         add_test(NAME hip_halo_q8_parity COMMAND hip_halo_q8_parity)
+diff --git a/engine/src/prefill/gemm.cu b/engine/src/prefill/gemm.cu
+index 1e4345c23..4d9474fa2 100644
+--- a/engine/src/prefill/gemm.cu
++++ b/engine/src/prefill/gemm.cu
+@@ -1761,6 +1761,17 @@ __global__ void f16_to_bf16_inplace_r9700_kernel(uint16_t* __restrict__ p, int64
+ }
+ #endif
+
++#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX1150)
++namespace {
++// The WMMA product already accepts arbitrary strides. Give the input rows
++// the same 128-byte skew as the dequantized weights. Only the pitch changes.
++__global__ void halo_pitch_rows(const uint4* __restrict__ from, uint4* __restrict__ to, int width) {
++    for (int c = threadIdx.x; c < width; c += 256)
++        to[int(blockIdx.x) * (width + 8) + c] = from[int(blockIdx.x) * width + c];
++}
++}  // namespace
++#endif
++
+ void Gemm::native(const uint16_t* X, int ggml_type, const void* W_blocks, float* Y, int64_t T, int64_t N, int64_t K,
+                   int64_t ldy, float beta, int64_t ldx, const uint16_t* X_bf16) {
+ #ifdef STRATA_USE_HIP
+@@ -1775,6 +1786,36 @@ void Gemm::native(const uint16_t* X, int ggml_type, const void* W_blocks, float*
+     if (pad_on && pf_on && T >= pf_min_t && T >= (strata::halo_replay::narrow ? 1 : 64) && N >= 512 && K % 32 == 0 && N * (K + 64) <= scratch_elems_ &&
+         strata_pf_padded_gemm_available()) {
+         const int64_t ldw = K + 64;
++        const uint16_t* rows = X;
++        int64_t pitch = ldx > 0 ? ldx : K;
++#if defined(STRATA_HALO_Q4_BUILD) && !defined(STRATA_HIP_GFX1150)
++        static const bool pad_x = core::halo_q4_env("STRATA_HALO_Q4_PITCH") && core::halo_q4_active();
++        // Keep X and the dequantized W in disjoint regions of the existing
++        // scratch, on the same stream. A small or shared scratch stays on
++        // the original product. Do not retain or reuse activations.
++        if (pad_x && ggml_type == 8 && pitch == K && T >= 1024 && T <= 4096 &&
++            ((K == 2048 && (N == 8192 || N == 4096 || N == 2048)) || (K == 4096 && N == 2048)) &&
++            !side_scratch_ && scratch_ && (N + T) * ldw <= scratch_elems_ &&
++            X && W_blocks && Y && ((uintptr_t(X) | uintptr_t(scratch_)) & 15u) == 0) {
++            uint16_t* dst = scratch_ + N * ldw;
++            auto safe = [=](const void* input, size_t bytes) {
++                const uintptr_t p = uintptr_t(input), d = uintptr_t(dst);
++                return p < d ? d - p >= bytes : p - d >= size_t(T * ldw) * 2;
++            };
++            const auto ldc = ldy > 0 ? ldy : N;
++            if (ldc >= N && ldc <= (1ll << 30) && safe(X, T * K * 2) && safe(Y, T * ldc * 4) &&
++                safe(W_blocks, N * (K / 32) * 34)) {
++                halo_pitch_rows<<<unsigned(T), 256, 0, static_cast<hipStream_t>(stream_)>>>(
++                    reinterpret_cast<const uint4*>(X), reinterpret_cast<uint4*>(dst), int(K / 8));
++                if (auto e = hipGetLastError(); e != hipSuccess) {
++                    std::fprintf(stderr, "strata: Halo prompt input copy: %s\n", hipGetErrorString(e));
++                    std::exit(1);
++                }
++                rows = dst;
++                pitch = ldw;
++            }
++        }
++#endif
+         // Only stable, resident Q8 weights may outlive this call. Store
+         // padded rows separately. A failed allocation falls back to scratch.
+         if (strata::halo_replay::keep && !side_scratch_ && ggml_type == 8) {
+@@ -1801,10 +1842,10 @@ void Gemm::native(const uint16_t* X, int ggml_type, const void* W_blocks, float*
+                     cw = nullptr;
+                 }
+             }
+-            if (cw && strata_pf_gemm_f16_ld(X, ldx > 0 ? ldx : K, cw, ldw, Y, T, N, K, ldy, beta, stream_)) return;
++            if (cw && strata_pf_gemm_f16_ld(rows, pitch, cw, ldw, Y, T, N, K, ldy, beta, stream_)) return;
+         }
+         if (strata::kernels::dequant_f16_ld(ggml_type, W_blocks, 0, N, K, ldw, scratch_, stream_) &&
+-            strata_pf_gemm_f16_ld(X, ldx > 0 ? ldx : K, scratch_, ldw, Y, T, N, K, ldy, beta, stream_)) {
++            strata_pf_gemm_f16_ld(rows, pitch, scratch_, ldw, Y, T, N, K, ldy, beta, stream_)) {
+             return;
+         }
+     }
+diff --git a/engine/tests/hip/halo_pitch_parity.cpp b/engine/tests/hip/halo_pitch_parity.cpp
+new file mode 100644
+index 000000000..157eb09b3
+--- /dev/null
++++ b/engine/tests/hip/halo_pitch_parity.cpp
+@@ -0,0 +1,81 @@
++// Compare the original packed input with the skewed scratch copy. Use the
++// existing product on both sides, with exactly enough scratch for W on
++// the reference side. Verify the copied rows too, so two fallbacks cannot pass.
++#include <hip/hip_runtime.h>
++#include "strata/prefill/gemm.hpp"
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <random>
++#include <vector>
++
++#define OK(call)                                                                                                                      \
++    do {                                                                                                                              \
++        if ((call) != 0) {                                                                                                            \
++            std::fprintf(stderr, "%s failed at line %d\n", #call, __LINE__);                                                          \
++            return 1;                                                                                                                 \
++        }                                                                                                                             \
++    } while (0)
++
++int main() {
++    hipDeviceProp_t prop{};
++    if (hipGetDeviceProperties(&prop, 0) != hipSuccess || std::strncmp(prop.gcnArchName, "gfx1151", 7)) return 77;
++    hipStream_t stream{};
++    OK(hipStreamCreate(&stream));
++    struct Shape {
++        int rows, cols, k;
++    };
++    const Shape shapes[] = {{1023, 2048, 2048}, {1024, 2048, 2048}, {2048, 4096, 2048},
++                            {4089, 8192, 2048}, {4096, 2048, 4096}, {4096, 512, 2048}};
++    uint64_t checked = 0;
++    for (const auto& s : shapes) {
++        const int pitch = s.k + 64, ld = s.cols + 8;
++        const int weight_elems = s.cols * pitch, input_elems = s.rows * pitch;
++        const bool eligible = s.rows >= 1024 && s.cols >= 2048;
++        std::mt19937 rng(s.rows + s.cols);
++        std::vector<uint16_t> activations(s.rows * s.k), weights((s.cols * s.k / 32) * 17);
++        for (auto& v : activations) v = uint16_t((rng() & 0x8000u) | (0x2800u + (rng() % 4096)));
++        for (size_t i = 0; i < weights.size(); ++i) weights[i] = i % 17 ? uint16_t(rng()) : uint16_t(0x2000 + (rng() % 1024));
++        size_t bytes = size_t(s.rows) * ld * sizeof(float);
++        std::vector<float> expected(bytes / sizeof(float)), actual(expected.size());
++        std::vector<uint16_t> image(input_elems + 64);
++        uint16_t *x, *w;
++        float* y;
++        OK(hipMalloc(&x, activations.size() * 2));
++        OK(hipMalloc(&w, weights.size() * 2));
++        OK(hipMalloc(&y, bytes));
++        OK(hipMemcpyAsync(x, activations.data(), activations.size() * 2, hipMemcpyHostToDevice, stream));
++        OK(hipMemcpyAsync(w, weights.data(), weights.size() * 2, hipMemcpyHostToDevice, stream));
++        for (int padded : {0, 1}) {
++            strata::prefill::Gemm engine;
++            std::string err;
++            if (!engine.init(stream, weight_elems + (padded ? int(image.size()) : 0), err)) {
++                std::fprintf(stderr, "%s\n", err.c_str());
++                return 1;
++            }
++            if (padded) OK(hipMemsetAsync(engine.scratch() + weight_elems, 0x55, image.size() * 2, stream));
++            OK(hipMemsetAsync(y, 0x35, bytes, stream));
++            engine.native(x, 8, w, y, s.rows, s.cols, s.k, ld, s.rows == 2048 ? 1.f : 0.f);
++            OK(hipMemcpyAsync(padded ? actual.data() : expected.data(), y, bytes, hipMemcpyDeviceToHost, stream));
++            if (padded)
++                OK(hipMemcpyAsync(image.data(), engine.scratch() + weight_elems, image.size() * 2, hipMemcpyDeviceToHost, stream));
++            OK(hipStreamSynchronize(stream));
++        }
++        OK(std::memcmp(expected.data(), actual.data(), bytes));
++        for (int i = 0; i < int(image.size()); ++i) {
++            uint16_t want = 0x5555;
++            if (eligible && i / pitch < s.rows && i % pitch < s.k) want = activations[(i / pitch) * s.k + i % pitch];
++            if (image[i] != want) {
++                std::fprintf(stderr, "row copy mismatch, T=%d N=%d K=%d at %d\n", s.rows, s.cols, s.k, i);
++                return 1;
++            }
++        }
++        checked += uint64_t(s.rows) * s.cols;
++        OK(hipFree(x));
++        OK(hipFree(w));
++        OK(hipFree(y));
++    }
++    OK(hipStreamDestroy(stream));
++    std::printf("%llu FP32 outputs matched, including fallbacks. Input pitch and padding verified.\n",
++                static_cast<unsigned long long>(checked));
++}
