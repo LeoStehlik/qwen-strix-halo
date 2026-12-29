@@ -1,0 +1,98 @@
+[
+  {
+    "ce": 0.0033828499726951122,
+    "close_top": true,
+    "correct": 67,
+    "effort": "low",
+    "id": "dev-0",
+    "kind": "act",
+    "kl": 0.0010948538547381759,
+    "n": 67,
+    "objective": 0.005266095977276564,
+    "stop_nll": 0.0687607154250145
+  },
+  {
+    "ce": 0.012856638059020042,
+    "close_top": false,
+    "correct": 63,
+    "effort": "low",
+    "id": "dev-1",
+    "kind": "recover",
+    "kl": 0.001114598591811955,
+    "n": 63,
+    "objective": 1.7538909912109375,
+    "stop_nll": 12.735696792602539
+  },
+  {
+    "ce": 1.195081353187561,
+    "close_top": false,
+    "correct": 15,
+    "effort": "low",
+    "id": "dev-2",
+    "kind": "gate",
+    "kl": 0.13451866805553436,
+    "n": 17,
+    "objective": 1.5786737203598022,
+    "stop_nll": 3.4157209396362305
+  },
+  {
+    "ce": 1.3310848474502563,
+    "close_top": false,
+    "correct": 14,
+    "effort": "high",
+    "id": "dev-3",
+    "kind": "act",
+    "kl": 0.24686375260353088,
+    "n": 16,
+    "objective": 1.458676815032959,
+    "stop_nll": 3.6224913597106934
+  },
+  {
+    "ce": 1.2989581823349,
+    "close_top": false,
+    "correct": 8,
+    "effort": "low",
+    "id": "dev-4",
+    "kind": "recover",
+    "kl": 0.19791173934936523,
+    "n": 12,
+    "objective": 2.8526158332824707,
+    "stop_nll": 11.01601505279541
+  },
+  {
+    "ce": 0.04341594874858856,
+    "close_top": false,
+    "correct": 32,
+    "effort": "high",
+    "id": "dev-5",
+    "kind": "gate",
+    "kl": 0.0039979745633900166,
+    "n": 32,
+    "objective": 0.48216915130615234,
+    "stop_nll": 2.4810211658477783
+  },
+  {
+    "ce": 0.002614458091557026,
+    "close_top": false,
+    "correct": 31,
+    "effort": "low",
+    "id": "dev-6",
+    "kind": "act",
+    "kl": 0.000432613625889644,
+    "n": 31,
+    "objective": 0.06502294540405273,
+    "stop_nll": 2.493743658065796
+  },
+  {
+    "ce": 0.20036496222019196,
+    "close_top": false,
+    "correct": 51,
+    "effort": "low",
+    "id": "dev-7",
+    "kind": "recover",
+    "kl": 0.007689367979764938,
+    "n": 54,
+    "objective": 1.9379692077636719,
+    "stop_nll": 12.613066673278809
+  }
+]

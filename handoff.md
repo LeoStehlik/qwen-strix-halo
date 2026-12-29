@@ -6,7 +6,7 @@ The canonical repository is [LeoStehlik/qwen-strix-halo](https://github.com/LeoS
 
 ## December 28–29 · Ordered replay and an isolated adapter
 
-[2026.12.3](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.3) is a Qwen4 single-pass preview. Its [padded replay](experiments/qwen4-replay-2026-12-28/) matched 17 fresh sequences with three full rereads. We tested the [900-update two-pass candidate](experiments/qwen4-t2-2026-12-29/) separately with an isolated endpoint. Long OpenCode sessions repeated large parts of their output. There is no public two-pass Qwen4 download from this study.
+[2026.12.3](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.3) is a Qwen4 single-pass preview. Its [padded replay](experiments/qwen4-replay-2026-12-28/) matched 17 fresh sequences with three full rereads. We tested the [900-update two-pass candidate](experiments/qwen4-t2-2026-12-29/) separately with an isolated endpoint. Long OpenCode sessions repeated large parts of their output. There is no public two-pass Qwen4 download from this study. A [72-update continuation](experiments/qwen4-t2-2026-12-29/continuation/) passed one new caption task. We restored single pass after the trial.
 
 ## December 25–26 · Qwen packages and the active service
 

@@ -6,6 +6,8 @@
 
 [Controls](controls/) · [Training measurements](training/) · [HTTP checks](http/) · [OpenCode results and repetition diagnosis](https://github.com/LeoStehlik/local-llm-coding-bakeoff/blob/main/docs/qwen4-two-pass.md)
 
+**Follow-up.** We [continued for 72 updates](continuation/) with longer examples, explicit decisions about when to act and a limit on each mixer's output weights. On a new caption ticket the first edit took 54 seconds and all 298 independent checks passed. SQLite remains an open question. The two tickets differ in scope.
+
 ## What ran
 
 One AMD Radeon 8060S (gfx1151), Qwen4-35B-A3B with frozen Q8_0 weights and BF16 PLE. We run layers 12 through 27 twice with separate inference state. The adapter has 16 rank-32 mixers between passes and 56 rank-16 low-rank updates. We trained 12,320,768 parameters locally. The sidecar occupies 49,301,200 bytes. The [identity record](identities.json) pins the base files, executable and sidecar.
@@ -76,4 +78,4 @@ Both hour-long OpenCode attempts timed out. Stock with MTP left a useful patch. 
 
 ## Recheck without a GPU
 
-Run `python3 -ISB verify.py` here with Python 3.11 or later. It checks the training counts, checkpoint selection, sensor integrals, three controls, replay results, HTTP measurements, program scores and drafting experiment. Files contain measurements, hashes and per-position match flags. Private conversations, generated code, original model inputs and weights are excluded. This lets you verify the published calculations. A fresh training run would require the original data and code.
+Run `python3 -ISB verify.py` here with Python 3.11 or later. It checks the training counts, checkpoint selection, sensor integrals, three controls, replay results, HTTP measurements, program scores and drafting experiment. Run `python3 -ISB continuation/verify.py` to check the follow-up. Files contain measurements, hashes and per-position match flags. Private conversations, generated code, original model inputs and weights are excluded. This lets you verify the published calculations. A fresh training run would require the original data and code.
