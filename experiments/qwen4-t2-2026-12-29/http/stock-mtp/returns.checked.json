@@ -1,0 +1,110 @@
+{
+  "answers": "b3a72f56a5525733f633a22c612cdbbe5bf62f0b1dc9c0cebc022971685c70be",
+  "image": "sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09",
+  "oracles": "0eda9ceff72294389cb9287ec694c8d6bc954701eb7efcf8d01df83b5e83e1e2",
+  "redacted_rows": "5b7dc771a18b220143007b743753e3862e0f62329bf850b03a0bb8542a748f56",
+  "rows": [
+    {
+      "answer_sha256": "dc0cdd65bbf44307a2cb7109190c0c55faa6052cd68b955d43e176dad4049395",
+      "correct": 25,
+      "name": "py-gaps",
+      "pass_all": true,
+      "total": 25
+    },
+    {
+      "answer_sha256": "f4ae23ec9de6711277ef6b1a52c8089763f64ac9957dbd076143cfe47159cdd3",
+      "correct": 0,
+      "error": "SyntaxError",
+      "name": "py-invoice",
+      "pass_all": false,
+      "total": 26
+    },
+    {
+      "answer_sha256": "ee75e8ecef968fa9e8acc282e7a4a85518c9c59e937160dc78d06fa4aeff826e",
+      "correct": 25,
+      "name": "py-seen",
+      "pass_all": true,
+      "total": 25
+    },
+    {
+      "answer_sha256": "18b0d649dfad02661b669afdcdc3a6101805a075a7c85d25435e51d525966e6d",
+      "correct": 25,
+      "name": "py-swaps",
+      "pass_all": true,
+      "total": 25
+    },
+    {
+      "answer_sha256": "7ed4ce3b6907d558a589c220a3ce54156c979a2ac011584cdc3b4b42270e2b47",
+      "correct": 0,
+      "error": "SyntaxError",
+      "name": "py-calendar",
+      "pass_all": false,
+      "total": 26
+    },
+    {
+      "answer_sha256": "9fbb6c46ba2b4d6c2e27b02b4fc82e2c23f5958ec72f74797888a2dd429a950d",
+      "correct": 46,
+      "name": "py-path",
+      "pass_all": true,
+      "total": 46
+    },
+    {
+      "answer_sha256": "5317d67cffc795aaf1abe4ebd344149ca950fb83d804375d4d1a7d4b6c761e11",
+      "correct": 10,
+      "name": "py-unicode",
+      "pass_all": true,
+      "total": 10
+    },
+    {
+      "answer_sha256": "f8a9e376a47cbaeac938377ecf290ff3a4aa838b74e531f56434d4f0fd3afb49",
+      "correct": 26,
+      "name": "py-match",
+      "pass_all": true,
+      "total": 26
+    },
+    {
+      "answer_sha256": "c4d2a2fa1feb399502fd64e65d770ebe7e98338ff99b4dff1aa4886b1bfc09e0",
+      "correct": 12,
+      "name": "sql-second",
+      "pass_all": true,
+      "total": 12
+    },
+    {
+      "answer_sha256": "4e06e6e75a172095f94bb880c3d0285f36cd839cf60962d0f3a38d177e4b1eea",
+      "correct": 12,
+      "name": "sql-running",
+      "pass_all": true,
+      "total": 12
+    },
+    {
+      "answer_sha256": "046eca12cc67cea62eddb4bf6d2ff8ee37acdf5a358f6ce6d1c08f14a15f68b0",
+      "correct": 12,
+      "name": "sql-runs",
+      "pass_all": true,
+      "total": 12
+    },
+    {
+      "answer_sha256": "0476d237c2f1b9346f35266ad2f964b453dad72cc34ec023f0df791478a5ab92",
+      "correct": 0,
+      "name": "sql-latest",
+      "pass_all": false,
+      "total": 12
+    },
+    {
+      "answer_sha256": "ef9de2fcccf3d7627e0a9e4738839ac2ecafc64e923b6d88872f5f3f98498a10",
+      "correct": 12,
+      "name": "sql-sets",
+      "pass_all": true,
+      "total": 12
+    },
+    {
+      "answer_sha256": "71719339611371ed975ce5d117090790fdad5ec9fafaa98b9e2f8dc47e6d210c",
+      "correct": 12,
+      "name": "sql-fanout",
+      "pass_all": true,
+      "total": 12
+    }
+  ],
+  "runtime": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+  "sandbox": "c95ba74655d44f901563d55834a7df6e5d23b2b4f2389376919abac98597f4d9"
+}

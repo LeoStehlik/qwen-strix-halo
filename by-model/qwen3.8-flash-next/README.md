@@ -4,6 +4,10 @@
 
 I use Flash-Next for coding in OpenCode. The Skeptikal Techie build runs the UD-Q4_K_XL weights with Alexey Fateev’s loop adapter, two passes (T2) and DFlash2. It’s a separate profile from Qwen4 and from the [dense Qwen3.8-27B setup](../qwen3.8-27b/).
 
+## December 27 · Same output, different scores
+
+[Five reads with different prompt splits](../../experiments/qwen4-replay-2026-12-28/#the-16-row-boundary-on-two-different-models) produced one sequence of five output IDs and four first-score vectors. The corrected two-pass adapter gave the same result at each split with the R2 and R2.2 executables. The experiment did not grade the answer.
+
 ## Qwen R2.2 · Matching the image
 
 [Download Qwen R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Tests and hashes](../../experiments/strix-maintenance-2026-12-26/#verify-the-records)

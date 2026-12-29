@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29
+
+- Added the [Qwen4 two-pass training and HTTP trials](experiments/qwen4-t2-2026-12-29/), with training telemetry, output and worker digests, controls and CPU checks.
+- Added the [Qwen4 and Flash-Next split comparison](experiments/qwen4-replay-2026-12-28/), the 2026.12.3 preview replay measurements and a verifier for the latency trade-off.
+
 ## 2026-12-26
 
 - Added the [Qwen R2.1 and R2.2 maintenance study](experiments/strix-maintenance-2026-12-26/), including the cross-model API checks, Flash-Next image control and short text disagreement.

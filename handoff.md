@@ -4,6 +4,10 @@
 
 The canonical repository is [LeoStehlik/qwen-strix-halo](https://github.com/LeoStehlik/qwen-strix-halo), branch `main`. The 16 December rename preserved the history, evidence paths and service names. The checkout directory on a working machine can stay as it is.
 
+## December 28–29 · Ordered replay and an isolated adapter
+
+[2026.12.3](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.3) is a Qwen4 single-pass preview. Its [padded replay](experiments/qwen4-replay-2026-12-28/) matched 17 fresh sequences with three full rereads. We tested the [900-update two-pass candidate](experiments/qwen4-t2-2026-12-29/) separately with an isolated endpoint. Long OpenCode sessions repeated large parts of their output. There is no public two-pass Qwen4 download from this study.
+
 ## December 25–26 · Qwen packages and the active service
 
 [Qwen R2.2 downloads](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Worker hashes, server changes and replay limits](experiments/strix-maintenance-2026-12-26/)

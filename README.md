@@ -4,6 +4,16 @@ I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx115
 
 **[Download Skeptikal Strata v0.2.34 R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2)** · [Which model?](#pick-a-model) · [Run the verifier](experiments/strix-maintenance-2026-12-26/#verify-the-records) · [Deployment history](handoff.md)
 
+## 29 December · 900 updates and a very long first edit
+
+[We trained a Qwen4 two-pass adapter on one Strix Halo](experiments/qwen4-t2-2026-12-29/). On 14 short coding tasks it solved 12, up from 10 with both drafters off. On a real OpenCode ticket it took **57m54s to make its first edit**. We found a gap in the 3,600 training examples. Every one began the answer with reasoning already closed.
+
+[What the coding agent repeated](https://github.com/LeoStehlik/local-llm-coding-bakeoff/blob/main/docs/qwen4-two-pass.md) · [Why a 159-token tool call spent ten seconds reading the prompt](https://github.com/LeoStehlik/openclaw-local-inference-research/tree/main/docs/findings/2026-12-29-qwen4-tools)
+
+## 28 December · Should a short append change the answer?
+
+[Qwen4 replay consistency](experiments/qwen4-replay-2026-12-28/) improved from **10/17 to 17/17** identical replies. The median repeat got quicker while the total cost of priming and replaying rose 18.9%. We kept both numbers. The [2026.12.3 single-pass preview](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.3) contains the replay change. The two-pass experiment remains separate.
+
 ## 26 December · Which answers could we trust?
 
 **[A server accepted an integer as a merge verdict](experiments/strix-maintenance-2026-12-26/)**. R2.2 enforces the requested schema and preserves text after tool calls. Flash-Next now checks the image as well as its placeholder tokens before reusing draft history. We kept the [unexplained 3/7 short replay](experiments/strix-maintenance-2026-12-26/#we-couldnt-explain-four-short-replies) in the results.
@@ -82,6 +92,8 @@ cd qwen-strix-halo
 python3 -B experiments/strata-v0.2.34-r2-2026-12-22/verify.py
 python3 -B experiments/qwen4-yukon-2026-12-22/verify.py
 python3 -B experiments/strix-maintenance-2026-12-26/verify.py
+python3 -ISB experiments/qwen4-replay-2026-12-28/verify.py
+python3 -ISB experiments/qwen4-t2-2026-12-29/verify.py
 python3 -B experiments/strata-v0.2.34-2026-12-19/verify.py
 python3 -B experiments/qwen4-conversation-cache-2026-12-18/verify.py
 python3 -B experiments/strata-v0.2.33-2026-12-17/verify.py

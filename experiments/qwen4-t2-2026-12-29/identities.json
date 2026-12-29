@@ -1,0 +1,11 @@
+{
+  "adapter": "289d4847c26f592db65613d86a67315206be8968eb5295167604d4329295e76f",
+  "base": {
+    "ple": "a58ad32bc6398722fb79ea3a67f3cce6ac43888cec3842aefd0e10d52016a68f",
+    "trunk": "ded1eb843f10d516c4f85a9be0784c48c1c0c1fef7cf02bdbc38196ab68270ef"
+  },
+  "binary": "ff1c55aefe5ce0e706a1459f29dc535f5513c470da4adea59b25bed27a4d1139",
+  "control": "c74e78cb884f1a6665a1fe955b90f0f73ac8f4d5",
+  "engine": "14002da09ca0853251bf0a43ad2fdb1368a62755",
+  "side_bytes": 49301200
+}

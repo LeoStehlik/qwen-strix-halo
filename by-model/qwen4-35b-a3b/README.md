@@ -6,6 +6,12 @@ The [Qwen R2.2 build](https://github.com/LeoStehlik/skeptikal-strata/releases/ta
 
 The Qwen4 download uses an 8 GiB RAM cache with four slots for parked conversations, a 16 GiB admission floor and a fused expert router. GDSF and short checkpoints are on. The 19 December deployment used RAM only and left history restoration to OpenClaw. Use `--persist-conversations` only in a private state directory. The cache can contain recoverable tokens. [Settings, overrides and rollback](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151-r2.2/docs/SKEPTIKAL_TECHIE.md#switching-conversations)
 
+## December 28–29 · One preview and one training experiment
+
+The [2026.12.3 preview](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.3) still uses one pass and MTP. It reproduces [17/17 fresh reads](../../experiments/qwen4-replay-2026-12-28/) with an ordered prefill schedule. Total primer and replay time rose 18.9%.
+
+The [two-pass adapter experiment](../../experiments/qwen4-t2-2026-12-29/) uses separate inference state for the repeated layers and a locally trained sidecar. The short programming score improved, but the [long coding sessions](https://github.com/LeoStehlik/local-llm-coding-bakeoff/blob/main/docs/qwen4-two-pass.md) exposed severe repetition. Keep single pass for daily use.
+
 ## December 26 · What made the cut
 
 [Qwen R2.2](../../experiments/strix-maintenance-2026-12-26/) retains the measured R2 worker. The new server enforces strict verdicts and preserves response order across tool calls. The shipped router already combines expert selection and planning. [Adding the projection](../../experiments/strix-maintenance-2026-12-26/router.md) saved 47.65 ms across six replies in a separate trial. We left that change out.
@@ -16,6 +22,7 @@ The Qwen4 download uses an 8 GiB RAM cache with four slots for parked conversati
 
 | Build | How to get it | What we measured |
 | --- | --- | --- |
+| **2026.12.3** · 28 December | [Single-pass preview](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.3) | [17/17 repeat sequences matched](../../experiments/qwen4-replay-2026-12-28/). Median repeat prefill 148.9 ms. |
 | **v0.2.34 R2.2** · 26 December | [Release](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Verify](../../experiments/strix-maintenance-2026-12-26/#verify-the-records) | [Strict verdicts and stream order](../../experiments/strix-maintenance-2026-12-26/). The worker is still `d71f9a5952a5…`. |
 | **v0.2.34 R2.1** · 25 December | [Release](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.1) | [Queue age across keep-alives](../../experiments/strix-maintenance-2026-12-26/#why-the-first-caller-went-fifth) and literal tool text. |
 | **v0.2.34 R2** · 22 December | [Release](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2) · [Setup](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151-r2/docs/SKEPTIKAL_TECHIE.md#qwen4-q8-with-bf16) · [Check the files](../../experiments/strata-v0.2.34-r2-2026-12-22/#verify-the-results) | [15 packaged worker requests](../../experiments/strata-v0.2.34-r2-2026-12-22/#qwen4-through-the-packaged-launcher) took 192.81 s with the new paths and 200.72 s with the previous ones. All 240 generated IDs per run matched. |

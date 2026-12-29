@@ -1,0 +1,845 @@
+{
+  "development": {
+    "closest": [
+      {
+        "closest": "registry-value",
+        "common": 48,
+        "id": "registry-value",
+        "n": 56,
+        "similarity": 0.75
+      },
+      {
+        "closest": "timeline",
+        "common": 32,
+        "id": "timeline",
+        "n": 1430,
+        "similarity": 0.01988
+      },
+      {
+        "closest": "events",
+        "common": 61,
+        "id": "events",
+        "n": 393,
+        "similarity": 0.09667
+      },
+      {
+        "closest": "rollup",
+        "common": 47,
+        "id": "rollup",
+        "n": 56,
+        "similarity": 0.72308
+      },
+      {
+        "closest": "segments",
+        "common": 49,
+        "id": "segments",
+        "n": 236,
+        "similarity": 0.14804
+      },
+      {
+        "closest": "timing",
+        "common": 72,
+        "id": "timing",
+        "n": 192,
+        "similarity": 0.32432
+      },
+      {
+        "closest": "partition",
+        "common": 36,
+        "id": "partition",
+        "n": 43,
+        "similarity": 0.72
+      },
+      {
+        "closest": "followup-call",
+        "common": 36,
+        "id": "followup-call",
+        "n": 45,
+        "similarity": 0.66667
+      },
+      {
+        "closest": "crosscheck",
+        "common": 53,
+        "id": "crosscheck",
+        "n": 362,
+        "similarity": 0.10664
+      },
+      {
+        "closest": "select_rows",
+        "common": 34,
+        "id": "select_rows",
+        "n": 52,
+        "similarity": 0.48571
+      },
+      {
+        "closest": "sql-latest",
+        "common": 39,
+        "id": "sql-latest",
+        "n": 154,
+        "similarity": 0.14829
+      },
+      {
+        "closest": "registry-value",
+        "common": 48,
+        "id": "registry-value",
+        "n": 56,
+        "similarity": 0.75
+      },
+      {
+        "closest": "replay",
+        "common": 44,
+        "id": "replay",
+        "n": 246,
+        "similarity": 0.13415
+      },
+      {
+        "closest": "followup-call",
+        "common": 38,
+        "id": "clarify",
+        "n": 45,
+        "similarity": 0.73077
+      },
+      {
+        "closest": "boundary",
+        "common": 25,
+        "id": "boundary",
+        "n": 43,
+        "similarity": 0.40984
+      },
+      {
+        "closest": "timeline",
+        "common": 29,
+        "id": "timeline",
+        "n": 837,
+        "similarity": 0.02537
+      },
+      {
+        "closest": "left_join",
+        "common": 21,
+        "id": "left_join",
+        "n": 43,
+        "similarity": 0.32308
+      },
+      {
+        "closest": "registry-value",
+        "common": 48,
+        "id": "registry-value",
+        "n": 56,
+        "similarity": 0.75
+      },
+      {
+        "closest": "events",
+        "common": 62,
+        "id": "events",
+        "n": 324,
+        "similarity": 0.124
+      },
+      {
+        "closest": "timing",
+        "common": 72,
+        "id": "timing",
+        "n": 202,
+        "similarity": 0.31034
+      },
+      {
+        "closest": "followup-call",
+        "common": 38,
+        "id": "followup-call",
+        "n": 45,
+        "similarity": 0.73077
+      },
+      {
+        "closest": "segments",
+        "common": 49,
+        "id": "segments",
+        "n": 283,
+        "similarity": 0.13243
+      },
+      {
+        "closest": "crosscheck",
+        "common": 53,
+        "id": "crosscheck",
+        "n": 454,
+        "similarity": 0.08998
+      },
+      {
+        "closest": "trace",
+        "common": 47,
+        "id": "trace",
+        "n": 250,
+        "similarity": 0.15064
+      },
+      {
+        "closest": "sql-latest",
+        "common": 37,
+        "id": "sql-latest",
+        "n": 148,
+        "similarity": 0.14286
+      },
+      {
+        "closest": "registry-value",
+        "common": 48,
+        "id": "registry-value",
+        "n": 56,
+        "similarity": 0.75
+      },
+      {
+        "closest": "route",
+        "common": 100,
+        "id": "route",
+        "n": 801,
+        "similarity": 0.0722
+      },
+      {
+        "closest": "timeline",
+        "common": 28,
+        "id": "timeline",
+        "n": 314,
+        "similarity": 0.05668
+      },
+      {
+        "closest": "judge",
+        "common": 35,
+        "id": "judge",
+        "n": 56,
+        "similarity": 0.45455
+      },
+      {
+        "closest": "followup-call",
+        "common": 38,
+        "id": "followup-call",
+        "n": 45,
+        "similarity": 0.73077
+      },
+      {
+        "closest": "timing",
+        "common": 72,
+        "id": "timing",
+        "n": 202,
+        "similarity": 0.31034
+      },
+      {
+        "closest": "replay",
+        "common": 51,
+        "id": "replay",
+        "n": 197,
+        "similarity": 0.17895
+      },
+      {
+        "closest": "events",
+        "common": 51,
+        "id": "events",
+        "n": 268,
+        "similarity": 0.11565
+      },
+      {
+        "closest": "registry-missing",
+        "common": 48,
+        "id": "registry-value",
+        "n": 56,
+        "similarity": 0.75
+      },
+      {
+        "closest": "repair",
+        "common": 40,
+        "id": "repair",
+        "n": 48,
+        "similarity": 0.71429
+      },
+      {
+        "closest": "crosscheck",
+        "common": 53,
+        "id": "crosscheck",
+        "n": 536,
+        "similarity": 0.0797
+      },
+      {
+        "closest": "windows",
+        "common": 32,
+        "id": "windows",
+        "n": 34,
+        "similarity": 0.88889
+      },
+      {
+        "closest": "followup-call",
+        "common": 38,
+        "id": "clarify",
+        "n": 45,
+        "similarity": 0.73077
+      },
+      {
+        "closest": "segments",
+        "common": 44,
+        "id": "segments",
+        "n": 284,
+        "similarity": 0.11702
+      },
+      {
+        "closest": "timeline",
+        "common": 29,
+        "id": "timeline",
+        "n": 731,
+        "similarity": 0.03266
+      },
+      {
+        "closest": "rollup",
+        "common": 33,
+        "id": "rollup",
+        "n": 51,
+        "similarity": 0.47826
+      },
+      {
+        "closest": "sql-latest",
+        "common": 47,
+        "id": "sql-latest",
+        "n": 808,
+        "similarity": 0.04554
+      },
+      {
+        "closest": "timing",
+        "common": 73,
+        "id": "timing",
+        "n": 142,
+        "similarity": 0.4269
+      },
+      {
+        "closest": "registry-value",
+        "common": 48,
+        "id": "registry-missing",
+        "n": 56,
+        "similarity": 0.75
+      },
+      {
+        "closest": "crosscheck",
+        "common": 53,
+        "id": "crosscheck",
+        "n": 188,
+        "similarity": 0.16409
+      },
+      {
+        "closest": "followup-call",
+        "common": 36,
+        "id": "followup-call",
+        "n": 45,
+        "similarity": 0.66667
+      },
+      {
+        "closest": "partition",
+        "common": 34,
+        "id": "partition",
+        "n": 43,
+        "similarity": 0.64151
+      },
+      {
+        "closest": "replay",
+        "common": 51,
+        "id": "replay",
+        "n": 279,
+        "similarity": 0.13111
+      },
+      {
+        "closest": "registry-value",
+        "common": 48,
+        "id": "registry-value",
+        "n": 56,
+        "similarity": 0.75
+      },
+      {
+        "closest": "events",
+        "common": 67,
+        "id": "events",
+        "n": 415,
+        "similarity": 0.09005
+      },
+      {
+        "closest": "select_rows",
+        "common": 28,
+        "id": "select_rows",
+        "n": 52,
+        "similarity": 0.36842
+      },
+      {
+        "closest": "timeline",
+        "common": 28,
+        "id": "timeline",
+        "n": 1177,
+        "similarity": 0.01969
+      },
+      {
+        "closest": "boundary",
+        "common": 17,
+        "id": "boundary",
+        "n": 43,
+        "similarity": 0.24638
+      },
+      {
+        "closest": "segments",
+        "common": 49,
+        "id": "segments",
+        "n": 254,
+        "similarity": 0.14627
+      },
+      {
+        "closest": "followup-call",
+        "common": 38,
+        "id": "followup-call",
+        "n": 45,
+        "similarity": 0.73077
+      },
+      {
+        "closest": "timing",
+        "common": 72,
+        "id": "timing",
+        "n": 132,
+        "similarity": 0.44444
+      },
+      {
+        "closest": "sql-latest",
+        "common": 39,
+        "id": "sql-latest",
+        "n": 810,
+        "similarity": 0.04262
+      },
+      {
+        "closest": "crosscheck",
+        "common": 56,
+        "id": "crosscheck",
+        "n": 306,
+        "similarity": 0.12963
+      },
+      {
+        "closest": "registry-value",
+        "common": 48,
+        "id": "registry-value",
+        "n": 56,
+        "similarity": 0.75
+      },
+      {
+        "closest": "left_join",
+        "common": 24,
+        "id": "left_join",
+        "n": 43,
+        "similarity": 0.3871
+      }
+    ],
+    "same": []
+  },
+  "independent": {
+    "closest": [
+      {
+        "closest": null,
+        "common": 0,
+        "id": "py-gaps",
+        "n": 78,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "py-invoice",
+        "n": 74,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "py-seen",
+        "n": 73,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "py-swaps",
+        "n": 67,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "py-calendar",
+        "n": 73,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "py-path",
+        "n": 76,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "py-unicode",
+        "n": 71,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "py-match",
+        "n": 52,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "sql-second",
+        "n": 62,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "sql-running",
+        "n": 53,
+        "similarity": 0
+      },
+      {
+        "closest": "sql-latest",
+        "common": 1,
+        "id": "sql-runs",
+        "n": 51,
+        "similarity": 0.00515
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "sql-latest",
+        "n": 62,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "sql-sets",
+        "n": 51,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "sql-fanout",
+        "n": 58,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "time",
+        "n": 15,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "throughput",
+        "n": 19,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "conservation",
+        "n": 22,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "identity",
+        "n": 29,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "calendar-time",
+        "n": 23,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "length",
+        "n": 10,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "date",
+        "n": 10,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "clarify",
+        "n": 27,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "filing",
+        "n": 23,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "unit",
+        "n": 10,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "route",
+        "n": 24,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "evidence",
+        "n": 29,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "review-fifo",
+        "n": 49,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "review-rate",
+        "n": 42,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "review-grouping",
+        "n": 74,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "review-retries",
+        "n": 65,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "review-latest",
+        "n": 56,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "review-ceil",
+        "n": 41,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "review-rounding",
+        "n": 45,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "review-null",
+        "n": 42,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "tools-transfer",
+        "n": 32,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "tools-repo",
+        "n": 34,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "tools-mention",
+        "n": 37,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "tools-short-url",
+        "n": 45,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "tools-symbol",
+        "n": 38,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "tools-clear",
+        "n": 39,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "tools-cite",
+        "n": 35,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "tools-stale",
+        "n": 34,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "directory-0",
+        "n": 11,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "directory-1",
+        "n": 11,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "directory-2",
+        "n": 11,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "directory-3",
+        "n": 11,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "typed-0",
+        "n": 11,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "typed-1",
+        "n": 9,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "typed-2",
+        "n": 9,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "typed-3",
+        "n": 5,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "typed-4",
+        "n": 9,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "typed-5",
+        "n": 6,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "typed-6",
+        "n": 10,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "typed-7",
+        "n": 7,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "cache-0",
+        "n": 984,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "cache-1",
+        "n": 984,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "cache-2",
+        "n": 984,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "cache-3",
+        "n": 984,
+        "similarity": 0
+      },
+      {
+        "closest": null,
+        "common": 0,
+        "id": "cache-4",
+        "n": 984,
+        "similarity": 0
+      }
+    ],
+    "same": []
+  }
+}

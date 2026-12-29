@@ -1,0 +1,54 @@
+{
+  "accum": 4,
+  "base": {
+    "ple": "a58ad32bc6398722fb79ea3a67f3cce6ac43888cec3842aefd0e10d52016a68f",
+    "trunk": "ded1eb843f10d516c4f85a9be0784c48c1c0c1fef7cf02bdbc38196ab68270ef"
+  },
+  "capture": {
+    "ctx": 8192,
+    "data": "782360bdaaab1014fdd42f77df20fdf315e607e5c20d985fa1f8ee0f0ee6fb22",
+    "geometry": [
+      12,
+      28,
+      40
+    ],
+    "ple": "Qwen4-35B-A3B-engram-BF16.gguf_file",
+    "prefill": 4608,
+    "trunk": "trunk40.gguf",
+    "worker": "50b9d6d9bc945338b24d2b3660929495aeefa336fe3d374a82c016e955b5d4d7"
+  },
+  "captured": "dbf49970bed20d495e1cd0424f7ca938d9e115eec7796a46fb2458ecab19c45d",
+  "checkpoints": [
+    0,
+    25,
+    100,
+    225,
+    450,
+    675,
+    900
+  ],
+  "count": 12320768,
+  "dev": "d5285d6e52ecfba2229d4996f2651965c80117da7949e3c5e0652d48de96183d",
+  "device": "gfx1151",
+  "hip": "7.2.53211-e1a6bc5663",
+  "kl": 0.15,
+  "rates": {
+    "lora": 3e-05,
+    "mixer": 0.0001,
+    "vector": 0.0001
+  },
+  "seed": 12345,
+  "sources": {
+    "adapter.py": "49f2a4ee888db7b4ce7fcd418dba251056e045eea740aa4be3ace5e4d101665c",
+    "alignment.py": "d29609fc1d52f19b263e778f376672a1dcd0b804eda2a7584f7831bb406f107f",
+    "corpus.py": "78cd680a38c02a23645e641cff3910b8655008acabdde1bee662573a4dcf1f6e",
+    "factory.py": "9bd74e0a079087f6c607721e789bed63410de5928ff37c55071bc0be138b8b80",
+    "grouped.py": "4dd1ab8a70e2736080f3069eaedabbdeba86e6b20d650314353855d2b37b4e71",
+    "recurrence.py": "0bc5c5eb614dd5ef02db3a53825ff1b79fca65fbed5b578b889b9dead3804ff7",
+    "replay.py": "dae58655dec75636fc711681943ac4be0de29ee47f243d0b6dc46b56ac6f605d",
+    "train.py": "6a9a9786c2d0a369ef34686f849494fc73642b0b8ab9266853deb1573b8ab10b"
+  },
+  "steps": 900,
+  "torch": "2.9.1+rocm7.2.1.gitff65f5bc",
+  "train": "1f5e2b8f806fb705ab9ed5f1d3dfd77d33e6adc08e8c89ca9bf82a7d3903be1b"
+}

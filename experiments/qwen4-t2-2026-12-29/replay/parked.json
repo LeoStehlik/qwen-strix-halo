@@ -1,0 +1,21 @@
+{
+  "adapter": "289d4847c26f592db65613d86a67315206be8968eb5295167604d4329295e76f",
+  "binary": "ff1c55aefe5ce0e706a1459f29dc535f5513c470da4adea59b25bed27a4d1139",
+  "fixtures": "48e96e79d9c3dcf98516699625a2771f877c74c42225b8c517ed4b3ac5dd8b8b",
+  "parked": true,
+  "summary": {
+    "changed": [],
+    "median_ms": {
+      "fresh": 2196.6,
+      "return": 271.65
+    },
+    "pairs": 6,
+    "positive_reuse": 5,
+    "read_from_cache": 6458,
+    "same": {
+      "fp32": 6,
+      "tokens": 6,
+      "top5": 6
+    }
+  }
+}
