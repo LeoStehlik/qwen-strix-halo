@@ -49,4 +49,8 @@ The tested sidecar is 49,301,288 bytes, SHA-256 `f950b67f8393ce57b9ab2fe603c066e
 
 Yes. On [one fresh OpenCode caption ticket](https://github.com/LeoStehlik/local-llm-coding-bakeoff/tree/main/results/qwen4-t2-2026-12-29/action), the second task call carried 27,814 tokens after reading the case file. The first edit appeared at 54 seconds and handover at 1m55s. The patch passed all 298 independent checks. All three new tests caught faults in the original implementation.
 
-We stopped after that one low-reasoning job. Neither this ticket nor the eight supplied-history checks establish that the earlier SQLite run would finish today. We changed three training choices together. The adapter stays experimental and the daily Qwen4 service remains single pass.
+## Did the same SQLite job finish?
+
+Yes. In a separate [repeat of the original SQLite ticket](https://github.com/LeoStehlik/local-llm-coding-bakeoff/tree/main/results/qwen4-t2-2026-12-29/retry), the first task request matched the initial attempt byte for byte. The original run reached the 25-minute limit without editing. The revised adapter finished in 18m26s. Worker output fell from 42,439 to 21,464 task tokens. The short caption run had no sufficiently long reasoning segments to test for copies. The SQLite repeat had 16. We found no long exact copies in those segments.
+
+The patch passed 13/14 acceptance checks, all 157 existing regressions and 104/104 write-order checks. It tried to read a generated primary key from an input that never contained it. One paired run cannot establish a reliable completion rate. We changed three training choices together. The adapter stays experimental and the daily Qwen4 service remains single pass.

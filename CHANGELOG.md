@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- Added the [SQLite repeat](https://github.com/LeoStehlik/local-llm-coding-bakeoff/tree/main/results/qwen4-t2-2026-12-29/retry) on the revised two-pass adapter. It completed the job and missed one generated-key case.
 - Recorded [72 more Qwen4 updates](experiments/qwen4-t2-2026-12-29/continuation/) and the one-ticket result at low effort. The two-pass adapter stays in the lab.
 - Added the [Qwen4 two-pass training and HTTP trials](experiments/qwen4-t2-2026-12-29/), with training telemetry, output and worker digests, controls and CPU checks.
 - Added the [Qwen4 and Flash-Next split comparison](experiments/qwen4-replay-2026-12-28/), the 2026.12.3 preview replay measurements and a verifier for the latency trade-off.

@@ -6,7 +6,7 @@
 
 [Controls](controls/) · [Training measurements](training/) · [HTTP checks](http/) · [OpenCode results and repetition diagnosis](https://github.com/LeoStehlik/local-llm-coding-bakeoff/blob/main/docs/qwen4-two-pass.md)
 
-**Follow-up.** We [continued for 72 updates](continuation/) with longer examples, explicit decisions about when to act and a limit on each mixer's output weights. On a new caption ticket the first edit took 54 seconds and all 298 independent checks passed. SQLite remains an open question. The two tickets differ in scope.
+**Follow-up.** We [continued for 72 updates](continuation/) with longer examples, explicit decisions about when to act and a limit on each mixer's output weights. On a new caption ticket the first edit took 54 seconds and all 298 independent checks passed. We then [repeated the original SQLite ticket](https://github.com/LeoStehlik/local-llm-coding-bakeoff/tree/main/results/qwen4-t2-2026-12-29/retry) and got a patch in 18m26s. It passed 13/14 acceptance checks.
 
 ## What ran
 

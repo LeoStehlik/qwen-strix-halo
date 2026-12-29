@@ -10,7 +10,7 @@ The Qwen4 download uses an 8 GiB RAM cache with four slots for parked conversati
 
 The [2026.12.3 preview](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.3) still uses one pass and MTP. It reproduces [17/17 fresh reads](../../experiments/qwen4-replay-2026-12-28/) with an ordered prefill schedule. Total primer and replay time rose 18.9%.
 
-The [two-pass adapter experiment](../../experiments/qwen4-t2-2026-12-29/) uses separate inference state for the repeated layers and a locally trained sidecar. The short programming score improved, but the [long coding sessions](https://github.com/LeoStehlik/local-llm-coding-bakeoff/blob/main/docs/qwen4-two-pass.md) exposed severe repetition. Keep single pass for daily use. A [short continuation](../../experiments/qwen4-t2-2026-12-29/continuation/) passed a new job at 29,681 tokens. The failing SQLite request remains untested with that adapter.
+The [two-pass adapter experiment](../../experiments/qwen4-t2-2026-12-29/) uses separate inference state for the repeated layers and a locally trained sidecar. The short programming score improved, but the [long coding sessions](https://github.com/LeoStehlik/local-llm-coding-bakeoff/blob/main/docs/qwen4-two-pass.md) exposed severe repetition. Keep single pass for daily use. A [short continuation](../../experiments/qwen4-t2-2026-12-29/continuation/) passed a new job at 29,681 tokens. The [SQLite repeat](https://github.com/LeoStehlik/local-llm-coding-bakeoff/tree/main/results/qwen4-t2-2026-12-29/retry) finished with 13/14 acceptance checks and all 157 regressions passing.
 
 ## December 26 · What made the cut
 

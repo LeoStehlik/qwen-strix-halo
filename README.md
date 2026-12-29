@@ -8,7 +8,7 @@ I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx115
 
 [We trained a Qwen4 two-pass adapter on one Strix Halo](experiments/qwen4-t2-2026-12-29/). On 14 short coding tasks it solved 12, up from 10 with both drafters off. On a real OpenCode ticket it took **57m54s to make its first edit**. We found a gap in the 3,600 training examples. Every one began the answer with reasoning already closed.
 
-[We added 72 updates](experiments/qwen4-t2-2026-12-29/continuation/) to teach the model when to act. One new subtitle ticket passed all 298 independent checks in a separate grading run. The coding agent handed back the patch in 1m55s. We have yet to settle the earlier SQLite failure.
+[We added 72 updates](experiments/qwen4-t2-2026-12-29/continuation/) to teach the model when to act. One new subtitle ticket passed all 298 independent checks in a separate grading run. The coding agent handed back the patch in 1m55s. The [same SQLite ticket](https://github.com/LeoStehlik/local-llm-coding-bakeoff/tree/main/results/qwen4-t2-2026-12-29/retry) now finished in 18m26s with 13/14 acceptance checks and no detected long exact repeats. The legacy backend still failed on a generated key.
 
 [What the coding agent repeated](https://github.com/LeoStehlik/local-llm-coding-bakeoff/blob/main/docs/qwen4-two-pass.md) · [Why a 159-token tool call spent ten seconds reading the prompt](https://github.com/LeoStehlik/openclaw-local-inference-research/tree/main/docs/findings/2026-12-29-qwen4-tools)
 
