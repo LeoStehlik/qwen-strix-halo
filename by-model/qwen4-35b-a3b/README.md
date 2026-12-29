@@ -12,6 +12,8 @@ The [2026.12.3 preview](https://github.com/LeoStehlik/skeptikal-strata/releases/
 
 The [two-pass adapter experiment](../../experiments/qwen4-t2-2026-12-29/) uses separate inference state for the repeated layers and a locally trained sidecar. The short programming score improved, but the [long coding sessions](https://github.com/LeoStehlik/local-llm-coding-bakeoff/blob/main/docs/qwen4-two-pass.md) exposed severe repetition. Keep single pass for daily use. A [short continuation](../../experiments/qwen4-t2-2026-12-29/continuation/) passed a new job at 29,681 tokens. The [SQLite repeat](https://github.com/LeoStehlik/local-llm-coding-bakeoff/tree/main/results/qwen4-t2-2026-12-29/retry) finished with 13/14 acceptance checks and all 157 regressions passing.
 
+Our [mixer comparison](../../experiments/qwen4-t2-2026-12-29/continuation/#what-did-the-mixers-change) replayed the two long failures. Reducing the number of mixers from sixteen to four did not solve the copying.
+
 ## December 26 · What made the cut
 
 [Qwen R2.2](../../experiments/strix-maintenance-2026-12-26/) retains the measured R2 worker. The new server enforces strict verdicts and preserves response order across tool calls. The shipped router already combines expert selection and planning. [Adding the projection](../../experiments/strix-maintenance-2026-12-26/router.md) saved 47.65 ms across six replies in a separate trial. We left that change out.

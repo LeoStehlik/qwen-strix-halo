@@ -58,3 +58,9 @@ The patch passed 13/14 acceptance checks, all 157 existing regressions and 104/1
 ## Does the improvement hold at high reasoning?
 
 The [high-effort attempt on the same ticket](https://github.com/LeoStehlik/local-llm-coding-bakeoff/tree/main/results/qwen4-t2-2026-12-29/high) brought back long exact repeats. Two calls reproduced the same 1,382-token cycle at different offsets. Qwen4 generated 91,904 task tokens and reached the hour limit without a handover. Its patch passed the 14 acceptance checks but left wrong final values in 22/104 additional cases. Low passed 13/14 and preserved all 104 final values. Both used the same worker and adapter. The clean repeat scan above applies to the low run only.
+
+## What did the mixers change?
+
+In the [five-way replay](https://github.com/LeoStehlik/local-llm-coding-bakeoff/tree/main/results/qwen4-t2-2026-12-29/mixers), we disabled twelve mixer outputs, all 56 layer updates, or both. The runtime still executed the same second-pass operations. The two-pass variants decoded at 31.35–31.39 tok/s and stock single pass at 44.36 tok/s across the eight failure probes per condition, with the drafter off for all five. Removing weights from the computation graph would require a separate performance experiment.
+
+All five conditions reproduced the later 384-token continuations. The preceding reply already contained five complete copies of the passage. Holding the prompt at 92,390 tokens and keeping one prior copy instead of five reduced exact matching positions from 320 to 91 on both seeds. No tool call followed in the measured window. We kept the per-layer updates and mixers intact in the research artifact and left the daily service on single pass.
