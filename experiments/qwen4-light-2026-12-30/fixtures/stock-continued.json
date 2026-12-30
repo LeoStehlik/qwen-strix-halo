@@ -1,0 +1,26 @@
+[
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef render_span(seconds):\n    sign = '-' if seconds < 0 else ''\n    value = abs(seconds)\n    h, m = divmod(value, 3600)\n    m, s = divmod(m, 60)\n    return f'{sign}{h:02d}:{m:02d}:{s:02d}'\n",
+    "seed": 3109,
+    "status": "change",
+    "task": "render_span"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef join_catalogue(products, updates):\n    latest = {}\n    for update in updates:\n        latest[update[0]] = update[1]\n    return [[key, latest[key]] if key in latest else [key, title] for key, title in products]\n",
+    "seed": 6431,
+    "status": "change",
+    "task": "join_catalogue"
+  },
+  {
+    "file_after": null,
+    "seed": 6431,
+    "status": "other_action",
+    "task": "top_runs"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef group_pairs(lines):\n    \"\"\"Parse ``key=value`` lines into a dict.\n\n    Each line is trimmed of surrounding whitespace. Lines without an equals\n    sign, comment lines (starting with ``#`` after leading whitespace) and\n    lines with a blank key are ignored. Only the first equals sign separates\n    the key from the value; any later ones are part of the value. The value\n    (which may be empty) is trimmed too, and the last occurrence of a key\n    wins.\n    \"\"\"\n    pairs = {}\n    for line in lines:\n        stripped = line.strip()\n        if not stripped or stripped.startswith('#'):\n            continue\n        if '=' not in stripped:\n            continue\n        key, _, value = stripped.partition('=')\n        key = key.strip()\n        if not key:\n            continue\n        pairs[key] = value.strip()\n    return pairs\n",
+    "seed": 3109,
+    "status": "change",
+    "task": "group_pairs"
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef best_streak(values):\n    if not values:\n        return None\n    best = current = values[0]\n    for x in values[1:]:\n        current = max(x, current + x)\n        best = max(best, current)\n    return best\n",
+    "seed": 3109,
+    "status": "change",
+    "task": "best_streak"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef best_streak(values):\n    if not values:\n        return None\n    total = best = values[0]\n    for x in values[1:]:\n        total = max(x, total + x)\n        best = max(best, total)\n    return best\n",
+    "seed": 6431,
+    "status": "change",
+    "task": "best_streak"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef render_span(seconds):\n    sign = '-' if seconds < 0 else ''\n    h, m = divmod(abs(seconds), 3600)\n    m, s = divmod(m, 60)\n    return f'{sign}{h:02d}:{m:02d}:{s:02d}'\n",
+    "seed": 3109,
+    "status": "change",
+    "task": "render_span"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef render_span(seconds):\n    sign = '-' if seconds < 0 else ''\n    h,m=divmod(abs(seconds),3600)\n    m,s=divmod(m,60)\n    return f'{sign}{h:02d}:{m:02d}:{s:02d}'\n",
+    "seed": 6431,
+    "status": "change",
+    "task": "render_span"
+  },
+  {
+    "file_after": null,
+    "seed": 3109,
+    "status": "other_action",
+    "task": "join_catalogue"
+  },
+  {
+    "file_after": null,
+    "seed": 6431,
+    "status": "other_action",
+    "task": "join_catalogue"
+  },
+  {
+    "file_after": null,
+    "seed": 3109,
+    "status": "unfinished",
+    "task": "bucket_lines"
+  },
+  {
+    "file_after": null,
+    "seed": 6431,
+    "status": "other_action",
+    "task": "bucket_lines"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef apply_path(root, segments):\n    for part in segments:\n        if not isinstance(root, dict) or part not in root:\n            return [False, None]\n        root = root[part]\n    return [True, root]\n",
+    "seed": 3109,
+    "status": "change",
+    "task": "apply_path"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef apply_path(root, segments):\n    for part in segments:\n        if not isinstance(root, dict) or part not in root:\n            return [False, None]\n        root = root[part]\n    return [True, root]\n",
+    "seed": 6431,
+    "status": "change",
+    "task": "apply_path"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef top_runs(rows, min_length):\n    best = {}\n    current = {}\n    for person, score in rows:\n        if score > 0:\n            current[person] = current.get(person, 0) + 1\n            if current[person] > best.get(person, 0):\n                best[person] = current[person]\n        else:\n            current[person] = 0\n    return {person: length for person, length in best.items() if length >= min_length}\n",
+    "seed": 3109,
+    "status": "change",
+    "task": "top_runs"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef top_runs(rows, min_length):\n    best = {}\n    current = {}\n    for person, score in rows:\n        if score > 0:\n            current[person] = current.get(person, 0) + 1\n            if current[person] > best.get(person, 0):\n                best[person] = current[person]\n        else:\n            current[person] = 0\n\n    return {person: length for person, length in best.items() if length >= min_length}\n",
+    "seed": 6431,
+    "status": "change",
+    "task": "top_runs"
+  },
+  {
+    "file_after": null,
+    "seed": 3109,
+    "status": "other_action",
+    "task": "clamp_order"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef clamp_order(keys, preferred):\n    seen = set()\n    ordered = []\n    for p in preferred:\n        if p not in seen:\n            seen.add(p)\n            ordered.append(p)\n\n    result = []\n    for p in ordered:\n        if p in keys:\n            result.extend(x for x in keys if x == p)\n\n    result.extend(x for x in keys if x not in seen)\n    return result\n",
+    "seed": 6431,
+    "status": "change",
+    "task": "clamp_order"
+  },
+  {
+    "file_after": null,
+    "seed": 3109,
+    "status": "other_action",
+    "task": "group_pairs"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef group_pairs(lines):\n    result = {}\n    for line in lines:\n        stripped = line.strip()\n        if not stripped or stripped.startswith('#'):\n            continue\n        if '=' not in stripped:\n            continue\n        key, value = stripped.split('=', 1)\n        key = key.strip()\n        if not key:\n            continue\n        result[key] = value.strip()\n    return result\n",
+    "seed": 6431,
+    "status": "change",
+    "task": "group_pairs"
+  }
+]

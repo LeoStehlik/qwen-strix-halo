@@ -1,0 +1,35 @@
+Goldcrest Qwen4 bridge on Tiercel, 30 December 2026
+Starting point is the frozen Q8_0 backbone and BF16 PLE. No earlier adapter
+weights, optimiser states or teacher checkpoints. New gates start at zero.
+Only the entry and mixers before 15,19,23,27 can train. No layer LoRA or
+additional penalties on the end of reasoning, no correction of hidden traces.
+Two passes through layers 12..27, independent state. FP32 bridge, rank 16.
+
+32 authored training problems, 3 fresh stock xhigh attempts per problem. Serve
+up to two in-memory reads, accept a single applicable edit only after hidden
+tests in a restricted container. Ignore failed, duplicate and truncated
+trajectories. Deduplicate identical outputs and exclude the very shortest
+(<100 generated tokens), emphasise fixes with 1 or 2 successes of 3.
+Additional non-prompt cases recheck admitted edits. No SQLite benchmark cases,
+model answers from past runs or private human conversations. 8 other problems
+for development only, separate from the 8 blind edits and old real ticket.
+Measure conditional target likelihood over assistant tokens, including actions
+and reasoning from these offline generations. Exclude inputs and all tool results.
+Bound uncertainty weight to prioritise tokens where the frozen model is unsure.
+Use no auxiliary loss. 40 updates with two sequences each, warmup and cosine decay.
+Evaluate once at 0, 8, 20, 40. Retain the best nonzero checkpoint by held-out
+unweighted mean token NLL (earlier for a tie). Report change vs zero explicitly.
+No intervention based on the test score. A worse candidate stays in the lab.
+
+Verify new engine against zero and stock. Fresh held-out repairs with the same
+two seeds, effort, 2048 generated token cap across read(s) and edit, no drafting,
+then independently execute the unseen checks. Include elapsed time/lengths and
+gains/losses. Keep stock and selected profiles paired in each test.
+One real get_many ticket per arm, no drafting, identical clean start, same low
+effort as previous run, 65536 generated tokens per arm incl reasoning and other
+calls and a per-request ceiling of 32768. Record generation at first edit and
+its acceptance checks, elapsed, any runaway copies or repeated actions. Keep a
+safety timeout above expected generation cost. Primary result is the actual
+code submitted by the equal token budget. Report the 25 minute checkpoint
+separately. Stream rejection, repeated reads and partial responses are outcomes.
+Do not install or release a candidate or change channel choices.

@@ -1,0 +1,98 @@
+[
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef best_streak(values):\n    if not values:\n        return None\n    best = total = values[0]\n    for x in values[1:]:\n        total = max(x, total + x)\n        best = max(best, total)\n    return best\n",
+    "seed": 3109,
+    "status": "change",
+    "task": "best_streak"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef best_streak(values):\n    if not values:\n        return None\n    best = total = values[0]\n    for x in values[1:]:\n        total = max(x, total + x)\n        best = max(best, total)\n    return best\n",
+    "seed": 6431,
+    "status": "change",
+    "task": "best_streak"
+  },
+  {
+    "file_after": null,
+    "seed": 3109,
+    "status": "other_action",
+    "task": "render_span"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef render_span(seconds):\n    sign = '-' if seconds < 0 else ''\n    h,m=divmod(abs(seconds),3600)\n    m,s=divmod(m,60)\n    return f'{sign}{h:02d}:{m:02d}:{s:02d}'\n",
+    "seed": 6431,
+    "status": "change",
+    "task": "render_span"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef join_catalogue(products, updates):\n    titles = {row[0]: row[1] for row in products}\n    for row in updates:\n        if row[0] in titles:\n            titles[row[0]] = row[1]\n    return [[key, titles[key]] for key, _ in products]\n",
+    "seed": 3109,
+    "status": "change",
+    "task": "join_catalogue"
+  },
+  {
+    "file_after": null,
+    "seed": 6431,
+    "status": "other_action",
+    "task": "join_catalogue"
+  },
+  {
+    "file_after": null,
+    "seed": 3109,
+    "status": "unfinished",
+    "task": "bucket_lines"
+  },
+  {
+    "file_after": null,
+    "seed": 6431,
+    "status": "unfinished",
+    "task": "bucket_lines"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef apply_path(root, segments):\n    \"\"\"Follow ``segments`` through nested mappings, returning [True, value]\n    when the path exists (even if the leaf is null or falsy) and\n    [False, None] otherwise.  An empty ``segments`` returns the root itself.\n\n    The caller's arguments are never mutated, and lists/strings are not\n    descended into.\n    \"\"\"\n    current = root\n    for part in segments:\n        if not isinstance(current, dict) or part not in current:\n            return [False, None]\n        current = current[part]\n    return [True, current]\n",
+    "seed": 3109,
+    "status": "change",
+    "task": "apply_path"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef apply_path(root, segments):\n    for part in segments:\n        if not isinstance(root, dict) or part not in root:\n            return [False, None]\n        root = root[part]\n    return [True, root]\n",
+    "seed": 6431,
+    "status": "change",
+    "task": "apply_path"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef top_runs(rows, min_length):\n    best = {}\n    current = {}\n    for person, score in rows:\n        if person not in best:\n            best[person] = 0\n        if score > 0:\n            current[person] = current.get(person, 0) + 1\n            if current[person] > best[person]:\n                best[person] = current[person]\n        else:\n            current[person] = 0\n    return {person: length for person, length in best.items() if length >= min_length}\n",
+    "seed": 3109,
+    "status": "change",
+    "task": "top_runs"
+  },
+  {
+    "file_after": null,
+    "seed": 6431,
+    "status": "other_action",
+    "task": "top_runs"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef clamp_order(keys, preferred):\n    remaining = list(keys)\n    ordered = []\n    used = set()\n    for item in preferred:\n        if item in used:\n            continue\n        used.add(item)\n        if item in remaining:\n            remaining.remove(item)\n            ordered.append(item)\n    return ordered + remaining\n",
+    "seed": 3109,
+    "status": "change",
+    "task": "clamp_order"
+  },
+  {
+    "file_after": null,
+    "seed": 6431,
+    "status": "unfinished",
+    "task": "clamp_order"
+  },
+  {
+    "file_after": null,
+    "seed": 3109,
+    "status": "other_action",
+    "task": "group_pairs"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef group_pairs(lines):\n    result = {}\n    for line in lines:\n        stripped = line.strip()\n        if not stripped or stripped.startswith('#'):\n            continue\n        if '=' not in stripped:\n            continue\n        key, value = stripped.split('=', 1)\n        key = key.strip()\n        if not key:\n            continue\n        result[key] = value.strip()\n    return result\n",
+    "seed": 6431,
+    "status": "change",
+    "task": "group_pairs"
+  }
+]

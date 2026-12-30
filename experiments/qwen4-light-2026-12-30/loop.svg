@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="554" viewBox="0 0 1152 554" role="img" aria-labelledby="title detail">
+  <title id="title">What goes back into layer 12?</title>
+  <desc id="detail">Pass one starts at the input x and saves its result m. Pass two starts from the original x. Five gated links carry information from m. If all gates are closed the second pass recomputes the original result. Only the second pass feeds layer 28.</desc>
+  <rect x="1" y="1" width="1150" height="552" rx="14" fill="#fafaf7" stroke="#c3cbc9" stroke-width="2"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#142b30">
+    <text x="44" y="58" font-weight="700" font-size="33">What goes back into layer 12?</text>
+    <text x="44" y="95" font-size="22">Two passes through the same 16 layers. Each pass has its own state.</text>
+    <g fill="#036e72" font-size="19" font-weight="700">
+      <text x="44" y="148">PASS ONE</text>
+      <text x="44" y="352">PASS TWO</text>
+    </g>
+    <g stroke="#036e72" fill="none" stroke-width="4">
+      <path d="M170 185H241 M200 185V391H233 M779 185H828 M269 391H990"/>
+    </g>
+    <g fill="#036e72">
+      <path d="M228 176L244 185 228 194Z M220 382L236 391 220 400Z M816 176L832 185 816 194Z M979 382L995 391 979 400Z"/>
+      <circle cx="200" cy="185" r="6"/>
+    </g>
+    <g font-size="21" text-anchor="middle" font-weight="700">
+      <text x="107" y="192">Input x</text>
+      <text x="107" y="398">Same x</text>
+      <rect x="249" y="150" width="530" height="70" rx="8" fill="#deefed" stroke="#579da0" stroke-width="2"/>
+      <text x="514" y="193">Layers 12–27</text>
+      <rect x="838" y="150" width="267" height="70" rx="8" fill="#fbe8d5" stroke="#c26525" stroke-width="2"/>
+      <text x="971" y="193" fill="#924116">Save result m</text>
+    </g>
+    <g stroke="#b04b13" stroke-width="3.5" stroke-linejoin="round" fill="none">
+      <path d="M971 220V285H251V368 M439 285V368 M592 285V368 M745 285V368 M898 285V368"/>
+    </g>
+    <g fill="#b04b13">
+      <circle cx="439" cy="285" r="5"/><circle cx="592" cy="285" r="5"/><circle cx="745" cy="285" r="5"/><circle cx="898" cy="285" r="5"/>
+      <path d="M243 357H259L251 371Z M431 357H447L439 371Z M584 357H600L592 371Z M737 357H753L745 371Z M890 357H906L898 371Z"/>
+    </g>
+    <text x="251" y="266" fill="#924116" font-weight="700" font-size="20">Five learned connections can bring m back in</text>
+    <g fill="#fff" stroke="#b04b13" stroke-width="3">
+      <circle cx="251" cy="391" r="18"/><circle cx="439" cy="391" r="18"/><circle cx="592" cy="391" r="18"/><circle cx="745" cy="391" r="18"/><circle cx="898" cy="391" r="18"/>
+    </g>
+    <g fill="#924116" font-size="23" text-anchor="middle" font-weight="700">
+      <text x="251" y="399">+</text><text x="439" y="399">+</text><text x="592" y="399">+</text><text x="745" y="399">+</text><text x="898" y="399">+</text>
+    </g>
+    <g fill="#deefed" stroke="#579da0" stroke-width="1.5">
+      <rect x="286" y="364" width="119" height="54" rx="5"/>
+      <rect x="470" y="364" width="91" height="54" rx="5"/>
+      <rect x="623" y="364" width="91" height="54" rx="5"/>
+      <rect x="776" y="364" width="91" height="54" rx="5"/>
+      <rect x="927" y="364" width="45" height="54" rx="5"/>
+    </g>
+    <g text-anchor="middle" font-size="20" font-weight="700">
+      <text x="345" y="398">12–14</text><text x="516" y="398">15–18</text><text x="669" y="398">19–22</text><text x="822" y="398">23–26</text><text x="950" y="398">27</text><text x="1053" y="398">28–39</text>
+    </g>
+    <path d="M44 459H1107" stroke="#bfccc9" stroke-width="2"/>
+    <text x="44" y="499" font-size="21" font-weight="700">With every gate closed, both passes see the same inputs.</text>
+    <text x="44" y="532" font-size="20">Training opens the gates. The second pass can then use what the first pass computed.</text>
+  </g>
+</svg>

@@ -1,0 +1,127 @@
+{
+  "base": "b448e7ee97749090d8f13c1dade78a0b9902281a",
+  "build": {
+    "adapter": "c50b2f5912334db5d1541a98051aa98250530997255ab5b55f3f38a2eae0dbd8",
+    "original_closed": "edbf4e767b8315cbea705af1059031b185553f2304ac20fc0e3cd34e47cb304b",
+    "plan": "c0ce1717eb75ecbcf2a1342b5965337f55c55d920a6f139b5b786f2bfca36ab1",
+    "release": "9cc8a1b4912251da157ca715b94a85c11c35fc5b99d186e4e1b7135b7c40499a",
+    "stock_rebuilt": "7d48947675a4815d251eb0bfe3874906cb2d5cfca5afe8360e70967b94eeecaa",
+    "worker": "42d07b712d9a1ef2908b193eeb9f3800be85d4470c9332148d287556489d7679"
+  },
+  "components": {
+    "batch": 4096,
+    "hip": "AMD HIP",
+    "hipblaslt_tuning": "7e9e4e81b2306cab0906936e1e836fdf7f2f4e0805d17ab7596ea398a0946ac9",
+    "kv": "int8",
+    "mtp": false,
+    "opencode": {
+      "context": 131072,
+      "conversation_mib": 8192,
+      "limit": 65536,
+      "max_context": 262144,
+      "per_call_cap": 32768,
+      "ple_io": "mmap",
+      "prompt_cache": 6,
+      "requested_effort": "low",
+      "shared_defaults": {
+        "reasoning_close_retry": true,
+        "reasoning_effort": "high",
+        "think_eos_ban": true
+      }
+    },
+    "parallel": 1,
+    "ple": "BF16",
+    "repair_args": {
+      "conversation_mib": 0,
+      "expert_cache": 10240,
+      "max_context": 8192,
+      "ple_io": "ram",
+      "prompt_cache": 0
+    },
+    "server_env_changes": [
+      [
+        "STRATA_EVICT_VRAM_PAGE_CACHE",
+        "1",
+        null
+      ],
+      [
+        "STRATA_HALO_Q4_EXPERT_WMMA",
+        "1",
+        null
+      ],
+      [
+        "STRATA_HALO_Q4_GATES",
+        "1",
+        null
+      ],
+      [
+        "STRATA_HALO_Q4_SIDE_SHARED",
+        "1",
+        null
+      ],
+      [
+        "STRATA_HALO_Q4_SIDE_Z",
+        "1",
+        null
+      ],
+      [
+        "STRATA_PLE_COMPACT",
+        "1",
+        null
+      ],
+      [
+        "STRATA_PLE_COPY_STREAM",
+        "1",
+        null
+      ]
+    ],
+    "suffix": false,
+    "worker_env": {
+      "ROC_ACTIVE_WAIT_TIMEOUT": "0",
+      "ROC_CPU_WAIT_FOR_SIGNAL": "1",
+      "STRATA_ATTN_V3": "1",
+      "STRATA_CACHE_MESSAGE_BOUNDARY": "1",
+      "STRATA_CACHE_SHORT_PREFIX": "1",
+      "STRATA_CONV_CACHE_GDSF": "1",
+      "STRATA_EVICT_VRAM_PAGE_CACHE": "1",
+      "STRATA_HALO_Q4": "1",
+      "STRATA_HALO_Q4_DOWN_EXACT": "1",
+      "STRATA_HALO_Q4_EXACT": "0",
+      "STRATA_HALO_Q4_EXPERT_WMMA": "1",
+      "STRATA_HALO_Q4_GATES": "1",
+      "STRATA_HALO_Q4_INJECT_EXACT": "1",
+      "STRATA_HALO_Q4_ORDERED": "padded",
+      "STRATA_HALO_Q4_ROUTE_PLAN": "1",
+      "STRATA_HALO_Q4_SIDE_SHARED": "1",
+      "STRATA_HALO_Q4_SIDE_Z": "1",
+      "STRATA_PF_FUSED": "0",
+      "STRATA_PLE_COMPACT": "1",
+      "STRATA_PLE_COPY_STREAM": "1",
+      "STRATA_SELECT_LONG": "1",
+      "STRATA_SELECT_LONG_AT": "65536",
+      "STRATA_TOOL_ARGS_AS_WRITTEN": "1"
+    }
+  },
+  "platform": {
+    "clang": "AMD clang version 23.0.0git (https://github.com/ROCm/llvm-project.git f30ae3e6b680ad23dcf522e668c6d4c5c90838d0+PATCHED:440716f8b87be9d8e20ed910e10e5b6d14d57cf6)",
+    "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "cpu_governor": "performance",
+    "hip_target": "gfx1151",
+    "installed": "128 GB unified",
+    "kernel": "7.0.0-56-generic",
+    "os": "Ubuntu 26.04.1 LTS",
+    "rocm": "7.14.1"
+  },
+  "weights": [
+    {
+      "bytes": 37317581696,
+      "file": "trunk40.gguf",
+      "sha256": "ded1eb843f10d516c4f85a9be0784c48c1c0c1fef7cf02bdbc38196ab68270ef"
+    },
+    {
+      "bytes": 40960917696,
+      "file": "Qwen4-35B-A3B-engram-BF16.gguf_file",
+      "sha256": "a58ad32bc6398722fb79ea3a67f3cce6ac43888cec3842aefd0e10d52016a68f"
+    }
+  ]
+}

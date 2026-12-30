@@ -1,0 +1,14 @@
+Diagnostic protocol 30 December 2026 after the stock arm and during the two-pass arm
+Leave the original 16 attempts per model intact. Do not select or train again.
+The initial controlled grader could only serve the read tool. It had also advertised
+a shell tool. It stopped without seeing an edit if a model chose to inspect the two
+files via shell. Provide the outputs for read-only directory listing, search and
+file inspection commands on that same two-file tree. Do not add a test, a solution
+or any hint. No generated shell commands on the host. A new unsupported command
+or anything outside the tree gets no further attempt. Count each returned tool
+turn against the same two allowed responses. Never change any IDs already generated.
+Use the same worker, temperature, sampling, initial seed and follow-up seed formula.
+Only use the remainder of the original 2048 tokens for the new call(s). Keep the
+same tests. Score the resulting patch and do not count a command as a bug by itself.
+Report coverage and paired results separately as an exploratory sensitivity check.
+Prioritize the full end-to-end ticket if the controlled extra run needs lengthy work.

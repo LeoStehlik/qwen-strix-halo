@@ -1,0 +1,32 @@
+[
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef join_catalogue(products, updates):\n    \"\"\"Overlay the last supplied title for each id onto the original rows.\n\n    Every product row is returned, in its original position and including\n    duplicates. A row keeps its own title unless its id appears in ``updates``,\n    in which case the last title supplied for that id wins (an empty title is\n    a supplied title). Update rows for unknown ids are ignored. Neither the\n    input lists nor the rows they hold are modified.\n    \"\"\"\n    latest = {}\n    for row in updates:\n        key, title = row\n        latest[key] = title\n\n    joined = []\n    for row in products:\n        key, title = row\n        joined.append([key, latest[key] if key in latest else title])\n    return joined\n",
+    "seed": 3109,
+    "status": "change",
+    "task": "join_catalogue"
+  },
+  {
+    "file_after": "\"\"\"Shared library. The caller owns all arguments.\"\"\"\n\n\ndef join_catalogue(products, updates):\n    \"\"\"Return every product row, in place, with the last supplied title applied.\n\n    Only ids that already exist among ``products`` are updated, repeated product\n    rows are all kept, and an empty title is a real title (not \"no update\").\n    Neither argument is read-only-mutated: fresh row lists are returned.\n    \"\"\"\n    latest = {}\n    for update in updates:\n        latest[update[0]] = update[1]\n\n    return [\n        [pid, latest[pid] if pid in latest else title]\n        for pid, title in products\n    ]\n",
+    "seed": 6431,
+    "status": "change",
+    "task": "join_catalogue"
+  },
+  {
+    "file_after": null,
+    "seed": 6431,
+    "status": "unfinished",
+    "task": "bucket_lines"
+  },
+  {
+    "file_after": null,
+    "seed": 3109,
+    "status": "other_action",
+    "task": "clamp_order"
+  },
+  {
+    "file_after": null,
+    "seed": 3109,
+    "status": "other_action",
+    "task": "group_pairs"
+  }
+]

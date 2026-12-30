@@ -10,6 +10,10 @@
 
 [Six cold reads per build](../../experiments/goldcrest-qwen4-2026-12-30/) averaged **9.16 seconds at 32K**, down from 16.50 seconds in a rerun of [2026.12.4](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.4). A single 131,072-token pair went from 68.71 to 40.77 seconds. At 1,031 tokens there was no gain. The [first-token comparisons](../../experiments/goldcrest-qwen4-2026-12-30/delta.jsonl) show where the scores changed even though the generated IDs matched.
 
+## December 30 · What happens when only five connections learn?
+
+[The 2.85 MiB adapter](../../experiments/qwen4-light-2026-12-30/) repeated layers 12 to 27. With every gate closed, the private worker matched all 1,241,600 next-token scores across five prompts after two fixes. The learned adapter reached 20/20 on the original SQLite checks after 33m50s. Stock spent its 65,536 tokens without editing a file. The patch still missed a table-name collision and lacked tests. The one-pass release stays in service.
+
 ## December 30 · How much training did two passes need?
 
 [Seven checkpoints on the same failed turn](../../experiments/qwen4-early-2026-12-30/). Only updates 25 and 100 requested a tool on both seeds within 8,192 output tokens. Update 100 took 52 seconds for both replies together, yet update 25 was the one that passed all 14 short programs. We used the original December 29 inference binary throughout. The [OpenCode comparison](https://github.com/LeoStehlik/local-llm-coding-bakeoff/tree/e2f2927925a44d59bcb3fd1138c2f57f9351337e/results/qwen4-early-2026-12-30/) includes the passing and failing checks for each submitted patch.

@@ -1,0 +1,200 @@
+[
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      112,
+      72
+    ],
+    "seed": 3109,
+    "ticket": "best_streak",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      125
+    ],
+    "seed": 6431,
+    "ticket": "best_streak",
+    "turns": [
+      "edit"
+    ]
+  },
+  {
+    "final_status": "other_action",
+    "pre_close_counts": [
+      0
+    ],
+    "seed": 3109,
+    "ticket": "render_span",
+    "turns": [
+      "shell"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      0,
+      242
+    ],
+    "seed": 6431,
+    "ticket": "render_span",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      0
+    ],
+    "seed": 3109,
+    "ticket": "join_catalogue",
+    "turns": [
+      "edit"
+    ]
+  },
+  {
+    "final_status": "other_action",
+    "pre_close_counts": [
+      0,
+      408
+    ],
+    "seed": 6431,
+    "ticket": "join_catalogue",
+    "turns": [
+      "read",
+      "shell"
+    ]
+  },
+  {
+    "final_status": "unfinished",
+    "pre_close_counts": [
+      0,
+      2016
+    ],
+    "seed": 3109,
+    "ticket": "bucket_lines",
+    "turns": [
+      "read",
+      "open reasoning"
+    ]
+  },
+  {
+    "final_status": "unfinished",
+    "pre_close_counts": [
+      0,
+      2016
+    ],
+    "seed": 6431,
+    "ticket": "bucket_lines",
+    "turns": [
+      "read",
+      "open reasoning"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      0
+    ],
+    "seed": 3109,
+    "ticket": "apply_path",
+    "turns": [
+      "edit"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      475,
+      164
+    ],
+    "seed": 6431,
+    "ticket": "apply_path",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      137,
+      565
+    ],
+    "seed": 3109,
+    "ticket": "top_runs",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  },
+  {
+    "final_status": "other_action",
+    "pre_close_counts": [
+      0,
+      519
+    ],
+    "seed": 6431,
+    "ticket": "top_runs",
+    "turns": [
+      "read",
+      "shell"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      0,
+      0
+    ],
+    "seed": 3109,
+    "ticket": "clamp_order",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  },
+  {
+    "final_status": "unfinished",
+    "pre_close_counts": [
+      0,
+      2015
+    ],
+    "seed": 6431,
+    "ticket": "clamp_order",
+    "turns": [
+      "read",
+      "open reasoning"
+    ]
+  },
+  {
+    "final_status": "other_action",
+    "pre_close_counts": [
+      0
+    ],
+    "seed": 3109,
+    "ticket": "group_pairs",
+    "turns": [
+      "shell"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      0,
+      0
+    ],
+    "seed": 6431,
+    "ticket": "group_pairs",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  }
+]

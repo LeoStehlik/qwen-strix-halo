@@ -1,0 +1,347 @@
+[
+  {
+    "first": "2026-12-30T08:13:08.991940+00:00",
+    "first_swap": 0.70951,
+    "job": "first",
+    "maximum": {
+      "apu_w": 49.277,
+      "available_gib": 120.14235,
+      "edge_c": 47.0,
+      "gtt_gib": 35.13245,
+      "swap_gib": 0.70951
+    },
+    "minimum": {
+      "apu_w": 26.592,
+      "available_gib": 83.74918,
+      "edge_c": 40.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.7095
+    },
+    "observations": 4,
+    "seconds": 6.0045,
+    "sensor_wh": 0.0678,
+    "status": 1
+  },
+  {
+    "first": "2026-12-30T08:13:33.725600+00:00",
+    "first_swap": 0.70949,
+    "job": "first4",
+    "maximum": {
+      "apu_w": 126.564,
+      "available_gib": 120.00216,
+      "edge_c": 67.0,
+      "gtt_gib": 36.75574,
+      "swap_gib": 0.70949
+    },
+    "minimum": {
+      "apu_w": 23.919,
+      "available_gib": 80.47089,
+      "edge_c": 42.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.70943
+    },
+    "observations": 52,
+    "seconds": 102.06,
+    "sensor_wh": 2.9004,
+    "status": 0
+  },
+  {
+    "first": "2026-12-30T08:15:17.826870+00:00",
+    "first_swap": 0.70942,
+    "job": "full1",
+    "maximum": {
+      "apu_w": 135.462,
+      "available_gib": 120.10616,
+      "edge_c": 76.0,
+      "gtt_gib": 36.83545,
+      "swap_gib": 0.70985
+    },
+    "minimum": {
+      "apu_w": 29.327,
+      "available_gib": 77.97188,
+      "edge_c": 52.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.70942
+    },
+    "observations": 106,
+    "seconds": 210.1058,
+    "sensor_wh": 6.6299,
+    "status": 0
+  },
+  {
+    "first": "2026-12-30T08:19:01.520310+00:00",
+    "first_swap": 0.70977,
+    "job": "full2",
+    "maximum": {
+      "apu_w": 124.99,
+      "available_gib": 118.14959,
+      "edge_c": 77.0,
+      "gtt_gib": 36.83745,
+      "swap_gib": 0.71151
+    },
+    "minimum": {
+      "apu_w": 44.982,
+      "available_gib": 78.79656,
+      "edge_c": 50.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.70976
+    },
+    "observations": 580,
+    "seconds": 1158.5721,
+    "sensor_wh": 38.1317,
+    "status": 0
+  },
+  {
+    "first": "2026-12-30T08:38:29.139840+00:00",
+    "first_swap": 0.71069,
+    "job": "devgen",
+    "maximum": {
+      "apu_w": 124.014,
+      "available_gib": 119.79797,
+      "edge_c": 77.0,
+      "gtt_gib": 36.83545,
+      "swap_gib": 0.71069
+    },
+    "minimum": {
+      "apu_w": 27.486,
+      "available_gib": 80.2357,
+      "edge_c": 51.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.71042
+    },
+    "observations": 143,
+    "seconds": 284.4134,
+    "sensor_wh": 9.1897,
+    "status": 0
+  },
+  {
+    "first": "2026-12-30T08:43:39.911400+00:00",
+    "first_swap": 0.71039,
+    "job": "capture01",
+    "maximum": {
+      "apu_w": 131.405,
+      "available_gib": 119.84315,
+      "edge_c": 86.0,
+      "gtt_gib": 36.83545,
+      "swap_gib": 0.71039
+    },
+    "minimum": {
+      "apu_w": 33.382,
+      "available_gib": 80.23236,
+      "edge_c": 51.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.71033
+    },
+    "observations": 47,
+    "seconds": 92.0577,
+    "sensor_wh": 2.6756,
+    "status": 0
+  },
+  {
+    "first": "2026-12-30T09:04:36.186280+00:00",
+    "first_swap": 0.71495,
+    "job": "train01",
+    "maximum": {
+      "apu_w": 124.906,
+      "available_gib": 119.7718,
+      "edge_c": 72.0,
+      "gtt_gib": 59.98335,
+      "swap_gib": 0.72372
+    },
+    "minimum": {
+      "apu_w": 48.629,
+      "available_gib": 58.26186,
+      "edge_c": 51.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.71494
+    },
+    "observations": 326,
+    "seconds": 650.3482,
+    "sensor_wh": 21.3485,
+    "status": 0
+  },
+  {
+    "first": "2026-12-30T09:18:19.572050+00:00",
+    "first_swap": 0.72506,
+    "job": "hold-stock",
+    "maximum": {
+      "apu_w": 130.749,
+      "available_gib": 120.01803,
+      "edge_c": 76.0,
+      "gtt_gib": 36.83545,
+      "swap_gib": 0.72506
+    },
+    "minimum": {
+      "apu_w": 30.413,
+      "available_gib": 80.44608,
+      "edge_c": 53.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.72494
+    },
+    "observations": 137,
+    "seconds": 272.144,
+    "sensor_wh": 8.6587,
+    "status": 0
+  },
+  {
+    "first": "2026-12-30T09:22:53.777180+00:00",
+    "first_swap": 0.72494,
+    "job": "hold-light",
+    "maximum": {
+      "apu_w": 126.602,
+      "available_gib": 120.11401,
+      "edge_c": 79.0,
+      "gtt_gib": 37.13282,
+      "swap_gib": 0.72494
+    },
+    "minimum": {
+      "apu_w": 34.331,
+      "available_gib": 80.06767,
+      "edge_c": 52.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.72475
+    },
+    "observations": 182,
+    "seconds": 362.1821,
+    "sensor_wh": 11.7061,
+    "status": 0
+  },
+  {
+    "first": "2026-12-30T09:30:55.427680+00:00",
+    "first_swap": 0.72472,
+    "job": "ticket-closed",
+    "maximum": {
+      "apu_w": 138.888,
+      "available_gib": 120.14838,
+      "edge_c": 73.0,
+      "gtt_gib": 41.10696,
+      "swap_gib": 0.72472
+    },
+    "minimum": {
+      "apu_w": 25.087,
+      "available_gib": 76.55457,
+      "edge_c": 49.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.72466
+    },
+    "observations": 20,
+    "seconds": 38.0197,
+    "sensor_wh": 0.866,
+    "status": 0
+  },
+  {
+    "first": "2026-12-30T09:31:35.488840+00:00",
+    "first_swap": 0.72466,
+    "job": "ticket-one",
+    "maximum": {
+      "apu_w": 64.449,
+      "available_gib": 120.15771,
+      "edge_c": 62.0,
+      "gtt_gib": 43.95812,
+      "swap_gib": 1.13592
+    },
+    "minimum": {
+      "apu_w": 27.325,
+      "available_gib": 71.76091,
+      "edge_c": 48.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.72456
+    },
+    "observations": 36,
+    "seconds": 70.0508,
+    "sensor_wh": 0.8534,
+    "status": 1
+  },
+  {
+    "first": "2026-12-30T09:33:33.623930+00:00",
+    "first_swap": 0.73819,
+    "job": "stock-ticket",
+    "maximum": {
+      "apu_w": 138.618,
+      "available_gib": 120.23795,
+      "edge_c": 80.0,
+      "gtt_gib": 43.96509,
+      "swap_gib": 0.73819
+    },
+    "minimum": {
+      "apu_w": 24.953,
+      "available_gib": 68.12564,
+      "edge_c": 48.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.73296
+    },
+    "observations": 841,
+    "seconds": 1680.8797,
+    "sensor_wh": 54.5073,
+    "status": 0
+  },
+  {
+    "first": "2026-12-30T10:01:36.549260+00:00",
+    "first_swap": 0.73254,
+    "job": "light-ticket",
+    "maximum": {
+      "apu_w": 138.907,
+      "available_gib": 120.25347,
+      "edge_c": 78.0,
+      "gtt_gib": 45.45819,
+      "swap_gib": 0.73254
+    },
+    "minimum": {
+      "apu_w": 26.117,
+      "available_gib": 67.63567,
+      "edge_c": 47.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.72969
+    },
+    "observations": 1155,
+    "seconds": 2309.2164,
+    "sensor_wh": 74.4199,
+    "status": 0
+  },
+  {
+    "first": "2026-12-30T10:40:08.418030+00:00",
+    "first_swap": 0.72969,
+    "job": "extra-two",
+    "maximum": {
+      "apu_w": 138.85,
+      "available_gib": 120.23434,
+      "edge_c": 80.0,
+      "gtt_gib": 45.45819,
+      "swap_gib": 0.72977
+    },
+    "minimum": {
+      "apu_w": 25.524,
+      "available_gib": 67.04796,
+      "edge_c": 47.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.72955
+    },
+    "observations": 227,
+    "seconds": 452.2422,
+    "sensor_wh": 13.3222,
+    "status": 0
+  },
+  {
+    "first": "2026-12-30T10:47:43.491680+00:00",
+    "first_swap": 0.72955,
+    "job": "supplement",
+    "maximum": {
+      "apu_w": 124.056,
+      "available_gib": 120.22292,
+      "edge_c": 77.0,
+      "gtt_gib": 37.13282,
+      "swap_gib": 0.72955
+    },
+    "minimum": {
+      "apu_w": 30.137,
+      "available_gib": 80.19674,
+      "edge_c": 50.0,
+      "gtt_gib": 0.01738,
+      "swap_gib": 0.72929
+    },
+    "observations": 118,
+    "seconds": 234.1261,
+    "sensor_wh": 6.603,
+    "status": 0
+  }
+]

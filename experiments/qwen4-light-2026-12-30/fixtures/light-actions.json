@@ -1,0 +1,210 @@
+[
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      0,
+      309
+    ],
+    "seed": 3109,
+    "ticket": "best_streak",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      0,
+      117
+    ],
+    "seed": 6431,
+    "ticket": "best_streak",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      0,
+      263
+    ],
+    "seed": 3109,
+    "ticket": "render_span",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      0,
+      114
+    ],
+    "seed": 6431,
+    "ticket": "render_span",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  },
+  {
+    "final_status": "other_action",
+    "pre_close_counts": [
+      0,
+      210
+    ],
+    "seed": 3109,
+    "ticket": "join_catalogue",
+    "turns": [
+      "read",
+      "shell"
+    ]
+  },
+  {
+    "final_status": "other_action",
+    "pre_close_counts": [
+      0,
+      124
+    ],
+    "seed": 6431,
+    "ticket": "join_catalogue",
+    "turns": [
+      "read",
+      "shell"
+    ]
+  },
+  {
+    "final_status": "unfinished",
+    "pre_close_counts": [
+      0,
+      2016
+    ],
+    "seed": 3109,
+    "ticket": "bucket_lines",
+    "turns": [
+      "read",
+      "open reasoning"
+    ]
+  },
+  {
+    "final_status": "other_action",
+    "pre_close_counts": [
+      0,
+      1567
+    ],
+    "seed": 6431,
+    "ticket": "bucket_lines",
+    "turns": [
+      "read",
+      "shell"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      0,
+      74
+    ],
+    "seed": 3109,
+    "ticket": "apply_path",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      665,
+      659
+    ],
+    "seed": 6431,
+    "ticket": "apply_path",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      0,
+      192
+    ],
+    "seed": 3109,
+    "ticket": "top_runs",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      0,
+      305
+    ],
+    "seed": 6431,
+    "ticket": "top_runs",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  },
+  {
+    "final_status": "other_action",
+    "pre_close_counts": [
+      0,
+      905
+    ],
+    "seed": 3109,
+    "ticket": "clamp_order",
+    "turns": [
+      "read",
+      "shell"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      0,
+      559,
+      0
+    ],
+    "seed": 6431,
+    "ticket": "clamp_order",
+    "turns": [
+      "read",
+      "read",
+      "edit"
+    ]
+  },
+  {
+    "final_status": "other_action",
+    "pre_close_counts": [
+      0
+    ],
+    "seed": 3109,
+    "ticket": "group_pairs",
+    "turns": [
+      "shell"
+    ]
+  },
+  {
+    "final_status": "change",
+    "pre_close_counts": [
+      0,
+      0
+    ],
+    "seed": 6431,
+    "ticket": "group_pairs",
+    "turns": [
+      "read",
+      "edit"
+    ]
+  }
+]

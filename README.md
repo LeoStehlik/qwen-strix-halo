@@ -10,6 +10,10 @@ I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx115
 
 We went after speed and got more accurate expert calculations too. Relative RMS error against FP64 fell from 1.223% on our previous expert path to 0.052% on the new one. [Check both comparisons and the first-token margins](experiments/goldcrest-qwen4-2026-12-30/verify.py).
 
+## 30 December · The second pass needed almost nine more minutes
+
+[We trained five connections in Qwen4](experiments/qwen4-light-2026-12-30/). Forty updates on Strix Halo produced a 2.85 MiB adapter. At 25 minutes neither worker had made an edit. With equal token budgets, two passes scored 20/20 on the SQLite checks at 33m50s. One pass left an empty patch. An extra check found a table-name collision. On eight smaller repairs with two seeds each, two passes solved 12/16 against 10/16 for stock once we answered missing tool requests. The extra pass cost 37% more time in model calls.
+
 ## 30 December · Did we train Qwen4 past its best checkpoint?
 
 [We went back to all seven saved adapters.](experiments/qwen4-early-2026-12-30/) Update 25 scored **9/60** on development answers and **14/14** on short programs. Update 900 scored **57/60** and **12/14**. On [a new SQLite ticket](https://github.com/LeoStehlik/local-llm-coding-bakeoff/tree/e2f2927925a44d59bcb3fd1138c2f57f9351337e/results/qwen4-early-2026-12-30/), both left empty patches. So did update 100 and an adapter we retrained for 72 steps from update 25. Stock single pass scored **19/20** at the same time limit.
@@ -116,6 +120,7 @@ python3 -ISB experiments/qwen4-t2-2026-12-29/continuation/verify.py
 python3 -ISB experiments/gufo-qwen4-prefill-2026-12-29/verify.py
 python3 -ISB experiments/gufo-qwen4-prefill-2026-12-29/recheck.py
 python3 -ISB experiments/goldcrest-qwen4-2026-12-30/verify.py
+python3 -ISB experiments/qwen4-light-2026-12-30/verify.py
 python3 -ISB experiments/qwen4-early-2026-12-30/verify.py
 python3 -B experiments/strata-v0.2.34-2026-12-19/verify.py
 python3 -B experiments/qwen4-conversation-cache-2026-12-18/verify.py
