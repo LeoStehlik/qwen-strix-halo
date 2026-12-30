@@ -1,0 +1,27 @@
+Working set 220442 pages of 10000225, offset 192, rows 458752 bytes 117440512
+Private table / 220442 resident targets / dense=0
+meas 0 0 0 220442 reader rows=458752 threads=32 before=1 masks=1 different=0 cpu=1 major=0 minor=0 slowest=489 total=13418
+meas 0 0 1 220442 reader rows=458752 threads=32 before=1 masks=ffff0000 different=0 cpu=ffff0000 major=0 minor=0 slowest=1002 total=3362
+meas 0 1 1 220442 reader rows=458752 threads=32 before=1 masks=ffff0000 different=0 cpu=ffff0000 major=0 minor=0 slowest=861 total=7382
+meas 0 1 0 220442 reader rows=458752 threads=32 before=1 masks=1 different=0 cpu=1 major=0 minor=0 slowest=465 total=12503
+meas 0 2 0 220442 reader rows=458752 threads=32 before=1 masks=1 different=0 cpu=1 major=0 minor=0 slowest=496 total=12493
+meas 0 2 1 220442 reader rows=458752 threads=32 before=1 masks=ffff0000 different=0 cpu=ffff0000 major=0 minor=0 slowest=918 total=3198
+meas 0 3 1 220442 reader rows=458752 threads=32 before=1 masks=ffff0000 different=0 cpu=ffff0000 major=0 minor=0 slowest=854 total=7496
+meas 0 3 0 220442 reader rows=458752 threads=32 before=1 masks=1 different=0 cpu=1 major=0 minor=0 slowest=506 total=12685
+meas 1 0 0 220442 reader rows=458752 threads=32 before=1 masks=1 different=0 cpu=1 major=0 minor=177504 slowest=180494 total=189328
+meas 1 0 1 220442 reader rows=458752 threads=32 before=1 masks=ffff0000 different=0 cpu=ff7f0000 major=0 minor=177724 slowest=23859 total=26833
+meas 1 1 1 220442 reader rows=458752 threads=32 before=1 masks=ffff0000 different=0 cpu=ffff0000 major=0 minor=177682 slowest=38709 total=41960
+meas 1 1 0 220442 reader rows=458752 threads=32 before=1 masks=1 different=0 cpu=1 major=0 minor=177504 slowest=184424 total=193306
+meas 1 2 0 220442 reader rows=458752 threads=32 before=1 masks=1 different=0 cpu=1 major=0 minor=177504 slowest=190707 total=192552
+meas 1 2 1 220442 reader rows=458752 threads=32 before=1 masks=ffff0000 different=0 cpu=ffff0000 major=0 minor=177741 slowest=31000 total=32426
+meas 1 3 1 220442 reader rows=458752 threads=32 before=1 masks=ffff0000 different=0 cpu=ffff0000 major=0 minor=177659 slowest=27221 total=33570
+meas 1 3 0 220442 reader rows=458752 threads=32 before=1 masks=1 different=0 cpu=1 major=0 minor=177504 slowest=191142 total=192841
+meas 2 0 0 0 reader rows=458752 threads=32 before=1 masks=1 different=0 cpu=1 major=220442 minor=769 slowest=1617212 total=1617871
+meas 2 0 1 0 reader rows=458752 threads=32 before=1 masks=ffff0000 different=0 cpu=ffff0000 major=221049 minor=242 slowest=1493968 total=1494323
+meas 2 1 1 0 reader rows=458752 threads=32 before=1 masks=ffff0000 different=0 cpu=ffff0000 major=220860 minor=285 slowest=1434436 total=1434840
+meas 2 1 0 0 reader rows=458752 threads=32 before=1 masks=1 different=0 cpu=1 major=220442 minor=661 slowest=1441935 total=1442639
+meas 2 2 0 0 reader rows=458752 threads=32 before=1 masks=1 different=0 cpu=1 major=220442 minor=638 slowest=1480351 total=1481085
+meas 2 2 1 0 reader rows=458752 threads=32 before=1 masks=ffff0000 different=0 cpu=f7ff0000 major=220867 minor=278 slowest=1491384 total=1491942
+meas 2 3 1 0 reader rows=458752 threads=32 before=1 masks=ffff0000 different=0 cpu=ffff0000 major=220888 minor=315 slowest=1446231 total=1446686
+meas 2 3 0 0 reader rows=458752 threads=32 before=1 masks=1 different=0 cpu=1 major=220442 minor=788 slowest=1440950 total=1441481
+Passed 24 copies, every byte verified

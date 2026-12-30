@@ -14,7 +14,7 @@ experimental code and measured results clearly labelled in `experiments/` and
 
 Update the matching guide under [by-model/](by-model/) and link to the dated study. For a new model, add `by-model/<model-id>/README.md` and a row in the [model table](README.md#pick-a-model). Keep published evidence at its original path so links and replay scripts continue to work. A comparison can appear in both guides with a single set of measurements.
 
-Identify the tested source commit, the downloadable package and any later local changes separately. Link binaries to [Strata Releases](https://github.com/LeoStehlik/skeptikal-strata/releases). The `models/` directory is for locally downloaded weights.
+Identify the tested source commit, the downloadable package and any later local changes separately. Link each binary to the measured release in [Goldcrest](https://github.com/LeoStehlik/goldcrest/releases) or [Skeptikal Strata](https://github.com/LeoStehlik/skeptikal-strata/releases). The `models/` directory is for locally downloaded weights.
 
 ## Reproducing a benchmark
 
@@ -52,6 +52,7 @@ python3 -ISB experiments/qwen4-replay-2026-12-28/verify.py
 python3 -ISB experiments/qwen4-t2-2026-12-29/verify.py
 python3 -ISB experiments/qwen4-t2-2026-12-29/continuation/verify.py
 python3 -ISB experiments/gufo-qwen4-prefill-2026-12-29/verify.py
+python3 -ISB experiments/goldcrest-qwen4-2026-12-30/verify.py
 ```
 
 For the dense Qwen3.8-27B launchers, use the following checks after downloading the runtime and weights.

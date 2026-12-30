@@ -4,6 +4,14 @@
 
 The canonical repository is [LeoStehlik/qwen-strix-halo](https://github.com/LeoStehlik/qwen-strix-halo), branch `main`. The 16 December rename preserved the history, evidence paths and service names. The checkout directory on a working machine can stay as it is.
 
+## December 30 · Goldcrest Qwen4 2026.12.5
+
+[Release](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.5) · [Measurements](experiments/goldcrest-qwen4-2026-12-30/) · [Rebuild and rollback](https://github.com/LeoStehlik/goldcrest/blob/v2026.12.5/docs/QWEN4_GOLDCREST.md)
+
+We downloaded the public archive again, checked its manifest and verified the worker against the tested binary. The worker SHA-256 starts with `9cc8a1b49122`. [Engine revision](https://github.com/LeoStehlik/goldcrest/tree/5e4005bb91e3364f56bad1de4648ff3a251799d9) and [release tree](https://github.com/LeoStehlik/goldcrest/tree/b448e7ee97749090d8f13c1dade78a0b9902281a) identify the source and packaging separately.
+
+Tiercel serves this worker with the wide profile, 10,240 expert slots, RAM-backed per-layer embeddings and one active slot. The existing vision component stayed in place. We checked the live text and image path through the picker. These checks are separate from the direct-worker timing. The previous binary remains available for rollback.
+
 ## December 29 · Qwen4 2026.12.4
 
 [Linux gfx1151 release](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.4) · [Source at df2be964](https://github.com/LeoStehlik/skeptikal-strata/tree/df2be964422154e92fc39b765070727326ba4300) · [Numbers and verifier](experiments/gufo-qwen4-prefill-2026-12-29/RELEASE.md)

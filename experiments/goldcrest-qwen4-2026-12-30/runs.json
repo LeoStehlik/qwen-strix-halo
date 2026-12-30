@@ -1,0 +1,44 @@
+{
+  "sha256": {
+    "2026.12.4": "4b473d30278a6ac3eaf65b43e09cbb3a14c64bd48883d46e3ec1288b655e91e0",
+    "2026.12.5": "9cc8a1b4912251da157ca715b94a85c11c35fc5b99d186e4e1b7135b7c40499a",
+    "Gufo 0.45.0": "c4f6aa8610f75e50c437990d8a463f24059099d2806ecbabcf18ae184e716895",
+    "pre-release": "a0fe6309512e0a0f34490e9c51e061821e1b1e7cd1a2e3837891b7e57513729b"
+  },
+  "engine": "5e4005bb91e3364f56bad1de4648ff3a251799d9",
+  "samples": {
+    "gc-race1": {
+      "worker_ready_seconds": 27.484,
+      "lowest_sampled_available_mib": 65915,
+      "max_tempc": 82.0,
+      "swap_pages_in": 92,
+      "swap_pages_out": 0
+    },
+    "gc-race2": {
+      "worker_ready_seconds": 27.192,
+      "lowest_sampled_available_mib": 66010,
+      "max_tempc": 85.0,
+      "swap_pages_in": 98,
+      "swap_pages_out": 0
+    },
+    "gc-full": {
+      "worker_ready_seconds": 31.245,
+      "lowest_sampled_available_mib": 66112,
+      "max_tempc": 87.0,
+      "swap_pages_in": 232,
+      "swap_pages_out": 45
+    }
+  },
+  "ctest": [
+    "25: hip_halo_inject_parity",
+    "26: hip_halo_inject_verify",
+    "27: hip_halo_q8_parity",
+    "28: hip_halo_gates_parity",
+    "29: hip_halo_down_parity",
+    "30: hip_halo_down_verify",
+    "76: hip_select_long_parity",
+    "77: hip_select_long_parity_n3",
+    "78: hip_attn_v3_parity_0",
+    "79: hip_attn_v3_parity_1"
+  ]
+}

@@ -2,9 +2,13 @@
 
 [All models](../../README.md) · [Flash-Next for coding](../qwen3.8-flash-next/) · [Deployment history](../../handoff.md)
 
-The [Qwen4 2026.12.4 build](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.4) targets Strix Halo on Linux. One pass, Q8_0 weights, BF16 per-layer embeddings (PLE), INT8 KV cache, native INT8 prompt experts and three-token MTP. The context limit is 262,144 tokens.
+[Goldcrest 2026.12.5](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.5) runs Qwen4-35B-A3B on Linux with one AMD Strix Halo, 128 GB of unified memory and a 262,144-token context. One pass, Q8_0 backbone, BF16 per-layer embeddings, INT8 KV cache and three-token MTP. The wide expert kernels use FP16 activations and accumulate in FP32.
 
-The Qwen4 download uses an 8 GiB RAM cache with four slots for parked conversations, a 16 GiB admission floor and a fused expert router. GDSF and short checkpoints are on. The 19 December deployment used RAM only and left history restoration to OpenClaw. Use `--persist-conversations` only in a private state directory. The cache can contain recoverable tokens. [Settings, overrides and rollback](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151-r2.2/docs/SKEPTIKAL_TECHIE.md#switching-conversations)
+[Install, verify and roll back](https://github.com/LeoStehlik/goldcrest/blob/v2026.12.5/docs/QWEN4_GOLDCREST.md). The wide profile uses 32,768-row prefill batches and retains replay points every 4,096 rows. The conversation cache has an 8 GiB ceiling, four slots and a 16 GiB admission floor. Use `--prefill-mode parallel` for the older 4K batch and file-backed embedding path. The download contains the text worker. The vision component on Tiercel is separate.
+
+## December 30 · How much faster does Qwen4 read a long prompt?
+
+[Six cold reads per build](../../experiments/goldcrest-qwen4-2026-12-30/) averaged **9.16 seconds at 32K**, down from 16.50 seconds in a rerun of [2026.12.4](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.4). A single 131,072-token pair went from 68.71 to 40.77 seconds. At 1,031 tokens there was no gain. The [first-token comparisons](../../experiments/goldcrest-qwen4-2026-12-30/delta.jsonl) show where the scores changed even though the generated IDs matched.
 
 ## December 29 · Qwen4 prefill with all experts resident
 

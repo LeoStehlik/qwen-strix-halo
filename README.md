@@ -2,13 +2,19 @@
 
 I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx1151`) and 128 GB of unified memory. This is where I keep the measurements, the scripts to check them and the experiments that made things worse.
 
-**[Download Qwen4 2026.12.4](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.4)** · [Flash-Next R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Which model?](#pick-a-model) · [Deployment history](handoff.md)
+**[Download Goldcrest 2026.12.5 for Qwen4](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.5)** · [Flash-Next R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Which model?](#pick-a-model) · [Deployment history](handoff.md)
+
+## 30 December · Goldcrest on Strix Halo, about 3,600 tok/s prefill
+
+[Goldcrest read 32,768 tokens in 9.16 seconds](experiments/goldcrest-qwen4-2026-12-30/). Qwen4 Q8_0 averaged **3,577 tok/s** across six cold reads. Upstream Strata v0.2.45 averaged **2,135 tok/s** across two earlier reads on the same box and input. Our previous fork averaged 1,986 on the six-read rerun.
+
+We went after speed and got more accurate expert calculations too. Relative RMS error against FP64 fell from 1.223% on our previous expert path to 0.052% on the new one. [Check both comparisons and the first-token margins](experiments/goldcrest-qwen4-2026-12-30/verify.py).
 
 ## 29 December · All 10,240 experts fit. Why does Gufo still read Qwen4 faster?
 
 [We tested the memory hypothesis on Tiercel](experiments/gufo-qwen4-prefill-2026-12-29/). A 131,072-token read took **79.32 s** on Skeptikal Strata 2026.12.3, **68.48 s** with two new HIP kernels and a second GPU queue, and **39.71 s** on Gufo 0.45.0. All the routed experts already fit. Bypassing the groups of 16 saved about 1% at 32K.
 
-**[2026.12.4 is live on Tiercel](experiments/gufo-qwen4-prefill-2026-12-29/RELEASE.md).** The combined path reads 32K at 2,044 tok/s, 16.1% faster than 2026.12.3. We verified the public binary against the measured worker. [Check cold reads and the serving proxy test](experiments/gufo-qwen4-prefill-2026-12-29/recheck.py). Single-pass Qwen4 remains the default for this model.
+**[The 29 December deployment of 2026.12.4](experiments/gufo-qwen4-prefill-2026-12-29/RELEASE.md).** The combined path reads 32K at 2,044 tok/s, 16.1% faster than 2026.12.3. We verified the public binary against the measured worker. [Check cold reads and the serving proxy test](experiments/gufo-qwen4-prefill-2026-12-29/recheck.py). Single-pass Qwen4 remains the default for this model.
 
 ## 29 December · 900 updates and a very long first edit
 
@@ -79,7 +85,7 @@ Both v0.2.33 builds passed on Tiercel. For this run Qwen4 was the default and Fl
 
 | Model | What I use it for | Where to start |
 | --- | --- | --- |
-| **[Qwen4-35B-A3B](by-model/qwen4-35b-a3b/)** | Chat through OpenClaw. Q8_0 weights, BF16 per-layer embeddings, one pass. | [R2.2 server](experiments/strix-maintenance-2026-12-26/) · [R2 prefill](experiments/strata-v0.2.34-r2-2026-12-22/#qwen4-through-the-packaged-launcher) · [v0.2.34](experiments/strata-v0.2.34-2026-12-19/) · [180K returns](experiments/qwen4-conversation-cache-2026-12-18/) · [Strata vs Vulkan](experiments/strata-gfx1151-2026-12-16/) · [Faster prefill with identical answers](experiments/qwen4-exact-injection-2026-12-16/) |
+| **[Qwen4-35B-A3B](by-model/qwen4-35b-a3b/)** | Chat through OpenClaw. Q8_0 weights, BF16 per-layer embeddings, one pass. | [Goldcrest 2026.12.5](experiments/goldcrest-qwen4-2026-12-30/) · [R2.2 server](experiments/strix-maintenance-2026-12-26/) · [R2 prefill](experiments/strata-v0.2.34-r2-2026-12-22/#qwen4-through-the-packaged-launcher) · [v0.2.34](experiments/strata-v0.2.34-2026-12-19/) · [180K returns](experiments/qwen4-conversation-cache-2026-12-18/) · [Strata vs Vulkan](experiments/strata-gfx1151-2026-12-16/) · [Faster prefill with identical answers](experiments/qwen4-exact-injection-2026-12-16/) |
 | **[Qwen3.8 Flash-Next](by-model/qwen3.8-flash-next/)** | Coding in OpenCode. Two passes with the Fateev adapter and DFlash2, in an isolated coding session. | [R2.2 image check](experiments/strix-maintenance-2026-12-26/#why-flash-next-needed-a-new-executable) · [R2 adapter](experiments/strata-v0.2.34-r2-2026-12-22/#flash-next-head-order) · [v0.2.34](experiments/strata-v0.2.34-2026-12-19/#flash-next-window-comparison) · [Loop tests](experiments/strata-flash-next-loop/) · [Coding results](https://github.com/LeoStehlik/local-llm-coding-bakeoff) |
 | **[Qwen3.8-27B](by-model/qwen3.8-27b/)** | Earlier dense model on llama.cpp Vulkan. The launch scripts at the root of this repo belong to this setup. | [Install](docs/INSTALL.md) · [Q4 and Q5 measurements](docs/BENCHMARKS.md) |
 | **[Qwen3.6-35B-A3B](by-model/qwen3.6-35b-a3b/)** | Earlier ROCm FP4 and MTP experiments. Retired from daily use. | [Original setup](docs/QWEN36-ROCMFP4-MTP.md) · [Why we stopped using it](https://github.com/LeoStehlik/qwen3.6-35b-a3b-strix-halo/blob/main/docs/OPERATIONAL-SETBACK.md) |
