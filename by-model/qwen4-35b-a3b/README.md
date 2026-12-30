@@ -6,6 +6,10 @@
 
 [Install, verify and roll back](https://github.com/LeoStehlik/goldcrest/blob/v2026.12.5/docs/QWEN4_GOLDCREST.md). The wide profile uses 32,768-row prefill batches and retains replay points every 4,096 rows. The conversation cache has an 8 GiB ceiling, four slots and a 16 GiB admission floor. Use `--prefill-mode parallel` for the older 4K batch and file-backed embedding path. The download contains the text worker. The vision component on Tiercel is separate.
 
+## December 30 · How fast can Qwen4 check a draft?
+
+[We timed every verification round](../../experiments/goldcrest-qwen4-oracle-2026-12-30/). At 10% simulated mistakes, seven rows beat sixteen on all four prompts. At 5%, sixteen won on all four. The [calculator](../../experiments/goldcrest-qwen4-oracle-2026-12-30/estimate.py) shows how much time a real drafter has left. The installed model, MTP and service settings stayed the same.
+
 ## December 30 · How much faster does Qwen4 read a long prompt?
 
 [Six cold reads per build](../../experiments/goldcrest-qwen4-2026-12-30/) averaged **9.16 seconds at 32K**, down from 16.50 seconds in a rerun of [2026.12.4](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.4). A single 131,072-token pair went from 68.71 to 40.77 seconds. At 1,031 tokens there was no gain. The [first-token comparisons](../../experiments/goldcrest-qwen4-2026-12-30/delta.jsonl) show where the scores changed even though the generated IDs matched.

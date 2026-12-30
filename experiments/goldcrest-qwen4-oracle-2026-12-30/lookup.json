@@ -1,0 +1,5196 @@
+{
+  "reason-fixed7": [
+    {
+      "after_round": 4,
+      "start": 14,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 5,
+      "start": 21,
+      "suffix_length": 7,
+      "offered": 15,
+      "matched": 9,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 6,
+      "start": 28,
+      "suffix_length": 14,
+      "offered": 15,
+      "matched": 2,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 7,
+      "start": 31,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 8,
+      "start": 32,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 9,
+      "start": 34,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 10,
+      "start": 40,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 11,
+      "start": 42,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 12,
+      "start": 44,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 13,
+      "start": 45,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 14,
+      "start": 48,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 15,
+      "start": 55,
+      "suffix_length": 4,
+      "offered": 15,
+      "matched": 1,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 16,
+      "start": 59,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 17,
+      "start": 60,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 18,
+      "start": 67,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 19,
+      "start": 74,
+      "suffix_length": 6,
+      "offered": 15,
+      "matched": 10,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 20,
+      "start": 81,
+      "suffix_length": 13,
+      "offered": 15,
+      "matched": 3,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 21,
+      "start": 86,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 22,
+      "start": 87,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 23,
+      "start": 90,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 24,
+      "start": 92,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 25,
+      "start": 95,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 26,
+      "start": 102,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 27,
+      "start": 103,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 28,
+      "start": 104,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 29,
+      "start": 105,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 30,
+      "start": 106,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 31,
+      "start": 113,
+      "suffix_length": 5,
+      "offered": 15,
+      "matched": 3,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 32,
+      "start": 119,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 33,
+      "start": 122,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 34,
+      "start": 124,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 35,
+      "start": 125,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 36,
+      "start": 126,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 37,
+      "start": 128,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 38,
+      "start": 129,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 39,
+      "start": 131,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 40,
+      "start": 133,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 41,
+      "start": 135,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 42,
+      "start": 142,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 43,
+      "start": 149,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 44,
+      "start": 153,
+      "suffix_length": 4,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 45,
+      "start": 156,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 46,
+      "start": 161,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 47,
+      "start": 164,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 48,
+      "start": 169,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 49,
+      "start": 176,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 50,
+      "start": 183,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 51,
+      "start": 189,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 52,
+      "start": 192,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 53,
+      "start": 194,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 54,
+      "start": 195,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 55,
+      "start": 198,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 56,
+      "start": 201,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 57,
+      "start": 206,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 58,
+      "start": 208,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 59,
+      "start": 215,
+      "suffix_length": 6,
+      "offered": 15,
+      "matched": 4,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 60,
+      "start": 222,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 61,
+      "start": 223,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 62,
+      "start": 224,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 63,
+      "start": 226,
+      "suffix_length": 4,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 64,
+      "start": 227,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 65,
+      "start": 230,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 66,
+      "start": 231,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 67,
+      "start": 238,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 68,
+      "start": 241,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 69,
+      "start": 242,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 70,
+      "start": 243,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 71,
+      "start": 249,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 72,
+      "start": 253,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 73,
+      "start": 259,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 74,
+      "start": 263,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 75,
+      "start": 266,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 76,
+      "start": 267,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 77,
+      "start": 273,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 78,
+      "start": 277,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 79,
+      "start": 283,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 80,
+      "start": 289,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 81,
+      "start": 290,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 82,
+      "start": 291,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 83,
+      "start": 292,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 84,
+      "start": 299,
+      "suffix_length": 4,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 85,
+      "start": 305,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 86,
+      "start": 309,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 87,
+      "start": 311,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 88,
+      "start": 318,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 89,
+      "start": 325,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 90,
+      "start": 330,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 91,
+      "start": 336,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 92,
+      "start": 343,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 93,
+      "start": 344,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 94,
+      "start": 346,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 95,
+      "start": 349,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 96,
+      "start": 356,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 97,
+      "start": 359,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 98,
+      "start": 362,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 99,
+      "start": 364,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 100,
+      "start": 368,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 101,
+      "start": 370,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 102,
+      "start": 377,
+      "suffix_length": 7,
+      "offered": 15,
+      "matched": 5,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 103,
+      "start": 384,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 104,
+      "start": 387,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 1,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 105,
+      "start": 390,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 106,
+      "start": 391,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 107,
+      "start": 394,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 108,
+      "start": 395,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 109,
+      "start": 402,
+      "suffix_length": 8,
+      "offered": 15,
+      "matched": 9,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 110,
+      "start": 409,
+      "suffix_length": 15,
+      "offered": 15,
+      "matched": 2,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 111,
+      "start": 413,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 112,
+      "start": 415,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 113,
+      "start": 418,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 114,
+      "start": 420,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 115,
+      "start": 422,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 116,
+      "start": 424,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 117,
+      "start": 428,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 118,
+      "start": 431,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 119,
+      "start": 432,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 120,
+      "start": 436,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 121,
+      "start": 440,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 122,
+      "start": 442,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 123,
+      "start": 447,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 124,
+      "start": 449,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 125,
+      "start": 452,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 126,
+      "start": 455,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 127,
+      "start": 456,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 128,
+      "start": 461,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 129,
+      "start": 466,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 130,
+      "start": 468,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 131,
+      "start": 473,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 132,
+      "start": 474,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 133,
+      "start": 475,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 134,
+      "start": 482,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 135,
+      "start": 488,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 136,
+      "start": 490,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 137,
+      "start": 493,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 138,
+      "start": 496,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    }
+  ],
+  "reason-lookup16": [
+    {
+      "after_round": 6,
+      "start": 17,
+      "rows": 3,
+      "accepted": 2,
+      "offered": 15,
+      "matched": 13,
+      "suffix_length": 3,
+      "committed": 3
+    },
+    {
+      "after_round": 7,
+      "start": 20,
+      "rows": 16,
+      "accepted": 10,
+      "offered": 15,
+      "matched": 10,
+      "suffix_length": 6,
+      "committed": 11
+    },
+    {
+      "after_round": 20,
+      "start": 54,
+      "rows": 3,
+      "accepted": 2,
+      "offered": 15,
+      "matched": 2,
+      "suffix_length": 3,
+      "committed": 3
+    },
+    {
+      "after_round": 27,
+      "start": 71,
+      "rows": 16,
+      "accepted": 13,
+      "offered": 15,
+      "matched": 13,
+      "suffix_length": 3,
+      "committed": 14
+    },
+    {
+      "after_round": 41,
+      "start": 112,
+      "rows": 16,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 4,
+      "suffix_length": 4,
+      "committed": 5
+    },
+    {
+      "after_round": 55,
+      "start": 138,
+      "rows": 16,
+      "accepted": 3,
+      "offered": 15,
+      "matched": 3,
+      "suffix_length": 3,
+      "committed": 4
+    },
+    {
+      "after_round": 85,
+      "start": 214,
+      "rows": 16,
+      "accepted": 5,
+      "offered": 15,
+      "matched": 5,
+      "suffix_length": 5,
+      "committed": 6
+    },
+    {
+      "after_round": 127,
+      "start": 298,
+      "rows": 16,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 3,
+      "committed": 2
+    },
+    {
+      "after_round": 158,
+      "start": 376,
+      "rows": 16,
+      "accepted": 6,
+      "offered": 15,
+      "matched": 6,
+      "suffix_length": 6,
+      "committed": 7
+    },
+    {
+      "after_round": 168,
+      "start": 404,
+      "rows": 16,
+      "accepted": 7,
+      "offered": 15,
+      "matched": 7,
+      "suffix_length": 10,
+      "committed": 8
+    },
+    {
+      "after_round": 187,
+      "start": 445,
+      "rows": 3,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 4,
+      "committed": 2
+    }
+  ],
+  "reason-lookupfree16": [
+    {
+      "after_round": 6,
+      "start": 17,
+      "rows": 3,
+      "accepted": 2,
+      "offered": 15,
+      "matched": 13,
+      "suffix_length": 3,
+      "committed": 3
+    },
+    {
+      "after_round": 7,
+      "start": 20,
+      "rows": 16,
+      "accepted": 10,
+      "offered": 15,
+      "matched": 10,
+      "suffix_length": 6,
+      "committed": 11
+    },
+    {
+      "after_round": 19,
+      "start": 54,
+      "rows": 3,
+      "accepted": 2,
+      "offered": 15,
+      "matched": 2,
+      "suffix_length": 3,
+      "committed": 3
+    },
+    {
+      "after_round": 26,
+      "start": 71,
+      "rows": 16,
+      "accepted": 13,
+      "offered": 15,
+      "matched": 13,
+      "suffix_length": 3,
+      "committed": 14
+    },
+    {
+      "after_round": 46,
+      "start": 131,
+      "rows": 16,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 5,
+      "committed": 2
+    },
+    {
+      "after_round": 52,
+      "start": 146,
+      "rows": 16,
+      "accepted": 11,
+      "offered": 15,
+      "matched": 11,
+      "suffix_length": 3,
+      "committed": 12
+    },
+    {
+      "after_round": 64,
+      "start": 179,
+      "rows": 16,
+      "accepted": 3,
+      "offered": 15,
+      "matched": 3,
+      "suffix_length": 3,
+      "committed": 4
+    },
+    {
+      "after_round": 74,
+      "start": 205,
+      "rows": 5,
+      "accepted": 1,
+      "offered": 12,
+      "matched": 1,
+      "suffix_length": 3,
+      "committed": 2
+    },
+    {
+      "after_round": 87,
+      "start": 238,
+      "rows": 5,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 3,
+      "committed": 2
+    },
+    {
+      "after_round": 113,
+      "start": 296,
+      "rows": 5,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 4,
+      "suffix_length": 4,
+      "committed": 5
+    },
+    {
+      "after_round": 128,
+      "start": 333,
+      "rows": 5,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 9,
+      "suffix_length": 4,
+      "committed": 5
+    },
+    {
+      "after_round": 129,
+      "start": 338,
+      "rows": 16,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 4,
+      "suffix_length": 9,
+      "committed": 5
+    },
+    {
+      "after_round": 153,
+      "start": 401,
+      "rows": 5,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 4,
+      "committed": 2
+    },
+    {
+      "after_round": 187,
+      "start": 474,
+      "rows": 5,
+      "accepted": 2,
+      "offered": 15,
+      "matched": 2,
+      "suffix_length": 3,
+      "committed": 3
+    },
+    {
+      "after_round": 190,
+      "start": 483,
+      "rows": 5,
+      "accepted": 2,
+      "offered": 15,
+      "matched": 2,
+      "suffix_length": 3,
+      "committed": 3
+    },
+    {
+      "after_round": 197,
+      "start": 502,
+      "rows": 5,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 3,
+      "committed": 2
+    }
+  ],
+  "prose-fixed7": [
+    {
+      "after_round": 4,
+      "start": 11,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 5,
+      "start": 13,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 6,
+      "start": 14,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 7,
+      "start": 15,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 8,
+      "start": 18,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 9,
+      "start": 19,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 10,
+      "start": 21,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 11,
+      "start": 23,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 12,
+      "start": 24,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 13,
+      "start": 25,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 14,
+      "start": 26,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 15,
+      "start": 33,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 16,
+      "start": 38,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 17,
+      "start": 40,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 18,
+      "start": 41,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 19,
+      "start": 42,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 20,
+      "start": 43,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 21,
+      "start": 45,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 22,
+      "start": 47,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 23,
+      "start": 51,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 24,
+      "start": 52,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 25,
+      "start": 55,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 26,
+      "start": 57,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 27,
+      "start": 58,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 28,
+      "start": 59,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 29,
+      "start": 62,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 30,
+      "start": 63,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 31,
+      "start": 65,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 32,
+      "start": 68,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 33,
+      "start": 73,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 34,
+      "start": 74,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 35,
+      "start": 76,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 36,
+      "start": 78,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 37,
+      "start": 79,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 38,
+      "start": 80,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 39,
+      "start": 81,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 40,
+      "start": 83,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 41,
+      "start": 88,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 42,
+      "start": 90,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 43,
+      "start": 91,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 44,
+      "start": 95,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 45,
+      "start": 98,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 46,
+      "start": 99,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 47,
+      "start": 102,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 48,
+      "start": 103,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 49,
+      "start": 105,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 50,
+      "start": 107,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 51,
+      "start": 108,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 52,
+      "start": 111,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 53,
+      "start": 115,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 54,
+      "start": 118,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 55,
+      "start": 121,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 56,
+      "start": 123,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 57,
+      "start": 125,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 58,
+      "start": 129,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 59,
+      "start": 130,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 60,
+      "start": 131,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 61,
+      "start": 132,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 62,
+      "start": 135,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 63,
+      "start": 136,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 64,
+      "start": 139,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 65,
+      "start": 140,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 66,
+      "start": 142,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 67,
+      "start": 145,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 68,
+      "start": 147,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 69,
+      "start": 153,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 1,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 70,
+      "start": 158,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 71,
+      "start": 159,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 72,
+      "start": 161,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 73,
+      "start": 163,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 74,
+      "start": 165,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 75,
+      "start": 168,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 76,
+      "start": 169,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 77,
+      "start": 172,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 78,
+      "start": 176,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 79,
+      "start": 177,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 80,
+      "start": 179,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 81,
+      "start": 180,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 82,
+      "start": 181,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 83,
+      "start": 184,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 84,
+      "start": 185,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 85,
+      "start": 186,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 86,
+      "start": 187,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 87,
+      "start": 193,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 88,
+      "start": 195,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 89,
+      "start": 197,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 90,
+      "start": 199,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 91,
+      "start": 200,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 92,
+      "start": 202,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 93,
+      "start": 204,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 94,
+      "start": 205,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 95,
+      "start": 207,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 96,
+      "start": 214,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 1,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 97,
+      "start": 219,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 98,
+      "start": 220,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 99,
+      "start": 223,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 100,
+      "start": 224,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 101,
+      "start": 228,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 102,
+      "start": 229,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 103,
+      "start": 230,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 104,
+      "start": 231,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 105,
+      "start": 235,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 106,
+      "start": 237,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 107,
+      "start": 240,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 108,
+      "start": 241,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 109,
+      "start": 242,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 110,
+      "start": 246,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 111,
+      "start": 248,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 112,
+      "start": 249,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 113,
+      "start": 254,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 114,
+      "start": 255,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 115,
+      "start": 256,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 116,
+      "start": 257,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 117,
+      "start": 260,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 118,
+      "start": 261,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 119,
+      "start": 262,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 120,
+      "start": 265,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 121,
+      "start": 266,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 122,
+      "start": 267,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 123,
+      "start": 268,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 124,
+      "start": 275,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 125,
+      "start": 281,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 126,
+      "start": 284,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 127,
+      "start": 286,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 128,
+      "start": 287,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 129,
+      "start": 291,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 130,
+      "start": 292,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 131,
+      "start": 294,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 132,
+      "start": 296,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 133,
+      "start": 298,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 134,
+      "start": 300,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 135,
+      "start": 304,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 136,
+      "start": 307,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 137,
+      "start": 309,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 138,
+      "start": 311,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 139,
+      "start": 313,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 140,
+      "start": 316,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 141,
+      "start": 317,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 142,
+      "start": 318,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 143,
+      "start": 321,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 144,
+      "start": 324,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 145,
+      "start": 327,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 146,
+      "start": 329,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 147,
+      "start": 330,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 148,
+      "start": 331,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 149,
+      "start": 333,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 150,
+      "start": 335,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 151,
+      "start": 337,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 152,
+      "start": 341,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 153,
+      "start": 346,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 154,
+      "start": 347,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 155,
+      "start": 348,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 156,
+      "start": 351,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 157,
+      "start": 357,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 158,
+      "start": 362,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 159,
+      "start": 363,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 160,
+      "start": 366,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 161,
+      "start": 368,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    }
+  ],
+  "prose-lookup16": [
+    {
+      "after_round": 122,
+      "start": 228,
+      "rows": 3,
+      "accepted": 0,
+      "offered": 15,
+      "matched": 0,
+      "suffix_length": 3,
+      "committed": 1
+    }
+  ],
+  "prose-lookupfree16": [
+    {
+      "after_round": 84,
+      "start": 142,
+      "rows": 3,
+      "accepted": 2,
+      "offered": 15,
+      "matched": 4,
+      "suffix_length": 3,
+      "committed": 3
+    },
+    {
+      "after_round": 85,
+      "start": 145,
+      "rows": 16,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 6,
+      "committed": 2
+    },
+    {
+      "after_round": 129,
+      "start": 218,
+      "rows": 3,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 3,
+      "committed": 2
+    }
+  ],
+  "python-fixed7": [
+    {
+      "after_round": 4,
+      "start": 9,
+      "suffix_length": 6,
+      "offered": 12,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 5,
+      "start": 10,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 6,
+      "start": 15,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 7,
+      "start": 16,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 8,
+      "start": 19,
+      "suffix_length": 4,
+      "offered": 15,
+      "matched": 3,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 9,
+      "start": 22,
+      "suffix_length": 7,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 10,
+      "start": 26,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 11,
+      "start": 27,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 12,
+      "start": 28,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 13,
+      "start": 30,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 14,
+      "start": 34,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 15,
+      "start": 35,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 16,
+      "start": 39,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 17,
+      "start": 40,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 18,
+      "start": 41,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 19,
+      "start": 47,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 20,
+      "start": 50,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 21,
+      "start": 53,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 22,
+      "start": 60,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 23,
+      "start": 63,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 24,
+      "start": 66,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 25,
+      "start": 68,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 26,
+      "start": 72,
+      "suffix_length": 3,
+      "offered": 9,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 27,
+      "start": 76,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 28,
+      "start": 81,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 29,
+      "start": 82,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 30,
+      "start": 88,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 31,
+      "start": 89,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 32,
+      "start": 93,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 33,
+      "start": 99,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 34,
+      "start": 102,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 35,
+      "start": 103,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 36,
+      "start": 108,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 37,
+      "start": 115,
+      "suffix_length": 5,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 38,
+      "start": 117,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 39,
+      "start": 123,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 40,
+      "start": 126,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 41,
+      "start": 127,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 42,
+      "start": 130,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 43,
+      "start": 131,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 44,
+      "start": 133,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 45,
+      "start": 137,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 46,
+      "start": 143,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 47,
+      "start": 145,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 48,
+      "start": 149,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 49,
+      "start": 153,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 50,
+      "start": 157,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 51,
+      "start": 162,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 52,
+      "start": 165,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 53,
+      "start": 166,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 54,
+      "start": 169,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 55,
+      "start": 176,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 56,
+      "start": 183,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 57,
+      "start": 190,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 58,
+      "start": 192,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 59,
+      "start": 199,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 60,
+      "start": 202,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": true,
+      "two_clean": false
+    },
+    {
+      "after_round": 61,
+      "start": 203,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 62,
+      "start": 209,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 63,
+      "start": 212,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 64,
+      "start": 216,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 65,
+      "start": 223,
+      "suffix_length": 7,
+      "offered": 15,
+      "matched": 5,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 66,
+      "start": 228,
+      "suffix_length": 12,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 67,
+      "start": 229,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 68,
+      "start": 231,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 69,
+      "start": 236,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 70,
+      "start": 241,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 71,
+      "start": 247,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 72,
+      "start": 254,
+      "suffix_length": 7,
+      "offered": 15,
+      "matched": 15,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 73,
+      "start": 261,
+      "suffix_length": 14,
+      "offered": 15,
+      "matched": 15,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 74,
+      "start": 268,
+      "suffix_length": 21,
+      "offered": 15,
+      "matched": 8,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 75,
+      "start": 275,
+      "suffix_length": 28,
+      "offered": 15,
+      "matched": 1,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 76,
+      "start": 282,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 7,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 77,
+      "start": 289,
+      "suffix_length": 10,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 78,
+      "start": 296,
+      "suffix_length": 4,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 79,
+      "start": 300,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 80,
+      "start": 307,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 2,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 81,
+      "start": 311,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 1,
+      "trigger": true,
+      "two_clean": false
+    },
+    {
+      "after_round": 82,
+      "start": 313,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 83,
+      "start": 314,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 84,
+      "start": 315,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 85,
+      "start": 316,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 86,
+      "start": 321,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 87,
+      "start": 328,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 88,
+      "start": 335,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 89,
+      "start": 340,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 90,
+      "start": 347,
+      "suffix_length": 6,
+      "offered": 15,
+      "matched": 1,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 91,
+      "start": 354,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 92,
+      "start": 361,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 3,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 93,
+      "start": 365,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    }
+  ],
+  "python-lookup16": [
+    {
+      "after_round": 3,
+      "start": 4,
+      "rows": 3,
+      "accepted": 2,
+      "offered": 15,
+      "matched": 4,
+      "suffix_length": 3,
+      "committed": 3
+    },
+    {
+      "after_round": 4,
+      "start": 7,
+      "rows": 16,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 6,
+      "committed": 2
+    },
+    {
+      "after_round": 9,
+      "start": 19,
+      "rows": 4,
+      "accepted": 3,
+      "offered": 15,
+      "matched": 3,
+      "suffix_length": 4,
+      "committed": 4
+    },
+    {
+      "after_round": 49,
+      "start": 114,
+      "rows": 16,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 4,
+      "committed": 2
+    },
+    {
+      "after_round": 97,
+      "start": 219,
+      "rows": 3,
+      "accepted": 2,
+      "offered": 15,
+      "matched": 9,
+      "suffix_length": 3,
+      "committed": 3
+    },
+    {
+      "after_round": 103,
+      "start": 234,
+      "rows": 4,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 3,
+      "committed": 2
+    },
+    {
+      "after_round": 112,
+      "start": 259,
+      "rows": 16,
+      "accepted": 15,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 12,
+      "committed": 16
+    },
+    {
+      "after_round": 113,
+      "start": 275,
+      "rows": 16,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 28,
+      "committed": 2
+    }
+  ],
+  "python-lookupfree16": [
+    {
+      "after_round": 7,
+      "start": 12,
+      "rows": 3,
+      "accepted": 2,
+      "offered": 15,
+      "matched": 3,
+      "suffix_length": 4,
+      "committed": 3
+    },
+    {
+      "after_round": 31,
+      "start": 71,
+      "rows": 3,
+      "accepted": 1,
+      "offered": 7,
+      "matched": 1,
+      "suffix_length": 3,
+      "committed": 2
+    },
+    {
+      "after_round": 48,
+      "start": 110,
+      "rows": 3,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 4,
+      "committed": 2
+    },
+    {
+      "after_round": 105,
+      "start": 249,
+      "rows": 16,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 4,
+      "suffix_length": 7,
+      "committed": 5
+    },
+    {
+      "after_round": 132,
+      "start": 327,
+      "rows": 16,
+      "accepted": 3,
+      "offered": 15,
+      "matched": 3,
+      "suffix_length": 12,
+      "committed": 4
+    }
+  ],
+  "calls-fixed7": [
+    {
+      "after_round": 4,
+      "start": 29,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 4,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 5,
+      "start": 34,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 6,
+      "start": 41,
+      "suffix_length": 7,
+      "offered": 13,
+      "matched": 0,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 7,
+      "start": 44,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": true,
+      "two_clean": false
+    },
+    {
+      "after_round": 8,
+      "start": 51,
+      "suffix_length": 3,
+      "offered": 14,
+      "matched": 5,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 9,
+      "start": 58,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 10,
+      "start": 65,
+      "suffix_length": 3,
+      "offered": 14,
+      "matched": 5,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 11,
+      "start": 71,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 12,
+      "start": 78,
+      "suffix_length": 4,
+      "offered": 12,
+      "matched": 1,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 13,
+      "start": 85,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 14,
+      "start": 92,
+      "suffix_length": 8,
+      "offered": 15,
+      "matched": 13,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 15,
+      "start": 99,
+      "suffix_length": 15,
+      "offered": 15,
+      "matched": 6,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 16,
+      "start": 106,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 17,
+      "start": 113,
+      "suffix_length": 7,
+      "offered": 15,
+      "matched": 3,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 18,
+      "start": 114,
+      "suffix_length": 8,
+      "offered": 15,
+      "matched": 2,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 19,
+      "start": 121,
+      "suffix_length": 3,
+      "offered": 12,
+      "matched": 4,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 20,
+      "start": 128,
+      "suffix_length": 10,
+      "offered": 15,
+      "matched": 15,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 21,
+      "start": 135,
+      "suffix_length": 17,
+      "offered": 15,
+      "matched": 15,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 22,
+      "start": 142,
+      "suffix_length": 24,
+      "offered": 15,
+      "matched": 15,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 23,
+      "start": 149,
+      "suffix_length": 31,
+      "offered": 15,
+      "matched": 8,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 24,
+      "start": 155,
+      "suffix_length": 37,
+      "offered": 15,
+      "matched": 2,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 25,
+      "start": 162,
+      "suffix_length": 4,
+      "offered": 15,
+      "matched": 2,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 26,
+      "start": 169,
+      "suffix_length": 10,
+      "offered": 15,
+      "matched": 15,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 27,
+      "start": 176,
+      "suffix_length": 17,
+      "offered": 15,
+      "matched": 14,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 28,
+      "start": 183,
+      "suffix_length": 24,
+      "offered": 15,
+      "matched": 7,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 29,
+      "start": 190,
+      "suffix_length": 31,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 30,
+      "start": 197,
+      "suffix_length": 6,
+      "offered": 15,
+      "matched": 4,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 31,
+      "start": 199,
+      "suffix_length": 8,
+      "offered": 15,
+      "matched": 2,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 32,
+      "start": 202,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 33,
+      "start": 203,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 34,
+      "start": 210,
+      "suffix_length": 7,
+      "offered": 15,
+      "matched": 15,
+      "next_mtp": 2,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 35,
+      "start": 213,
+      "suffix_length": 10,
+      "offered": 15,
+      "matched": 15,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 36,
+      "start": 220,
+      "suffix_length": 17,
+      "offered": 15,
+      "matched": 15,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 37,
+      "start": 227,
+      "suffix_length": 24,
+      "offered": 15,
+      "matched": 15,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 38,
+      "start": 234,
+      "suffix_length": 31,
+      "offered": 15,
+      "matched": 8,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 39,
+      "start": 240,
+      "suffix_length": 37,
+      "offered": 15,
+      "matched": 2,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 40,
+      "start": 247,
+      "suffix_length": 44,
+      "offered": 15,
+      "matched": 15,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 41,
+      "start": 254,
+      "suffix_length": 51,
+      "offered": 15,
+      "matched": 15,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 42,
+      "start": 261,
+      "suffix_length": 58,
+      "offered": 15,
+      "matched": 13,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 43,
+      "start": 268,
+      "suffix_length": 64,
+      "offered": 15,
+      "matched": 6,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 44,
+      "start": 275,
+      "suffix_length": 0,
+      "offered": 0,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 45,
+      "start": 282,
+      "suffix_length": 8,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 0,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 46,
+      "start": 283,
+      "suffix_length": 8,
+      "offered": 15,
+      "matched": 2,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 47,
+      "start": 290,
+      "suffix_length": 3,
+      "offered": 15,
+      "matched": 9,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 48,
+      "start": 297,
+      "suffix_length": 10,
+      "offered": 15,
+      "matched": 2,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 49,
+      "start": 304,
+      "suffix_length": 4,
+      "offered": 15,
+      "matched": 9,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 50,
+      "start": 311,
+      "suffix_length": 11,
+      "offered": 15,
+      "matched": 2,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 51,
+      "start": 318,
+      "suffix_length": 4,
+      "offered": 14,
+      "matched": 5,
+      "next_mtp": 5,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 52,
+      "start": 324,
+      "suffix_length": 9,
+      "offered": 15,
+      "matched": 2,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 53,
+      "start": 331,
+      "suffix_length": 16,
+      "offered": 15,
+      "matched": 15,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    },
+    {
+      "after_round": 54,
+      "start": 338,
+      "suffix_length": 23,
+      "offered": 15,
+      "matched": 15,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 55,
+      "start": 345,
+      "suffix_length": 30,
+      "offered": 15,
+      "matched": 14,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 56,
+      "start": 352,
+      "suffix_length": 37,
+      "offered": 15,
+      "matched": 7,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 57,
+      "start": 359,
+      "suffix_length": 44,
+      "offered": 15,
+      "matched": 0,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 58,
+      "start": 366,
+      "suffix_length": 6,
+      "offered": 15,
+      "matched": 4,
+      "next_mtp": 1,
+      "trigger": false,
+      "two_clean": true
+    },
+    {
+      "after_round": 59,
+      "start": 368,
+      "suffix_length": 8,
+      "offered": 15,
+      "matched": 2,
+      "next_mtp": 6,
+      "trigger": false,
+      "two_clean": false
+    }
+  ],
+  "calls-lookup16": [
+    {
+      "after_round": 14,
+      "start": 40,
+      "rows": 5,
+      "accepted": 1,
+      "offered": 13,
+      "matched": 1,
+      "suffix_length": 6,
+      "committed": 2
+    },
+    {
+      "after_round": 35,
+      "start": 98,
+      "rows": 16,
+      "accepted": 7,
+      "offered": 15,
+      "matched": 7,
+      "suffix_length": 14,
+      "committed": 8
+    },
+    {
+      "after_round": 45,
+      "start": 131,
+      "rows": 16,
+      "accepted": 15,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 13,
+      "committed": 16
+    },
+    {
+      "after_round": 46,
+      "start": 147,
+      "rows": 16,
+      "accepted": 10,
+      "offered": 15,
+      "matched": 10,
+      "suffix_length": 29,
+      "committed": 11
+    },
+    {
+      "after_round": 52,
+      "start": 173,
+      "rows": 16,
+      "accepted": 15,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 14,
+      "committed": 16
+    },
+    {
+      "after_round": 53,
+      "start": 189,
+      "rows": 16,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 30,
+      "committed": 2
+    },
+    {
+      "after_round": 64,
+      "start": 216,
+      "rows": 16,
+      "accepted": 15,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 13,
+      "committed": 16
+    },
+    {
+      "after_round": 65,
+      "start": 232,
+      "rows": 5,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 10,
+      "suffix_length": 29,
+      "committed": 5
+    },
+    {
+      "after_round": 67,
+      "start": 240,
+      "rows": 5,
+      "accepted": 2,
+      "offered": 15,
+      "matched": 2,
+      "suffix_length": 37,
+      "committed": 3
+    },
+    {
+      "after_round": 68,
+      "start": 243,
+      "rows": 5,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 40,
+      "committed": 5
+    },
+    {
+      "after_round": 70,
+      "start": 251,
+      "rows": 5,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 48,
+      "committed": 5
+    },
+    {
+      "after_round": 71,
+      "start": 256,
+      "rows": 5,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 53,
+      "committed": 5
+    },
+    {
+      "after_round": 72,
+      "start": 261,
+      "rows": 16,
+      "accepted": 13,
+      "offered": 15,
+      "matched": 13,
+      "suffix_length": 58,
+      "committed": 14
+    },
+    {
+      "after_round": 85,
+      "start": 309,
+      "rows": 5,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 4,
+      "suffix_length": 9,
+      "committed": 5
+    },
+    {
+      "after_round": 88,
+      "start": 320,
+      "rows": 5,
+      "accepted": 3,
+      "offered": 14,
+      "matched": 3,
+      "suffix_length": 6,
+      "committed": 4
+    },
+    {
+      "after_round": 90,
+      "start": 327,
+      "rows": 16,
+      "accepted": 15,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 12,
+      "committed": 16
+    },
+    {
+      "after_round": 91,
+      "start": 343,
+      "rows": 16,
+      "accepted": 15,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 28,
+      "committed": 16
+    }
+  ],
+  "calls-lookupfree16": [
+    {
+      "after_round": 14,
+      "start": 40,
+      "rows": 5,
+      "accepted": 1,
+      "offered": 13,
+      "matched": 1,
+      "suffix_length": 6,
+      "committed": 2
+    },
+    {
+      "after_round": 35,
+      "start": 98,
+      "rows": 16,
+      "accepted": 7,
+      "offered": 15,
+      "matched": 7,
+      "suffix_length": 14,
+      "committed": 8
+    },
+    {
+      "after_round": 45,
+      "start": 131,
+      "rows": 16,
+      "accepted": 15,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 13,
+      "committed": 16
+    },
+    {
+      "after_round": 46,
+      "start": 147,
+      "rows": 16,
+      "accepted": 10,
+      "offered": 15,
+      "matched": 10,
+      "suffix_length": 29,
+      "committed": 11
+    },
+    {
+      "after_round": 52,
+      "start": 173,
+      "rows": 16,
+      "accepted": 15,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 14,
+      "committed": 16
+    },
+    {
+      "after_round": 53,
+      "start": 189,
+      "rows": 16,
+      "accepted": 1,
+      "offered": 15,
+      "matched": 1,
+      "suffix_length": 30,
+      "committed": 2
+    },
+    {
+      "after_round": 64,
+      "start": 216,
+      "rows": 16,
+      "accepted": 15,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 13,
+      "committed": 16
+    },
+    {
+      "after_round": 65,
+      "start": 232,
+      "rows": 5,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 10,
+      "suffix_length": 29,
+      "committed": 5
+    },
+    {
+      "after_round": 67,
+      "start": 240,
+      "rows": 5,
+      "accepted": 2,
+      "offered": 15,
+      "matched": 2,
+      "suffix_length": 37,
+      "committed": 3
+    },
+    {
+      "after_round": 68,
+      "start": 243,
+      "rows": 5,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 40,
+      "committed": 5
+    },
+    {
+      "after_round": 70,
+      "start": 251,
+      "rows": 5,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 48,
+      "committed": 5
+    },
+    {
+      "after_round": 71,
+      "start": 256,
+      "rows": 5,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 53,
+      "committed": 5
+    },
+    {
+      "after_round": 72,
+      "start": 261,
+      "rows": 16,
+      "accepted": 13,
+      "offered": 15,
+      "matched": 13,
+      "suffix_length": 58,
+      "committed": 14
+    },
+    {
+      "after_round": 85,
+      "start": 309,
+      "rows": 5,
+      "accepted": 4,
+      "offered": 15,
+      "matched": 4,
+      "suffix_length": 9,
+      "committed": 5
+    },
+    {
+      "after_round": 88,
+      "start": 320,
+      "rows": 5,
+      "accepted": 3,
+      "offered": 14,
+      "matched": 3,
+      "suffix_length": 6,
+      "committed": 4
+    },
+    {
+      "after_round": 90,
+      "start": 327,
+      "rows": 16,
+      "accepted": 15,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 12,
+      "committed": 16
+    },
+    {
+      "after_round": 91,
+      "start": 343,
+      "rows": 16,
+      "accepted": 15,
+      "offered": 15,
+      "matched": 15,
+      "suffix_length": 28,
+      "committed": 16
+    }
+  ]
+}

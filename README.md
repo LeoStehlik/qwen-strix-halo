@@ -4,6 +4,12 @@ I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx115
 
 **[Download Goldcrest 2026.12.5 for Qwen4](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.5)** · [Flash-Next R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Which model?](#pick-a-model) · [Deployment history](handoff.md)
 
+## 30 December · What if Qwen4 guessed every token correctly?
+
+[We gave Goldcrest the answers in advance](experiments/goldcrest-qwen4-oracle-2026-12-30/). The released verifier reached **222.3 tok/s** on four forced replays with free, perfect suggestions. The built-in drafter managed 73.9 tok/s generating its own text. In one test we put the same 51 mistakes in different places and got 137.6 or 90.1 tok/s. That changed which batch size won.
+
+A scheduler kept alternating between seven tokens and three. [Trying one wide batch](experiments/goldcrest-qwen4-oracle-2026-12-30/ADAPTIVE.md) broke the cycle on all eight starting positions that got stuck. Over ten controlled GPU replays the same 5,120 tokens took 37.54 seconds instead of 42.11. The real drafter still has to pay for those extra guesses.
+
 ## 30 December · Goldcrest on Strix Halo, about 3,600 tok/s prefill
 
 [Goldcrest read 32,768 tokens in 9.16 seconds](experiments/goldcrest-qwen4-2026-12-30/). Qwen4 Q8_0 averaged **3,577 tok/s** across six cold reads. Upstream Strata v0.2.45 averaged **2,135 tok/s** across two earlier reads on the same box and input. Our previous fork averaged 1,986 on the six-read rerun.

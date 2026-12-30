@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+- Measured [Qwen4 speculative verification on Strix Halo](experiments/goldcrest-qwen4-oracle-2026-12-30/) using the release worker, repeated the same errors at different widths and tested the effect of clustering. Added the ten-position escape test, a standalone MTP patch, accepted prefix counts by output type, per-round data and a budget calculator. The installed worker is unchanged.
+
 - Trained a [2.85 MiB Qwen4 adapter](experiments/qwen4-light-2026-12-30/) on Strix Halo. Compared five feedback terms with the Titus checkpoint, corrected two arithmetic differences in the private worker and tested one and two passes on the same SQLite task with equal token allowances.
 
 - Compared [seven Qwen4 two-pass checkpoints](experiments/qwen4-early-2026-12-30/) on a recorded SQLite request and linked the fresh coding attempts. Reported a 72-update continuation from update 25, its mixer limits and coding results. Added a replay chart, per-token conditional scores and an offline verifier. No serving changes.

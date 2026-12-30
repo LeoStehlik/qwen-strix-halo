@@ -1,0 +1,820 @@
+{
+  "simulated": {
+    "seed": [
+      309107,
+      309362
+    ],
+    "masks": 256,
+    "results": {
+      "even": {
+        "probe_trials": 207,
+        "faster": 207,
+        "slower": 0,
+        "tied": 49,
+        "tried": 207,
+        "tail": 0,
+        "paid": 207,
+        "empty": 0,
+        "wins": 207,
+        "losses": 0,
+        "equal": 0,
+        "paid_losses": 0,
+        "unpaid_wins": 0,
+        "off_tps": 120.971,
+        "on_tps": 136.062
+      },
+      "jitter": {
+        "probe_trials": 256,
+        "faster": 256,
+        "slower": 0,
+        "tied": 0,
+        "tried": 1861,
+        "tail": 72,
+        "paid": 1343,
+        "empty": 0,
+        "wins": 1494,
+        "losses": 227,
+        "equal": 140,
+        "paid_losses": 126,
+        "unpaid_wins": 277,
+        "off_tps": 123.306,
+        "on_tps": 128.979
+      },
+      "iid": {
+        "probe_trials": 197,
+        "faster": 61,
+        "slower": 135,
+        "tied": 60,
+        "tried": 346,
+        "tail": 10,
+        "paid": 149,
+        "empty": 28,
+        "wins": 125,
+        "losses": 218,
+        "equal": 3,
+        "paid_losses": 47,
+        "unpaid_wins": 25,
+        "off_tps": 118.468,
+        "on_tps": 118.163
+      },
+      "spread": {
+        "probe_trials": 188,
+        "faster": 64,
+        "slower": 122,
+        "tied": 70,
+        "tried": 311,
+        "tail": 6,
+        "paid": 153,
+        "empty": 16,
+        "wins": 122,
+        "losses": 185,
+        "equal": 4,
+        "paid_losses": 42,
+        "unpaid_wins": 12,
+        "off_tps": 119.314,
+        "on_tps": 119.114
+      },
+      "runs3": {
+        "probe_trials": 0,
+        "faster": 0,
+        "slower": 0,
+        "tied": 256,
+        "tried": 0,
+        "tail": 0,
+        "paid": 0,
+        "empty": 0,
+        "wins": 0,
+        "losses": 0,
+        "equal": 0,
+        "paid_losses": 0,
+        "unpaid_wins": 0,
+        "off_tps": 107.332,
+        "on_tps": 107.332
+      },
+      "runs8": {
+        "probe_trials": 0,
+        "faster": 0,
+        "slower": 0,
+        "tied": 256,
+        "tried": 0,
+        "tail": 0,
+        "paid": 0,
+        "empty": 0,
+        "wins": 0,
+        "losses": 0,
+        "equal": 0,
+        "paid_losses": 0,
+        "unpaid_wins": 0,
+        "off_tps": 126.959,
+        "on_tps": 126.959
+      },
+      "burst": {
+        "probe_trials": 0,
+        "faster": 0,
+        "slower": 0,
+        "tied": 256,
+        "tried": 0,
+        "tail": 0,
+        "paid": 0,
+        "empty": 0,
+        "wins": 0,
+        "losses": 0,
+        "equal": 0,
+        "paid_losses": 0,
+        "unpaid_wins": 0,
+        "off_tps": 138.783,
+        "on_tps": 138.783
+      },
+      "mixed": {
+        "probe_trials": 97,
+        "faster": 49,
+        "slower": 46,
+        "tied": 161,
+        "tried": 118,
+        "tail": 0,
+        "paid": 63,
+        "empty": 25,
+        "wins": 62,
+        "losses": 53,
+        "equal": 3,
+        "paid_losses": 3,
+        "unpaid_wins": 2,
+        "off_tps": 121.97,
+        "on_tps": 121.958
+      }
+    }
+  },
+  "measured": {
+    "shifted": {
+      "7": {
+        "rates": {
+          "tokens": 2048,
+          "rounds": 387,
+          "ms": 16494.154,
+          "tps": 124.1652,
+          "advance": 5.29199,
+          "mean": 42.62055
+        },
+        "probes": null
+      },
+      "10": {
+        "rates": {
+          "tokens": 2048,
+          "rounds": 285,
+          "ms": 16810.068,
+          "tps": 121.83175,
+          "advance": 7.18596,
+          "mean": 58.98269
+        },
+        "probes": null
+      },
+      "guard": {
+        "rates": {
+          "tokens": 2048,
+          "rounds": 350,
+          "ms": 16550.59,
+          "tps": 123.74181,
+          "advance": 5.85143,
+          "mean": 47.2874
+        },
+        "probes": null
+      },
+      "escape": {
+        "rates": {
+          "tokens": 2048,
+          "rounds": 282,
+          "ms": 15903.925,
+          "tps": 128.77324,
+          "advance": 7.26241,
+          "mean": 56.3969
+        },
+        "probes": [
+          [
+            [
+              53,
+              5
+            ],
+            [
+              83,
+              5
+            ],
+            [
+              109,
+              9
+            ],
+            [
+              193,
+              7
+            ],
+            [
+              221,
+              8
+            ],
+            [
+              313,
+              9
+            ],
+            [
+              360,
+              10
+            ],
+            [
+              430,
+              10
+            ]
+          ],
+          [
+            [
+              53,
+              7
+            ],
+            [
+              83,
+              9
+            ],
+            [
+              141,
+              10
+            ],
+            [
+              203,
+              8
+            ],
+            [
+              292,
+              9
+            ],
+            [
+              333,
+              7
+            ],
+            [
+              360,
+              9
+            ],
+            [
+              462,
+              7
+            ],
+            [
+              493,
+              9
+            ]
+          ],
+          [
+            [
+              72,
+              10
+            ],
+            [
+              161,
+              11
+            ],
+            [
+              309,
+              12
+            ],
+            [
+              363,
+              8
+            ],
+            [
+              421,
+              8
+            ],
+            [
+              482,
+              8
+            ]
+          ],
+          [
+            [
+              172,
+              8
+            ],
+            [
+              229,
+              11
+            ],
+            [
+              290,
+              10
+            ],
+            [
+              362,
+              7
+            ],
+            [
+              391,
+              11
+            ],
+            [
+              433,
+              8
+            ]
+          ]
+        ]
+      },
+      "16": {
+        "rates": {
+          "tokens": 2048,
+          "rounds": 205,
+          "ms": 14967.353,
+          "tps": 136.83114,
+          "advance": 9.99024,
+          "mean": 73.01148
+        },
+        "probes": null
+      }
+    },
+    "probe_cost_all": {
+      "saved_verification_ms": 4570.559,
+      "fewer_rounds": 388,
+      "extra_proposals": 1200,
+      "max_mean_verification_ms": 78.56925,
+      "mean_verification_ms": 70.04209,
+      "max_ms_per_extra_proposal_at_zero_fixed_cost": 3.8088,
+      "net_saved_ms_if_2ms_per_guess": 2170.559,
+      "net_saved_ms_if_4ms_per_round": 6122.559,
+      "net_saved_ms_if_4ms_per_guess": -229.441,
+      "percent_less_time": 10.85305,
+      "percent_more_tokens_per_s": 12.17434,
+      "before_disagreements": 137,
+      "after_disagreements": 141
+    },
+    "probe_cost_stuck": {
+      "saved_verification_ms": 4678.835,
+      "fewer_rounds": 388,
+      "extra_proposals": 1200,
+      "max_mean_verification_ms": 80.35993,
+      "mean_verification_ms": 69.52929,
+      "max_ms_per_extra_proposal_at_zero_fixed_cost": 3.89903,
+      "net_saved_ms_if_2ms_per_guess": 2278.835,
+      "net_saved_ms_if_4ms_per_round": 6230.835,
+      "net_saved_ms_if_4ms_per_guess": -121.165,
+      "percent_less_time": 13.47766,
+      "percent_more_tokens_per_s": 15.57709,
+      "before_disagreements": 109,
+      "after_disagreements": 113
+    },
+    "probe_cost_shifted": {
+      "saved_verification_ms": 646.665,
+      "fewer_rounds": 68,
+      "extra_proposals": 258,
+      "max_mean_verification_ms": 58.69004,
+      "mean_verification_ms": 56.3969,
+      "max_ms_per_extra_proposal_at_zero_fixed_cost": 2.50645,
+      "net_saved_ms_if_2ms_per_guess": 130.665,
+      "net_saved_ms_if_4ms_per_round": 918.665,
+      "net_saved_ms_if_4ms_per_guess": -385.335,
+      "percent_less_time": 3.9072,
+      "percent_more_tokens_per_s": 4.06607,
+      "before_disagreements": 67,
+      "after_disagreements": 70
+    },
+    "phases": [
+      {
+        "start": 1,
+        "probes": [
+          [
+            22,
+            9
+          ]
+        ],
+        "guard": {
+          "tokens": 512,
+          "rounds": 103,
+          "ms": 4364.308,
+          "tps": 117.31528,
+          "advance": 4.97087,
+          "mean": 42.37192
+        },
+        "probe_cost": {
+          "saved_verification_ms": 607.563,
+          "fewer_rounds": 49,
+          "extra_proposals": 147,
+          "max_mean_verification_ms": 80.82052,
+          "mean_verification_ms": 69.56935,
+          "max_ms_per_extra_proposal_at_zero_fixed_cost": 4.13308,
+          "net_saved_ms_if_2ms_per_guess": 313.563,
+          "net_saved_ms_if_4ms_per_round": 803.563,
+          "net_saved_ms_if_4ms_per_guess": 19.563,
+          "percent_less_time": 13.92118,
+          "percent_more_tokens_per_s": 16.17259,
+          "before_disagreements": 14,
+          "after_disagreements": 11
+        },
+        "escape": {
+          "tokens": 512,
+          "rounds": 54,
+          "ms": 3756.745,
+          "tps": 136.2882,
+          "advance": 9.48148,
+          "mean": 69.56935
+        },
+        "guard_argmax_diff": 14,
+        "escape_argmax_diff": 11
+      },
+      {
+        "start": 2,
+        "probes": [
+          [
+            23,
+            9
+          ]
+        ],
+        "guard": {
+          "tokens": 512,
+          "rounds": 103,
+          "ms": 4344.411,
+          "tps": 117.85257,
+          "advance": 4.97087,
+          "mean": 42.17875
+        },
+        "probe_cost": {
+          "saved_verification_ms": 614.33,
+          "fewer_rounds": 49,
+          "extra_proposals": 147,
+          "max_mean_verification_ms": 80.45206,
+          "mean_verification_ms": 69.07557,
+          "max_ms_per_extra_proposal_at_zero_fixed_cost": 4.17912,
+          "net_saved_ms_if_2ms_per_guess": 320.33,
+          "net_saved_ms_if_4ms_per_round": 810.33,
+          "net_saved_ms_if_4ms_per_guess": 26.33,
+          "percent_less_time": 14.1407,
+          "percent_more_tokens_per_s": 16.46962,
+          "before_disagreements": 9,
+          "after_disagreements": 9
+        },
+        "escape": {
+          "tokens": 512,
+          "rounds": 54,
+          "ms": 3730.081,
+          "tps": 137.26243,
+          "advance": 9.48148,
+          "mean": 69.07557
+        },
+        "guard_argmax_diff": 9,
+        "escape_argmax_diff": 9
+      },
+      {
+        "start": 3,
+        "probes": [
+          [
+            24,
+            9
+          ]
+        ],
+        "guard": {
+          "tokens": 512,
+          "rounds": 103,
+          "ms": 4389.709,
+          "tps": 116.63643,
+          "advance": 4.97087,
+          "mean": 42.61853
+        },
+        "probe_cost": {
+          "saved_verification_ms": 650.335,
+          "fewer_rounds": 49,
+          "extra_proposals": 147,
+          "max_mean_verification_ms": 81.29091,
+          "mean_verification_ms": 69.24767,
+          "max_ms_per_extra_proposal_at_zero_fixed_cost": 4.42405,
+          "net_saved_ms_if_2ms_per_guess": 356.335,
+          "net_saved_ms_if_4ms_per_round": 846.335,
+          "net_saved_ms_if_4ms_per_guess": 62.335,
+          "percent_less_time": 14.81499,
+          "percent_more_tokens_per_s": 17.39155,
+          "before_disagreements": 11,
+          "after_disagreements": 14
+        },
+        "escape": {
+          "tokens": 512,
+          "rounds": 54,
+          "ms": 3739.374,
+          "tps": 136.92131,
+          "advance": 9.48148,
+          "mean": 69.24767
+        },
+        "guard_argmax_diff": 11,
+        "escape_argmax_diff": 14
+      },
+      {
+        "start": 4,
+        "probes": [
+          [
+            25,
+            9
+          ]
+        ],
+        "guard": {
+          "tokens": 512,
+          "rounds": 103,
+          "ms": 4357.936,
+          "tps": 117.48681,
+          "advance": 4.97087,
+          "mean": 42.31006
+        },
+        "probe_cost": {
+          "saved_verification_ms": 607.364,
+          "fewer_rounds": 49,
+          "extra_proposals": 147,
+          "max_mean_verification_ms": 80.70252,
+          "mean_verification_ms": 69.45504,
+          "max_ms_per_extra_proposal_at_zero_fixed_cost": 4.13173,
+          "net_saved_ms_if_2ms_per_guess": 313.364,
+          "net_saved_ms_if_4ms_per_round": 803.364,
+          "net_saved_ms_if_4ms_per_guess": 19.364,
+          "percent_less_time": 13.93696,
+          "percent_more_tokens_per_s": 16.1939,
+          "before_disagreements": 16,
+          "after_disagreements": 16
+        },
+        "escape": {
+          "tokens": 512,
+          "rounds": 54,
+          "ms": 3750.572,
+          "tps": 136.51251,
+          "advance": 9.48148,
+          "mean": 69.45504
+        },
+        "guard_argmax_diff": 16,
+        "escape_argmax_diff": 16
+      },
+      {
+        "start": 5,
+        "probes": [
+          [
+            26,
+            9
+          ]
+        ],
+        "guard": {
+          "tokens": 512,
+          "rounds": 102,
+          "ms": 4315.927,
+          "tps": 118.63037,
+          "advance": 5.01961,
+          "mean": 42.31301
+        },
+        "probe_cost": {
+          "saved_verification_ms": 557.366,
+          "fewer_rounds": 48,
+          "extra_proposals": 153,
+          "max_mean_verification_ms": 79.92457,
+          "mean_verification_ms": 69.60298,
+          "max_ms_per_extra_proposal_at_zero_fixed_cost": 3.64292,
+          "net_saved_ms_if_2ms_per_guess": 251.366,
+          "net_saved_ms_if_4ms_per_round": 749.366,
+          "net_saved_ms_if_4ms_per_guess": -54.634,
+          "percent_less_time": 12.91417,
+          "percent_more_tokens_per_s": 14.82924,
+          "before_disagreements": 14,
+          "after_disagreements": 12
+        },
+        "escape": {
+          "tokens": 512,
+          "rounds": 54,
+          "ms": 3758.561,
+          "tps": 136.22235,
+          "advance": 9.48148,
+          "mean": 69.60298
+        },
+        "guard_argmax_diff": 14,
+        "escape_argmax_diff": 12
+      },
+      {
+        "start": 6,
+        "probes": [
+          [
+            27,
+            9
+          ]
+        ],
+        "guard": {
+          "tokens": 512,
+          "rounds": 102,
+          "ms": 4306.265,
+          "tps": 118.89654,
+          "advance": 5.01961,
+          "mean": 42.21828
+        },
+        "probe_cost": {
+          "saved_verification_ms": 578.557,
+          "fewer_rounds": 48,
+          "extra_proposals": 153,
+          "max_mean_verification_ms": 79.74565,
+          "mean_verification_ms": 69.03163,
+          "max_ms_per_extra_proposal_at_zero_fixed_cost": 3.78142,
+          "net_saved_ms_if_2ms_per_guess": 272.557,
+          "net_saved_ms_if_4ms_per_round": 770.557,
+          "net_saved_ms_if_4ms_per_guess": -33.443,
+          "percent_less_time": 13.43524,
+          "percent_more_tokens_per_s": 15.52045,
+          "before_disagreements": 17,
+          "after_disagreements": 18
+        },
+        "escape": {
+          "tokens": 512,
+          "rounds": 54,
+          "ms": 3727.708,
+          "tps": 137.34981,
+          "advance": 9.48148,
+          "mean": 69.03163
+        },
+        "guard_argmax_diff": 17,
+        "escape_argmax_diff": 18
+      },
+      {
+        "start": 7,
+        "probes": [
+          [
+            28,
+            9
+          ]
+        ],
+        "guard": {
+          "tokens": 512,
+          "rounds": 102,
+          "ms": 4331.138,
+          "tps": 118.21374,
+          "advance": 5.01961,
+          "mean": 42.46214
+        },
+        "probe_cost": {
+          "saved_verification_ms": 499.819,
+          "fewer_rounds": 48,
+          "extra_proposals": 153,
+          "max_mean_verification_ms": 80.20626,
+          "mean_verification_ms": 70.95035,
+          "max_ms_per_extra_proposal_at_zero_fixed_cost": 3.26679,
+          "net_saved_ms_if_2ms_per_guess": 193.819,
+          "net_saved_ms_if_4ms_per_round": 691.819,
+          "net_saved_ms_if_4ms_per_guess": -112.181,
+          "percent_less_time": 11.54013,
+          "percent_more_tokens_per_s": 13.04561,
+          "before_disagreements": 12,
+          "after_disagreements": 14
+        },
+        "escape": {
+          "tokens": 512,
+          "rounds": 54,
+          "ms": 3831.319,
+          "tps": 133.63544,
+          "advance": 9.48148,
+          "mean": 70.95035
+        },
+        "guard_argmax_diff": 12,
+        "escape_argmax_diff": 14
+      },
+      {
+        "start": 8,
+        "probes": [
+          [
+            29,
+            9
+          ]
+        ],
+        "guard": {
+          "tokens": 512,
+          "rounds": 102,
+          "ms": 4305.794,
+          "tps": 118.90954,
+          "advance": 5.01961,
+          "mean": 42.21367
+        },
+        "probe_cost": {
+          "saved_verification_ms": 563.501,
+          "fewer_rounds": 48,
+          "extra_proposals": 153,
+          "max_mean_verification_ms": 79.73693,
+          "mean_verification_ms": 69.30172,
+          "max_ms_per_extra_proposal_at_zero_fixed_cost": 3.68301,
+          "net_saved_ms_if_2ms_per_guess": 257.501,
+          "net_saved_ms_if_4ms_per_round": 755.501,
+          "net_saved_ms_if_4ms_per_guess": -48.499,
+          "percent_less_time": 13.08704,
+          "percent_more_tokens_per_s": 15.05764,
+          "before_disagreements": 16,
+          "after_disagreements": 19
+        },
+        "escape": {
+          "tokens": 512,
+          "rounds": 54,
+          "ms": 3742.293,
+          "tps": 136.81451,
+          "advance": 9.48148,
+          "mean": 69.30172
+        },
+        "guard_argmax_diff": 16,
+        "escape_argmax_diff": 19
+      },
+      {
+        "start": 9,
+        "probes": [],
+        "guard": {
+          "tokens": 512,
+          "rounds": 52,
+          "ms": 3691.451,
+          "tps": 138.69885,
+          "advance": 9.84615,
+          "mean": 70.98944
+        },
+        "probe_cost": {
+          "saved_verification_ms": -99.798,
+          "fewer_rounds": 0,
+          "extra_proposals": 0,
+          "max_mean_verification_ms": 70.98944,
+          "mean_verification_ms": 72.90863,
+          "max_ms_per_extra_proposal_at_zero_fixed_cost": null,
+          "net_saved_ms_if_2ms_per_guess": -99.798,
+          "net_saved_ms_if_4ms_per_round": -99.798,
+          "net_saved_ms_if_4ms_per_guess": -99.798,
+          "percent_less_time": -2.70349,
+          "percent_more_tokens_per_s": -2.63233,
+          "before_disagreements": 14,
+          "after_disagreements": 14
+        },
+        "escape": {
+          "tokens": 512,
+          "rounds": 52,
+          "ms": 3791.249,
+          "tps": 135.04784,
+          "advance": 9.84615,
+          "mean": 72.90863
+        },
+        "guard_argmax_diff": 14,
+        "escape_argmax_diff": 14
+      },
+      {
+        "start": 10,
+        "probes": [],
+        "guard": {
+          "tokens": 512,
+          "rounds": 52,
+          "ms": 3706.179,
+          "tps": 138.14767,
+          "advance": 9.84615,
+          "mean": 71.27267
+        },
+        "probe_cost": {
+          "saved_verification_ms": -8.478,
+          "fewer_rounds": 0,
+          "extra_proposals": 0,
+          "max_mean_verification_ms": 71.27267,
+          "mean_verification_ms": 71.43571,
+          "max_ms_per_extra_proposal_at_zero_fixed_cost": null,
+          "net_saved_ms_if_2ms_per_guess": -8.478,
+          "net_saved_ms_if_4ms_per_round": -8.478,
+          "net_saved_ms_if_4ms_per_guess": -8.478,
+          "percent_less_time": -0.22875,
+          "percent_more_tokens_per_s": -0.22823,
+          "before_disagreements": 14,
+          "after_disagreements": 14
+        },
+        "escape": {
+          "tokens": 512,
+          "rounds": 52,
+          "ms": 3714.657,
+          "tps": 137.83238,
+          "advance": 9.84615,
+          "mean": 71.43571
+        },
+        "guard_argmax_diff": 14,
+        "escape_argmax_diff": 14
+      }
+    ],
+    "all_guard": {
+      "tokens": 5120,
+      "rounds": 924,
+      "ms": 42113.118,
+      "tps": 121.57732,
+      "advance": 5.54113,
+      "mean": 45.57697
+    },
+    "all_escape": {
+      "tokens": 5120,
+      "rounds": 536,
+      "ms": 37542.559,
+      "tps": 136.37856,
+      "advance": 9.55224,
+      "mean": 70.04209
+    },
+    "stuck_guard": {
+      "tokens": 4096,
+      "rounds": 820,
+      "ms": 34715.488,
+      "tps": 117.98768,
+      "advance": 4.99512,
+      "mean": 42.33596
+    },
+    "stuck_escape": {
+      "tokens": 4096,
+      "rounds": 432,
+      "ms": 30036.653,
+      "tps": 136.36673,
+      "advance": 9.48148,
+      "mean": 69.52929
+    }
+  }
+}

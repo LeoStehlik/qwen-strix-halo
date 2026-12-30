@@ -1,0 +1,105 @@
+content,arm,source,rounds,no_offer,excluded_tail,all_accepted,max_zero_streak,prefix_mean,accept_0,accept_1,accept_2,accept_3,accept_4,accept_5,accept_6,accept_7,accept_8,accept_9,accept_10,accept_11,accept_12,accept_13,accept_14,accept_15
+Reasoning,mtp,all_sources,171,21,0,122,3,1.8713,20,32,94,0,25,,,,,,,,,,,
+Reasoning,mtp,mtp,134,21,0,96,3,1.5373,20,22,92,,,,,,,,,,,,,
+Reasoning,mtp,lookup,37,0,0,26,0,3.0811,0,10,2,0,25,,,,,,,,,,,
+Prose,mtp,all_sources,159,56,1,95,6,1.0566,46,58,55,0,0,,,,,,,,,,,
+Prose,mtp,mtp,157,56,1,94,6,1.051,46,57,54,,,,,,,,,,,,,
+Prose,mtp,lookup,2,0,0,1,0,1.5,0,1,1,0,0,,,,,,,,,,,
+Python,mtp,all_sources,138,14,0,108,3,1.6812,14,19,103,1,1,,,,,,,,,,,
+Python,mtp,mtp,131,14,0,106,3,1.6718,14,15,102,,,,,,,,,,,,,
+Python,mtp,lookup,7,0,0,2,0,1.8571,0,4,1,1,1,,,,,,,,,,,
+Tool calls,mtp,all_sources,120,1,0,100,1,2.1917,4,12,82,1,21,,,,,,,,,,,
+Tool calls,mtp,mtp,92,1,0,79,1,1.8043,4,10,78,,,,,,,,,,,,,
+Tool calls,mtp,lookup,28,0,0,21,0,3.4643,0,2,4,1,21,,,,,,,,,,,
+Reasoning,rampfree,all_sources,156,0,0,91,3,2.2821,24,21,51,27,20,6,7,,,,,,,,,
+Prose,rampfree,all_sources,194,0,0,53,4,0.9794,77,56,50,10,1,0,,,,,,,,,,
+Python,rampfree,all_sources,120,0,2,70,3,2.15,21,19,40,19,9,6,6,,,,,,,,,
+Tool calls,rampfree,all_sources,92,0,1,73,1,3.1522,5,7,24,20,18,5,13,,,,,,,,,
+Reasoning,matched,all_sources,182,37,1,123,2,1.5989,27,42,100,3,10,,,,,,,,,,,
+Reasoning,matched,mtp,164,37,1,112,2,1.4329,27,39,98,,,,,,,,,,,,,
+Reasoning,matched,lookup,18,0,0,11,0,3.1111,0,3,2,3,10,,,,,,,,,,,
+Prose,matched,all_sources,171,36,0,93,5,1.0351,50,65,56,,,,,,,,,,,,,
+Prose,matched,mtp,170,36,0,93,5,1.0412,49,65,56,,,,,,,,,,,,,
+Prose,matched,lookup,1,0,0,0,1,0.0,1,0,0,,,,,,,,,,,,,
+Python,matched,all_sources,138,15,1,107,3,1.6667,18,17,99,1,3,,,,,,,,,,,
+Python,matched,mtp,130,15,1,103,3,1.6077,18,15,97,,,,,,,,,,,,,
+Python,matched,lookup,8,0,0,4,0,2.625,0,2,2,1,3,,,,,,,,,,,
+Tool calls,matched,all_sources,128,4,0,94,1,1.9688,5,31,56,35,1,,,,,,,,,,,
+Tool calls,matched,mtp,49,4,0,41,1,1.7347,4,5,40,,,,,,,,,,,,,
+Tool calls,matched,lookup,79,0,0,53,1,2.1139,1,26,16,35,1,,,,,,,,,,,
+Reasoning,fixed3,all_sources,212,0,1,131,4,1.4057,45,36,131,,,,,,,,,,,,,
+Prose,fixed3,all_sources,197,0,1,63,5,0.9391,75,59,63,,,,,,,,,,,,,
+Python,fixed3,all_sources,152,0,1,108,3,1.5132,30,14,108,,,,,,,,,,,,,
+Tool calls,fixed3,all_sources,138,0,0,118,1,1.7826,10,10,118,,,,,,,,,,,,,
+Reasoning,fixed7,all_sources,140,0,1,28,4,2.6357,29,27,25,11,9,11,28,,,,,,,,,
+Prose,fixed7,all_sources,167,0,5,3,3,1.2635,64,48,27,13,8,4,3,,,,,,,,,
+Python,fixed7,all_sources,95,0,2,22,3,2.9789,21,8,13,14,10,7,22,,,,,,,,,
+Tool calls,fixed7,all_sources,61,0,1,48,1,5.2459,3,2,3,0,1,4,48,,,,,,,,,
+Reasoning,ramp,all_sources,185,0,1,92,4,1.7405,41,34,66,24,17,2,1,,,,,,,,,
+Prose,ramp,all_sources,190,0,1,55,5,1.0105,73,57,48,9,3,0,,,,,,,,,,
+Python,ramp,all_sources,128,0,1,70,3,1.9844,25,15,50,23,8,4,3,,,,,,,,,
+Tool calls,ramp,all_sources,92,0,1,73,1,3.1522,5,7,24,20,18,5,13,,,,,,,,,
+Reasoning,gated7,all_sources,131,33,1,48,2,2.6336,22,33,23,9,8,11,23,2,,,,,,,,
+Reasoning,gated7,mtp,121,33,1,45,2,2.5372,22,31,21,8,7,10,22,,,,,,,,,
+Reasoning,gated7,lookup,10,0,0,3,0,3.8,0,2,2,1,1,1,1,2,,,,,,,,
+Prose,gated7,all_sources,153,38,0,60,3,1.2614,49,57,27,8,5,4,3,,,,,,,,,
+Prose,gated7,mtp,150,38,0,60,3,1.2733,48,55,27,8,5,4,3,,,,,,,,,
+Prose,gated7,lookup,3,0,0,0,1,0.6667,1,2,0,0,0,0,,,,,,,,,,
+Python,gated7,all_sources,87,12,1,37,3,3.2299,12,10,14,11,11,10,17,2,,,,,,,,
+Python,gated7,mtp,80,12,1,33,3,3.1,12,9,13,11,11,8,16,,,,,,,,,
+Python,gated7,lookup,7,0,0,4,0,4.7143,0,1,1,0,0,2,1,2,,,,,,,,
+Tool calls,gated7,all_sources,73,2,1,48,1,4.1918,6,10,7,0,2,19,24,5,,,,,,,,
+Tool calls,gated7,mtp,34,2,1,26,1,4.6765,4,2,2,0,1,1,24,,,,,,,,,
+Tool calls,gated7,lookup,39,0,0,22,1,3.7692,2,8,5,0,1,18,0,5,,,,,,,,
+Reasoning,gatedfree,all_sources,128,17,0,56,2,2.8672,20,28,16,15,12,10,25,2,,,,,,,,
+Reasoning,gatedfree,mtp,119,17,0,52,2,2.8403,19,25,15,15,11,10,24,,,,,,,,,
+Reasoning,gatedfree,lookup,9,0,0,4,1,3.2222,1,3,1,0,1,0,1,2,,,,,,,,
+Prose,gatedfree,all_sources,144,50,1,71,6,1.3125,43,54,24,13,4,4,2,,,,,,,,,
+Prose,gatedfree,mtp,143,50,1,71,6,1.3007,43,54,24,12,4,4,2,,,,,,,,,
+Prose,gatedfree,lookup,1,0,0,0,0,3.0,0,0,0,1,0,0,0,,,,,,,,,
+Python,gatedfree,all_sources,93,10,1,42,3,3.0108,14,12,18,14,8,4,23,0,,,,,,,,
+Python,gatedfree,mtp,91,10,1,42,3,3.033,14,11,18,13,8,4,23,,,,,,,,,
+Python,gatedfree,lookup,2,0,0,0,0,2.0,0,1,0,1,0,0,0,0,,,,,,,,
+Tool calls,gatedfree,all_sources,62,1,1,48,1,5.129,2,2,5,2,1,5,44,1,,,,,,,,
+Tool calls,gatedfree,mtp,58,1,1,46,1,5.1897,2,2,4,1,1,4,44,,,,,,,,,
+Tool calls,gatedfree,lookup,4,0,0,2,0,4.25,0,0,1,1,0,1,0,1,,,,,,,,
+Reasoning,lookup16,all_sources,177,36,1,115,2,1.678,26,39,105,1,1,1,1,1,0,0,1,0,0,1,0,0
+Reasoning,lookup16,mtp,166,36,1,113,2,1.4639,26,37,103,,,,,,,,,,,,,
+Reasoning,lookup16,lookup,11,0,0,2,0,4.9091,0,2,2,1,1,1,1,1,0,0,1,0,0,1,0,0
+Prose,lookup16,all_sources,171,36,0,93,5,1.0351,50,65,56,,,,,,,,,,,,,
+Prose,lookup16,mtp,170,36,0,93,5,1.0412,49,65,56,,,,,,,,,,,,,
+Prose,lookup16,lookup,1,0,0,0,1,0.0,1,0,0,,,,,,,,,,,,,
+Python,lookup16,all_sources,139,14,1,104,3,1.6475,22,19,96,1,0,0,0,0,0,0,0,0,0,0,0,1
+Python,lookup16,mtp,131,14,1,100,3,1.5496,22,15,94,,,,,,,,,,,,,
+Python,lookup16,lookup,8,0,0,4,0,3.25,0,4,2,1,0,0,0,0,0,0,0,0,0,0,0,1
+Tool calls,lookup16,all_sources,100,1,0,83,1,2.83,3,11,72,1,5,0,0,1,0,0,1,0,0,1,0,5
+Tool calls,lookup16,mtp,83,1,0,73,1,1.8193,3,9,71,,,,,,,,,,,,,
+Tool calls,lookup16,lookup,17,0,0,10,0,7.7647,0,2,1,1,5,0,0,1,0,0,1,0,0,1,0,5
+Reasoning,lookupfree16,all_sources,175,26,0,122,3,1.7771,15,44,109,1,3,0,0,0,0,0,1,1,0,1,0,0
+Reasoning,lookupfree16,mtp,159,26,0,118,3,1.566,15,39,105,,,,,,,,,,,,,
+Reasoning,lookupfree16,lookup,16,0,0,4,0,3.875,0,5,4,1,3,0,0,0,0,0,1,1,0,1,0,0
+Prose,lookupfree16,all_sources,165,58,0,92,4,0.9758,53,63,49,0,0,0,0,0,0,0,0,0,0,0,0,0
+Prose,lookupfree16,mtp,162,58,0,91,4,0.9691,53,61,48,,,,,,,,,,,,,
+Prose,lookupfree16,lookup,3,0,0,1,0,1.3333,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Python,lookupfree16,all_sources,138,14,1,107,3,1.6739,15,18,103,1,1,0,0,0,0,0,0,0,0,0,0,0
+Python,lookupfree16,mtp,133,14,1,106,3,1.6541,15,16,102,,,,,,,,,,,,,
+Python,lookupfree16,lookup,5,0,0,1,0,2.2,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0
+Tool calls,lookupfree16,all_sources,100,1,0,83,1,2.83,3,11,72,1,5,0,0,1,0,0,1,0,0,1,0,5
+Tool calls,lookupfree16,mtp,83,1,0,73,1,1.8193,3,9,71,,,,,,,,,,,,,
+Tool calls,lookupfree16,lookup,17,0,0,10,0,7.7647,0,2,1,1,5,0,0,1,0,0,1,0,0,1,0,5
+Reasoning,ideal16,all_sources,32,0,0,32,0,15.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32
+Prose,ideal16,all_sources,24,0,0,24,0,15.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24
+Python,ideal16,all_sources,24,0,0,24,0,15.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24
+Tool calls,ideal16,all_sources,24,0,0,24,0,15.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24
+Reasoning,w7err10,all_sources,102,0,1,50,2,4.0,12,12,7,8,7,6,50,,,,,,,,,
+Prose,w7err10,all_sources,69,0,1,37,1,4.4928,5,4,4,7,5,7,37,,,,,,,,,
+Python,w7err10,all_sources,74,0,1,39,1,4.1757,5,9,6,8,5,2,39,,,,,,,,,
+Tool calls,w7err10,all_sources,70,0,1,44,2,4.4571,9,4,4,4,1,4,44,,,,,,,,,
+Reasoning,w16err10,all_sources,68,0,1,9,2,6.3971,6,7,6,6,5,2,7,6,4,1,1,1,5,1,1,9
+Prose,w16err10,all_sources,45,0,2,9,1,7.3333,3,1,5,6,3,3,6,0,1,0,2,2,1,1,2,9
+Python,w16err10,all_sources,47,0,1,11,1,7.0426,4,4,5,7,2,1,2,1,4,2,0,2,0,1,1,11
+Tool calls,w16err10,all_sources,41,0,0,15,1,8.3659,5,3,0,4,2,2,1,3,2,2,1,0,0,0,1,15
+Reasoning,adaptive10,all_sources,107,0,1,54,2,3.7477,13,13,9,9,34,1,20,1,1,1,1,3,0,0,0,1
+Prose,adaptive10,all_sources,73,0,0,40,1,4.2603,7,5,7,7,22,3,13,2,0,0,1,6,0,0,0,0
+Python,adaptive10,all_sources,76,0,1,40,1,3.9211,5,6,5,12,27,1,16,1,1,0,0,2,0,0,0,0
+Tool calls,adaptive10,all_sources,66,0,1,39,1,4.7576,6,3,5,3,24,1,12,4,1,1,0,4,0,0,0,2

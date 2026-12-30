@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="784" viewBox="0 0 1180 784" role="img" aria-labelledby="title description">
+<title id="title">Goldcrest verification speed at four prediction error rates</title>
+<desc id="description">Two horizontal bars per simulated error rate. The wide verifier wins with perfect guesses. At ten percent errors the shorter one wins. Only the MTP baseline includes drafting cost.</desc>
+<rect width="1180" height="784" rx="14" fill="#101b28"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="16" fill="#ffcc59" font-weight="700" text-anchor="start" x="49" y="46">GOLDCREST    /    DECODING    /    2026.12.5</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="16" fill="#b9ccdc" font-weight="400" text-anchor="end" x="1130" y="46">Qwen4 Q8_0    +    BF16 PLE    /    Strix Halo</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="39" fill="#f6fafc" font-weight="700" text-anchor="start" x="47" y="104">How far can a perfect guess take us?</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="21" fill="#b9ccdc" font-weight="400" text-anchor="start" x="49" y="143">One stream. Four prompts. The verifier does the work. We supply the guesses for free.</text>
+<rect x="50" y="175" width="25" height="15" rx="3" fill="#6acddd"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="18" fill="#f6fafc" font-weight="700" text-anchor="start" x="86" y="190">7 rows</text>
+<rect x="199" y="175" width="25" height="15" rx="3" fill="#ffcc59"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="18" fill="#f6fafc" font-weight="700" text-anchor="start" x="235" y="190">16 rows</text>
+<path d="M386 183L432 183" stroke="#f6fafc" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="18" fill="#f6fafc" font-weight="400" text-anchor="start" x="446" y="190">Current MTP   73.9 tok/s</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="18" fill="#b9ccdc" font-weight="400" text-anchor="end" x="1128" y="190">Faster →</text>
+<path d="M49 216L1130 216" stroke="#3b4e62" stroke-width="1.5"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b9ccdc" font-weight="400" text-anchor="start" x="49" y="253">Error probability</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b9ccdc" font-weight="400" text-anchor="middle" x="318.0" y="253">0</text>
+<path d="M318.0 268L318.0 644" stroke="#30445a" stroke-width="1.5"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b9ccdc" font-weight="400" text-anchor="middle" x="468.0" y="253">50</text>
+<path d="M468.0 268L468.0 644" stroke="#30445a" stroke-width="1.5"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b9ccdc" font-weight="400" text-anchor="middle" x="618.0" y="253">100</text>
+<path d="M618.0 268L618.0 644" stroke="#30445a" stroke-width="1.5"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b9ccdc" font-weight="400" text-anchor="middle" x="768.0" y="253">150</text>
+<path d="M768.0 268L768.0 644" stroke="#30445a" stroke-width="1.5"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b9ccdc" font-weight="400" text-anchor="middle" x="918.0" y="253">200</text>
+<path d="M918.0 268L918.0 644" stroke="#30445a" stroke-width="1.5"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b9ccdc" font-weight="400" text-anchor="middle" x="1068.0" y="253">250</text>
+<path d="M1068.0 268L1068.0 644" stroke="#30445a" stroke-width="1.5"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b9ccdc" font-weight="400" text-anchor="end" x="1135" y="253">tok/s</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="26" fill="#f6fafc" font-weight="700" text-anchor="start" x="49" y="319">Perfect</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="15" fill="#b9ccdc" font-weight="700" text-anchor="end" x="298" y="300">7</text>
+<rect x="318" y="280" width="492.78509999999994" height="26" rx="3" fill="#6acddd"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="20" fill="#6acddd" font-weight="700" text-anchor="start" x="822.7850999999999" y="300">164.3</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="15" fill="#b9ccdc" font-weight="700" text-anchor="end" x="298" y="334">16</text>
+<rect x="318" y="314" width="666.8127000000001" height="26" rx="3" fill="#ffcc59"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="20" fill="#ffcc59" font-weight="700" text-anchor="start" x="996.8127000000001" y="334">222.3</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="26" fill="#f6fafc" font-weight="700" text-anchor="start" x="49" y="415">5%</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="15" fill="#b9ccdc" font-weight="700" text-anchor="end" x="298" y="396">7</text>
+<rect x="318" y="376" width="418.76070000000004" height="26" rx="3" fill="#6acddd"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="20" fill="#6acddd" font-weight="700" text-anchor="start" x="748.7607" y="396">139.6</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="15" fill="#b9ccdc" font-weight="700" text-anchor="end" x="298" y="430">16</text>
+<rect x="318" y="410" width="454.8651" height="26" rx="3" fill="#ffcc59"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="20" fill="#ffcc59" font-weight="700" text-anchor="start" x="784.8651" y="430">151.6</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="26" fill="#f6fafc" font-weight="700" text-anchor="start" x="49" y="511">10%</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="15" fill="#b9ccdc" font-weight="700" text-anchor="end" x="298" y="492">7</text>
+<rect x="318" y="472" width="369.7446" height="26" rx="3" fill="#6acddd"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="20" fill="#6acddd" font-weight="700" text-anchor="start" x="699.7446" y="492">123.2</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="15" fill="#b9ccdc" font-weight="700" text-anchor="end" x="298" y="526">16</text>
+<rect x="318" y="506" width="331.7913" height="26" rx="3" fill="#ffcc59"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="20" fill="#ffcc59" font-weight="700" text-anchor="start" x="661.7913" y="526">110.6</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="26" fill="#f6fafc" font-weight="700" text-anchor="start" x="49" y="607">20%</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="15" fill="#b9ccdc" font-weight="700" text-anchor="end" x="298" y="588">7</text>
+<rect x="318" y="568" width="275.67089999999996" height="26" rx="3" fill="#6acddd"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="20" fill="#6acddd" font-weight="700" text-anchor="start" x="605.6709" y="588">91.9</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="15" fill="#b9ccdc" font-weight="700" text-anchor="end" x="298" y="622">16</text>
+<rect x="318" y="602" width="200.3664" height="26" rx="3" fill="#ffcc59"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="20" fill="#ffcc59" font-weight="700" text-anchor="start" x="551.6502" y="622">66.8</text>
+<path d="M539.6502 268L539.6502 644" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="6 6"/>
+<path d="M49 667L1130 667" stroke="#3b4e62" stroke-width="1.5"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="17" fill="#f6fafc" font-weight="400" text-anchor="start" x="49" y="704">Each row count includes one token from Qwen4. Each bar times 2,048 tokens in forced replay.</text>
+<text font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b9ccdc" font-weight="400" text-anchor="start" x="49" y="735">MTP includes drafting time. Rates exclude loading, prefill and the first token.</text>
+</svg>

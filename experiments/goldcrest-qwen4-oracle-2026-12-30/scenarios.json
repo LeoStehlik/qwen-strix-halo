@@ -1,0 +1,556 @@
+{
+  "model": "fixed mean verification time per width, zero to eight ms added per round",
+  "seeds": [
+    65201,
+    65328
+  ],
+  "traces_per_row": 128,
+  "ms": {
+    "5": 35.6958,
+    "7": 42.1213,
+    "12": 62.0595,
+    "16": 71.9842
+  },
+  "results": [
+    {
+      "wrong": 26,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "fixed5",
+      "widths": {
+        "5": 14550,
+        "7": 0,
+        "12": 0,
+        "16": 0
+      },
+      "rounds": 14550,
+      "tok_per_s": {
+        "0": 126.183,
+        "4": 113.468,
+        "8": 103.081
+      }
+    },
+    {
+      "wrong": 26,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "fixed7",
+      "widths": {
+        "5": 0,
+        "7": 10909,
+        "12": 0,
+        "16": 0
+      },
+      "rounds": 10909,
+      "tok_per_s": {
+        "0": 142.624,
+        "4": 130.255,
+        "8": 119.86
+      }
+    },
+    {
+      "wrong": 26,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "fixed12",
+      "widths": {
+        "5": 0,
+        "7": 0,
+        "12": 7220,
+        "16": 0
+      },
+      "rounds": 7220,
+      "tok_per_s": {
+        "0": 146.263,
+        "4": 137.407,
+        "8": 129.561
+      }
+    },
+    {
+      "wrong": 26,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "fixed16",
+      "widths": {
+        "5": 0,
+        "7": 0,
+        "12": 0,
+        "16": 5947
+      },
+      "rounds": 5947,
+      "tok_per_s": {
+        "0": 153.089,
+        "4": 145.03,
+        "8": 137.777
+      }
+    },
+    {
+      "wrong": 26,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "reset",
+      "widths": {
+        "5": 3106,
+        "7": 2509,
+        "12": 1850,
+        "16": 1803
+      },
+      "rounds": 9268,
+      "tok_per_s": {
+        "0": 142.114,
+        "4": 131.539,
+        "8": 122.43
+      }
+    },
+    {
+      "wrong": 26,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "fixed5",
+      "widths": {
+        "5": 15617,
+        "7": 0,
+        "12": 0,
+        "16": 0
+      },
+      "rounds": 15617,
+      "tok_per_s": {
+        "0": 117.562,
+        "4": 105.715,
+        "8": 96.038
+      }
+    },
+    {
+      "wrong": 26,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "fixed7",
+      "widths": {
+        "5": 0,
+        "7": 12046,
+        "12": 0,
+        "16": 0
+      },
+      "rounds": 12046,
+      "tok_per_s": {
+        "0": 129.162,
+        "4": 117.96,
+        "8": 108.546
+      }
+    },
+    {
+      "wrong": 26,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "fixed12",
+      "widths": {
+        "5": 0,
+        "7": 0,
+        "12": 8341,
+        "16": 0
+      },
+      "rounds": 8341,
+      "tok_per_s": {
+        "0": 126.606,
+        "4": 118.94,
+        "8": 112.149
+      }
+    },
+    {
+      "wrong": 26,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "fixed16",
+      "widths": {
+        "5": 0,
+        "7": 0,
+        "12": 0,
+        "16": 7042
+      },
+      "rounds": 7042,
+      "tok_per_s": {
+        "0": 129.285,
+        "4": 122.479,
+        "8": 116.354
+      }
+    },
+    {
+      "wrong": 26,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "reset",
+      "widths": {
+        "5": 3423,
+        "7": 624,
+        "12": 587,
+        "16": 3313
+      },
+      "rounds": 7947,
+      "tok_per_s": {
+        "0": 154.791,
+        "4": 143.981,
+        "8": 134.582
+      }
+    },
+    {
+      "wrong": 51,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "fixed5",
+      "widths": {
+        "5": 16047,
+        "7": 0,
+        "12": 0,
+        "16": 0
+      },
+      "rounds": 16047,
+      "tok_per_s": {
+        "0": 114.411,
+        "4": 102.883,
+        "8": 93.464
+      }
+    },
+    {
+      "wrong": 51,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "fixed7",
+      "widths": {
+        "5": 0,
+        "7": 12571,
+        "12": 0,
+        "16": 0
+      },
+      "rounds": 12571,
+      "tok_per_s": {
+        "0": 123.768,
+        "4": 113.034,
+        "8": 104.013
+      }
+    },
+    {
+      "wrong": 51,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "fixed12",
+      "widths": {
+        "5": 0,
+        "7": 0,
+        "12": 9186,
+        "16": 0
+      },
+      "rounds": 9186,
+      "tok_per_s": {
+        "0": 114.96,
+        "4": 107.999,
+        "8": 101.833
+      }
+    },
+    {
+      "wrong": 51,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "fixed16",
+      "widths": {
+        "5": 0,
+        "7": 0,
+        "12": 0,
+        "16": 8089
+      },
+      "rounds": 8089,
+      "tok_per_s": {
+        "0": 112.551,
+        "4": 106.626,
+        "8": 101.293
+      }
+    },
+    {
+      "wrong": 51,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "reset",
+      "widths": {
+        "5": 5955,
+        "7": 3911,
+        "12": 2074,
+        "16": 763
+      },
+      "rounds": 12703,
+      "tok_per_s": {
+        "0": 116.832,
+        "4": 107.128,
+        "8": 98.913
+      }
+    },
+    {
+      "wrong": 51,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "fixed5",
+      "widths": {
+        "5": 18028,
+        "7": 0,
+        "12": 0,
+        "16": 0
+      },
+      "rounds": 18028,
+      "tok_per_s": {
+        "0": 101.839,
+        "4": 91.577,
+        "8": 83.194
+      }
+    },
+    {
+      "wrong": 51,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "fixed7",
+      "widths": {
+        "5": 0,
+        "7": 14634,
+        "12": 0,
+        "16": 0
+      },
+      "rounds": 14634,
+      "tok_per_s": {
+        "0": 106.32,
+        "4": 97.099,
+        "8": 89.35
+      }
+    },
+    {
+      "wrong": 51,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "fixed12",
+      "widths": {
+        "5": 0,
+        "7": 0,
+        "12": 11102,
+        "16": 0
+      },
+      "rounds": 11102,
+      "tok_per_s": {
+        "0": 95.12,
+        "4": 89.36,
+        "8": 84.258
+      }
+    },
+    {
+      "wrong": 51,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "fixed16",
+      "widths": {
+        "5": 0,
+        "7": 0,
+        "12": 0,
+        "16": 9871
+      },
+      "rounds": 9871,
+      "tok_per_s": {
+        "0": 92.232,
+        "4": 87.377,
+        "8": 83.007
+      }
+    },
+    {
+      "wrong": 51,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "reset",
+      "widths": {
+        "5": 6586,
+        "7": 975,
+        "12": 878,
+        "16": 2819
+      },
+      "rounds": 11258,
+      "tok_per_s": {
+        "0": 122.825,
+        "4": 113.266,
+        "8": 105.087
+      }
+    },
+    {
+      "wrong": 102,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "fixed5",
+      "widths": {
+        "5": 19554,
+        "7": 0,
+        "12": 0,
+        "16": 0
+      },
+      "rounds": 19554,
+      "tok_per_s": {
+        "0": 93.892,
+        "4": 84.431,
+        "8": 76.702
+      }
+    },
+    {
+      "wrong": 102,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "fixed7",
+      "widths": {
+        "5": 0,
+        "7": 16544,
+        "12": 0,
+        "16": 0
+      },
+      "rounds": 16544,
+      "tok_per_s": {
+        "0": 94.045,
+        "4": 85.889,
+        "8": 79.035
+      }
+    },
+    {
+      "wrong": 102,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "fixed12",
+      "widths": {
+        "5": 0,
+        "7": 0,
+        "12": 14083,
+        "16": 0
+      },
+      "rounds": 14083,
+      "tok_per_s": {
+        "0": 74.985,
+        "4": 70.445,
+        "8": 66.423
+      }
+    },
+    {
+      "wrong": 102,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "fixed16",
+      "widths": {
+        "5": 0,
+        "7": 0,
+        "12": 0,
+        "16": 13538
+      },
+      "rounds": 13538,
+      "tok_per_s": {
+        "0": 67.249,
+        "4": 63.709,
+        "8": 60.523
+      }
+    },
+    {
+      "wrong": 102,
+      "positions": 512,
+      "placement": "scattered",
+      "policy": "reset",
+      "widths": {
+        "5": 11934,
+        "7": 4928,
+        "12": 1226,
+        "16": 109
+      },
+      "rounds": 18197,
+      "tok_per_s": {
+        "0": 91.34,
+        "4": 82.927,
+        "8": 75.933
+      }
+    },
+    {
+      "wrong": 102,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "fixed5",
+      "widths": {
+        "5": 22945,
+        "7": 0,
+        "12": 0,
+        "16": 0
+      },
+      "rounds": 22945,
+      "tok_per_s": {
+        "0": 80.016,
+        "4": 71.953,
+        "8": 65.366
+      }
+    },
+    {
+      "wrong": 102,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "fixed7",
+      "widths": {
+        "5": 0,
+        "7": 19897,
+        "12": 0,
+        "16": 0
+      },
+      "rounds": 19897,
+      "tok_per_s": {
+        "0": 78.197,
+        "4": 71.415,
+        "8": 65.716
+      }
+    },
+    {
+      "wrong": 102,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "fixed12",
+      "widths": {
+        "5": 0,
+        "7": 0,
+        "12": 16736,
+        "16": 0
+      },
+      "rounds": 16736,
+      "tok_per_s": {
+        "0": 63.099,
+        "4": 59.278,
+        "8": 55.893
+      }
+    },
+    {
+      "wrong": 102,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "fixed16",
+      "widths": {
+        "5": 0,
+        "7": 0,
+        "12": 0,
+        "16": 15670
+      },
+      "rounds": 15670,
+      "tok_per_s": {
+        "0": 58.1,
+        "4": 55.041,
+        "8": 52.289
+      }
+    },
+    {
+      "wrong": 102,
+      "positions": 512,
+      "placement": "runs8",
+      "policy": "reset",
+      "widths": {
+        "5": 13027,
+        "7": 1633,
+        "12": 1319,
+        "16": 1905
+      },
+      "rounds": 17884,
+      "tok_per_s": {
+        "0": 87.059,
+        "4": 79.504,
+        "8": 73.155
+      }
+    }
+  ]
+}

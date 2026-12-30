@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="796" viewBox="0 0 1180 796" role="img" aria-labelledby="title description">
+<title id="title">The seven, three loop in a real GPU replay</title>
+<desc id="description">Goldcrest kept spending two rounds to commit ten tokens. The probe checks sixteen rows once and commits those ten tokens in a single round. The final row shows how fixed ten skips every error in a perfectly aligned trace.</desc>
+<rect x="0" y="0" width="1180" height="796" rx="0" fill="#13202b"/>
+<text x="46" y="45" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#ffd26b" font-weight="700">GOLDCREST    /    QWEN4    /    STRIX HALO</text>
+<text x="1134" y="45" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#bbccda" font-weight="700">MEASURED ROUNDS    /    CONTROLLED REPLAY</text>
+<text x="45" y="102" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="42" fill="#f4f8fc" font-weight="700">Seven, three, seven, three…</text>
+<text x="47" y="141" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#bbccda" font-weight="400">Both runs get eight tokens in the first round and drop to seven rows. Here are the next forty tokens.</text>
+<rect x="48" y="170" width="16" height="16" rx="3" fill="#71dbe3"/>
+<text x="73" y="184" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#bbccda" font-weight="400">Accepted guess</text>
+<rect x="268" y="170" width="16" height="16" rx="3" fill="#ffd26b"/>
+<text x="293" y="184" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#bbccda" font-weight="400">Qwen4 supplies the next token</text>
+<rect x="641" y="170" width="16" height="16" rx="3" fill="#f3939c"/>
+<text x="666" y="184" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#bbccda" font-weight="400">Mistake in proposal file</text>
+<text x="1130" y="184" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#bbccda" font-weight="400">One box per token</text>
+<text x="46" y="235" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#f4f8fc" font-weight="700">Before   /   It takes two rounds to get ten tokens</text>
+<text x="1131" y="235" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#bbccda" font-weight="700">Tokens 29–48  /  4 rounds  /  166.3 ms</text>
+<rect x="51" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="78" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="105" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="132" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="159" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="186" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="213" y="256" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="51" y="286" width="185" height="2" rx="0" fill="#354957"/>
+<text x="143.5" y="309" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">7 rows → 7</text>
+<text x="143.5" y="331" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">42.1 ms</text>
+<rect x="240" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="267" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="294" y="247" width="24" height="5" rx="2" fill="#f3939c"/>
+<rect x="294" y="256" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="240" y="286" width="77" height="2" rx="0" fill="#354957"/>
+<text x="278.5" y="309" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">7 → 3</text>
+<text x="278.5" y="331" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">43.3 ms</text>
+<rect x="321" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="348" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="375" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="402" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="429" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="456" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="483" y="256" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="321" y="286" width="185" height="2" rx="0" fill="#354957"/>
+<text x="413.5" y="309" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">7 rows → 7</text>
+<text x="413.5" y="331" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">41.4 ms</text>
+<rect x="510" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="537" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="564" y="247" width="24" height="5" rx="2" fill="#f3939c"/>
+<rect x="564" y="256" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="510" y="286" width="77" height="2" rx="0" fill="#354957"/>
+<text x="548.5" y="309" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">7 → 3</text>
+<text x="548.5" y="331" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">41.6 ms</text>
+<rect x="591" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="618" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="645" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="672" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="699" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="726" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="753" y="256" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="591" y="286" width="185" height="2" rx="0" fill="#354957"/>
+<text x="683.5" y="309" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">7 rows → 7</text>
+<text x="683.5" y="331" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">42.6 ms</text>
+<rect x="780" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="807" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="834" y="247" width="24" height="5" rx="2" fill="#f3939c"/>
+<rect x="834" y="256" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="780" y="286" width="77" height="2" rx="0" fill="#354957"/>
+<text x="818.5" y="309" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">7 → 3</text>
+<text x="818.5" y="331" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">42.8 ms</text>
+<rect x="861" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="888" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="915" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="942" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="969" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="996" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="1023" y="256" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="861" y="286" width="185" height="2" rx="0" fill="#354957"/>
+<text x="953.5" y="309" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">7 rows → 7</text>
+<text x="953.5" y="331" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">41.2 ms</text>
+<rect x="1050" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="1077" y="256" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="1104" y="247" width="24" height="5" rx="2" fill="#f3939c"/>
+<rect x="1104" y="256" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="1050" y="286" width="77" height="2" rx="0" fill="#354957"/>
+<text x="1088.5" y="309" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">7 → 3</text>
+<text x="1088.5" y="331" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">39.8 ms</text>
+<text x="46" y="385" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#f4f8fc" font-weight="700">With the probe   /   One round gets all ten</text>
+<text x="1131" y="385" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#71dbe3" font-weight="700">Tokens 29–48  /  2 rounds  /  138.6 ms</text>
+<rect x="51" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="78" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="105" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="132" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="159" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="186" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="213" y="406" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="51" y="436" width="185" height="2" rx="0" fill="#354957"/>
+<text x="143.5" y="459" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">7 rows → 7</text>
+<text x="143.5" y="481" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">41.9 ms</text>
+<rect x="240" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="267" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="294" y="397" width="24" height="5" rx="2" fill="#f3939c"/>
+<rect x="294" y="406" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="240" y="436" width="77" height="2" rx="0" fill="#354957"/>
+<text x="278.5" y="459" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">7 → 3</text>
+<text x="278.5" y="481" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">43.3 ms</text>
+<rect x="321" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="348" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="375" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="402" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="429" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="456" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="483" y="406" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="321" y="436" width="185" height="2" rx="0" fill="#354957"/>
+<text x="413.5" y="459" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">7 rows → 7</text>
+<text x="413.5" y="481" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">41.4 ms</text>
+<rect x="510" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="537" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="564" y="397" width="24" height="5" rx="2" fill="#f3939c"/>
+<rect x="564" y="406" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="510" y="436" width="77" height="2" rx="0" fill="#354957"/>
+<text x="548.5" y="459" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">7 → 3</text>
+<text x="548.5" y="481" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">41.7 ms</text>
+<rect x="591" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="618" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="645" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="672" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="699" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="726" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="753" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="780" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="807" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="834" y="397" width="24" height="5" rx="2" fill="#f3939c"/>
+<rect x="834" y="406" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="591" y="436" width="266" height="2" rx="0" fill="#354957"/>
+<text x="724.0" y="459" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#ffd26b" font-weight="700">16 rows → 10</text>
+<text x="724.0" y="481" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">70.6 ms</text>
+<rect x="861" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="888" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="915" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="942" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="969" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="996" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="1023" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="1050" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="1077" y="406" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="1104" y="397" width="24" height="5" rx="2" fill="#f3939c"/>
+<rect x="1104" y="406" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="861" y="436" width="266" height="2" rx="0" fill="#354957"/>
+<text x="994.0" y="459" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#ffd26b" font-weight="700">16 rows → 10</text>
+<text x="994.0" y="481" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">68.0 ms</text>
+<rect x="46" y="508" width="1088" height="1" rx="0" fill="#354957"/>
+<text x="46" y="545" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#f4f8fc" font-weight="700">What if the mistakes fall exactly on Qwen4’s own turn?</text>
+<text x="46" y="589" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#f4f8fc" font-weight="700">Fixed ten   /   First mistake at ten instead of eight</text>
+<text x="1131" y="589" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#bbccda" font-weight="700">Positions 1 to 40</text>
+<rect x="51" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="78" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="105" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="132" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="159" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="186" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="213" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="240" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="267" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="294" y="601" width="24" height="5" rx="2" fill="#f3939c"/>
+<rect x="294" y="610" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="51" y="640" width="266" height="2" rx="0" fill="#354957"/>
+<text x="184.0" y="663" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">10 rows → 10</text>
+<text x="184.0" y="685" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">62.6 ms</text>
+<rect x="321" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="348" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="375" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="402" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="429" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="456" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="483" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="510" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="537" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="564" y="601" width="24" height="5" rx="2" fill="#f3939c"/>
+<rect x="564" y="610" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="321" y="640" width="266" height="2" rx="0" fill="#354957"/>
+<text x="454.0" y="663" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">10 rows → 10</text>
+<text x="454.0" y="685" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">56.0 ms</text>
+<rect x="591" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="618" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="645" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="672" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="699" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="726" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="753" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="780" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="807" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="834" y="601" width="24" height="5" rx="2" fill="#f3939c"/>
+<rect x="834" y="610" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="591" y="640" width="266" height="2" rx="0" fill="#354957"/>
+<text x="724.0" y="663" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">10 rows → 10</text>
+<text x="724.0" y="685" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">56.2 ms</text>
+<rect x="861" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="888" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="915" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="942" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="969" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="996" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="1023" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="1050" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="1077" y="610" width="24" height="25" rx="3" fill="#71dbe3"/>
+<rect x="1104" y="601" width="24" height="5" rx="2" fill="#f3939c"/>
+<rect x="1104" y="610" width="24" height="25" rx="3" fill="#ffd26b"/>
+<rect x="861" y="640" width="266" height="2" rx="0" fill="#354957"/>
+<text x="994.0" y="663" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#f4f8fc" font-weight="700">10 rows → 10</text>
+<text x="994.0" y="685" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#bbccda" font-weight="400">57.4 ms</text>
+<text x="46" y="735" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#bbccda" font-weight="400">For 51 full rounds all 459 guesses were accepted. Every tenth position belonged to Qwen4.</text>
+<text x="46" y="766" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#bbccda" font-weight="400">The pink marks are still there. The drafter never had to guess those tokens.</text>
+</svg>

@@ -1,0 +1,252 @@
+{
+  "seed": [
+    76741,
+    76868
+  ],
+  "trials": 128,
+  "masked_positions": 512,
+  "ladder": {
+    "reset5": [
+      5,
+      7,
+      12,
+      16
+    ],
+    "reset2": [
+      2,
+      5,
+      7,
+      12,
+      16
+    ]
+  },
+  "costs_ms": {
+    "2": 25.4751,
+    "3": 29.3609,
+    "4": 32.4065,
+    "5": 35.6958,
+    "6": 39.0272,
+    "7": 42.1213,
+    "8": 51.3876,
+    "10": 57.4604,
+    "11": 59.8741,
+    "12": 62.0595,
+    "13": 64.7604,
+    "14": 67.4161,
+    "15": 70.0631,
+    "16": 71.9842,
+    "9": 55.2108
+  },
+  "results": [
+    {
+      "placement": "scattered",
+      "fixed_ms": 0,
+      "per_guess_ms": 0,
+      "best_42": {
+        "width": 7,
+        "rate": 129.549
+      },
+      "best_51": {
+        "width": 7,
+        "rate": 123.287
+      },
+      "adaptive_51": {
+        "reset5": {
+          "rate": 116.648,
+          "wins": 0
+        },
+        "reset2": {
+          "rate": 106.491,
+          "wins": 0
+        },
+        "guard": {
+          "rate": 118.525,
+          "wins": 0
+        },
+        "quick": {
+          "rate": 118.45,
+          "wins": 0
+        },
+        "escape": {
+          "rate": 118.353,
+          "wins": 0
+        }
+      }
+    },
+    {
+      "placement": "scattered",
+      "fixed_ms": 4,
+      "per_guess_ms": 0,
+      "best_42": {
+        "width": 7,
+        "rate": 118.314
+      },
+      "best_51": {
+        "width": 7,
+        "rate": 112.595
+      },
+      "adaptive_51": {
+        "reset5": {
+          "rate": 106.966,
+          "wins": 0
+        },
+        "reset2": {
+          "rate": 96.269,
+          "wins": 0
+        },
+        "guard": {
+          "rate": 109.651,
+          "wins": 0
+        },
+        "quick": {
+          "rate": 109.597,
+          "wins": 0
+        },
+        "escape": {
+          "rate": 109.584,
+          "wins": 0
+        }
+      }
+    },
+    {
+      "placement": "scattered",
+      "fixed_ms": 0,
+      "per_guess_ms": 1.5,
+      "best_42": {
+        "width": 7,
+        "rate": 106.742
+      },
+      "best_51": {
+        "width": 7,
+        "rate": 101.582
+      },
+      "adaptive_51": {
+        "reset5": {
+          "rate": 95.753,
+          "wins": 0
+        },
+        "reset2": {
+          "rate": 90.195,
+          "wins": 0
+        },
+        "guard": {
+          "rate": 94.903,
+          "wins": 0
+        },
+        "quick": {
+          "rate": 94.814,
+          "wins": 0
+        },
+        "escape": {
+          "rate": 94.593,
+          "wins": 0
+        }
+      }
+    },
+    {
+      "placement": "bursts",
+      "fixed_ms": 0,
+      "per_guess_ms": 0,
+      "best_42": {
+        "width": 7,
+        "rate": 112.274
+      },
+      "best_51": {
+        "width": 7,
+        "rate": 104.752
+      },
+      "adaptive_51": {
+        "reset5": {
+          "rate": 125.989,
+          "wins": 128
+        },
+        "reset2": {
+          "rate": 140.746,
+          "wins": 128
+        },
+        "guard": {
+          "rate": 138.685,
+          "wins": 128
+        },
+        "quick": {
+          "rate": 139.682,
+          "wins": 128
+        },
+        "escape": {
+          "rate": 138.685,
+          "wins": 128
+        }
+      }
+    },
+    {
+      "placement": "bursts",
+      "fixed_ms": 4,
+      "per_guess_ms": 0,
+      "best_42": {
+        "width": 7,
+        "rate": 102.536
+      },
+      "best_51": {
+        "width": 7,
+        "rate": 95.667
+      },
+      "adaptive_51": {
+        "reset5": {
+          "rate": 116.293,
+          "wins": 128
+        },
+        "reset2": {
+          "rate": 128.315,
+          "wins": 128
+        },
+        "guard": {
+          "rate": 127.027,
+          "wins": 128
+        },
+        "quick": {
+          "rate": 128.06,
+          "wins": 128
+        },
+        "escape": {
+          "rate": 127.027,
+          "wins": 128
+        }
+      }
+    },
+    {
+      "placement": "bursts",
+      "fixed_ms": 0,
+      "per_guess_ms": 1.5,
+      "best_42": {
+        "width": 7,
+        "rate": 92.508
+      },
+      "best_51": {
+        "width": 6,
+        "rate": 86.606
+      },
+      "adaptive_51": {
+        "reset5": {
+          "rate": 101.592,
+          "wins": 128
+        },
+        "reset2": {
+          "rate": 116.554,
+          "wins": 128
+        },
+        "guard": {
+          "rate": 113.494,
+          "wins": 128
+        },
+        "quick": {
+          "rate": 114.069,
+          "wins": 128
+        },
+        "escape": {
+          "rate": 113.494,
+          "wins": 128
+        }
+      }
+    }
+  ]
+}

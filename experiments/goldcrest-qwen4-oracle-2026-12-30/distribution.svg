@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760" role="img" aria-labelledby="title description">
+<title id="title">How many of six guesses did Qwen4 accept?</title>
+<desc id="description">Distribution of accepted prefix lengths for six real MTP guesses. Each row represents a separate output category.</desc>
+<rect width="1180" height="760" rx="14" fill="#13202b"/>
+<text x="46" y="45" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#ffd05c">GOLDCREST    /    MTP    /    STRIX HALO</text>
+<text x="1132" y="45" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="16" fill="#b3c9d8">Qwen4 Q8_0    +    BF16 PLE</text>
+<text x="44" y="100" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="39" fill="#f0f7ff">How many of six guesses survived?</text>
+<text x="46" y="139" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="20" fill="#b3c9d8">A single mismatch discards the rest of the batch. Counts show fully observable rounds.</text>
+<text x="46" y="193" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">Accepted</text>
+<rect x="223.00" y="175" width="20.00" height="20" fill="#ff8c76"/>
+<text x="254" y="192" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#f0f7ff">0</text>
+<rect x="336.00" y="175" width="20.00" height="20" fill="#da974d"/>
+<text x="367" y="192" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#f0f7ff">1</text>
+<rect x="449.00" y="175" width="20.00" height="20" fill="#f0b857"/>
+<text x="480" y="192" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#f0f7ff">2</text>
+<rect x="562.00" y="175" width="20.00" height="20" fill="#ffd05c"/>
+<text x="593" y="192" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#f0f7ff">3</text>
+<rect x="675.00" y="175" width="20.00" height="20" fill="#bdd8a7"/>
+<text x="706" y="192" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#f0f7ff">4</text>
+<rect x="788.00" y="175" width="20.00" height="20" fill="#86d2bd"/>
+<text x="819" y="192" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#f0f7ff">5</text>
+<rect x="901.00" y="175" width="20.00" height="20" fill="#69d6df"/>
+<text x="932" y="192" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#f0f7ff">6</text>
+<text x="1132" y="192" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" fill="#b3c9d8">Rounds</text>
+<text x="46" y="239" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="19" fill="#f0f7ff">Reasoning</text>
+<g><title>Reasoning · 0 accepted in 29 of 140 rounds</title>
+<rect x="222.00" y="215" width="165.71" height="33" fill="#ff8c76"/>
+<text x="304.8571428571429" y="237.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">29</text>
+</g>
+<g><title>Reasoning · 1 accepted in 27 of 140 rounds</title>
+<rect x="387.71" y="215" width="154.29" height="33" fill="#da974d"/>
+<text x="464.8571428571429" y="237.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">27</text>
+</g>
+<g><title>Reasoning · 2 accepted in 25 of 140 rounds</title>
+<rect x="542.00" y="215" width="142.86" height="33" fill="#f0b857"/>
+<text x="613.4285714285714" y="237.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">25</text>
+</g>
+<g><title>Reasoning · 3 accepted in 11 of 140 rounds</title>
+<rect x="684.86" y="215" width="62.86" height="33" fill="#ffd05c"/>
+<text x="716.2857142857143" y="237.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">11</text>
+</g>
+<g><title>Reasoning · 4 accepted in 9 of 140 rounds</title>
+<rect x="747.71" y="215" width="51.43" height="33" fill="#bdd8a7"/>
+<text x="773.4285714285714" y="237.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">9</text>
+</g>
+<g><title>Reasoning · 5 accepted in 11 of 140 rounds</title>
+<rect x="799.14" y="215" width="62.86" height="33" fill="#86d2bd"/>
+<text x="830.5714285714287" y="237.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">11</text>
+</g>
+<g><title>Reasoning · 6 accepted in 28 of 140 rounds</title>
+<rect x="862.00" y="215" width="160.00" height="33" fill="#69d6df"/>
+<text x="942.0000000000001" y="237.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">28</text>
+</g>
+<text x="1130" y="238" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#b3c9d8">140</text>
+<text x="46" y="296" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="19" fill="#f0f7ff">Prose</text>
+<g><title>Prose · 0 accepted in 64 of 167 rounds</title>
+<rect x="222.00" y="272" width="306.59" height="33" fill="#ff8c76"/>
+<text x="375.29341317365265" y="294.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">64</text>
+</g>
+<g><title>Prose · 1 accepted in 48 of 167 rounds</title>
+<rect x="528.59" y="272" width="229.94" height="33" fill="#da974d"/>
+<text x="643.5568862275449" y="294.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">48</text>
+</g>
+<g><title>Prose · 2 accepted in 27 of 167 rounds</title>
+<rect x="758.53" y="272" width="129.34" height="33" fill="#f0b857"/>
+<text x="823.1976047904192" y="294.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">27</text>
+</g>
+<g><title>Prose · 3 accepted in 13 of 167 rounds</title>
+<rect x="887.87" y="272" width="62.28" height="33" fill="#ffd05c"/>
+<text x="919.005988023952" y="294.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">13</text>
+</g>
+<g><title>Prose · 4 accepted in 8 of 167 rounds</title>
+<rect x="950.14" y="272" width="38.32" height="33" fill="#bdd8a7"/>
+<text x="969.3053892215569" y="294.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">8</text>
+</g>
+<g><title>Prose · 5 accepted in 4 of 167 rounds</title>
+<rect x="988.47" y="272" width="19.16" height="33" fill="#86d2bd"/>
+<text x="998.0479041916168" y="292.96" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="12" fill="#13202b">4</text>
+</g>
+<g><title>Prose · 6 accepted in 3 of 167 rounds</title>
+<rect x="1007.63" y="272" width="14.37" height="33" fill="#69d6df"/>
+<text x="1014.814371257485" y="292.96" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="12" fill="#13202b">3</text>
+</g>
+<text x="1130" y="295" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#b3c9d8">167</text>
+<text x="46" y="353" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="19" fill="#f0f7ff">Python</text>
+<g><title>Python · 0 accepted in 21 of 95 rounds</title>
+<rect x="222.00" y="329" width="176.84" height="33" fill="#ff8c76"/>
+<text x="310.42105263157896" y="351.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">21</text>
+</g>
+<g><title>Python · 1 accepted in 8 of 95 rounds</title>
+<rect x="398.84" y="329" width="67.37" height="33" fill="#da974d"/>
+<text x="432.5263157894737" y="351.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">8</text>
+</g>
+<g><title>Python · 2 accepted in 13 of 95 rounds</title>
+<rect x="466.21" y="329" width="109.47" height="33" fill="#f0b857"/>
+<text x="520.9473684210526" y="351.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">13</text>
+</g>
+<g><title>Python · 3 accepted in 14 of 95 rounds</title>
+<rect x="575.68" y="329" width="117.89" height="33" fill="#ffd05c"/>
+<text x="634.6315789473684" y="351.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">14</text>
+</g>
+<g><title>Python · 4 accepted in 10 of 95 rounds</title>
+<rect x="693.58" y="329" width="84.21" height="33" fill="#bdd8a7"/>
+<text x="735.6842105263158" y="351.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">10</text>
+</g>
+<g><title>Python · 5 accepted in 7 of 95 rounds</title>
+<rect x="777.79" y="329" width="58.95" height="33" fill="#86d2bd"/>
+<text x="807.2631578947369" y="351.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">7</text>
+</g>
+<g><title>Python · 6 accepted in 22 of 95 rounds</title>
+<rect x="836.74" y="329" width="185.26" height="33" fill="#69d6df"/>
+<text x="929.3684210526316" y="351.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">22</text>
+</g>
+<text x="1130" y="352" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#b3c9d8">95</text>
+<text x="46" y="410" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="19" fill="#f0f7ff">Tool calls</text>
+<g><title>Tool calls · 0 accepted in 3 of 61 rounds</title>
+<rect x="222.00" y="386" width="39.34" height="33" fill="#ff8c76"/>
+<text x="241.672131147541" y="408.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">3</text>
+</g>
+<g><title>Tool calls · 1 accepted in 2 of 61 rounds</title>
+<rect x="261.34" y="386" width="26.23" height="33" fill="#da974d"/>
+<text x="274.45901639344265" y="408.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">2</text>
+</g>
+<g><title>Tool calls · 2 accepted in 3 of 61 rounds</title>
+<rect x="287.57" y="386" width="39.34" height="33" fill="#f0b857"/>
+<text x="307.2459016393443" y="408.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">3</text>
+</g>
+<g><title>Tool calls · 4 accepted in 1 of 61 rounds</title>
+<rect x="326.92" y="386" width="13.11" height="33" fill="#bdd8a7"/>
+<text x="333.47540983606564" y="406.96" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="12" fill="#13202b">1</text>
+</g>
+<g><title>Tool calls · 5 accepted in 4 of 61 rounds</title>
+<rect x="340.03" y="386" width="52.46" height="33" fill="#86d2bd"/>
+<text x="366.2622950819673" y="408.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">4</text>
+</g>
+<g><title>Tool calls · 6 accepted in 48 of 61 rounds</title>
+<rect x="392.49" y="386" width="629.51" height="33" fill="#69d6df"/>
+<text x="707.2459016393443" y="408.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#13202b">48</text>
+</g>
+<text x="1130" y="409" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#b3c9d8">61</text>
+<rect x="46.00" y="455" width="1085.00" height="1" fill="#425566"/>
+<text x="46" y="499" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="23" fill="#f0f7ff">Same text, two runs per setting</text>
+<text x="1129" y="499" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18" fill="#b3c9d8">Committed tokens per second</text>
+<text x="46" y="539" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" fill="#b3c9d8">Output</text>
+<text x="410" y="539" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" fill="#b3c9d8">Current</text>
+<text x="590" y="539" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" fill="#b3c9d8">7 + filters</text>
+<text x="760" y="539" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" fill="#b3c9d8">3 rows</text>
+<text x="930" y="539" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" fill="#b3c9d8">7 rows</text>
+<text x="1130" y="539" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" fill="#b3c9d8">Adaptive</text>
+<text x="46" y="574" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">Reasoning</text>
+<text x="410" y="574" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">74.3</text>
+<text x="590" y="574" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">70.3</text>
+<text x="760" y="574" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">74.3</text>
+<text x="930" y="574" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">69.0</text>
+<text x="1130" y="574" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#69d6df">75.7</text>
+<text x="46" y="606" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">Prose</text>
+<text x="410" y="606" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#69d6df">62.2</text>
+<text x="590" y="606" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">50.6</text>
+<text x="760" y="606" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">61.1</text>
+<text x="930" y="606" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">44.5</text>
+<text x="1130" y="606" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">54.2</text>
+<text x="46" y="638" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">Python</text>
+<text x="410" y="638" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">68.6</text>
+<text x="590" y="638" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#69d6df">82.1</text>
+<text x="760" y="638" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">76.6</text>
+<text x="930" y="638" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">66.9</text>
+<text x="1130" y="638" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">80.8</text>
+<text x="46" y="670" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">Tool calls</text>
+<text x="410" y="670" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">76.7</text>
+<text x="590" y="670" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">91.1</text>
+<text x="760" y="670" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">75.2</text>
+<text x="930" y="670" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#69d6df">113.3</text>
+<text x="1130" y="670" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#f0f7ff">85.0</text>
+<text x="46" y="715" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" fill="#b3c9d8">Current and 7 + filters use confidence and lookup. Other columns use MTP alone. Adaptive uses 3 to 7 rows.</text>
+<text x="46" y="741" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" fill="#b3c9d8">One continuation per type. Histograms use the first run. Rates include real drafting and all timed rounds.</text>
+</svg>
