@@ -1,0 +1,128 @@
+{
+  "device": {
+    "cpu_governor": "performance",
+    "driver": "amdgpu",
+    "gpu_dpm": "high",
+    "kernel": "7.0.0-56-generic",
+    "linux_memtotal_kib": 128650892,
+    "memory_gib": 128,
+    "name": "AMD Ryzen AI Max+ 395 with Radeon 8060S",
+    "os": "Ubuntu 26.04.1 LTS"
+  },
+  "engine": {
+    "binary_sha256": "ff1c55aefe5ce0e706a1459f29dc535f5513c470da4adea59b25bed27a4d1139",
+    "control_source": "c74e78cb884f1a6665a1fe955b90f0f73ac8f4d5",
+    "engine_source": "14002da09ca0853251bf0a43ad2fdb1368a62755",
+    "engine_version": "0.1.84",
+    "geometry": "q4_lite",
+    "target": "gfx1151",
+    "upstream": "v0.2.34"
+  },
+  "model": {
+    "ple": {
+      "bytes": 40960917696,
+      "name": "Qwen4-35B-A3B-engram-BF16.gguf_file",
+      "sha256": "a58ad32bc6398722fb79ea3a67f3cce6ac43888cec3842aefd0e10d52016a68f"
+    },
+    "trunk": {
+      "bytes": 37317581696,
+      "name": "trunk40.gguf",
+      "sha256": "ded1eb843f10d516c4f85a9be0784c48c1c0c1fef7cf02bdbc38196ab68270ef"
+    }
+  },
+  "native": {
+    "effort": "low",
+    "forced_length": 6180,
+    "forced_start": 5932,
+    "free_cap": 8192,
+    "mtp": false,
+    "paired_seeds": [
+      1,
+      2
+    ],
+    "parallel": 1,
+    "params": {
+      "conversation-cache-mib": "8192",
+      "conversation-cache-slots": "4",
+      "conversation-spill-mib": "0",
+      "expert-cache": "auto",
+      "kv": "int8",
+      "loop-coda": "universal",
+      "loop-passes": "2",
+      "max-context": "262144",
+      "prefill": "4096",
+      "prompt-cache": "6",
+      "spec": "2",
+      "suffix-draft": "0"
+    },
+    "primer_sha256": "065dbd5b567d7cc4a7ae92e78b4ddac550b8fda238a75dd9c0497e28d6f1b3a3",
+    "primer_tokens": 9915,
+    "prompt_reused": 7450,
+    "prompt_sha256": "a10d23136d8daffc6ac5f7640e13fe0f438ba7c6d6044b71160118ef8a7aae7f",
+    "prompt_tokens": 26844,
+    "recorded_ids": 24592,
+    "requested_cap": 32768,
+    "solver_id": "ff1c55ae",
+    "temperature": 0.2,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "original_repetition": {
+    "copy_128": {
+      "first_pair": [
+        646,
+        5004
+      ],
+      "tokens_covered": 18970
+    },
+    "copy_256": {
+      "first_pair": [
+        3758,
+        5932
+      ],
+      "tokens_covered": 18644
+    },
+    "copy_32": {
+      "first_pair": [
+        2591,
+        3244
+      ],
+      "tokens_covered": 18740
+    }
+  },
+  "recipe": {
+    "accum": 4,
+    "checkpoints": [
+      0,
+      25,
+      100,
+      225,
+      450,
+      675,
+      900
+    ],
+    "count": 12320768,
+    "device": "gfx1151",
+    "hip": "7.2.53211-e1a6bc5663",
+    "kl": 0.15,
+    "rates": {
+      "lora": 3e-05,
+      "mixer": 0.0001,
+      "vector": 0.0001
+    },
+    "seed": 12345,
+    "sources": {
+      "adapter.py": "49f2a4ee888db7b4ce7fcd418dba251056e045eea740aa4be3ace5e4d101665c",
+      "alignment.py": "d29609fc1d52f19b263e778f376672a1dcd0b804eda2a7584f7831bb406f107f",
+      "corpus.py": "78cd680a38c02a23645e641cff3910b8655008acabdde1bee662573a4dcf1f6e",
+      "factory.py": "9bd74e0a079087f6c607721e789bed63410de5928ff37c55071bc0be138b8b80",
+      "grouped.py": "4dd1ab8a70e2736080f3069eaedabbdeba86e6b20d650314353855d2b37b4e71",
+      "recurrence.py": "0bc5c5eb614dd5ef02db3a53825ff1b79fca65fbed5b578b889b9dead3804ff7",
+      "replay.py": "dae58655dec75636fc711681943ac4be0de29ee47f243d0b6dc46b56ac6f605d",
+      "train.py": "6a9a9786c2d0a369ef34686f849494fc73642b0b8ab9266853deb1573b8ab10b"
+    },
+    "steps": 900,
+    "torch": "2.9.1+rocm7.2.1.gitff65f5bc"
+  },
+  "recipe_sha256": "7a43e55e223d42bde84e0745fc62def26f67927f2c3e04f6d447cbd61109d0da"
+}

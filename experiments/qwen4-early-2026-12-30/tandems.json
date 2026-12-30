@@ -1,0 +1,134 @@
+{
+  "0-s1": {
+    "count": 6064,
+    "repeat_windows": 0,
+    "tandem": null,
+    "windows": 6001
+  },
+  "0-s2": {
+    "count": 8192,
+    "repeat_windows": 1847,
+    "tandem": null,
+    "windows": 8129
+  },
+  "100-s1": {
+    "count": 232,
+    "repeat_windows": 0,
+    "tandem": null,
+    "windows": 169
+  },
+  "100-s2": {
+    "count": 183,
+    "repeat_windows": 0,
+    "tandem": null,
+    "windows": 120
+  },
+  "225-s1": {
+    "count": 7598,
+    "repeat_windows": 219,
+    "tandem": null,
+    "windows": 7535
+  },
+  "225-s2": {
+    "count": 8192,
+    "repeat_windows": 16,
+    "tandem": null,
+    "windows": 8129
+  },
+  "25-s1": {
+    "count": 7992,
+    "repeat_windows": 0,
+    "tandem": null,
+    "windows": 7929
+  },
+  "25-s2": {
+    "count": 3891,
+    "repeat_windows": 0,
+    "tandem": null,
+    "windows": 3828
+  },
+  "450-s1": {
+    "count": 7793,
+    "repeat_windows": 24,
+    "tandem": null,
+    "windows": 7730
+  },
+  "450-s2": {
+    "count": 8192,
+    "repeat_windows": 230,
+    "tandem": null,
+    "windows": 8129
+  },
+  "675-s1": {
+    "count": 8192,
+    "repeat_windows": 1320,
+    "tandem": null,
+    "windows": 8129
+  },
+  "675-s2": {
+    "count": 8192,
+    "repeat_windows": 57,
+    "tandem": null,
+    "windows": 8129
+  },
+  "900-s1": {
+    "count": 4539,
+    "repeat_windows": 0,
+    "tandem": null,
+    "windows": 4476
+  },
+  "900-s2": {
+    "count": 8192,
+    "repeat_windows": 44,
+    "tandem": null,
+    "windows": 8129
+  },
+  "neutral-s1": {
+    "count": 6064,
+    "repeat_windows": 0,
+    "tandem": null,
+    "windows": 6001
+  },
+  "neutral-s2": {
+    "count": 8192,
+    "repeat_windows": 1847,
+    "tandem": null,
+    "windows": 8129
+  },
+  "original": {
+    "count": 24592,
+    "repeat_windows": 18911,
+    "tandem": {
+      "matched": 18644,
+      "offset": 3758,
+      "period": 2174,
+      "span": 20818,
+      "whole": 9
+    },
+    "windows": 24529
+  },
+  "original-truncated": {
+    "count": 8192,
+    "repeat_windows": 2527,
+    "tandem": {
+      "matched": 2260,
+      "offset": 3758,
+      "period": 2174,
+      "span": 4434,
+      "whole": 2
+    },
+    "windows": 8129
+  },
+  "stock-s1": {
+    "count": 6064,
+    "repeat_windows": 0,
+    "tandem": null,
+    "windows": 6001
+  },
+  "stock-s2": {
+    "count": 8192,
+    "repeat_windows": 1847,
+    "tandem": null,
+    "windows": 8129
+  }
+}

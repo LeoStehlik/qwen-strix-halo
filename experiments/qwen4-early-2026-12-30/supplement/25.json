@@ -1,0 +1,132 @@
+{
+  "grader": "c95ba74655d44f901563d55834a7df6e5d23b2b4f2389376919abac98597f4d9",
+  "input_digest": "7610f1048a1b3495f6bd36654fb9d2dad72b2773e27f51d1b282fc9a095bd673",
+  "rows": [
+    {
+      "answer_sha256": "43c0d3834e763ecc7ee6d66d3a9e9af630a9bc3ae581d82aa85459d1d7d9aa9c",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-gaps",
+      "total": 64
+    },
+    {
+      "answer_sha256": "5738bd156a975bf839ab71ea7d07e95a9596e75a8c55ec5f163114f7d3653926",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-invoice",
+      "total": 64
+    },
+    {
+      "answer_sha256": "59597f9f48f37540f5663be5a7e775576fc37041925d8c7e70c28783753f1547",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-seen",
+      "total": 64
+    },
+    {
+      "answer_sha256": "e751e20ab8e232ff33f904d9226ca239e9e1f595f40936b86c916a11bcb7174e",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-swaps",
+      "total": 64
+    },
+    {
+      "answer_sha256": "9a122a32af241bcb483df02f689d19a4239f7dacc2874fc918e6be57b13a876a",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-calendar",
+      "total": 64
+    },
+    {
+      "answer_sha256": "9fbb6c46ba2b4d6c2e27b02b4fc82e2c23f5958ec72f74797888a2dd429a950d",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-path",
+      "total": 64
+    },
+    {
+      "answer_sha256": "53de35ebf1bbb11fe94a8b659b00bbb3ff747c567350b3b7986f231a00fb4541",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-unicode",
+      "total": 64
+    },
+    {
+      "answer_sha256": "1dc8c43d94f10c1dd32aaf24834f9dee8f767ec6ace994785c27e47110522eaf",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-match",
+      "total": 64
+    },
+    {
+      "answer_sha256": "c4d2a2fa1feb399502fd64e65d770ebe7e98338ff99b4dff1aa4886b1bfc09e0",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "sql-second",
+      "total": 64
+    },
+    {
+      "answer_sha256": "d2dae70ea48cd566f244e592d72a01dd8b702253d84613f006df51c7d9c07f0d",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "sql-running",
+      "total": 64
+    },
+    {
+      "answer_sha256": "046eca12cc67cea62eddb4bf6d2ff8ee37acdf5a358f6ce6d1c08f14a15f68b0",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "sql-runs",
+      "total": 64
+    },
+    {
+      "answer_sha256": "15992bff338f69f3a46673ebfede6e2cd9c8b78ad99546903f5dba79ed79c26e",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "sql-latest",
+      "total": 64
+    },
+    {
+      "answer_sha256": "e805e534768f31a3ff4054dbdb3b9debd2e5978e538d62ef20cc352b225d55db",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "sql-sets",
+      "total": 64
+    },
+    {
+      "answer_sha256": "71719339611371ed975ce5d117090790fdad5ec9fafaa98b9e2f8dc47e6d210c",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "sql-fanout",
+      "total": 64
+    }
+  ]
+}

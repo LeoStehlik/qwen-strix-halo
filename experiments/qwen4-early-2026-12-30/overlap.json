@@ -1,0 +1,50 @@
+[
+  {
+    "exact_ticket_matches": 0,
+    "n": 3600,
+    "set": "broad",
+    "sha256": "1f5e2b8f806fb705ab9ed5f1d3dfd77d33e6adc08e8c89ca9bf82a7d3903be1b",
+    "split": "train",
+    "substring_matches": {
+      "get_many": 0,
+      "sqlite-utils": 0,
+      "sqlite_utils": 0
+    }
+  },
+  {
+    "exact_ticket_matches": 0,
+    "n": 60,
+    "set": "broad",
+    "sha256": "d5285d6e52ecfba2229d4996f2651965c80117da7949e3c5e0652d48de96183d",
+    "split": "dev",
+    "substring_matches": {
+      "get_many": 0,
+      "sqlite-utils": 0,
+      "sqlite_utils": 0
+    }
+  },
+  {
+    "exact_ticket_matches": 0,
+    "n": 216,
+    "set": "repair",
+    "sha256": "9e37c0e2987064672939ebd39a9d07527409a718e69612311a16927a32730e4b",
+    "split": "train",
+    "substring_matches": {
+      "get_many": 0,
+      "sqlite-utils": 0,
+      "sqlite_utils": 0
+    }
+  },
+  {
+    "exact_ticket_matches": 0,
+    "n": 8,
+    "set": "repair",
+    "sha256": "28e7a16241c64bd7e809f9cc77a3d9393aa703be3d9c96f351c708db448566e5",
+    "split": "dev",
+    "substring_matches": {
+      "get_many": 0,
+      "sqlite-utils": 0,
+      "sqlite_utils": 0
+    }
+  }
+]

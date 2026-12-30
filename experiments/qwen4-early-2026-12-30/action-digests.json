@@ -1,0 +1,95 @@
+{
+  "0-s1": {
+    "arguments_digest": "e40d046e3f968e4cdb1dbaa9a22764df6a74022cad3dcc85ff86cd9ee83896f2",
+    "suffix_digest": "292b5a3a4886f29a619f7f2ee9fc03bfe0dbb89d476076a771ea7d502d8a4fb9",
+    "suffix_length": 123,
+    "tool_names": [
+      "grep",
+      "grep"
+    ]
+  },
+  "0-s2": null,
+  "100-s1": {
+    "arguments_digest": "f47888292103e91783c79a7185cb4b30eabdd40668c6c1cbed4c19015030d218",
+    "suffix_digest": "824ff6621e3e58b8edb5489d1d6f253b39dcb2d74178162c961a79820dc0f170",
+    "suffix_length": 108,
+    "tool_names": [
+      "shell"
+    ]
+  },
+  "100-s2": {
+    "arguments_digest": "0360afce9a22cb7273f2b1748fc8d9bfd6f49089d9201a96f06753c37bf91bf7",
+    "suffix_digest": "4924ca94e9fb3394fa83447d9b759a6a328aeed45af7a82b2b688dac7903e8cd",
+    "suffix_length": 51,
+    "tool_names": [
+      "shell"
+    ]
+  },
+  "225-s1": {
+    "arguments_digest": "179a129933e63647adb20ee845c30474dfd0c25142b20cde6f56e3534d181e47",
+    "suffix_digest": "e401727c17234a79a1f407854a777d5fae6c4feed798205a8b3d7dd63ade3704",
+    "suffix_length": 63,
+    "tool_names": [
+      "shell"
+    ]
+  },
+  "225-s2": null,
+  "25-s1": {
+    "arguments_digest": "f6a982a6a53475c160b9340f552edec10120ae8c9fa321bd08081d08e88392f5",
+    "suffix_digest": "ec9045aec063b962794d91ad7a083b7e0540af749fba7eab3236ef1adbee32c1",
+    "suffix_length": 128,
+    "tool_names": [
+      "shell",
+      "grep"
+    ]
+  },
+  "25-s2": {
+    "arguments_digest": "a9f0008bf46dfa882360e0eee0441e10e304f20238e384363145cde2cf02d26d",
+    "suffix_digest": "ff5d1e557b821cf722224d3868a5ede86b251062ee1baf9e6405f6705e26b5fa",
+    "suffix_length": 120,
+    "tool_names": [
+      "grep",
+      "shell"
+    ]
+  },
+  "450-s1": {
+    "arguments_digest": "0360afce9a22cb7273f2b1748fc8d9bfd6f49089d9201a96f06753c37bf91bf7",
+    "suffix_digest": "4924ca94e9fb3394fa83447d9b759a6a328aeed45af7a82b2b688dac7903e8cd",
+    "suffix_length": 51,
+    "tool_names": [
+      "shell"
+    ]
+  },
+  "450-s2": null,
+  "675-s1": null,
+  "675-s2": null,
+  "900-s1": {
+    "arguments_digest": "116b6553d72a7865cfdae19a1a1a31e135d1a9ddc15acb828f67a408ec1f04c9",
+    "suffix_digest": "e4508f67f3e4a1b46bf38feeb970a2f01720bdc12588bfb21d5d7e464b266475",
+    "suffix_length": 29,
+    "tool_names": [
+      "read"
+    ]
+  },
+  "900-s2": null,
+  "neutral-s1": {
+    "arguments_digest": "e40d046e3f968e4cdb1dbaa9a22764df6a74022cad3dcc85ff86cd9ee83896f2",
+    "suffix_digest": "292b5a3a4886f29a619f7f2ee9fc03bfe0dbb89d476076a771ea7d502d8a4fb9",
+    "suffix_length": 123,
+    "tool_names": [
+      "grep",
+      "grep"
+    ]
+  },
+  "neutral-s2": null,
+  "stock-s1": {
+    "arguments_digest": "e40d046e3f968e4cdb1dbaa9a22764df6a74022cad3dcc85ff86cd9ee83896f2",
+    "suffix_digest": "292b5a3a4886f29a619f7f2ee9fc03bfe0dbb89d476076a771ea7d502d8a4fb9",
+    "suffix_length": 123,
+    "tool_names": [
+      "grep",
+      "grep"
+    ]
+  },
+  "stock-s2": null
+}

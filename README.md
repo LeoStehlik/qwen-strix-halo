@@ -10,6 +10,10 @@ I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx115
 
 We went after speed and got more accurate expert calculations too. Relative RMS error against FP64 fell from 1.223% on our previous expert path to 0.052% on the new one. [Check both comparisons and the first-token margins](experiments/goldcrest-qwen4-2026-12-30/verify.py).
 
+## 30 December · Did we train Qwen4 past its best checkpoint?
+
+[We went back to all seven saved adapters.](experiments/qwen4-early-2026-12-30/) Update 25 scored **9/60** on development answers and **14/14** on short programs. Update 900 scored **57/60** and **12/14**. On [a new SQLite ticket](https://github.com/LeoStehlik/local-llm-coding-bakeoff/tree/e2f2927925a44d59bcb3fd1138c2f57f9351337e/results/qwen4-early-2026-12-30/), both left empty patches. So did update 100 and an adapter we retrained for 72 steps from update 25. Stock single pass scored **19/20** at the same time limit.
+
 ## 29 December · All 10,240 experts fit. Why does Gufo still read Qwen4 faster?
 
 [We tested the memory hypothesis on Tiercel](experiments/gufo-qwen4-prefill-2026-12-29/). A 131,072-token read took **79.32 s** on Skeptikal Strata 2026.12.3, **68.48 s** with two new HIP kernels and a second GPU queue, and **39.71 s** on Gufo 0.45.0. All the routed experts already fit. Bypassing the groups of 16 saved about 1% at 32K.
@@ -111,6 +115,8 @@ python3 -ISB experiments/qwen4-t2-2026-12-29/verify.py
 python3 -ISB experiments/qwen4-t2-2026-12-29/continuation/verify.py
 python3 -ISB experiments/gufo-qwen4-prefill-2026-12-29/verify.py
 python3 -ISB experiments/gufo-qwen4-prefill-2026-12-29/recheck.py
+python3 -ISB experiments/goldcrest-qwen4-2026-12-30/verify.py
+python3 -ISB experiments/qwen4-early-2026-12-30/verify.py
 python3 -B experiments/strata-v0.2.34-2026-12-19/verify.py
 python3 -B experiments/qwen4-conversation-cache-2026-12-18/verify.py
 python3 -B experiments/strata-v0.2.33-2026-12-17/verify.py

@@ -1,0 +1,230 @@
+[
+  {
+    "adapter": "ab5fee2c21783f7f5e049648e008718147460b0e2647d1bbca0c2ffc2c30ee6e",
+    "arm": "neutral",
+    "norms": {
+      "coda_lora": {
+        "l2": 0.0,
+        "matrices": 24
+      },
+      "core_lora": {
+        "l2": 0.0,
+        "matrices": 32
+      },
+      "mixers": {
+        "l2": 0.0,
+        "matrices": 16
+      }
+    }
+  },
+  {
+    "adapter": "652131b633912968c86ef1e2aeb5e462680f67c56f8270d929e9735c47c66c32",
+    "arm": "0",
+    "dev": {
+      "count": 60,
+      "exact": 4,
+      "hits": 2446,
+      "mean_ce": 0.6660011350022008,
+      "target": 2785
+    },
+    "examples": 0,
+    "families": 0,
+    "gt4096": 0,
+    "longest": 0,
+    "norms": {
+      "coda_lora": {
+        "l2": 0.0,
+        "matrices": 24
+      },
+      "core_lora": {
+        "l2": 0.0,
+        "matrices": 32
+      },
+      "mixers": {
+        "l2": 0.0,
+        "matrices": 16
+      }
+    },
+    "rate_fraction": null
+  },
+  {
+    "adapter": "38c750aad59a2b40c3cf935a9a03457859d3c73cfaac102aff3f6c2728f00c49",
+    "arm": "25",
+    "dev": {
+      "count": 60,
+      "exact": 9,
+      "hits": 2486,
+      "mean_ce": 0.5048676296137273,
+      "target": 2785
+    },
+    "examples": 100,
+    "families": 22,
+    "gt4096": 0,
+    "longest": 4080,
+    "norms": {
+      "coda_lora": {
+        "l2": 0.02840097,
+        "matrices": 24
+      },
+      "core_lora": {
+        "l2": 0.02694708,
+        "matrices": 32
+      },
+      "mixers": {
+        "l2": 0.18068104,
+        "matrices": 16
+      }
+    },
+    "rate_fraction": 0.18518518518518517
+  },
+  {
+    "adapter": "a3a3dd840b24bc933d15cd44bf2419454be4ed7e06f978f9e486d12bed90a8ed",
+    "arm": "100",
+    "dev": {
+      "count": 60,
+      "exact": 32,
+      "hits": 2699,
+      "mean_ce": 0.12528358179309482,
+      "target": 2785
+    },
+    "examples": 400,
+    "families": 22,
+    "gt4096": 2,
+    "longest": 4265,
+    "norms": {
+      "coda_lora": {
+        "l2": 0.14909396,
+        "matrices": 24
+      },
+      "core_lora": {
+        "l2": 0.12063258,
+        "matrices": 32
+      },
+      "mixers": {
+        "l2": 1.22496183,
+        "matrices": 16
+      }
+    },
+    "rate_fraction": 0.7407407407407407
+  },
+  {
+    "adapter": "4e9a2698480f4d214cc2d582974ef46bdffa21735633e29e53345640804c83f8",
+    "arm": "225",
+    "dev": {
+      "count": 60,
+      "exact": 51,
+      "hits": 2743,
+      "mean_ce": 0.06391737101172718,
+      "target": 2785
+    },
+    "examples": 900,
+    "families": 22,
+    "gt4096": 2,
+    "longest": 4265,
+    "norms": {
+      "coda_lora": {
+        "l2": 0.35382418,
+        "matrices": 24
+      },
+      "core_lora": {
+        "l2": 0.2994588,
+        "matrices": 32
+      },
+      "mixers": {
+        "l2": 2.5612916,
+        "matrices": 16
+      }
+    },
+    "rate_fraction": 0.96961250323196
+  },
+  {
+    "adapter": "675434f373be2b9d4bda9340665db052c3a2c26d99496b220c7b3705158e8283",
+    "arm": "450",
+    "dev": {
+      "count": 60,
+      "exact": 55,
+      "hits": 2772,
+      "mean_ce": 0.038132110241955765,
+      "target": 2785
+    },
+    "examples": 1800,
+    "families": 22,
+    "gt4096": 7,
+    "longest": 4265,
+    "norms": {
+      "coda_lora": {
+        "l2": 0.48982599,
+        "matrices": 24
+      },
+      "core_lora": {
+        "l2": 0.44909143,
+        "matrices": 32
+      },
+      "mixers": {
+        "l2": 3.18346402,
+        "matrices": 16
+      }
+    },
+    "rate_fraction": 0.6731483455324373
+  },
+  {
+    "adapter": "82181a3f35468991af4495e09052832419ba03ee4cc4dbefd9f61b31d17b880c",
+    "arm": "675",
+    "dev": {
+      "count": 60,
+      "exact": 55,
+      "hits": 2778,
+      "mean_ce": 0.029965132339081418,
+      "target": 2785
+    },
+    "examples": 2700,
+    "families": 22,
+    "gt4096": 11,
+    "longest": 4343,
+    "norms": {
+      "coda_lora": {
+        "l2": 0.53989812,
+        "matrices": 24
+      },
+      "core_lora": {
+        "l2": 0.49222968,
+        "matrices": 32
+      },
+      "mixers": {
+        "l2": 3.36480045,
+        "matrices": 16
+      }
+    },
+    "rate_fraction": 0.2788144136293347
+  },
+  {
+    "adapter": "289d4847c26f592db65613d86a67315206be8968eb5295167604d4329295e76f",
+    "arm": "900",
+    "dev": {
+      "count": 60,
+      "exact": 57,
+      "hits": 2781,
+      "mean_ce": 0.028948227292858064,
+      "target": 2785
+    },
+    "examples": 3600,
+    "families": 22,
+    "gt4096": 17,
+    "longest": 4344,
+    "norms": {
+      "coda_lora": {
+        "l2": 0.55314142,
+        "matrices": 24
+      },
+      "core_lora": {
+        "l2": 0.50118064,
+        "matrices": 32
+      },
+      "mixers": {
+        "l2": 3.39679601,
+        "matrices": 16
+      }
+    },
+    "rate_fraction": 0.1
+  }
+]

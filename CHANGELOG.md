@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+- Compared [seven Qwen4 two-pass checkpoints](experiments/qwen4-early-2026-12-30/) on a recorded SQLite request and linked the fresh coding attempts. Reported a 72-update continuation from update 25, its mixer limits and coding results. Added a replay chart, per-token conditional scores and an offline verifier. No serving changes.
+
 - Published [Goldcrest’s six-read Qwen4 comparison](experiments/goldcrest-qwen4-2026-12-30/), the first-token margins, the CPU affinity trials and an offline verifier. Linked the released binary separately from the earlier prototypes.
 
 ## 2026-12-29

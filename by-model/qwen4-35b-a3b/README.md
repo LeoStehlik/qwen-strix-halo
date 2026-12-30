@@ -10,6 +10,10 @@
 
 [Six cold reads per build](../../experiments/goldcrest-qwen4-2026-12-30/) averaged **9.16 seconds at 32K**, down from 16.50 seconds in a rerun of [2026.12.4](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.4). A single 131,072-token pair went from 68.71 to 40.77 seconds. At 1,031 tokens there was no gain. The [first-token comparisons](../../experiments/goldcrest-qwen4-2026-12-30/delta.jsonl) show where the scores changed even though the generated IDs matched.
 
+## December 30 · How much training did two passes need?
+
+[Seven checkpoints on the same failed turn](../../experiments/qwen4-early-2026-12-30/). Only updates 25 and 100 requested a tool on both seeds within 8,192 output tokens. Update 100 took 52 seconds for both replies together, yet update 25 was the one that passed all 14 short programs. We used the original December 29 inference binary throughout. The [OpenCode comparison](https://github.com/LeoStehlik/local-llm-coding-bakeoff/tree/e2f2927925a44d59bcb3fd1138c2f57f9351337e/results/qwen4-early-2026-12-30/) includes the passing and failing checks for each submitted patch.
+
 ## December 29 · Qwen4 prefill with all experts resident
 
 [Read the Gufo comparison](../../experiments/gufo-qwen4-prefill-2026-12-29/) · [Rebuild the four experimental paths](../../experiments/gufo-qwen4-prefill-2026-12-29/REPLAY.md)

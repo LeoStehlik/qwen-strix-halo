@@ -1,0 +1,167 @@
+{
+  "grader": "c95ba74655d44f901563d55834a7df6e5d23b2b4f2389376919abac98597f4d9",
+  "input_digest": "7610f1048a1b3495f6bd36654fb9d2dad72b2773e27f51d1b282fc9a095bd673",
+  "rows": [
+    {
+      "answer_sha256": "63e2891652f19c449d8913dd6fb0900306026fc2707fc35bb7a548ea05d9e269",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-gaps",
+      "total": 64
+    },
+    {
+      "answer_sha256": "ee3e2ce7ea329ba83aed50c16d06109457c7ecc2e8b764cf67e4f3eb6ac4180a",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-invoice",
+      "total": 64
+    },
+    {
+      "answer_sha256": "353a83738eeff43a0b23db829488544e9009feb29062f7b435e134081838f3f6",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-seen",
+      "total": 64
+    },
+    {
+      "answer_sha256": "3107affadd7f8743299cb61cfffe23164f72f3658c1e52aea42eaa069e6c1b14",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-swaps",
+      "total": 64
+    },
+    {
+      "answer_sha256": "0c01772251f710503739259cdf0b7b3d2b1f75f45ce6ceb60f4185f2a71821c1",
+      "correct": 0,
+      "error": "SyntaxError",
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-calendar",
+      "total": 64
+    },
+    {
+      "answer_sha256": "22cedfa9eea46a89d7693cc6a1756e011bf7c9c6853040bef19f5bf87218152c",
+      "correct": 30,
+      "failed": [
+        5,
+        6,
+        8,
+        10,
+        11,
+        13,
+        15,
+        16,
+        17,
+        19,
+        23,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        34,
+        35,
+        38,
+        39,
+        40,
+        41,
+        46,
+        48,
+        49,
+        52,
+        53,
+        54,
+        56,
+        57,
+        59,
+        61,
+        62
+      ],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-path",
+      "total": 64
+    },
+    {
+      "answer_sha256": "52af70624186afed5ec4043369a9f2c6db51ba2f38a9fe3b3225d42c32ad9da7",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-unicode",
+      "total": 64
+    },
+    {
+      "answer_sha256": "f3ab3fdede0c6357de0b8d6e846a96eb6b8d003d3c32bf192eae261cef742916",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "py-match",
+      "total": 64
+    },
+    {
+      "answer_sha256": "eb7d0f9a7eb3fce367e3ea2ad2aab64154dd24ddfa3f573f9b86f99a8b4751aa",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "sql-second",
+      "total": 64
+    },
+    {
+      "answer_sha256": "d2dae70ea48cd566f244e592d72a01dd8b702253d84613f006df51c7d9c07f0d",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "sql-running",
+      "total": 64
+    },
+    {
+      "answer_sha256": "046eca12cc67cea62eddb4bf6d2ff8ee37acdf5a358f6ce6d1c08f14a15f68b0",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "sql-runs",
+      "total": 64
+    },
+    {
+      "answer_sha256": "337c20e7588448f3f58365588dfe977ef8731e87cfa4655c7b409d8ee5d1ae69",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "sql-latest",
+      "total": 64
+    },
+    {
+      "answer_sha256": "f81f06a7ea43a44f6c9dcd70803704d05653bdf433fd291ed3b70dac94173360",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "sql-sets",
+      "total": 64
+    },
+    {
+      "answer_sha256": "710ac3e9d22ed6748c29647665c1d447d1589af017302ac92e829d5758985534",
+      "correct": 64,
+      "failed": [],
+      "finish": "stop",
+      "has_tool": false,
+      "name": "sql-fanout",
+      "total": 64
+    }
+  ]
+}
