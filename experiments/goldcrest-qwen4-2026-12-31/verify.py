@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
@@ -271,5 +272,7 @@ if __name__ == "__main__":
     windows()
     cold_reads()
     panel_checks()
+    sys.stdout.flush()
+    subprocess.run([sys.executable, "-ISB", ROOT / "policy/report.py"], check=True)
     answers()
     cache()

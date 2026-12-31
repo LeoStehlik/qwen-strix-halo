@@ -17,6 +17,8 @@ We loaded Qwen4-35B-A3B Q8_0 and the BF16 per-layer embeddings. Each worker rece
 | Gufo 0.43.0 DFlash2, natural stop repeat | 60.66 | 124.84 | 81.65 | 37.551 | different engine |
 | Gufo 0.43.0 DFlash2, forced continuation | 70.67 | 129.96 | 91.56 | 33.487 | different engine |
 
+A [replay of the full six-prompt schedule](policy/) matched the width and acceptance of all 1,186 steps. It also reproduces the 30,000 simulated settings in the notebook and separates them from observed client times.
+
 The new DFlash2 setting was 25.1% faster than the fixed one on these inputs. The earlier setting also changed every continuation, so the two drafters had different work to do. The comparison with ordinary decoding holds the generated tokens fixed. The previous binary selects MTP by default. Ordinary decoding here explicitly disables speculation.
 
 Gufo used FP16 KV, a Q4_K_M draft and a local HTTP stream. Goldcrest used INT8 KV, a Q4_0 draft with a Q4 selector and the worker pipe. The two natural-stop Gufo runs returned identical texts to each other. Their rates varied by almost 10 tok/s. The stronger Gufo result was 0.536 seconds faster than the 90.17 run. We have yet to demonstrate sustained parity on these six prompts or 105 tok/s.

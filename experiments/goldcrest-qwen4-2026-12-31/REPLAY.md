@@ -105,6 +105,8 @@ done
 
 ## Replay the choice of verification width
 
+The [complete scheduling replay](policy/) checks all 1,186 steps and reproduces the 30,000-setting experiment. The smaller test below uses a separate capture with full score vectors.
+
 Check out [the release](https://github.com/LeoStehlik/goldcrest/tree/v2026.12.6) at `SOURCE`. The patch test above only changes a temporary Git index. The following test uses the header from the checkout itself. It runs with a C++17 compiler and needs no GPU, model or ROCm installation.
 
 ```bash
