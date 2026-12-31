@@ -1,0 +1,4002 @@
+[
+  {
+    "width": 1,
+    "case": "fixed_00",
+    "block": "x1",
+    "input_sha256": "c8d7b69e1c4f0141905f26947fabf56789122def3cf095c80d6285db8f453aa8",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        727,
+        9057
+      ],
+      "text": "def square",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        727,
+        9057
+      ],
+      "text": "def square"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_01",
+    "block": "x1",
+    "input_sha256": "5581de3560c67655cae4088e8341451b052b04067e5521325fd3cc756260587c",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        760,
+        3841
+      ],
+      "text": "The quick",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        760,
+        3841
+      ],
+      "text": "The quick"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_02",
+    "block": "x1",
+    "input_sha256": "afc0e63766a02d3a3c8f5de271faa3d2c4fb57b1de0002033a83b95f9b1596ce",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        1891,
+        1857
+      ],
+      "text": "for index",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        1891,
+        1857
+      ],
+      "text": "for index"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_03",
+    "block": "x1",
+    "input_sha256": "ac1c186ad83832893fa3fcbaa3b78c0e85e14ce7a35d601e0ce8cdf558a6517d",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        1596,
+        3222
+      ],
+      "text": "We hold",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        1596,
+        3222
+      ],
+      "text": "We hold"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_04",
+    "block": "x1",
+    "input_sha256": "d05324a398347a6eed39e2a577c78cd0ebccd6066e3ed9dd551c1757a25941c5",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        1032,
+        361
+      ],
+      "text": "#include <",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        1032,
+        361
+      ],
+      "text": "#include <"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_05",
+    "block": "x1",
+    "input_sha256": "544fc774b912757efb1b3014db387f35c89bd7e60cb7d94e8f65b02b2bef4edf",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        760,
+        1118
+      ],
+      "text": "The first",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        760,
+        1118
+      ],
+      "text": "The first"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_06",
+    "block": "x1",
+    "input_sha256": "b49b468ce8b957777dcd0a17f814cb6a5ee7202fc372ecd904adb6223ad58ec7",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        464,
+        2857
+      ],
+      "text": "import json",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        464,
+        2857
+      ],
+      "text": "import json"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_07",
+    "block": "x1",
+    "input_sha256": "65f6a8024daeb22ed0d9e1bb298b358888f33897959045730699b2bf217684c8",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        12162,
+        5028
+      ],
+      "text": "Once upon",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        12162,
+        5028
+      ],
+      "text": "Once upon"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_08",
+    "block": "x1",
+    "input_sha256": "82846479ca75c48904465ef8daae7c912583d383eb83ea2b5452fe6279c275cd",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        727,
+        9057
+      ],
+      "text": "def square",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        727,
+        9057
+      ],
+      "text": "def square"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_09",
+    "block": "x1",
+    "input_sha256": "a629ea8d07007e770a149bb57a6f4e3a516ab22388d92b36356616321d885986",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        760,
+        3841
+      ],
+      "text": "The quick",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        760,
+        3841
+      ],
+      "text": "The quick"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_10",
+    "block": "x1",
+    "input_sha256": "d391a98114187251eebb12e49c19620027e24908c8a4ae2453c450d040345ea3",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        1891,
+        1857
+      ],
+      "text": "for index",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        1891,
+        1857
+      ],
+      "text": "for index"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_11",
+    "block": "x1",
+    "input_sha256": "9fd7fa09d6ae7422757a82afdb37a043eb88626ead0a6a63641d156deccf2a78",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        1596,
+        3222
+      ],
+      "text": "We hold",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        1596,
+        3222
+      ],
+      "text": "We hold"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_12",
+    "block": "x1",
+    "input_sha256": "720ff2edfb1fb5f3e328ba5f349bff7b97c0e91cacca6ee4183e78302ebc14ca",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        1032,
+        361
+      ],
+      "text": "#include <",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        1032,
+        361
+      ],
+      "text": "#include <"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_13",
+    "block": "x1",
+    "input_sha256": "7c11ccbc2cabb8619942ae2b2c9c7f856c971dff28b68b20909aef09dd501c6b",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        760,
+        1118
+      ],
+      "text": "The first",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        760,
+        1118
+      ],
+      "text": "The first"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_14",
+    "block": "x1",
+    "input_sha256": "c484d5e7f08d36c84bacf42b9a0faffc358ef21750af6a72d1df598ee3c1081a",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        464,
+        2857
+      ],
+      "text": "import json",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        464,
+        2857
+      ],
+      "text": "import json"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_15",
+    "block": "x1",
+    "input_sha256": "ef753edbf9c58adcca832929a44eff141c226323ec18aba2ec8bae5e5b747dd9",
+    "g": {
+      "run": "ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        12162,
+        5028
+      ],
+      "text": "Once upon",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x1-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        12162,
+        5028
+      ],
+      "text": "Once upon"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_00",
+    "block": "x1",
+    "input_sha256": "c8d7b69e1c4f0141905f26947fabf56789122def3cf095c80d6285db8f453aa8",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        727,
+        9057,
+        3553,
+        25
+      ],
+      "text": "def square(value:",
+      "proposals": [
+        9057,
+        3553,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        727,
+        9057,
+        3553
+      ],
+      "text": "def square(value"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_01",
+    "block": "x1",
+    "input_sha256": "5581de3560c67655cae4088e8341451b052b04067e5521325fd3cc756260587c",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        760,
+        3841,
+        13477,
+        37550
+      ],
+      "text": "The quick brown fox",
+      "proposals": [
+        3841,
+        13477,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        760,
+        3841,
+        13477
+      ],
+      "text": "The quick brown"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_02",
+    "block": "x1",
+    "input_sha256": "afc0e63766a02d3a3c8f5de271faa3d2c4fb57b1de0002033a83b95f9b1596ce",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1891,
+        1857,
+        11,
+        869
+      ],
+      "text": "for index, value",
+      "proposals": [
+        1857,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        1891,
+        1857,
+        11
+      ],
+      "text": "for index,"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_03",
+    "block": "x1",
+    "input_sha256": "ac1c186ad83832893fa3fcbaa3b78c0e85e14ce7a35d601e0ce8cdf558a6517d",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1596,
+        3222,
+        1439,
+        50369
+      ],
+      "text": "We hold these truths",
+      "proposals": [
+        3222,
+        1439,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        1596,
+        3222,
+        1439
+      ],
+      "text": "We hold these"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_04",
+    "block": "x1",
+    "input_sha256": "d05324a398347a6eed39e2a577c78cd0ebccd6066e3ed9dd551c1757a25941c5",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1032,
+        361,
+        9377,
+        29
+      ],
+      "text": "#include <iostream>",
+      "proposals": [
+        361,
+        9377,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        1032,
+        361,
+        9377
+      ],
+      "text": "#include <iostream"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_05",
+    "block": "x1",
+    "input_sha256": "544fc774b912757efb1b3014db387f35c89bd7e60cb7d94e8f65b02b2bef4edf",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        760,
+        1118,
+        3065,
+        310
+      ],
+      "text": "The first thing to",
+      "proposals": [
+        1118,
+        3065,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        760,
+        1118,
+        3065
+      ],
+      "text": "The first thing"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_06",
+    "block": "x1",
+    "input_sha256": "b49b468ce8b957777dcd0a17f814cb6a5ee7202fc372ecd904adb6223ad58ec7",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        464,
+        2857,
+        198,
+        1445
+      ],
+      "text": "import json\nfrom",
+      "proposals": [
+        2857,
+        198,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        464,
+        2857,
+        198
+      ],
+      "text": "import json\n"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_07",
+    "block": "x1",
+    "input_sha256": "65f6a8024daeb22ed0d9e1bb298b358888f33897959045730699b2bf217684c8",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        12162,
+        5028,
+        264,
+        854
+      ],
+      "text": "Once upon a time",
+      "proposals": [
+        5028,
+        264,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        12162,
+        5028,
+        264
+      ],
+      "text": "Once upon a"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_08",
+    "block": "x1",
+    "input_sha256": "82846479ca75c48904465ef8daae7c912583d383eb83ea2b5452fe6279c275cd",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        727,
+        9057,
+        3553,
+        25
+      ],
+      "text": "def square(value:",
+      "proposals": [
+        9057,
+        3553,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        727,
+        9057,
+        3553
+      ],
+      "text": "def square(value"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_09",
+    "block": "x1",
+    "input_sha256": "a629ea8d07007e770a149bb57a6f4e3a516ab22388d92b36356616321d885986",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        760,
+        3841,
+        13477,
+        37550
+      ],
+      "text": "The quick brown fox",
+      "proposals": [
+        3841,
+        13477,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        760,
+        3841,
+        13477
+      ],
+      "text": "The quick brown"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_10",
+    "block": "x1",
+    "input_sha256": "d391a98114187251eebb12e49c19620027e24908c8a4ae2453c450d040345ea3",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1891,
+        1857,
+        11,
+        869
+      ],
+      "text": "for index, value",
+      "proposals": [
+        1857,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        1891,
+        1857,
+        11
+      ],
+      "text": "for index,"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_11",
+    "block": "x1",
+    "input_sha256": "9fd7fa09d6ae7422757a82afdb37a043eb88626ead0a6a63641d156deccf2a78",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1596,
+        3222,
+        1439,
+        50369
+      ],
+      "text": "We hold these truths",
+      "proposals": [
+        3222,
+        1439,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        1596,
+        3222,
+        1439
+      ],
+      "text": "We hold these"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_12",
+    "block": "x1",
+    "input_sha256": "720ff2edfb1fb5f3e328ba5f349bff7b97c0e91cacca6ee4183e78302ebc14ca",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1032,
+        361,
+        9377,
+        29
+      ],
+      "text": "#include <iostream>",
+      "proposals": [
+        361,
+        9377,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        1032,
+        361,
+        9377
+      ],
+      "text": "#include <iostream"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_13",
+    "block": "x1",
+    "input_sha256": "7c11ccbc2cabb8619942ae2b2c9c7f856c971dff28b68b20909aef09dd501c6b",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        760,
+        1118,
+        3065,
+        310
+      ],
+      "text": "The first thing to",
+      "proposals": [
+        1118,
+        3065,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        760,
+        1118,
+        3065
+      ],
+      "text": "The first thing"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_14",
+    "block": "x1",
+    "input_sha256": "c484d5e7f08d36c84bacf42b9a0faffc358ef21750af6a72d1df598ee3c1081a",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        464,
+        2857,
+        198,
+        1445
+      ],
+      "text": "import json\nfrom",
+      "proposals": [
+        2857,
+        198,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        464,
+        2857,
+        198
+      ],
+      "text": "import json\n"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_15",
+    "block": "x1",
+    "input_sha256": "ef753edbf9c58adcca832929a44eff141c226323ec18aba2ec8bae5e5b747dd9",
+    "g": {
+      "run": "df3-x1-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        12162,
+        5028,
+        264,
+        854
+      ],
+      "text": "Once upon a time",
+      "proposals": [
+        5028,
+        264,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        12162,
+        5028,
+        264
+      ],
+      "text": "Once upon a"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_00",
+    "block": "x1",
+    "input_sha256": "c8d7b69e1c4f0141905f26947fabf56789122def3cf095c80d6285db8f453aa8",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        727,
+        9057,
+        3553,
+        25,
+        514,
+        8,
+        1411,
+        514
+      ],
+      "text": "def square(value: int) -> int",
+      "proposals": [
+        9057,
+        3553,
+        25,
+        514,
+        8,
+        1411,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        727,
+        9057,
+        3553,
+        25,
+        514,
+        8,
+        1411
+      ],
+      "text": "def square(value: int) ->"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_01",
+    "block": "x1",
+    "input_sha256": "5581de3560c67655cae4088e8341451b052b04067e5521325fd3cc756260587c",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        760,
+        3841,
+        13477,
+        37550,
+        33075,
+        888,
+        279,
+        15217
+      ],
+      "text": "The quick brown fox jumps over the lazy",
+      "proposals": [
+        3841,
+        13477,
+        12897,
+        33075,
+        888,
+        279,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        760,
+        3841,
+        13477,
+        37550,
+        33075,
+        888,
+        279
+      ],
+      "text": "The quick brown fox jumps over the"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_02",
+    "block": "x1",
+    "input_sha256": "afc0e63766a02d3a3c8f5de271faa3d2c4fb57b1de0002033a83b95f9b1596ce",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        1891,
+        1857,
+        11,
+        869,
+        303,
+        12867,
+        19490,
+        1590
+      ],
+      "text": "for index, value in enumerate(values):",
+      "proposals": [
+        1857,
+        11,
+        869,
+        303,
+        12867,
+        19490,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        1891,
+        1857,
+        11,
+        869,
+        303,
+        12867,
+        19490
+      ],
+      "text": "for index, value in enumerate(values"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_03",
+    "block": "x1",
+    "input_sha256": "ac1c186ad83832893fa3fcbaa3b78c0e85e14ce7a35d601e0ce8cdf558a6517d",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1596,
+        3222,
+        1439,
+        50369,
+        310,
+        381,
+        638,
+        5478
+      ],
+      "text": "We hold these truths to be self-e",
+      "proposals": [
+        3222,
+        1439,
+        21306,
+        310,
+        381,
+        638,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        1596,
+        3222,
+        1439,
+        50369,
+        310,
+        381,
+        638
+      ],
+      "text": "We hold these truths to be self"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_04",
+    "block": "x1",
+    "input_sha256": "d05324a398347a6eed39e2a577c78cd0ebccd6066e3ed9dd551c1757a25941c5",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        1032,
+        361,
+        9377,
+        29,
+        198,
+        1032,
+        361,
+        3112
+      ],
+      "text": "#include <iostream>\n#include <vector",
+      "proposals": [
+        361,
+        9377,
+        29,
+        198,
+        1032,
+        361,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        1032,
+        361,
+        9377,
+        29,
+        198,
+        1032,
+        361
+      ],
+      "text": "#include <iostream>\n#include <"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_05",
+    "block": "x1",
+    "input_sha256": "544fc774b912757efb1b3014db387f35c89bd7e60cb7d94e8f65b02b2bef4edf",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        760,
+        1118,
+        3065,
+        310,
+        5909,
+        369,
+        421,
+        1017
+      ],
+      "text": "The first thing to remember is that there",
+      "proposals": [
+        1118,
+        3065,
+        310,
+        5909,
+        369,
+        421,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        760,
+        1118,
+        3065,
+        310,
+        5909,
+        369,
+        421
+      ],
+      "text": "The first thing to remember is that"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_06",
+    "block": "x1",
+    "input_sha256": "b49b468ce8b957777dcd0a17f814cb6a5ee7202fc372ecd904adb6223ad58ec7",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 3,
+      "lookup": 0,
+      "ids": [
+        464,
+        2857,
+        198,
+        1445,
+        51372,
+        1120,
+        7683,
+        198
+      ],
+      "text": "import json\nfrom pathlib import Path\n",
+      "proposals": [
+        2857,
+        198,
+        1445,
+        1752,
+        1120,
+        7683,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        464,
+        2857,
+        198,
+        1445,
+        51372,
+        1120,
+        7683
+      ],
+      "text": "import json\nfrom pathlib import Path"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_07",
+    "block": "x1",
+    "input_sha256": "65f6a8024daeb22ed0d9e1bb298b358888f33897959045730699b2bf217684c8",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        12162,
+        5028,
+        264,
+        854,
+        11,
+        303,
+        264,
+        4128
+      ],
+      "text": "Once upon a time, in a land",
+      "proposals": [
+        5028,
+        264,
+        854,
+        11,
+        303,
+        264,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        12162,
+        5028,
+        264,
+        854,
+        11,
+        303,
+        264
+      ],
+      "text": "Once upon a time, in a"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_08",
+    "block": "x1",
+    "input_sha256": "82846479ca75c48904465ef8daae7c912583d383eb83ea2b5452fe6279c275cd",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        727,
+        9057,
+        3553,
+        25,
+        514,
+        8,
+        1411,
+        514
+      ],
+      "text": "def square(value: int) -> int",
+      "proposals": [
+        9057,
+        3553,
+        25,
+        514,
+        8,
+        1411,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        727,
+        9057,
+        3553,
+        25,
+        514,
+        8,
+        1411
+      ],
+      "text": "def square(value: int) ->"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_09",
+    "block": "x1",
+    "input_sha256": "a629ea8d07007e770a149bb57a6f4e3a516ab22388d92b36356616321d885986",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        760,
+        3841,
+        13477,
+        37550,
+        33075,
+        888,
+        279,
+        15217
+      ],
+      "text": "The quick brown fox jumps over the lazy",
+      "proposals": [
+        3841,
+        13477,
+        12897,
+        33075,
+        888,
+        279,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        760,
+        3841,
+        13477,
+        37550,
+        33075,
+        888,
+        279
+      ],
+      "text": "The quick brown fox jumps over the"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_10",
+    "block": "x1",
+    "input_sha256": "d391a98114187251eebb12e49c19620027e24908c8a4ae2453c450d040345ea3",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        1891,
+        1857,
+        11,
+        869,
+        303,
+        12867,
+        19490,
+        1590
+      ],
+      "text": "for index, value in enumerate(values):",
+      "proposals": [
+        1857,
+        11,
+        869,
+        303,
+        12867,
+        19490,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        1891,
+        1857,
+        11,
+        869,
+        303,
+        12867,
+        19490
+      ],
+      "text": "for index, value in enumerate(values"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_11",
+    "block": "x1",
+    "input_sha256": "9fd7fa09d6ae7422757a82afdb37a043eb88626ead0a6a63641d156deccf2a78",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1596,
+        3222,
+        1439,
+        50369,
+        310,
+        381,
+        638,
+        5478
+      ],
+      "text": "We hold these truths to be self-e",
+      "proposals": [
+        3222,
+        1439,
+        21306,
+        310,
+        381,
+        638,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        1596,
+        3222,
+        1439,
+        50369,
+        310,
+        381,
+        638
+      ],
+      "text": "We hold these truths to be self"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_12",
+    "block": "x1",
+    "input_sha256": "720ff2edfb1fb5f3e328ba5f349bff7b97c0e91cacca6ee4183e78302ebc14ca",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        1032,
+        361,
+        9377,
+        29,
+        198,
+        1032,
+        361,
+        3112
+      ],
+      "text": "#include <iostream>\n#include <vector",
+      "proposals": [
+        361,
+        9377,
+        29,
+        198,
+        1032,
+        361,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        1032,
+        361,
+        9377,
+        29,
+        198,
+        1032,
+        361
+      ],
+      "text": "#include <iostream>\n#include <"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_13",
+    "block": "x1",
+    "input_sha256": "7c11ccbc2cabb8619942ae2b2c9c7f856c971dff28b68b20909aef09dd501c6b",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        760,
+        1118,
+        3065,
+        310,
+        5909,
+        369,
+        421,
+        1017
+      ],
+      "text": "The first thing to remember is that there",
+      "proposals": [
+        1118,
+        3065,
+        310,
+        5909,
+        369,
+        421,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        760,
+        1118,
+        3065,
+        310,
+        5909,
+        369,
+        421
+      ],
+      "text": "The first thing to remember is that"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_14",
+    "block": "x1",
+    "input_sha256": "c484d5e7f08d36c84bacf42b9a0faffc358ef21750af6a72d1df598ee3c1081a",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 3,
+      "lookup": 0,
+      "ids": [
+        464,
+        2857,
+        198,
+        1445,
+        51372,
+        1120,
+        7683,
+        198
+      ],
+      "text": "import json\nfrom pathlib import Path\n",
+      "proposals": [
+        2857,
+        198,
+        1445,
+        1752,
+        1120,
+        7683,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        464,
+        2857,
+        198,
+        1445,
+        51372,
+        1120,
+        7683
+      ],
+      "text": "import json\nfrom pathlib import Path"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_15",
+    "block": "x1",
+    "input_sha256": "ef753edbf9c58adcca832929a44eff141c226323ec18aba2ec8bae5e5b747dd9",
+    "g": {
+      "run": "df7-x1-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        12162,
+        5028,
+        264,
+        854,
+        11,
+        303,
+        264,
+        4128
+      ],
+      "text": "Once upon a time, in a land",
+      "proposals": [
+        5028,
+        264,
+        854,
+        11,
+        303,
+        264,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x1-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        12162,
+        5028,
+        264,
+        854,
+        11,
+        303,
+        264
+      ],
+      "text": "Once upon a time, in a"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_00",
+    "block": "x2",
+    "input_sha256": "c8d7b69e1c4f0141905f26947fabf56789122def3cf095c80d6285db8f453aa8",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        727,
+        9057
+      ],
+      "text": "def square",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        727,
+        9057
+      ],
+      "text": "def square"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_01",
+    "block": "x2",
+    "input_sha256": "5581de3560c67655cae4088e8341451b052b04067e5521325fd3cc756260587c",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        760,
+        3841
+      ],
+      "text": "The quick",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        760,
+        3841
+      ],
+      "text": "The quick"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_02",
+    "block": "x2",
+    "input_sha256": "afc0e63766a02d3a3c8f5de271faa3d2c4fb57b1de0002033a83b95f9b1596ce",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        1891,
+        1857
+      ],
+      "text": "for index",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        1891,
+        1857
+      ],
+      "text": "for index"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_03",
+    "block": "x2",
+    "input_sha256": "ac1c186ad83832893fa3fcbaa3b78c0e85e14ce7a35d601e0ce8cdf558a6517d",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        1596,
+        3222
+      ],
+      "text": "We hold",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        1596,
+        3222
+      ],
+      "text": "We hold"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_04",
+    "block": "x2",
+    "input_sha256": "d05324a398347a6eed39e2a577c78cd0ebccd6066e3ed9dd551c1757a25941c5",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        1032,
+        361
+      ],
+      "text": "#include <",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        1032,
+        361
+      ],
+      "text": "#include <"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_05",
+    "block": "x2",
+    "input_sha256": "544fc774b912757efb1b3014db387f35c89bd7e60cb7d94e8f65b02b2bef4edf",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        760,
+        1118
+      ],
+      "text": "The first",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        760,
+        1118
+      ],
+      "text": "The first"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_06",
+    "block": "x2",
+    "input_sha256": "b49b468ce8b957777dcd0a17f814cb6a5ee7202fc372ecd904adb6223ad58ec7",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        464,
+        2857
+      ],
+      "text": "import json",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        464,
+        2857
+      ],
+      "text": "import json"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_07",
+    "block": "x2",
+    "input_sha256": "65f6a8024daeb22ed0d9e1bb298b358888f33897959045730699b2bf217684c8",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        12162,
+        5028
+      ],
+      "text": "Once upon",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        12162,
+        5028
+      ],
+      "text": "Once upon"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_08",
+    "block": "x2",
+    "input_sha256": "82846479ca75c48904465ef8daae7c912583d383eb83ea2b5452fe6279c275cd",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        727,
+        9057
+      ],
+      "text": "def square",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        727,
+        9057
+      ],
+      "text": "def square"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_09",
+    "block": "x2",
+    "input_sha256": "a629ea8d07007e770a149bb57a6f4e3a516ab22388d92b36356616321d885986",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        760,
+        3841
+      ],
+      "text": "The quick",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        760,
+        3841
+      ],
+      "text": "The quick"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_10",
+    "block": "x2",
+    "input_sha256": "d391a98114187251eebb12e49c19620027e24908c8a4ae2453c450d040345ea3",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        1891,
+        1857
+      ],
+      "text": "for index",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        1891,
+        1857
+      ],
+      "text": "for index"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_11",
+    "block": "x2",
+    "input_sha256": "9fd7fa09d6ae7422757a82afdb37a043eb88626ead0a6a63641d156deccf2a78",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        1596,
+        3222
+      ],
+      "text": "We hold",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        1596,
+        3222
+      ],
+      "text": "We hold"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_12",
+    "block": "x2",
+    "input_sha256": "720ff2edfb1fb5f3e328ba5f349bff7b97c0e91cacca6ee4183e78302ebc14ca",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        1032,
+        361
+      ],
+      "text": "#include <",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        1032,
+        361
+      ],
+      "text": "#include <"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_13",
+    "block": "x2",
+    "input_sha256": "7c11ccbc2cabb8619942ae2b2c9c7f856c971dff28b68b20909aef09dd501c6b",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        760,
+        1118
+      ],
+      "text": "The first",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        760,
+        1118
+      ],
+      "text": "The first"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_14",
+    "block": "x2",
+    "input_sha256": "c484d5e7f08d36c84bacf42b9a0faffc358ef21750af6a72d1df598ee3c1081a",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        464,
+        2857
+      ],
+      "text": "import json",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        464,
+        2857
+      ],
+      "text": "import json"
+    }
+  },
+  {
+    "width": 1,
+    "case": "fixed_15",
+    "block": "x2",
+    "input_sha256": "ef753edbf9c58adcca832929a44eff141c226323ec18aba2ec8bae5e5b747dd9",
+    "g": {
+      "run": "ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "lookup": 0,
+      "ids": [
+        12162,
+        5028
+      ],
+      "text": "Once upon",
+      "proposals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43ar-x2-clr-fixed1",
+      "observed": 1,
+      "accepted": 0,
+      "rounds": 0,
+      "ids": [
+        12162,
+        5028
+      ],
+      "text": "Once upon"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_00",
+    "block": "x2",
+    "input_sha256": "c8d7b69e1c4f0141905f26947fabf56789122def3cf095c80d6285db8f453aa8",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        727,
+        9057,
+        3553,
+        25
+      ],
+      "text": "def square(value:",
+      "proposals": [
+        9057,
+        3553,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        727,
+        9057,
+        3553
+      ],
+      "text": "def square(value"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_01",
+    "block": "x2",
+    "input_sha256": "5581de3560c67655cae4088e8341451b052b04067e5521325fd3cc756260587c",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        760,
+        3841,
+        13477,
+        37550
+      ],
+      "text": "The quick brown fox",
+      "proposals": [
+        3841,
+        13477,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        760,
+        3841,
+        13477
+      ],
+      "text": "The quick brown"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_02",
+    "block": "x2",
+    "input_sha256": "afc0e63766a02d3a3c8f5de271faa3d2c4fb57b1de0002033a83b95f9b1596ce",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1891,
+        1857,
+        11,
+        869
+      ],
+      "text": "for index, value",
+      "proposals": [
+        1857,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        1891,
+        1857,
+        11
+      ],
+      "text": "for index,"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_03",
+    "block": "x2",
+    "input_sha256": "ac1c186ad83832893fa3fcbaa3b78c0e85e14ce7a35d601e0ce8cdf558a6517d",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1596,
+        3222,
+        1439,
+        50369
+      ],
+      "text": "We hold these truths",
+      "proposals": [
+        3222,
+        1439,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        1596,
+        3222,
+        1439
+      ],
+      "text": "We hold these"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_04",
+    "block": "x2",
+    "input_sha256": "d05324a398347a6eed39e2a577c78cd0ebccd6066e3ed9dd551c1757a25941c5",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1032,
+        361,
+        9377,
+        29
+      ],
+      "text": "#include <iostream>",
+      "proposals": [
+        361,
+        9377,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        1032,
+        361,
+        9377
+      ],
+      "text": "#include <iostream"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_05",
+    "block": "x2",
+    "input_sha256": "544fc774b912757efb1b3014db387f35c89bd7e60cb7d94e8f65b02b2bef4edf",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        760,
+        1118,
+        3065,
+        310
+      ],
+      "text": "The first thing to",
+      "proposals": [
+        1118,
+        3065,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        760,
+        1118,
+        3065
+      ],
+      "text": "The first thing"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_06",
+    "block": "x2",
+    "input_sha256": "b49b468ce8b957777dcd0a17f814cb6a5ee7202fc372ecd904adb6223ad58ec7",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        464,
+        2857,
+        198,
+        1445
+      ],
+      "text": "import json\nfrom",
+      "proposals": [
+        2857,
+        198,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        464,
+        2857,
+        198
+      ],
+      "text": "import json\n"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_07",
+    "block": "x2",
+    "input_sha256": "65f6a8024daeb22ed0d9e1bb298b358888f33897959045730699b2bf217684c8",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        12162,
+        5028,
+        264,
+        854
+      ],
+      "text": "Once upon a time",
+      "proposals": [
+        5028,
+        264,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        12162,
+        5028,
+        264
+      ],
+      "text": "Once upon a"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_08",
+    "block": "x2",
+    "input_sha256": "82846479ca75c48904465ef8daae7c912583d383eb83ea2b5452fe6279c275cd",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        727,
+        9057,
+        3553,
+        25
+      ],
+      "text": "def square(value:",
+      "proposals": [
+        9057,
+        3553,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        727,
+        9057,
+        3553
+      ],
+      "text": "def square(value"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_09",
+    "block": "x2",
+    "input_sha256": "a629ea8d07007e770a149bb57a6f4e3a516ab22388d92b36356616321d885986",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        760,
+        3841,
+        13477,
+        37550
+      ],
+      "text": "The quick brown fox",
+      "proposals": [
+        3841,
+        13477,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        760,
+        3841,
+        13477
+      ],
+      "text": "The quick brown"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_10",
+    "block": "x2",
+    "input_sha256": "d391a98114187251eebb12e49c19620027e24908c8a4ae2453c450d040345ea3",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1891,
+        1857,
+        11,
+        869
+      ],
+      "text": "for index, value",
+      "proposals": [
+        1857,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        1891,
+        1857,
+        11
+      ],
+      "text": "for index,"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_11",
+    "block": "x2",
+    "input_sha256": "9fd7fa09d6ae7422757a82afdb37a043eb88626ead0a6a63641d156deccf2a78",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1596,
+        3222,
+        1439,
+        50369
+      ],
+      "text": "We hold these truths",
+      "proposals": [
+        3222,
+        1439,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        1596,
+        3222,
+        1439
+      ],
+      "text": "We hold these"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_12",
+    "block": "x2",
+    "input_sha256": "720ff2edfb1fb5f3e328ba5f349bff7b97c0e91cacca6ee4183e78302ebc14ca",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1032,
+        361,
+        9377,
+        29
+      ],
+      "text": "#include <iostream>",
+      "proposals": [
+        361,
+        9377,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        1032,
+        361,
+        9377
+      ],
+      "text": "#include <iostream"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_13",
+    "block": "x2",
+    "input_sha256": "7c11ccbc2cabb8619942ae2b2c9c7f856c971dff28b68b20909aef09dd501c6b",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        760,
+        1118,
+        3065,
+        310
+      ],
+      "text": "The first thing to",
+      "proposals": [
+        1118,
+        3065,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        760,
+        1118,
+        3065
+      ],
+      "text": "The first thing"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_14",
+    "block": "x2",
+    "input_sha256": "c484d5e7f08d36c84bacf42b9a0faffc358ef21750af6a72d1df598ee3c1081a",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        464,
+        2857,
+        198,
+        1445
+      ],
+      "text": "import json\nfrom",
+      "proposals": [
+        2857,
+        198,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        464,
+        2857,
+        198
+      ],
+      "text": "import json\n"
+    }
+  },
+  {
+    "width": 3,
+    "case": "fixed_15",
+    "block": "x2",
+    "input_sha256": "ef753edbf9c58adcca832929a44eff141c226323ec18aba2ec8bae5e5b747dd9",
+    "g": {
+      "run": "df3-x2-dc0-p0-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        12162,
+        5028,
+        264,
+        854
+      ],
+      "text": "Once upon a time",
+      "proposals": [
+        5028,
+        264,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed3",
+      "observed": 3,
+      "accepted": 2,
+      "rounds": 1,
+      "ids": [
+        12162,
+        5028,
+        264
+      ],
+      "text": "Once upon a"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_00",
+    "block": "x2",
+    "input_sha256": "c8d7b69e1c4f0141905f26947fabf56789122def3cf095c80d6285db8f453aa8",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        727,
+        9057,
+        3553,
+        25,
+        514,
+        8,
+        1411,
+        514
+      ],
+      "text": "def square(value: int) -> int",
+      "proposals": [
+        9057,
+        3553,
+        25,
+        514,
+        8,
+        1411,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        727,
+        9057,
+        3553,
+        25,
+        514,
+        8,
+        1411
+      ],
+      "text": "def square(value: int) ->"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_01",
+    "block": "x2",
+    "input_sha256": "5581de3560c67655cae4088e8341451b052b04067e5521325fd3cc756260587c",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        760,
+        3841,
+        13477,
+        37550,
+        33075,
+        888,
+        279,
+        15217
+      ],
+      "text": "The quick brown fox jumps over the lazy",
+      "proposals": [
+        3841,
+        13477,
+        12897,
+        33075,
+        888,
+        279,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        760,
+        3841,
+        13477,
+        37550,
+        33075,
+        888,
+        279
+      ],
+      "text": "The quick brown fox jumps over the"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_02",
+    "block": "x2",
+    "input_sha256": "afc0e63766a02d3a3c8f5de271faa3d2c4fb57b1de0002033a83b95f9b1596ce",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        1891,
+        1857,
+        11,
+        869,
+        303,
+        12867,
+        19490,
+        1590
+      ],
+      "text": "for index, value in enumerate(values):",
+      "proposals": [
+        1857,
+        11,
+        869,
+        303,
+        12867,
+        19490,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        1891,
+        1857,
+        11,
+        869,
+        303,
+        12867,
+        19490
+      ],
+      "text": "for index, value in enumerate(values"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_03",
+    "block": "x2",
+    "input_sha256": "ac1c186ad83832893fa3fcbaa3b78c0e85e14ce7a35d601e0ce8cdf558a6517d",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1596,
+        3222,
+        1439,
+        50369,
+        310,
+        381,
+        638,
+        5478
+      ],
+      "text": "We hold these truths to be self-e",
+      "proposals": [
+        3222,
+        1439,
+        21306,
+        310,
+        381,
+        638,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        1596,
+        3222,
+        1439,
+        50369,
+        310,
+        381,
+        638
+      ],
+      "text": "We hold these truths to be self"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_04",
+    "block": "x2",
+    "input_sha256": "d05324a398347a6eed39e2a577c78cd0ebccd6066e3ed9dd551c1757a25941c5",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        1032,
+        361,
+        9377,
+        29,
+        198,
+        1032,
+        361,
+        3112
+      ],
+      "text": "#include <iostream>\n#include <vector",
+      "proposals": [
+        361,
+        9377,
+        29,
+        198,
+        1032,
+        361,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        1032,
+        361,
+        9377,
+        29,
+        198,
+        1032,
+        361
+      ],
+      "text": "#include <iostream>\n#include <"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_05",
+    "block": "x2",
+    "input_sha256": "544fc774b912757efb1b3014db387f35c89bd7e60cb7d94e8f65b02b2bef4edf",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        760,
+        1118,
+        3065,
+        310,
+        5909,
+        369,
+        421,
+        1017
+      ],
+      "text": "The first thing to remember is that there",
+      "proposals": [
+        1118,
+        3065,
+        310,
+        5909,
+        369,
+        421,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        760,
+        1118,
+        3065,
+        310,
+        5909,
+        369,
+        421
+      ],
+      "text": "The first thing to remember is that"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_06",
+    "block": "x2",
+    "input_sha256": "b49b468ce8b957777dcd0a17f814cb6a5ee7202fc372ecd904adb6223ad58ec7",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 3,
+      "lookup": 0,
+      "ids": [
+        464,
+        2857,
+        198,
+        1445,
+        51372,
+        1120,
+        7683,
+        198
+      ],
+      "text": "import json\nfrom pathlib import Path\n",
+      "proposals": [
+        2857,
+        198,
+        1445,
+        1752,
+        1120,
+        7683,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        464,
+        2857,
+        198,
+        1445,
+        51372,
+        1120,
+        7683
+      ],
+      "text": "import json\nfrom pathlib import Path"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_07",
+    "block": "x2",
+    "input_sha256": "65f6a8024daeb22ed0d9e1bb298b358888f33897959045730699b2bf217684c8",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        12162,
+        5028,
+        264,
+        854,
+        11,
+        303,
+        264,
+        4128
+      ],
+      "text": "Once upon a time, in a land",
+      "proposals": [
+        5028,
+        264,
+        854,
+        11,
+        303,
+        264,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        12162,
+        5028,
+        264,
+        854,
+        11,
+        303,
+        264
+      ],
+      "text": "Once upon a time, in a"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_08",
+    "block": "x2",
+    "input_sha256": "82846479ca75c48904465ef8daae7c912583d383eb83ea2b5452fe6279c275cd",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        727,
+        9057,
+        3553,
+        25,
+        514,
+        8,
+        1411,
+        514
+      ],
+      "text": "def square(value: int) -> int",
+      "proposals": [
+        9057,
+        3553,
+        25,
+        514,
+        8,
+        1411,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        727,
+        9057,
+        3553,
+        25,
+        514,
+        8,
+        1411
+      ],
+      "text": "def square(value: int) ->"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_09",
+    "block": "x2",
+    "input_sha256": "a629ea8d07007e770a149bb57a6f4e3a516ab22388d92b36356616321d885986",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        760,
+        3841,
+        13477,
+        37550,
+        33075,
+        888,
+        279,
+        15217
+      ],
+      "text": "The quick brown fox jumps over the lazy",
+      "proposals": [
+        3841,
+        13477,
+        12897,
+        33075,
+        888,
+        279,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        760,
+        3841,
+        13477,
+        37550,
+        33075,
+        888,
+        279
+      ],
+      "text": "The quick brown fox jumps over the"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_10",
+    "block": "x2",
+    "input_sha256": "d391a98114187251eebb12e49c19620027e24908c8a4ae2453c450d040345ea3",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        1891,
+        1857,
+        11,
+        869,
+        303,
+        12867,
+        19490,
+        1590
+      ],
+      "text": "for index, value in enumerate(values):",
+      "proposals": [
+        1857,
+        11,
+        869,
+        303,
+        12867,
+        19490,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        1891,
+        1857,
+        11,
+        869,
+        303,
+        12867,
+        19490
+      ],
+      "text": "for index, value in enumerate(values"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_11",
+    "block": "x2",
+    "input_sha256": "9fd7fa09d6ae7422757a82afdb37a043eb88626ead0a6a63641d156deccf2a78",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 2,
+      "lookup": 0,
+      "ids": [
+        1596,
+        3222,
+        1439,
+        50369,
+        310,
+        381,
+        638,
+        5478
+      ],
+      "text": "We hold these truths to be self-e",
+      "proposals": [
+        3222,
+        1439,
+        21306,
+        310,
+        381,
+        638,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        1596,
+        3222,
+        1439,
+        50369,
+        310,
+        381,
+        638
+      ],
+      "text": "We hold these truths to be self"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_12",
+    "block": "x2",
+    "input_sha256": "720ff2edfb1fb5f3e328ba5f349bff7b97c0e91cacca6ee4183e78302ebc14ca",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        1032,
+        361,
+        9377,
+        29,
+        198,
+        1032,
+        361,
+        3112
+      ],
+      "text": "#include <iostream>\n#include <vector",
+      "proposals": [
+        361,
+        9377,
+        29,
+        198,
+        1032,
+        361,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        1032,
+        361,
+        9377,
+        29,
+        198,
+        1032,
+        361
+      ],
+      "text": "#include <iostream>\n#include <"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_13",
+    "block": "x2",
+    "input_sha256": "7c11ccbc2cabb8619942ae2b2c9c7f856c971dff28b68b20909aef09dd501c6b",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        760,
+        1118,
+        3065,
+        310,
+        5909,
+        369,
+        421,
+        1017
+      ],
+      "text": "The first thing to remember is that there",
+      "proposals": [
+        1118,
+        3065,
+        310,
+        5909,
+        369,
+        421,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        760,
+        1118,
+        3065,
+        310,
+        5909,
+        369,
+        421
+      ],
+      "text": "The first thing to remember is that"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_14",
+    "block": "x2",
+    "input_sha256": "c484d5e7f08d36c84bacf42b9a0faffc358ef21750af6a72d1df598ee3c1081a",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 3,
+      "lookup": 0,
+      "ids": [
+        464,
+        2857,
+        198,
+        1445,
+        51372,
+        1120,
+        7683,
+        198
+      ],
+      "text": "import json\nfrom pathlib import Path\n",
+      "proposals": [
+        2857,
+        198,
+        1445,
+        1752,
+        1120,
+        7683,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        464,
+        2857,
+        198,
+        1445,
+        51372,
+        1120,
+        7683
+      ],
+      "text": "import json\nfrom pathlib import Path"
+    }
+  },
+  {
+    "width": 7,
+    "case": "fixed_15",
+    "block": "x2",
+    "input_sha256": "ef753edbf9c58adcca832929a44eff141c226323ec18aba2ec8bae5e5b747dd9",
+    "g": {
+      "run": "df7-x2-dc0-p0-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "lookup": 0,
+      "ids": [
+        12162,
+        5028,
+        264,
+        854,
+        11,
+        303,
+        264,
+        4128
+      ],
+      "text": "Once upon a time, in a land",
+      "proposals": [
+        5028,
+        264,
+        854,
+        11,
+        303,
+        264,
+        0
+      ]
+    },
+    "u": {
+      "run": "u43df-x2-clr-fixed7",
+      "observed": 7,
+      "accepted": 6,
+      "rounds": 1,
+      "ids": [
+        12162,
+        5028,
+        264,
+        854,
+        11,
+        303,
+        264
+      ],
+      "text": "Once upon a time, in a"
+    }
+  }
+]

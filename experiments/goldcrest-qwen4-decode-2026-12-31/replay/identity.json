@@ -1,0 +1,203 @@
+{
+  "base_arguments": [
+    "--serve",
+    "--pack",
+    "pack",
+    "--native",
+    "trunk40.gguf",
+    "--native-dense-gguf",
+    "trunk40.gguf",
+    "--ple-gguf",
+    "Qwen4-35B-A3B-engram-BF16.gguf_file",
+    "--expert-profile",
+    "profile.bin",
+    "--expert-cache",
+    "10240",
+    "--mmap-experts",
+    "--prefill",
+    "32768",
+    "--ple-io",
+    "ram",
+    "--mtp",
+    "mtp",
+    "--spec",
+    "3",
+    "--spec-min-p",
+    "0.5",
+    "--max-context",
+    "262144",
+    "--kv",
+    "int8",
+    "--kv-resident",
+    "0",
+    "--prompt-cache",
+    "6",
+    "--conversation-cache-mib",
+    "0",
+    "--conversation-cache-slots",
+    "4",
+    "--conversation-cache-min-free-mib",
+    "16384",
+    "--conversation-spill-mib",
+    "0",
+    "--vram-reserve-mib",
+    "1536",
+    "--tail-role-token",
+    "846"
+  ],
+  "base_environment": {
+    "OMP_NUM_THREADS": "3",
+    "OPENBLAS_NUM_THREADS": "1",
+    "ROC_ACTIVE_WAIT_TIMEOUT": "0",
+    "ROC_CPU_WAIT_FOR_SIGNAL": "1",
+    "STRATA_ATTN_V3": "1",
+    "STRATA_CACHE_MESSAGE_BOUNDARY": "1",
+    "STRATA_CACHE_SHORT_PREFIX": "1",
+    "STRATA_CONV_CACHE_GDSF": "1",
+    "STRATA_DRAFT_LOG": "1",
+    "STRATA_EVICT_VRAM_PAGE_CACHE": "1",
+    "STRATA_HALO_Q4": "1",
+    "STRATA_HALO_Q4_DOWN_EXACT": "1",
+    "STRATA_HALO_Q4_EXACT": "0",
+    "STRATA_HALO_Q4_EXPERT_WMMA": "1",
+    "STRATA_HALO_Q4_GATES": "1",
+    "STRATA_HALO_Q4_INJECT_EXACT": "1",
+    "STRATA_HALO_Q4_ORDERED": "padded",
+    "STRATA_HALO_Q4_RESIDENT": "1",
+    "STRATA_HALO_Q4_ROUTE_PLAN": "1",
+    "STRATA_HALO_Q4_SIDE_SHARED": "1",
+    "STRATA_HALO_Q4_SIDE_Z": "1",
+    "STRATA_HALO_Q4_WIDE": "1",
+    "STRATA_PF_FUSED": "0",
+    "STRATA_PLE_COMPACT": "1",
+    "STRATA_PLE_COPY_STREAM": "1",
+    "STRATA_R9700_Q4_DRAFT_TRACE": "1",
+    "STRATA_SELECT_LONG": "1",
+    "STRATA_SELECT_LONG_AT": "65536",
+    "STRATA_TOOL_ARGS_AS_WRITTEN": "1"
+  },
+  "external_source": "https://github.com/JohannesBertens/strix-benchmarks/tree/2b048ecd0f2e9a0936e390e605890e3b55034d17",
+  "files_bytes_sha256": {
+    "Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf": [
+      240356608,
+      "a03cca1d7211e663fd032689fe8c128c7d7e8cb47f19632747875fa75cee0cac"
+    ],
+    "Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf": [
+      38232743776,
+      "6c05843b3969dfe5cddd363859390cbd3c945442feee71928c03a15ac539ba04"
+    ],
+    "Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf": [
+      40960917696,
+      "7acac59cc1bc60d702b85cb99bee81f9912a011b91e6051f836af5d45f70ad49"
+    ],
+    "Qwen4-35B-A3B-engram-BF16.gguf_file": [
+      40960917696,
+      "a58ad32bc6398722fb79ea3a67f3cce6ac43888cec3842aefd0e10d52016a68f"
+    ],
+    "expert-profile.bin": [
+      81944,
+      "2d2b771dcf90d3a9d56b0ebb4180717eade94adbf4392308dfe90782040a292c"
+    ],
+    "gfx1151-hipblaslt-100401.txt": [
+      2686,
+      "7e9e4e81b2306cab0906936e1e836fdf7f2f4e0805d17ab7596ea398a0946ac9"
+    ],
+    "gufo": [
+      129781808,
+      "29bb8ee2a27e40bd4c0396aa987825e17c69170a9289fb241405e84454f8bcfd"
+    ],
+    "gufo_0.43.0-1_amd64.deb": [
+      29515448,
+      "45b320679ec436289bb95f7b4695c94cd5518d55b38afeef00598ffa9009904d"
+    ],
+    "mtp/dense.bin": [
+      67713024,
+      "fa66b5de96f09ff0bddf25d37d61f9a8318dee7636433536440d6076d0ef6694"
+    ],
+    "mtp/dense.txt": [
+      1634,
+      "0783d54a4d1627f8e01e880b65478b6c354c9f4ebb361757ed5e4436f7164197"
+    ],
+    "mtp/draft_vocab.bin": [
+      425196,
+      "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91"
+    ],
+    "mtp/experts.bin": [
+      855638016,
+      "ce12b1ecc17ca63297eaa2c10a1a64da1393767c07b9e0d59899ddf6638ed512"
+    ],
+    "mtp/experts.txt": [
+      86,
+      "8765f26a2b1733859fac05904299c432a715c48b655ab78bb5e796bd071cb253"
+    ],
+    "pack/conversions.json": [
+      128379,
+      "172f06d5f5cf3f3e5ff923005d2edfaab0a77e3b0f35308f1cae03b79298a668"
+    ],
+    "pack/dense.bin": [
+      776098304,
+      "592b2e1fe3aca33a22e752fa0634d478d7822959d19b97b07feb6fd2ca3dbd92"
+    ],
+    "pack/index.txt": [
+      77056,
+      "e0e286ad435fabba6f0cad632e6ed31aa0bd0506930bc4623df618f1285874e2"
+    ],
+    "pack/native_experts.txt": [
+      2659,
+      "71375247e5a401999e08d42bd8a9402d85b6b8053eeba835ab26d3c338a89d71"
+    ],
+    "pack/tokenizer/chat_template.jinja": [
+      11373,
+      "50383841da44f207c2963a785171af043576cd160e905140878537cf72dd4e78"
+    ],
+    "pack/tokenizer/merges.txt": [
+      3353258,
+      "4ba698529766c7a2f5052083ea10cdf2485577f5237a332ee291054eb11e3332"
+    ],
+    "pack/tokenizer/token_type.json": [
+      744960,
+      "4b6efcb1612066847b5ad7522d44908d311484f022bd521f470daa621c29db36"
+    ],
+    "pack/tokenizer/tokenizer.json": [
+      523,
+      "c931255288f4b36a41a5dab6e5d764c139fd9b69e29711c6cef1839369b986d2"
+    ],
+    "pack/tokenizer/vocab.json": [
+      5737005,
+      "4ba64f0332abcfb0b600b7df1537d1e836e68009d5fb7cdb77339738dc6365c4"
+    ],
+    "qwen4-35b-a3b-dflash2.q4_0-selq4.pack": [
+      222655488,
+      "5998c27230a728413d0011a3f9522ea9f856b1ccd8d7f078c4a3335b62ff008b"
+    ],
+    "strata": [
+      77276784,
+      "9cc8a1b4912251da157ca715b94a85c11c35fc5b99d186e4e1b7135b7c40499a"
+    ],
+    "trunk40.gguf": [
+      37317581696,
+      "ded1eb843f10d516c4f85a9be0784c48c1c0c1fef7cf02bdbc38196ab68270ef"
+    ]
+  },
+  "machine": {
+    "cpu": "AMD Ryzen AI Max+ 395",
+    "cpu_governor": "performance",
+    "driver": "amdgpu",
+    "gpu": "AMD Radeon 8060S (gfx1151), 40 CUs",
+    "gpu_policy": "high",
+    "kernel": "7.0.0-56-generic",
+    "memory_GB": 128,
+    "os": "Ubuntu 26.04.1 LTS",
+    "rocm": "7.14.1"
+  },
+  "release": {
+    "binary_sha256": "9cc8a1b4912251da157ca715b94a85c11c35fc5b99d186e4e1b7135b7c40499a",
+    "control_source": "b448e7ee97749090d8f13c1dade78a0b9902281a",
+    "engine_source": "5e4005bb91e3364f56bad1de4648ff3a251799d9",
+    "engine_version": "0.1.84",
+    "geometry": "q4_lite",
+    "revision": "2026.12.5",
+    "target": "gfx1151",
+    "upstream": "v0.2.34"
+  }
+}

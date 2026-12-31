@@ -1,0 +1,144 @@
+--- a/engine/src/kernels/cuda/fused_gr.cu
++++ b/engine/src/kernels/cuda/fused_gr.cu
+@@ -2440,7 +2440,7 @@
+ 
+ // STRATA_HC_Q8 on HIP gfx12: gr_up_q8_kernel with 32 columns / 512 threads a block, so a block owns a whole q8_1 group
+ // (STRATA_QFUSE_HC: no counter, no fence; the same arithmetic per value as gr_up_q8_kernel)
+-template <int T, int G = 1>
++template <int T, int G = 1, int Local = 0>
+ __global__ void __launch_bounds__(Q32_THREADS) gr_up_q8_q32_kernel(GrMulti m, const float* __restrict__ part,
+                                                            const float* __restrict__ ssg) {
+     __shared__ __align__(16) float lo[T][LR];
+@@ -2485,35 +2485,43 @@
+             }
+         }
+     };
+-    if (t < T * HC) {
+-        const int k = t / HC, c = t - k * HC;
+-        float ss = 0.0f;
+-#pragma unroll
+-        for (int j = 0; j < Q8_CPS; ++j) ss += ssg[k * Q8_NKC + c * Q8_CPS + j];
+-        const float r = rsqrtf(ss / (float) N + m.a[k].eps);
+-        rsS[k][c] = r;
+-        if (blockIdx.x == 0) m.a[k].rs[c] = r;
+-    }
+-    __syncthreads();
+-    for (int i = t; i < T * PR; i += Q32_THREADS) {
+-        const int k = i / PR, r = i - k * PR;
+-        if (r >= LR && (blockIdx.x != 0 || (m.a[k].w_inject == nullptr && m.a[k].q8_inject == nullptr))) continue;
+-        float sum = 0.0f;
+-#pragma unroll
+-        for (int c = 0; c < HC; ++c) {
+-            float p = 0.0f;
+-#pragma unroll
+-            for (int j = 0; j < Q8_CPS; ++j) p += part[((size_t) k * Q8_NKC + c * Q8_CPS + j) * PR + r];
+-            sum = fmaf(rsS[k][c], p, sum);
+-        }
+-        if (r < LR) {
+-            const float x = sum / (float) HC;
+-            lo[k][r] = x / (1.0f + __expf(-x));
+-        } else {
+-            m.a[k].inject_out[r - LR] = sum;
+-        }
+-    }
+-    __syncthreads();
++    if constexpr (Local == 2) {
++        // gr_mid already reduced all 8 partials with the same FP32 order.
++        if (t < T * HC) rsS[t / HC][t % HC] = m.a[t / HC].rs[t % HC];
++        for (int i = t; i < T * LR; i += Q32_THREADS)
++            lo[i / LR][i % LR] = m.a[i / LR].lo[i % LR];
++        __syncthreads();
++    } else {
++        if (t < T * HC) {
++            const int k = t / HC, c = t - k * HC;
++            float ss = 0.0f;
++#pragma unroll
++            for (int j = 0; j < Q8_CPS; ++j) ss += ssg[k * Q8_NKC + c * Q8_CPS + j];
++            const float r = rsqrtf(ss / (float) N + m.a[k].eps);
++            rsS[k][c] = r;
++            if (blockIdx.x == 0) m.a[k].rs[c] = r;
++        }
++        __syncthreads();
++        for (int i = t; i < T * PR; i += Q32_THREADS) {
++            const int k = i / PR, r = i - k * PR;
++            if (r >= LR && (blockIdx.x != 0 || (m.a[k].w_inject == nullptr && m.a[k].q8_inject == nullptr))) continue;
++            float sum = 0.0f;
++#pragma unroll
++            for (int c = 0; c < HC; ++c) {
++                float p = 0.0f;
++#pragma unroll
++                for (int j = 0; j < Q8_CPS; ++j) p += part[((size_t) k * Q8_NKC + c * Q8_CPS + j) * PR + r];
++                sum = fmaf(rsS[k][c], p, sum);
++            }
++            if (r < LR) {
++                const float x = sum / (float) HC;
++                lo[k][r] = x / (1.0f + __expf(-x));
++            } else {
++                m.a[k].inject_out[r - LR] = sum;
++            }
++        }
++        __syncthreads();
++    }
+ #pragma unroll
+     for (int sg = 0; sg < NG; ++sg) {
+         const int bf = 0;
+@@ -2550,17 +2558,20 @@
+         }
+     }
+     __syncthreads();
++    // For T <= 16, the same lane that writes mixed owns it for quantisation.
++    float local = 0.0f;
+     for (int i = t; i < T * Q32_COLS; i += Q32_THREADS) {
+         const int k = i / Q32_COLS, col = i - k * Q32_COLS;
+         float sum = 0.0f;
+ #pragma unroll
+         for (int c = 0; c < HC; ++c) sum += g[k][c][col];
+-        m.a[k].mixed[d0 + col] = sum / (float) HC;
+-    }
+-    __syncthreads();
+-    // the block owns the whole q8_1 group (32 columns): quantize it here (gr_up_q32_kernel's tail), no counter, no fence
++        local = sum / (float) HC;
++        m.a[k].mixed[d0 + col] = local;
++    }
++    if constexpr (!Local) __syncthreads();
++    else static_assert(T <= Q32_WARPS);
+     if (m.a[0].q8_mixed != nullptr && warp < T) {
+-        const float xi = m.a[warp].mixed[d0 + lane];
++        const float xi = Local ? local : m.a[warp].mixed[d0 + lane];
+         float amax = fabsf(xi), sum = xi;
+ #pragma unroll
+         for (int o = 16; o > 0; o >>= 1) amax = fmaxf(amax, __shfl_xor_sync(0xffffffffu, amax, o));
+@@ -5825,6 +5836,33 @@
+ #if !STRATA_GR_FAST_BUILD
+     if (m.a[0].q8_mixed != nullptr && qfuse_hc_local()) {   // HIP (not gfx906): the block owns a q8_1 group
+         static const int upg = [] { const char* v = std::getenv("STRATA_GR_Q32_G"); const int g = v ? std::atoi(v) : 1; return g == 2 || g == 4 || g == 8 ? g : 1; }();
++#if defined(STRATA_HIP_GFX1151) || defined(__HIPCC__)
++        if constexpr (T <= 8 && N == 2048 && HC == 4 && LR == 256) {
++            static const int local = [] {
++                const char* v = std::getenv("GOLDCREST_HC_LOCAL");
++                const int m = v ? std::atoi(v) : 0;
++                return m == 1 || m == 2 ? m : 0;
++            }();
++            static const int width = [] {
++                const char* v = std::getenv("GOLDCREST_HC_MIN");
++                return v ? std::atoi(v) : 1;
++            }();
++            if (local && upg == 1 && T >= width) {
++                if (local == 2) {
++                    for (int k = 0; k < T; ++k)
++                        if (!m.a[k].lo) {
++                            gr_up_q8_q32_kernel<T, 1><<<Q32_BLOCKS, Q32_THREADS, 0, st>>>(m, part, ssg);
++                            return;
++                        }
++                    gr_mid_q8_kernel<T><<<T, THREADS, 0, st>>>(m, part, ssg);
++                    gr_up_q8_q32_kernel<T, 1, 2><<<Q32_BLOCKS, Q32_THREADS, 0, st>>>(m, part, ssg);
++                } else {
++                    gr_up_q8_q32_kernel<T, 1, 1><<<Q32_BLOCKS, Q32_THREADS, 0, st>>>(m, part, ssg);
++                }
++                return;
++            }
++        }
++#endif
+         if (upg == 2) gr_up_q8_q32_kernel<T, 2><<<Q32_BLOCKS, Q32_THREADS, 0, st>>>(m, part, ssg);
+         else if (upg == 4) gr_up_q8_q32_kernel<T, 4><<<Q32_BLOCKS, Q32_THREADS, 0, st>>>(m, part, ssg);
+         else if (upg == 8) gr_up_q8_q32_kernel<T, 8><<<Q32_BLOCKS, Q32_THREADS, 0, st>>>(m, part, ssg);

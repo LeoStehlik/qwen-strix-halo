@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$(realpath "$0")")"
+for a in out/cpp-????????.exit;do
+  name=$(basename "$a" .exit)
+  grep -q '^main compiled' "out/$name.log" || continue
+  case $name in
+    cpp-0048e0c5) flags="-DBASE=0 -DCAP=64";;
+    cpp-62f23bba) flags="-DBASE=1 -DCAP=64 -DSCALAR";;
+    cpp-9c2b987b) flags="-DBASE=1 -DCAP=4 -DGENERIC";;
+    cpp-b7129105) flags="-DBASE=1 -DCAP=64";;
+    *)exit 2;;
+  esac
+  echo "$name"
+  {
+    printf '#define main submitted_program\n'
+    cat "$name.hpp"
+    printf '\n'
+    tail -n +3 independent.cpp
+  } | ./isolate 'cat >test.cpp
+  if ! g++ -std=c++20 -Wall -Wextra -pedantic -O1 -fmax-errors=4 '"$flags"' test.cpp -o check;then exit 3;fi
+  ulimit -c 0; ulimit -f 2048
+  timeout -s KILL 3s ./check' > "out/$name.ops" 2>&1 && code=0 || code=$?
+  echo "$code" >"out/$name.ops.exit"
+  tail -1 "out/$name.ops"
+done

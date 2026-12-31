@@ -1,0 +1,364 @@
+{
+  "timeline-ar-t-clr.json.gz": {
+    "mean_gap_before_kernel_us": {
+      "append": 25.070333333333334,
+      "apply": 66.5806,
+      "attn_chunk_q8_v3_kernel": 25.331266666666668,
+      "attn_merge_kernel": 22.532066666666665,
+      "bf16_f32_mmvf_aux1_kernel": 94.47933333333333,
+      "bf16_f32_mmvf_kernel": 48.6916,
+      "block_scores_multi_kernel": 25.198266666666665,
+      "block_topk_wide_kernel": 25.115,
+      "broadcast_kernel": 2.2626666666666666,
+      "broadcast_streams_kernel": 2.8051333333333335,
+      "combine": 94.30893333333333,
+      "conv_residual_kernel": 2.054466666666667,
+      "copy_from_mapped_kernel": 29.6622,
+      "copy_i32_from_mapped_kernel": 141.1434,
+      "gate": 21.2096,
+      "gate_kernel": 2.7142,
+      "gdn_ab_multi_kernel": 66.105,
+      "gdn_conv_l2_multi_kernel": 70.85506666666667,
+      "gdn_step_norm_multi_kernel": 67.6304,
+      "gr_down_q8_fast_kernel": 178.58126666666666,
+      "gr_up_q8_q32_kernel": 181.87333333333333,
+      "history_advance_kernel": 7.3388,
+      "kv_append_q8_kernel": 25.220066666666668,
+      "logits_nonfinite_kernel": 2.5246,
+      "native_down_lds_kernel": 94.0696,
+      "native_gu_fused_kernel": 94.48493333333333,
+      "native_quantize_q8_1_kernel": 117.53326666666666,
+      "native_swiglu_quantize_q8_1_kernel": 85.75933333333333,
+      "norm": 111.1978,
+      "post": 5.0786,
+      "rdna_q80_dpp_kernel": 533.7347333333333,
+      "route_and_plan_256x8_t1_kernel": 92.00073333333333,
+      "sampler_greedy_kernel": 3.1257333333333333,
+      "wait_flag_ge_kernel": 2.268266666666667,
+      "weighted_rms_norm": 7.146333333333334
+    },
+    "means": {
+      "active": 20.588215866666665,
+      "gap": 2.3785322,
+      "kernels": 975,
+      "overlap": 0.0,
+      "queue_sum": 20.588215866666665,
+      "queues": 1,
+      "wall": 22.966748066666664
+    },
+    "steps_ns": [
+      {
+        "active": 20567622,
+        "gap": 2368500,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20567622,
+        "queues": 1,
+        "wall": 22936122
+      },
+      {
+        "active": 20598178,
+        "gap": 2378036,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20598178,
+        "queues": 1,
+        "wall": 22976214
+      },
+      {
+        "active": 20628309,
+        "gap": 2368936,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20628309,
+        "queues": 1,
+        "wall": 22997245
+      },
+      {
+        "active": 20599339,
+        "gap": 2370917,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20599339,
+        "queues": 1,
+        "wall": 22970256
+      },
+      {
+        "active": 20609088,
+        "gap": 2374419,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20609088,
+        "queues": 1,
+        "wall": 22983507
+      },
+      {
+        "active": 20583762,
+        "gap": 2366036,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20583762,
+        "queues": 1,
+        "wall": 22949798
+      },
+      {
+        "active": 20588020,
+        "gap": 2372127,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20588020,
+        "queues": 1,
+        "wall": 22960147
+      },
+      {
+        "active": 20584497,
+        "gap": 2382911,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20584497,
+        "queues": 1,
+        "wall": 22967408
+      },
+      {
+        "active": 20572435,
+        "gap": 2382421,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20572435,
+        "queues": 1,
+        "wall": 22954856
+      },
+      {
+        "active": 20549568,
+        "gap": 2485566,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20549568,
+        "queues": 1,
+        "wall": 23035134
+      },
+      {
+        "active": 20606633,
+        "gap": 2381273,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20606633,
+        "queues": 1,
+        "wall": 22987906
+      },
+      {
+        "active": 20606655,
+        "gap": 2364902,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20606655,
+        "queues": 1,
+        "wall": 22971557
+      },
+      {
+        "active": 20512561,
+        "gap": 2360377,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20512561,
+        "queues": 1,
+        "wall": 22872938
+      },
+      {
+        "active": 20599966,
+        "gap": 2356762,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20599966,
+        "queues": 1,
+        "wall": 22956728
+      },
+      {
+        "active": 20616605,
+        "gap": 2364800,
+        "kernels": 975,
+        "overlap": 0,
+        "queue_sum": 20616605,
+        "queues": 1,
+        "wall": 22981405
+      }
+    ]
+  },
+  "timeline-u43ar-t-clr.json.gz": {
+    "mean_gap_before_kernel_us": {
+      "AttentionKernel": 17.66433333333333,
+      "AttentionMergeKernel": 19.561466666666668,
+      "CompactSelectionKernel": 19.425533333333334,
+      "D2D": 2.3338666666666668,
+      "GdnDecodeFusedKernel": 58.3624,
+      "HcCombineKernel": 5.7974,
+      "HcMixEpilogueKernel": 6.0378,
+      "HistoryShiftKernel": 1.9342666666666666,
+      "IndexerDecodeFusedKernel": 21.4342,
+      "MoeEpilogueKernel": 5.372466666666667,
+      "PleConvKernel": 1.7714,
+      "PleGateKernel": 2.1853333333333333,
+      "PleInjectKernel": 5.554,
+      "PrefetchRangesKernel": 67.8306,
+      "PrepareAttentionKernel": 21.882933333333334,
+      "RmsNormKernel": 11.162,
+      "RouterFusedKernel": 86.52133333333333,
+      "SelectMarkKernel": 19.772333333333332,
+      "SelectScoreKernel": 26.802333333333333,
+      "SigmoidMulQ8Kernel": 19.944866666666666,
+      "SiluScaleQ8Kernel": 5.679466666666666,
+      "hc_fused_detail::HcMixQ8FusedKernel": 66.01913333333333,
+      "qwen4exp_mmq::mul_mat_vec_q8": 139.9286,
+      "qwen4exp_mmq::mul_mat_vec_q8_ahead": 103.75913333333334,
+      "qwen4exp_mmq::mul_mat_vec_q_moe": 151.5438,
+      "qwen4exp_mmq::quantize_q8_1": 71.16866666666667,
+      "qwen4exp_mmq::qwen4exp_q8_hc_down_kernel": 24.1968
+    },
+    "means": {
+      "active": 18.643068666666668,
+      "gap": 0.9858611999999999,
+      "kernels": 612,
+      "overlap": 5.081892866666666,
+      "queue_sum": 23.724961533333335,
+      "queues": 6,
+      "wall": 19.628929866666667
+    },
+    "steps_ns": [
+      {
+        "active": 18607718,
+        "gap": 979666,
+        "kernels": 612,
+        "overlap": 4972118,
+        "queue_sum": 23579836,
+        "queues": 6,
+        "wall": 19587384
+      },
+      {
+        "active": 18593635,
+        "gap": 951671,
+        "kernels": 612,
+        "overlap": 5117178,
+        "queue_sum": 23710813,
+        "queues": 6,
+        "wall": 19545306
+      },
+      {
+        "active": 18587406,
+        "gap": 967879,
+        "kernels": 612,
+        "overlap": 5033388,
+        "queue_sum": 23620794,
+        "queues": 6,
+        "wall": 19555285
+      },
+      {
+        "active": 18609884,
+        "gap": 972791,
+        "kernels": 612,
+        "overlap": 5050894,
+        "queue_sum": 23660778,
+        "queues": 6,
+        "wall": 19582675
+      },
+      {
+        "active": 18587183,
+        "gap": 974955,
+        "kernels": 612,
+        "overlap": 5040556,
+        "queue_sum": 23627739,
+        "queues": 6,
+        "wall": 19562138
+      },
+      {
+        "active": 18570711,
+        "gap": 956923,
+        "kernels": 612,
+        "overlap": 5123598,
+        "queue_sum": 23694309,
+        "queues": 6,
+        "wall": 19527634
+      },
+      {
+        "active": 18632669,
+        "gap": 966777,
+        "kernels": 612,
+        "overlap": 5047051,
+        "queue_sum": 23679720,
+        "queues": 6,
+        "wall": 19599446
+      },
+      {
+        "active": 18640127,
+        "gap": 968776,
+        "kernels": 612,
+        "overlap": 5051838,
+        "queue_sum": 23691965,
+        "queues": 6,
+        "wall": 19608903
+      },
+      {
+        "active": 18635747,
+        "gap": 968388,
+        "kernels": 612,
+        "overlap": 5058080,
+        "queue_sum": 23693827,
+        "queues": 6,
+        "wall": 19604135
+      },
+      {
+        "active": 18584956,
+        "gap": 968966,
+        "kernels": 612,
+        "overlap": 5085917,
+        "queue_sum": 23670873,
+        "queues": 6,
+        "wall": 19553922
+      },
+      {
+        "active": 18635351,
+        "gap": 970105,
+        "kernels": 612,
+        "overlap": 5063604,
+        "queue_sum": 23698955,
+        "queues": 6,
+        "wall": 19605456
+      },
+      {
+        "active": 18646256,
+        "gap": 971183,
+        "kernels": 612,
+        "overlap": 5061083,
+        "queue_sum": 23707339,
+        "queues": 6,
+        "wall": 19617439
+      },
+      {
+        "active": 18696833,
+        "gap": 998569,
+        "kernels": 612,
+        "overlap": 5069016,
+        "queue_sum": 23765849,
+        "queues": 6,
+        "wall": 19695402
+      },
+      {
+        "active": 18929146,
+        "gap": 1136604,
+        "kernels": 612,
+        "overlap": 5411113,
+        "queue_sum": 24340259,
+        "queues": 6,
+        "wall": 20065750
+      },
+      {
+        "active": 18688408,
+        "gap": 1034665,
+        "kernels": 612,
+        "overlap": 5042959,
+        "queue_sum": 23731367,
+        "queues": 6,
+        "wall": 19723073
+      }
+    ]
+  }
+}

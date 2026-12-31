@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+export STRATA_HALO_Q4=1 STRATA_HALO_Q4_EXACT=0 STRATA_RDNA_Q6K=1 STRATA_TSUM=1 STRATA_GR_Q8_PFS=1 STRATA_QFUSE=1 STRATA_QFUSE_HC_LOCAL=1
+unset STRATA_GR_DOWN_RPW STRATA_GR_Q32_G GOLDCREST_Q4_DECODE STRATA_GU_NT512
+root=$(dirname "$(realpath "$0")")
+f=$(mktemp);trap 'rm -f -- "$f"' EXIT
+for op in hc gu;do
+ if [[ $op = hc ]];then ref=hcbench;else ref=gu_probe;fi
+ echo reference-$op
+ "$root/$ref" record "$f";echo "sha256 $(sha256sum "$f"|cut -f1 -d' ')"
+ for v in 0 1 1 0;do
+  echo "$op$v"
+  GOLDCREST_Q4_DECODE=$v "$root/${op}mark" verify "$f"
+ done
+done

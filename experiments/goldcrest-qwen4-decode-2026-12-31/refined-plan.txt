@@ -1,0 +1,16 @@
+31 December 2026. Target-only follow-up on the 2026.12.5 control.
+
+The three changes in decode.patch plus the grouped Q8_0 register down
+projection and the specialised small BF16 projections in next-stage.patch.
+No change to weights, sampling, drafter, prompt or cache policy.
+Do not start timing until the row comparisons on two short prompts and
+warm-up agree in ordinary decoding, MTP and DFlash-2 separately.
+Check for kernel dispatch in a separate trace.
+
+Use the same six inputs, 128 generated IDs each, full context configuration,
+first-to-last pooled output rate, exact ID and schedule checks as in the
+original comparison. Two adjacent orders per mode, paired against the
+released binary. The second block reverses both mode and worker order.
+Preserve slow trials. No logit dumps or profiling during timed runs.
+Report the combined change vs the control. Do not subtract timings from
+earlier runs and call it a measurement of either new kernel.

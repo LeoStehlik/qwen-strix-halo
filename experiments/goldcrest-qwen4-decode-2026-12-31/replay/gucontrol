@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eo pipefail; umask 077;cd "$(dirname "$(realpath "$0")")"
+export STRATA_HALO_Q4=1 STRATA_HALO_Q4_EXACT=0 STRATA_RDNA_Q6K=1
+unset GOLDCREST_GU_DIRECT GOLDCREST_GU512_ONLY STRATA_GU_NT512
+f=$(mktemp);trap 'rm -f -- "$f"' EXIT
+echo reference;./gu_probe record "$f";echo "sha256 $(sha256sum "$f"|cut -f1 -d' ')"
+for v in 1 2 3 4 5 5 4 3 2 1 0;do
+ echo "gu$v"
+ if [[ $v == 5 ]];then GOLDCREST_GU512_ONLY=1 ./gu_probe verify "$f";else GOLDCREST_GU_DIRECT=$v ./gu_probe verify "$f";fi
+done

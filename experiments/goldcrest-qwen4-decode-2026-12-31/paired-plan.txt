@@ -1,0 +1,16 @@
+Frozen before the paired long-context decode comparison on 31 December.
+Three blocks of adjacent worker pairs on the six original prompts, rotating
+mode order. Each mode reverses order in the middle block. Fresh worker
+per arm with a 16-token warm-up. No GPU profiler or logit dump. The one
+candidate is decode.patch with GOLDCREST_Q4_DECODE=1. The control is the
+published v2026.12.5 worker. Unchanged draft settings for each mode.
+Only proceed after all recorded rows agree on the two short probes.
+
+Primary measurement is pooled throughput from first to last token within
+each mode across all blocks. Also give per-block times, all pair differences,
+median of case medians, exact ID and verification schedule comparisons.
+Count output differences regardless of the timings. Keep all slow trials.
+Separately compare identical-width and accepted-prefix schedules for a
+description of execution cost. A changed schedule prevents attributing
+that pair's elapsed difference entirely to kernel speed. A three-block
+result is a local observation, not an uncertainty guarantee.

@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+export STRATA_HALO_Q4=1 STRATA_HALO_Q4_EXACT=0 STRATA_RDNA_Q6K=1 GOLDCREST_GROUP_Q8=1
+root=$(dirname "$(realpath "$0")")
+f=$(mktemp)
+trap 'rm -f -- "$f"' EXIT
+GOLDCREST_FIXED_Q8=0 "$root/dense_parity"
+GOLDCREST_FIXED_Q8=1 "$root/dense_parity"
+GOLDCREST_WMMA8_DIRECT=0 "$root/dense_parity" reference "$f"
+printf '%s\n' "$(sha256sum "$f"|cut -f1 -d' ')"
+for unroll in 2 4;do GOLDCREST_WMMA8_DIRECT="$unroll" "$root/dense_parity" compare "$f";done

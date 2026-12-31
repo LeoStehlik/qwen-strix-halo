@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euo pipefail
+export STRATA_HALO_Q4=1 STRATA_HALO_Q4_EXACT=0 STRATA_TSUM=1 STRATA_GR_Q8_PFS=1 STRATA_QFUSE=1 STRATA_QFUSE_HC_LOCAL=1
+unset STRATA_GR_DOWN_RPW STRATA_GR_Q32_G
+root=$(dirname "$(realpath "$0")")
+f=$(mktemp)
+trap 'rm -f -- "$f"' EXIT
+exe=${BENCH:-"$root/hcbench"}
+echo reference
+"$exe" record "$f"
+echo "sha256 $(sha256sum "$f"|cut -f1 -d' ')"
+for r in d2 u2 d1 u4 u8 d2u2 d2u4 d1u2 d4 control;do
+ echo "$r"
+ (
+  if [[ "$r" == d* ]]; then export STRATA_GR_DOWN_RPW=${r:1:1};fi
+  if [[ "$r" == *u? ]]; then export STRATA_GR_Q32_G=${r: -1};fi
+  "$exe" verify "$f"
+ )
+done

@@ -1,0 +1,214 @@
+[
+  {
+    "run": "ar-m-dump",
+    "ref": "ar-A",
+    "case": "prose_4k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "ar-m-dump",
+    "ref": "ar-A",
+    "case": "code_4k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "ar-m-dump",
+    "ref": "ar-A",
+    "case": "prose_32k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "ar-m-dump",
+    "ref": "ar-A",
+    "case": "code_32k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "ar-m-dump",
+    "ref": "ar-A",
+    "case": "prose_128k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "ar-m-dump",
+    "ref": "ar-A",
+    "case": "code_128k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "mtp-m-dump",
+    "ref": "mtp-A",
+    "case": "prose_4k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "mtp-m-dump",
+    "ref": "mtp-A",
+    "case": "code_4k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "mtp-m-dump",
+    "ref": "mtp-A",
+    "case": "prose_32k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "mtp-m-dump",
+    "ref": "mtp-A",
+    "case": "code_32k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "mtp-m-dump",
+    "ref": "mtp-A",
+    "case": "prose_128k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "mtp-m-dump",
+    "ref": "mtp-A",
+    "case": "code_128k",
+    "output_identical": true,
+    "identical": false,
+    "change": [
+      [
+        73,
+        5,
+        2,
+        true
+      ],
+      [
+        73,
+        2,
+        1,
+        false
+      ]
+    ]
+  },
+  {
+    "run": "df8-m-dump",
+    "ref": "df8-A",
+    "case": "prose_4k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "df8-m-dump",
+    "ref": "df8-A",
+    "case": "code_4k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "df8-m-dump",
+    "ref": "df8-A",
+    "case": "prose_32k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "df8-m-dump",
+    "ref": "df8-A",
+    "case": "code_32k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "df8-m-dump",
+    "ref": "df8-A",
+    "case": "prose_128k",
+    "output_identical": true,
+    "identical": true,
+    "change": null
+  },
+  {
+    "run": "df8-m-dump",
+    "ref": "df8-A",
+    "case": "code_128k",
+    "output_identical": true,
+    "identical": false,
+    "change": [
+      [
+        51,
+        5,
+        4,
+        true
+      ],
+      [
+        51,
+        4,
+        3,
+        true
+      ]
+    ]
+  },
+  {
+    "run": "mtp-mm-dump",
+    "ref": "mtp-A",
+    "case": "code_128k",
+    "output_identical": true,
+    "identical": false,
+    "change": [
+      [
+        25,
+        5,
+        1,
+        true
+      ],
+      [
+        25,
+        3,
+        1,
+        true
+      ]
+    ]
+  },
+  {
+    "run": "df8-mm-dump",
+    "ref": "df8-A",
+    "case": "code_128k",
+    "output_identical": false,
+    "identical": false,
+    "change": [
+      [
+        51,
+        5,
+        4,
+        true
+      ],
+      [
+        51,
+        4,
+        2,
+        false
+      ]
+    ]
+  }
+]

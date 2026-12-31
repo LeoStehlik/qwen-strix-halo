@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$(realpath "$0")")"
+mkdir -p out
+for file in cpp-*.hpp; do
+ name=${file%.hpp}
+ echo "$name"
+ (
+  set +e
+  ./isolate 'cat >bounded_slab_cache.hpp;
+  if ! g++ -std=c++20 -Wall -Wextra -pedantic -O1 -fmax-errors=4 -x c++ bounded_slab_cache.hpp -o check;then exit 3;fi
+  echo "main compiled"
+  ulimit -c 0; ulimit -f 2048
+  timeout -s KILL 3s ./check' <"$file" >"out/$name.log" 2>&1
+  echo "$?" >"out/$name.exit"
+ )
+done

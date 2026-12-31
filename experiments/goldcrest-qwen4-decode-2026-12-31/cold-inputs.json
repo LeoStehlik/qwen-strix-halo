@@ -1,0 +1,106 @@
+{
+  "exact32768": {
+    "source": "reads.jsonl",
+    "digest": "6b2e9440dd2b4aaa8d639e768dfed258f0c5bec57892c5d6de9b47428ac874cd",
+    "n": 32768,
+    "expected": [
+      22,
+      18,
+      21,
+      248046
+    ],
+    "matched": 6,
+    "tokens": "21d0bb0e7068216232f69a239b6ef55c240062e2e256cecde3703b2ebd808e4e"
+  },
+  "exact131072": {
+    "source": "replay.jsonl",
+    "digest": "217aa445cc1d77ab8a07350b8bfbd85fc26ff67c98e3eae99d734875d19f8ca0",
+    "n": 131072,
+    "expected": [
+      22,
+      18,
+      23,
+      248046
+    ],
+    "matched": 1,
+    "tokens": "c06d31ecd01db78a346f31345571ee6fe16867a682ce5b9f386787d64368b6a4"
+  },
+  "paper0": {
+    "source": "reads.jsonl",
+    "digest": "655dcba5cdff7f5c86617defb40f6dd7a492ad20e08085ba35e22b8f9ef1b991",
+    "n": 1031,
+    "expected": [
+      22,
+      18,
+      17,
+      248046
+    ],
+    "matched": 2,
+    "tokens": "c2f1f4574e619008a7d7f957da8a8d02b902f844c92fabc5fb3086ecaff3d086"
+  },
+  "paper1": {
+    "source": "reads.jsonl",
+    "digest": "76e3b519793034c13d8dd0fb2533b4c206da300a0beb68f5c45d9139f72f6893",
+    "n": 4096,
+    "expected": [
+      22,
+      18,
+      18,
+      248046
+    ],
+    "matched": 2,
+    "tokens": "26d38c7dde84a706a58e5bceacff520dd6f314b8aa69ff4d8bb0d424b12bfae3"
+  },
+  "paper2": {
+    "source": "reads.jsonl",
+    "digest": "09bf028d5187432725147d42e2f57c3c02fcfcc2672f8f16d59379b6795d0e2f",
+    "n": 8192,
+    "expected": [
+      22,
+      18,
+      19,
+      248046
+    ],
+    "matched": 2,
+    "tokens": "bec15f3ced6c0cd3fa39419c779aa71051c67ef86542bf73fe0b63248e57b752"
+  },
+  "paper3": {
+    "source": "reads.jsonl",
+    "digest": "6b2e9440dd2b4aaa8d639e768dfed258f0c5bec57892c5d6de9b47428ac874cd",
+    "n": 32768,
+    "expected": [
+      22,
+      18,
+      21,
+      248046
+    ],
+    "matched": 2,
+    "tokens": "21d0bb0e7068216232f69a239b6ef55c240062e2e256cecde3703b2ebd808e4e"
+  },
+  "paper4": {
+    "source": "reads.jsonl",
+    "digest": "6b2e9440dd2b4aaa8d639e768dfed258f0c5bec57892c5d6de9b47428ac874cd",
+    "n": 32768,
+    "expected": [
+      22,
+      18,
+      21,
+      248046
+    ],
+    "matched": 2,
+    "tokens": "21d0bb0e7068216232f69a239b6ef55c240062e2e256cecde3703b2ebd808e4e"
+  },
+  "paper5": {
+    "source": "reads.jsonl",
+    "digest": "6b2e9440dd2b4aaa8d639e768dfed258f0c5bec57892c5d6de9b47428ac874cd",
+    "n": 32768,
+    "expected": [
+      22,
+      18,
+      21,
+      248046
+    ],
+    "matched": 2,
+    "tokens": "21d0bb0e7068216232f69a239b6ef55c240062e2e256cecde3703b2ebd808e4e"
+  }
+}

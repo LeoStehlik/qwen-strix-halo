@@ -1,0 +1,12 @@
+{
+  "worker": "5fc5e4c017d66f8ff34f163a9ef0ced8547340d97478fba59ac6381475b819c0",
+  "run": "df3-s-userefined-addr2-dc0-p0-clr-fixed3",
+  "trace": "d7847327da1822908d51cec96167d6314bc6463dae387aa1f9ac025a4aefd893",
+  "symbol_occurrences": {
+    "halo_q8_register_down<64, 2>": 1520,
+    "halo_bf16_short<2, 4>": 40,
+    "halo_bf16_short<2, 1>": 20,
+    "halo_bf16_short<3, 4>": 1080,
+    "halo_bf16_short<3, 1>": 540
+  }
+}

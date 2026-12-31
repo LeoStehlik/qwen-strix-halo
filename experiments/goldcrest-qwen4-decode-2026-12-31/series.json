@@ -1,0 +1,32 @@
+{
+  "release-ar": [
+    "ar-A",
+    "ar-B",
+    "ar-C"
+  ],
+  "release-mtp": [
+    "mtp-A",
+    "mtp-B",
+    "mtp-C"
+  ],
+  "release-df": [
+    "df8-A",
+    "df8-B",
+    "df8-C"
+  ],
+  "gufo-ar": [
+    "u43ar-A",
+    "u43ar-B",
+    "u43ar-C"
+  ],
+  "gufo-mtp": [
+    "u43mtp-A",
+    "u43mtp-B",
+    "u43mtp-C"
+  ],
+  "gufo-df": [
+    "u43df-A",
+    "u43df-B",
+    "u43df-C"
+  ]
+}

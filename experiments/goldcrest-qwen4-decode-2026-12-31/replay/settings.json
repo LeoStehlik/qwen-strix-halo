@@ -1,0 +1,271 @@
+{
+  "after": {
+    "GOLDCREST_SHARED_NEXT": "1",
+    "STRATA_SH_STREAM": "1"
+  },
+  "ahead": {
+    "GOLDCREST_READ_AHEAD": "7"
+  },
+  "ahead1": {
+    "GOLDCREST_AHEAD_KIB": "1024",
+    "GOLDCREST_READ_AHEAD": "3"
+  },
+  "ahead8": {
+    "GOLDCREST_AHEAD_BLOCKS": "16",
+    "GOLDCREST_AHEAD_KIB": "8192",
+    "GOLDCREST_READ_AHEAD": "7"
+  },
+  "both": {
+    "GOLDCREST_NEXT_HC": "1",
+    "GOLDCREST_READ_AHEAD": "7"
+  },
+  "branch": {
+    "STRATA_DF_BRANCH": "1"
+  },
+  "cd": {
+    "STRATA_FUSE_CONVAB": "1",
+    "STRATA_VERIFY_QDEDUP": "1"
+  },
+  "conv": {
+    "STRATA_FUSE_CONVAB": "1"
+  },
+  "cost": {
+    "STRATA_SPEC_COST": "1"
+  },
+  "dedup": {
+    "STRATA_VERIFY_QDEDUP": "1"
+  },
+  "deep": {
+    "GOLDCREST_AHEAD_BLOCKS": "16",
+    "GOLDCREST_AHEAD_KIB": "12288",
+    "GOLDCREST_NEXT_HC": "1",
+    "GOLDCREST_READ_AHEAD": "7"
+  },
+  "dense": {
+    "GOLDCREST_FIXED_Q8": "1",
+    "GOLDCREST_GROUP_Q8": "1"
+  },
+  "early": {
+    "GOLDCREST_MTP_EARLY_STOP": "1"
+  },
+  "fixdn": {
+    "GOLDCREST_FIXED_DOWN": "1"
+  },
+  "fixexp": {
+    "GOLDCREST_FIXED_DOWN": "1",
+    "GOLDCREST_FIXED_GU": "1"
+  },
+  "fixgu": {
+    "GOLDCREST_FIXED_GU": "1"
+  },
+  "focus7": {
+    "GOLDCREST_DOWN_MIN": "7",
+    "GOLDCREST_FIXED_Q8": "1",
+    "GOLDCREST_GROUP_Q8": "1",
+    "GOLDCREST_GU512_ONLY": "1",
+    "GOLDCREST_HC_DOWN": "3",
+    "GOLDCREST_HC_LOCAL": "4",
+    "GOLDCREST_SHARED_Q8": "1"
+  },
+  "fuse": {
+    "STRATA_FUSE_HITS": "1"
+  },
+  "fused": {
+    "STRATA_FUSE_HEAD_GR": "1",
+    "STRATA_LFUSE": "1",
+    "STRATA_QFUSE": "1",
+    "STRATA_QFUSE_HC": "1"
+  },
+  "group": {
+    "GOLDCREST_GROUP_Q8": "1"
+  },
+  "guonly": {
+    "GOLDCREST_GU512_ONLY": "1"
+  },
+  "gureg1": {
+    "GOLDCREST_GU_DIRECT": "1"
+  },
+  "gureg2": {
+    "GOLDCREST_GU_DIRECT": "2"
+  },
+  "gureg3": {
+    "GOLDCREST_GU_DIRECT": "3"
+  },
+  "gureg4": {
+    "GOLDCREST_GU_DIRECT": "4"
+  },
+  "hc": {
+    "GOLDCREST_NEXT_HC": "1"
+  },
+  "hold": {
+    "GOLDCREST_AHEAD_KIB": "0",
+    "GOLDCREST_READ_AHEAD": "7"
+  },
+  "lean": {
+    "GOLDCREST_DOWN_MIN": "7",
+    "GOLDCREST_FIXED_Q8": "1",
+    "GOLDCREST_GROUP_Q8": "1",
+    "GOLDCREST_GU512_ONLY": "1",
+    "GOLDCREST_HC_DOWN": "3",
+    "GOLDCREST_HC_LOCAL": "4",
+    "GOLDCREST_SHARED_Q8": "1",
+    "GOLDCREST_WMMA8_DIRECT": "2"
+  },
+  "lean4": {
+    "GOLDCREST_DOWN_MIN": "7",
+    "GOLDCREST_FIXED_Q8": "1",
+    "GOLDCREST_GROUP_Q8": "1",
+    "GOLDCREST_GU512_ONLY": "1",
+    "GOLDCREST_HC_DOWN": "3",
+    "GOLDCREST_HC_LOCAL": "4",
+    "GOLDCREST_SHARED_Q8": "1",
+    "GOLDCREST_WMMA8_DIRECT": "4"
+  },
+  "leanq": {
+    "GOLDCREST_DOWN_MIN": "7",
+    "GOLDCREST_FIXED_Q8": "1",
+    "GOLDCREST_GROUP_Q8": "1",
+    "GOLDCREST_GU512_ONLY": "1",
+    "GOLDCREST_HC_DOWN": "3",
+    "GOLDCREST_HC_LOCAL": "4",
+    "GOLDCREST_SHARED_Q8": "1",
+    "GOLDCREST_WMMA8_DIRECT": "2",
+    "STRATA_VERIFY_QDEDUP": "1"
+  },
+  "m5": {
+    "GOLDCREST_HC_LOCAL": "2",
+    "GOLDCREST_HC_MIN": "5"
+  },
+  "mid": {
+    "GOLDCREST_HC_LOCAL": "2"
+  },
+  "nostream": {
+    "STRATA_SH_STREAM": "0",
+    "STRATA_VERIFY_ASYNC_LAUNCH": "0"
+  },
+  "nt": {
+    "STRATA_GU_NT512": "1"
+  },
+  "opt": {
+    "STRATA_FUSE_HEAD_GR": "1",
+    "STRATA_FUSE_HITS": "1",
+    "STRATA_GU_NT512": "1",
+    "STRATA_QFUSE_HC": "1"
+  },
+  "packed": {
+    "STRATA_Q8_PACKED": "1"
+  },
+  "pair7": {
+    "GOLDCREST_DOWN_MIN": "7",
+    "GOLDCREST_GU512_ONLY": "1",
+    "GOLDCREST_HC_DOWN": "3",
+    "GOLDCREST_HC_LOCAL": "4"
+  },
+  "par": {
+    "STRATA_SH_STREAM": "1"
+  },
+  "parlate": {
+    "STRATA_SH_FORK_LATE": "1",
+    "STRATA_SH_Q8_REUSE": "1",
+    "STRATA_SH_STREAM": "1"
+  },
+  "pfs": {
+    "STRATA_GR_Q8_PFS": "1",
+    "STRATA_TSUM": "1"
+  },
+  "pfs0": {
+    "STRATA_GR_Q8_PFS": "0",
+    "STRATA_TSUM": "1"
+  },
+  "profileheap": {
+    "STRATA_ROCM_GRAPH": "1"
+  },
+  "q2": {
+    "STRATA_GR_Q32_G": "2"
+  },
+  "q4": {
+    "STRATA_GR_Q32_G": "4"
+  },
+  "q8": {
+    "STRATA_GR_Q32_G": "8"
+  },
+  "reuse": {
+    "STRATA_FUSE_HITS": "1",
+    "STRATA_SH_Q8_REUSE": "1"
+  },
+  "reuseq": {
+    "STRATA_SH_Q8_REUSE": "1"
+  },
+  "rpw1": {
+    "STRATA_GR_DOWN_RPW": "1"
+  },
+  "rpw2": {
+    "STRATA_GR_DOWN_RPW": "2"
+  },
+  "rpw4": {
+    "STRATA_GR_DOWN_RPW": "4"
+  },
+  "sh": {
+    "STRATA_SH_STREAM": "0"
+  },
+  "shr": {
+    "GOLDCREST_GROUP_Q8": "1",
+    "GOLDCREST_SHARED_Q8": "1"
+  },
+  "side": {
+    "STRATA_SIDE_MIXER": "1"
+  },
+  "side2": {
+    "STRATA_SIDE_MIXER": "2"
+  },
+  "single": {
+    "GOLDCREST_FIXED_Q8": "1"
+  },
+  "stages": {
+    "STRATA_DECODE_TIMING": "1",
+    "STRATA_ROUTE_STATS": "1",
+    "STRATA_VERIFY_PROFILE": "1"
+  },
+  "stages7": {
+    "GOLDCREST_DOWN_MIN": "7",
+    "GOLDCREST_HC_DOWN": "3",
+    "GOLDCREST_HC_LOCAL": "4"
+  },
+  "stripe": {
+    "GOLDCREST_HC_LOCAL": "3"
+  },
+  "striper": {
+    "GOLDCREST_HC_LOCAL": "4"
+  },
+  "tail": {
+    "GOLDCREST_HC_LOCAL": "1"
+  },
+  "tile1": {
+    "GOLDCREST_DOWN_MIN": "6",
+    "GOLDCREST_HC_DOWN": "1"
+  },
+  "tile2": {
+    "GOLDCREST_DOWN_MIN": "6",
+    "GOLDCREST_HC_DOWN": "2"
+  },
+  "tile3": {
+    "GOLDCREST_DOWN_MIN": "6",
+    "GOLDCREST_HC_DOWN": "3"
+  },
+  "tile4": {
+    "GOLDCREST_DOWN_MIN": "6",
+    "GOLDCREST_HC_DOWN": "4"
+  },
+  "timing": {
+    "STRATA_DECODE_TIMING": "1"
+  },
+  "trial": {
+    "GOLDCREST_Q4_DECODE": "1"
+  },
+  "w2": {
+    "GOLDCREST_WMMA8_DIRECT": "2"
+  },
+  "w4": {
+    "GOLDCREST_WMMA8_DIRECT": "4"
+  }
+}

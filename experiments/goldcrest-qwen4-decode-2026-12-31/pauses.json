@@ -1,0 +1,566 @@
+[
+  {
+    "batch": "gold1",
+    "run": "mtp-A",
+    "inputs": 3669,
+    "ms": 500.0
+  },
+  {
+    "batch": "repB",
+    "run": "mtp-B",
+    "inputs": 3669,
+    "ms": 644.0
+  },
+  {
+    "batch": "screen",
+    "run": "ar-s-setstages",
+    "inputs": 3669,
+    "ms": 437.0
+  },
+  {
+    "batch": "screen",
+    "run": "ar-s-setstages",
+    "inputs": 5079,
+    "ms": 172.0
+  },
+  {
+    "batch": "screen",
+    "run": "mtp-s-setstages",
+    "inputs": 3669,
+    "ms": 174.0
+  },
+  {
+    "batch": "screen",
+    "run": "mtp-s-useearly-setearly",
+    "inputs": 5079,
+    "ms": 1902.0
+  },
+  {
+    "batch": "screen",
+    "run": "mtp-s-w7-mc4-tau60-chain5",
+    "inputs": 3669,
+    "ms": 1651.0
+  },
+  {
+    "batch": "screen",
+    "run": "mtp-s-w7-mc4-tau60-chain5",
+    "inputs": 5079,
+    "ms": 1150.0
+  },
+  {
+    "batch": "screen",
+    "run": "ar-s-setfused",
+    "inputs": 3669,
+    "ms": 111.0
+  },
+  {
+    "batch": "screen",
+    "run": "ar-s-useexpert-setfixexp",
+    "inputs": 5079,
+    "ms": 103.0
+  },
+  {
+    "batch": "screen",
+    "run": "mtp-s-useexpert-setfixexp",
+    "inputs": 5079,
+    "ms": 420.0
+  },
+  {
+    "batch": "screen",
+    "run": "df8-s-useexpert-setfixexp",
+    "inputs": 5079,
+    "ms": 124.0
+  },
+  {
+    "batch": "screen2",
+    "run": "ar-x-small-fast",
+    "inputs": 3669,
+    "ms": 1086.0
+  },
+  {
+    "batch": "screen2",
+    "run": "ar-x-small-fast",
+    "inputs": 5079,
+    "ms": 264.0
+  },
+  {
+    "batch": "screen2",
+    "run": "ar-x-setcd-small-fast",
+    "inputs": 3669,
+    "ms": 2536.0
+  },
+  {
+    "batch": "screen2",
+    "run": "ar-x-setcd-small-fast",
+    "inputs": 5079,
+    "ms": 645.0
+  },
+  {
+    "batch": "screen2",
+    "run": "ar-x-setpar-small-fast",
+    "inputs": 3669,
+    "ms": 2264.0
+  },
+  {
+    "batch": "screen2",
+    "run": "ar-x-setpar-small-fast",
+    "inputs": 5079,
+    "ms": 1825.0
+  },
+  {
+    "batch": "trace",
+    "run": "ar-t-clr",
+    "inputs": 5079,
+    "ms": 177.0
+  },
+  {
+    "batch": "trace",
+    "run": "mtp-t-clr",
+    "inputs": 5079,
+    "ms": 1139.0
+  },
+  {
+    "batch": "margins",
+    "run": "ar-m-dump",
+    "inputs": 5079,
+    "ms": 418.0
+  },
+  {
+    "batch": "margins",
+    "run": "ar-m-dump",
+    "inputs": 126126,
+    "ms": 831.0
+  },
+  {
+    "batch": "margins",
+    "run": "mtp-m-dump",
+    "inputs": 5079,
+    "ms": 261.0
+  },
+  {
+    "batch": "coldopen",
+    "run": "ar-h1-cold-noTrace",
+    "inputs": 32768,
+    "ms": 242.0
+  },
+  {
+    "batch": "coldopen",
+    "run": "mtp-h1-cold-noTrace",
+    "inputs": 32768,
+    "ms": 134.0
+  },
+  {
+    "batch": "activity",
+    "run": "df8-v-clr",
+    "inputs": 3669,
+    "ms": 516.0
+  },
+  {
+    "batch": "activity",
+    "run": "mtp-v-clr",
+    "inputs": 3669,
+    "ms": 198.0
+  },
+  {
+    "batch": "coldrepeat",
+    "run": "df8-h2-cold-noTrace",
+    "inputs": 131072,
+    "ms": 1490.0
+  },
+  {
+    "batch": "coldrepeat",
+    "run": "mtp-h2-cold-noTrace",
+    "inputs": 131072,
+    "ms": 105.0
+  },
+  {
+    "batch": "coldrepeat",
+    "run": "mtp-h5-cold-noTrace",
+    "inputs": 32768,
+    "ms": 296.0
+  },
+  {
+    "batch": "coldrepeat",
+    "run": "mtp-h6-cold-noTrace",
+    "inputs": 131072,
+    "ms": 172.0
+  },
+  {
+    "batch": "papercheck",
+    "run": "mtp-r2-cold-noTrace-paper",
+    "inputs": 1031,
+    "ms": 365.0
+  },
+  {
+    "batch": "widthu43df-x1-clr-fixed7",
+    "run": "df7-x1-dc0-p0-clr-fixed7",
+    "inputs": 384,
+    "ms": 290.0
+  },
+  {
+    "batch": "widthdf3-x2-dc0-p0-clr-fixed3",
+    "run": "df3-x2-dc0-p0-clr-fixed3",
+    "inputs": 384,
+    "ms": 384.0
+  },
+  {
+    "batch": "widthdf3-x2-dc0-p0-clr-fixed3",
+    "run": "df3-x2-dc0-p0-clr-fixed3",
+    "inputs": 1153,
+    "ms": 155.0
+  },
+  {
+    "batch": "widthdf3-x2-dc0-p0-clr-fixed3",
+    "run": "df3-x2-dc0-p0-clr-fixed3",
+    "inputs": 1280,
+    "ms": 789.0
+  },
+  {
+    "batch": "complete6",
+    "run": "df8-l",
+    "inputs": 14,
+    "ms": 155.0
+  },
+  {
+    "batch": "complete6",
+    "run": "df8-l",
+    "inputs": 3669,
+    "ms": 541.0
+  },
+  {
+    "batch": "complete6",
+    "run": "df8-l",
+    "inputs": 5079,
+    "ms": 1042.0
+  },
+  {
+    "batch": "complete6",
+    "run": "mtp-l",
+    "inputs": 5079,
+    "ms": 216.0
+  },
+  {
+    "batch": "remargin",
+    "run": "mtp-mm-dump",
+    "inputs": 175533,
+    "ms": 3028.0
+  },
+  {
+    "batch": "remargin",
+    "run": "df8-mm-dump",
+    "inputs": 175533,
+    "ms": 1488.0
+  },
+  {
+    "batch": "focus",
+    "run": "ar-k-small",
+    "inputs": 3669,
+    "ms": 471.0
+  },
+  {
+    "batch": "focus",
+    "run": "ar-k-small",
+    "inputs": 5079,
+    "ms": 134.0
+  },
+  {
+    "batch": "realtime",
+    "run": "df8-r-userounding-setlean-small",
+    "inputs": 3669,
+    "ms": 3210.0
+  },
+  {
+    "batch": "realtime",
+    "run": "df8-r-userounding-setw2-small",
+    "inputs": 3669,
+    "ms": 375.0
+  },
+  {
+    "batch": "realtime",
+    "run": "df8-r-userounding-setw2-small",
+    "inputs": 5079,
+    "ms": 207.0
+  },
+  {
+    "batch": "realtime",
+    "run": "ar-r-small",
+    "inputs": 5079,
+    "ms": 162.0
+  },
+  {
+    "batch": "numeric",
+    "run": "ar-j-small-dump",
+    "inputs": 3669,
+    "ms": 104.0
+  },
+  {
+    "batch": "numeric",
+    "run": "ar-j-small-dump",
+    "inputs": 5079,
+    "ms": 159.0
+  },
+  {
+    "batch": "numeric",
+    "run": "mtp-j-usedecode-settrial-small-dump",
+    "inputs": 3669,
+    "ms": 283.0
+  },
+  {
+    "batch": "numeric",
+    "run": "mtp-j-usedecode-settrial-small-dump",
+    "inputs": 5079,
+    "ms": 335.0
+  },
+  {
+    "batch": "numeric",
+    "run": "df8-j-small-dump",
+    "inputs": 5079,
+    "ms": 421.0
+  },
+  {
+    "batch": "contender",
+    "run": "ar-H",
+    "inputs": 3669,
+    "ms": 310.0
+  },
+  {
+    "batch": "contender",
+    "run": "ar-H-usedecode-settrial",
+    "inputs": 5079,
+    "ms": 135.0
+  },
+  {
+    "batch": "contender",
+    "run": "mtp-H-usedecode-settrial",
+    "inputs": 3669,
+    "ms": 170.0
+  },
+  {
+    "batch": "contender",
+    "run": "mtp-H-usedecode-settrial",
+    "inputs": 5079,
+    "ms": 105.0
+  },
+  {
+    "batch": "contender",
+    "run": "mtp-H",
+    "inputs": 5079,
+    "ms": 112.0
+  },
+  {
+    "batch": "contender",
+    "run": "df8-H-usedecode-settrial",
+    "inputs": 3669,
+    "ms": 201.0
+  },
+  {
+    "batch": "contender",
+    "run": "df8-H-usedecode-settrial",
+    "inputs": 5079,
+    "ms": 1183.0
+  },
+  {
+    "batch": "contender",
+    "run": "mtp-I",
+    "inputs": 3669,
+    "ms": 977.0
+  },
+  {
+    "batch": "contender",
+    "run": "mtp-I",
+    "inputs": 5079,
+    "ms": 1380.0
+  },
+  {
+    "batch": "contender",
+    "run": "mtp-I-usedecode-settrial",
+    "inputs": 3669,
+    "ms": 101.0
+  },
+  {
+    "batch": "contender",
+    "run": "df8-I-usedecode-settrial",
+    "inputs": 3669,
+    "ms": 130.0
+  },
+  {
+    "batch": "contender",
+    "run": "df8-I",
+    "inputs": 5079,
+    "ms": 287.0
+  },
+  {
+    "batch": "contender",
+    "run": "df8-J",
+    "inputs": 5079,
+    "ms": 143.0
+  },
+  {
+    "batch": "contender",
+    "run": "ar-J-usedecode-settrial",
+    "inputs": 3669,
+    "ms": 360.0
+  },
+  {
+    "batch": "contender",
+    "run": "mtp-J",
+    "inputs": 3669,
+    "ms": 281.0
+  },
+  {
+    "batch": "contender",
+    "run": "mtp-J",
+    "inputs": 5079,
+    "ms": 207.0
+  },
+  {
+    "batch": "widthtarget",
+    "run": "ar-p0-clr-fixed1",
+    "inputs": 384,
+    "ms": 105.0
+  },
+  {
+    "batch": "widthtarget",
+    "run": "ar-p0-clr-fixed1",
+    "inputs": 1153,
+    "ms": 553.0
+  },
+  {
+    "batch": "widthtarget",
+    "run": "ar-p1-usedecode-settrial-clr-fixed1",
+    "inputs": 1153,
+    "ms": 204.0
+  },
+  {
+    "batch": "widthtarget",
+    "run": "df3-p0-dc0-p0-clr-fixed3",
+    "inputs": 384,
+    "ms": 191.0
+  },
+  {
+    "batch": "widthtarget",
+    "run": "df7-p0-dc0-p0-clr-fixed7",
+    "inputs": 1153,
+    "ms": 211.0
+  },
+  {
+    "batch": "widthtarget",
+    "run": "df7-q1-usedecode-settrial-dc0-p0-clr-fixed7",
+    "inputs": 1153,
+    "ms": 177.0
+  },
+  {
+    "batch": "widthtarget",
+    "run": "df3-q0-dc0-p0-clr-fixed3",
+    "inputs": 1153,
+    "ms": 122.0
+  },
+  {
+    "batch": "widthtarget",
+    "run": "ar-q0-clr-fixed1",
+    "inputs": 384,
+    "ms": 119.0
+  },
+  {
+    "batch": "widthtarget",
+    "run": "ar-q0-clr-fixed1",
+    "inputs": 1153,
+    "ms": 123.0
+  },
+  {
+    "batch": "fresh",
+    "run": "ar-Z-usedecode-settrial",
+    "inputs": 94,
+    "ms": 264.0
+  },
+  {
+    "batch": "screen3",
+    "run": "ar-V1-userefined-addr2-addholdple-small",
+    "inputs": 5079,
+    "ms": 122.0
+  },
+  {
+    "batch": "screen3",
+    "run": "mtp-V1-userefined-addr2-addforkple-small",
+    "inputs": 5079,
+    "ms": 173.0
+  },
+  {
+    "batch": "nextscores",
+    "run": "ar-s-userefined-addr2-small-dump",
+    "inputs": 5079,
+    "ms": 366.0
+  },
+  {
+    "batch": "nextscores",
+    "run": "mtp-s-userefined-addr2-small-dump",
+    "inputs": 3669,
+    "ms": 102.0
+  },
+  {
+    "batch": "nextscores",
+    "run": "mtp-s-userefined-addr2-small-dump",
+    "inputs": 5079,
+    "ms": 328.0
+  },
+  {
+    "batch": "panel2",
+    "run": "df8-C1",
+    "inputs": 3669,
+    "ms": 324.0
+  },
+  {
+    "batch": "panel2",
+    "run": "df8-C1-userefined-addr2",
+    "inputs": 5079,
+    "ms": 115.0
+  },
+  {
+    "batch": "panel2",
+    "run": "mtp-C1",
+    "inputs": 3669,
+    "ms": 137.0
+  },
+  {
+    "batch": "panel2",
+    "run": "mtp-C1-userefined-addr2",
+    "inputs": 3669,
+    "ms": 233.0
+  },
+  {
+    "batch": "panel2",
+    "run": "mtp-C1-userefined-addr2",
+    "inputs": 5079,
+    "ms": 345.0
+  },
+  {
+    "batch": "panel2",
+    "run": "mtp-C2-userefined-addr2",
+    "inputs": 5079,
+    "ms": 125.0
+  },
+  {
+    "batch": "panel2",
+    "run": "ar-C2",
+    "inputs": 3669,
+    "ms": 321.0
+  },
+  {
+    "batch": "panel2",
+    "run": "ar-C2",
+    "inputs": 5079,
+    "ms": 1205.0
+  },
+  {
+    "batch": "panel2",
+    "run": "df8-C2",
+    "inputs": 3669,
+    "ms": 151.0
+  },
+  {
+    "batch": "panel2",
+    "run": "df8-C2",
+    "inputs": 5079,
+    "ms": 169.0
+  }
+]

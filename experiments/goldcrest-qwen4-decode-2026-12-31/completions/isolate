@@ -1,0 +1,4 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$(realpath "$0")")"
+exec timeout -k 5s 45s docker run --pull=never --rm -i --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=36 --memory=768m --memory-swap=768m --cpus=1 --user=65534:65534 -w /tmp --tmpfs=/tmp:rw,exec,nosuid,nodev,size=131072k --entrypoint=/bin/bash "${GCC_IMAGE:?set GCC_IMAGE to your local GCC 11.4 container identifier}" -eco pipefail "$@"

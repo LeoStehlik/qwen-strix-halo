@@ -1,0 +1,62 @@
+{
+  "aheadple": {
+    "GOLDCREST_AHEAD_BLOCKS": "16",
+    "GOLDCREST_AHEAD_KIB": "12288",
+    "GOLDCREST_READ_AHEAD": "7",
+    "STRATA_VERIFY_EARLY_PLE_FLAG": "1"
+  },
+  "bothple": {
+    "GOLDCREST_AHEAD_BLOCKS": "16",
+    "GOLDCREST_AHEAD_KIB": "12288",
+    "GOLDCREST_NEXT_HC": "1",
+    "GOLDCREST_READ_AHEAD": "7",
+    "STRATA_VERIFY_EARLY_PLE_FLAG": "1"
+  },
+  "earlyple": {
+    "STRATA_VERIFY_EARLY_PLE_FLAG": "1"
+  },
+  "expertdown": {
+    "GOLDCREST_EXPERT_DOWN": "1",
+    "GOLDCREST_Q4_DECODE": "1"
+  },
+  "firstple": {
+    "STRATA_FUSE_CONVAB": "1",
+    "STRATA_VERIFY_EARLY_PLE_FLAG": "1",
+    "STRATA_VERIFY_QDEDUP": "1"
+  },
+  "forklateple": {
+    "STRATA_SH_FORK_LATE": "1",
+    "STRATA_SH_STREAM": "1",
+    "STRATA_VERIFY_EARLY_PLE_FLAG": "1"
+  },
+  "forknextple": {
+    "GOLDCREST_SHARED_NEXT": "1",
+    "STRATA_SH_STREAM": "1",
+    "STRATA_VERIFY_EARLY_PLE_FLAG": "1"
+  },
+  "forkple": {
+    "STRATA_SH_STREAM": "1",
+    "STRATA_VERIFY_EARLY_PLE_FLAG": "1"
+  },
+  "holdple": {
+    "STRATA_SH_STREAM": "0",
+    "STRATA_VERIFY_EARLY_PLE_FLAG": "1"
+  },
+  "nextple": {
+    "GOLDCREST_NEXT_HC": "1",
+    "STRATA_VERIFY_EARLY_PLE_FLAG": "1"
+  },
+  "r2": {
+    "GOLDCREST_EXPERT_DOWN": "1",
+    "GOLDCREST_Q4_DECODE": "1",
+    "GOLDCREST_ROWS": "1"
+  },
+  "rows": {
+    "GOLDCREST_Q4_DECODE": "1",
+    "GOLDCREST_ROWS": "1"
+  },
+  "sideple": {
+    "STRATA_SIDE_MIXER": "2",
+    "STRATA_VERIFY_EARLY_PLE_FLAG": "1"
+  }
+}

@@ -1,0 +1,6 @@
+dense parity: 1806336 FP32 outputs bitwise equal, 42 launches, guards intact
+dense parity: 1806336 FP32 outputs bitwise equal, 42 launches, guards intact
+width eight: 6365184 FP32 outputs saved, 18 launches, guards intact
+8593d71ada05291c9feec7b98d101f8f2af8a57a265affe2655f7fad65472169
+width eight: 6365184 FP32 outputs bitwise equal, 18 launches, guards intact
+width eight: 6365184 FP32 outputs bitwise equal, 18 launches, guards intact

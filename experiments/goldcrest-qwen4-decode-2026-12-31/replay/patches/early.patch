@@ -1,0 +1,18 @@
+--- a/engine/src/core/mtp.cpp
++++ b/engine/src/core/mtp.cpp
+@@ -3084,7 +3084,14 @@
+ 
+     int n = 0;
+     const bool r97_true_early = strata::core::r9700_q4_draft_part("STRATA_R9700_Q4_MTP_EARLY_STOP", true);
+-    const bool halo_pipe_minp = (strata::core::halo_q4_active() || (strata::core::r9700_q4_draft_active() && !r97_true_early)) &&
++    // A queued step cannot be cancelled when the previous probability arrives.
++    // On gfx1151, optionally run the existing host-gated chain so rejected
++    // tails never enter the queue. Keep the confidence and verification rules.
++    bool halo_pipeline = strata::core::halo_q4_active();
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    if (halo_pipeline && strata::core::halo_q4_env("GOLDCREST_MTP_EARLY_STOP")) halo_pipeline = false;
++#endif
++    const bool halo_pipe_minp = (halo_pipeline || (strata::core::r9700_q4_draft_active() && !r97_true_early)) &&
+                                 min_p > 0.0f && eff_tau <= 0.0f && !cp &&
+                                 !chain_rule_ && max_steps > 0 && !g_dt.on && !g_mp.on;
+     if (cond_exec != nullptr && max_steps > 0) {

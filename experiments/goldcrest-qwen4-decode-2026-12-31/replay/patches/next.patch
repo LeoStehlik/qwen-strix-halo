@@ -1,0 +1,50 @@
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -5072,6 +5072,34 @@
+             strata::dispatch::note(ar_on()
+                 ? "experts layer: all-resident device plan, grouped experts straight into the parts (no doorbell, no CPU rows)"
+                 : "experts layer: per-layer all-resident device plan, grouped experts straight into the parts (no doorbell, no CPU rows)");
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++            // While the resident experts run, request only the next layer's
++            // immutable hyper-connection weight lines on the idle side queue.
++            // Neither queue writes the weights. Join before reusing its events.
++            static const bool read_next = strata::core::halo_q4_env("GOLDCREST_NEXT_HC");
++            bool pending_hc = false;
++            if (read_next && strata::core::halo_q4_fast() && G == 1 && ar_on() &&
++                !batch_rec_ && !prof_on_ && n <= 8 && !sh_stream_on() &&
++                l + 1 < le_ && sh_cs_ && ev_fork_ && ev_join_) {
++                const LayerView next(wt, l + 1);
++                const auto* down = next.get("hc_attn_down.weight");
++                const auto* up = next.get("hc_attn_up.weight");
++                if (down && up && down->hc_q8 && up->hc_q8) {
++                    if (cudaEventRecord(ev_fork_, cs) != cudaSuccess ||
++                        cudaStreamWaitEvent(sh_cs_, ev_fork_, 0) != cudaSuccess) {
++                        err = "next-layer HC fetch fork failed";
++                        return false;
++                    }
++                    strata::kernels::halo_q8_touch(down->hc_q8, (size_t) down->elements / 32 * 34,
++                                                   up->hc_q8, (size_t) up->elements / 32 * 34, sh_cs_);
++                    if (cudaEventRecord(ev_join_, sh_cs_) != cudaSuccess) {
++                        err = "next-layer HC fetch event failed";
++                        return false;
++                    }
++                    pending_hc = true;
++                }
++            }
++#endif
+             stamp(l, 19, grp);
+ #if defined(STRATA_Q4_OPT) && !defined(STRATA_USE_HIP) && !defined(__HIPCC__) && !defined(STRATA_HIP_GFX906) && !defined(STRATA_GPU_METAL)
+             if (sh9_[grp].active) {
+@@ -5104,6 +5132,12 @@
+ #endif
+                 if (!ac_ran) grouped(p_ptr, p_start, p_counts, 0, parts_out, true);
+             }
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++            if (pending_hc && cudaStreamWaitEvent(cs, ev_join_, 0) != cudaSuccess) {
++                err = "next-layer HC fetch join failed";
++                return false;
++            }
++#endif
+             stamp(l, 20, grp);
+         } else if (dev_hits) {
+             strata::dispatch::note("experts layer: partial residency, device_hits_plan (--pcie-frac 0: no flagA/flagB spins, no PCIe staging)");

@@ -1,0 +1,20 @@
+{
+  "engine": "5e4005bb91e3364f56bad1de4648ff3a251799d9",
+  "before": {
+    "engine/src/kernels/cuda/fused_gr.cu": "4b7a8be678cf7b50648295b4d20f71f2ccc2d565d6b150985497a4a829fafd59",
+    "engine/src/kernels/cuda/iq_kernels.cu": "e3bd7c1b7a408e07f13241e6977cccd144ea9a534a94f12a5729ced8229638f5",
+    "engine/src/kernels/cuda/native_bf16.cu": "d8d3e433546c152ae1d3f06bda44c3393f2178c44b9086a846eb8b743d6d0351"
+  },
+  "after": {
+    "decode.patch": {
+      "engine/src/kernels/cuda/fused_gr.cu": "bc07d7fc8f8eb46afe2b878ba9c4bd1bf38f47e7cd29d38d75a602a377750462",
+      "engine/src/kernels/cuda/iq_kernels.cu": "4dadf960adfce27787e3bf0b005432fc515668137bbafa62e132ce0c34bcf49d",
+      "engine/src/kernels/cuda/native_bf16.cu": "d8d3e433546c152ae1d3f06bda44c3393f2178c44b9086a846eb8b743d6d0351"
+    },
+    "next-stage.patch": {
+      "engine/src/kernels/cuda/fused_gr.cu": "bc07d7fc8f8eb46afe2b878ba9c4bd1bf38f47e7cd29d38d75a602a377750462",
+      "engine/src/kernels/cuda/iq_kernels.cu": "2d0fbdeadf47b1fd2e12593b183d26daafa0c6bc68b1cd63417cfe2d64fa1b1f",
+      "engine/src/kernels/cuda/native_bf16.cu": "59c90c85babe713b4df4216969c48e5340dd190e333d432aecfefdf677e527f9"
+    }
+  }
+}

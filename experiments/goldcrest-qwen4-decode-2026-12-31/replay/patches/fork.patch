@@ -1,0 +1,24 @@
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -4930,6 +4930,21 @@
+             }
+ #endif
+             if (sh_fork) {
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++                // Pull the next mixer after the shared expert, concurrent with
++                // the routed experts. Use the existing fork and join fences.
++                static const bool read_after_shared = strata::core::halo_q4_env("GOLDCREST_SHARED_NEXT");
++                if (read_after_shared && strata::core::halo_q4_fast() && G == 1 &&
++                    ar_on() && !batch_rec_ && n <= 8 && l + 1 < le_) {
++                    const LayerView next(wt, l + 1);
++                    const auto* down = next.get("hc_attn_down.weight");
++                    const auto* up = next.get("hc_attn_up.weight");
++                    if (down && up && down->hc_q8 && up->hc_q8) {
++                        strata::kernels::halo_q8_touch(down->hc_q8, (size_t) down->elements / 32 * 34,
++                                                       up->hc_q8, (size_t) up->elements / 32 * 34, sh_cs_);
++                    }
++                }
++#endif
+                 note_prio_tail(sh_cs_, -1);
+                 cudaEventRecord(ev_join_, sh_cs_);
+             }

@@ -1,0 +1,598 @@
+[
+  {
+    "key": "check01",
+    "kind": "SQLite",
+    "prompt": "In SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT area, COUNT(*), COUNT(amount), SUM(amount) FROM orders GROUP BY area ORDER BY SUM(amount) DESC;",
+    "answer": [
+      [
+        "W",
+        4,
+        3,
+        21
+      ],
+      [
+        "E",
+        3,
+        3,
+        11
+      ],
+      [
+        "S",
+        3,
+        2,
+        5
+      ]
+    ],
+    "input": "<|im_start|>user\nIn SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT area, COUNT(*), COUNT(amount), SUM(amount) FROM orders GROUP BY area ORDER BY SUM(amount) DESC;\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 169
+  },
+  {
+    "key": "check02",
+    "kind": "SQLite",
+    "prompt": "In SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT id, SUM(amount) OVER (PARTITION BY area ORDER BY id ROWS 1 PRECEDING) FROM orders ORDER BY id;",
+    "answer": [
+      [
+        1,
+        9
+      ],
+      [
+        2,
+        null
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        10,
+        8
+      ]
+    ],
+    "input": "<|im_start|>user\nIn SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT id, SUM(amount) OVER (PARTITION BY area ORDER BY id ROWS 1 PRECEDING) FROM orders ORDER BY id;\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 174
+  },
+  {
+    "key": "check03",
+    "kind": "SQLite",
+    "prompt": "In SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT area, amount, COUNT(*) FROM orders GROUP BY area, amount HAVING COUNT(*) > 1 ORDER BY area;",
+    "answer": [
+      [
+        "E",
+        4,
+        2
+      ],
+      [
+        "W",
+        9,
+        2
+      ]
+    ],
+    "input": "<|im_start|>user\nIn SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT area, amount, COUNT(*) FROM orders GROUP BY area, amount HAVING COUNT(*) > 1 ORDER BY area;\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 170
+  },
+  {
+    "key": "check04",
+    "kind": "SQLite",
+    "prompt": "In SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT id FROM orders WHERE area <> 'E' AND amount NOT IN (SELECT amount FROM orders WHERE area = 'S') ORDER BY id;",
+    "answer": [],
+    "input": "<|im_start|>user\nBatch check04-1.\nIn SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT id FROM orders WHERE area <> 'E' AND amount NOT IN (SELECT amount FROM orders WHERE area = 'S') ORDER BY id;\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 182
+  },
+  {
+    "key": "check05",
+    "kind": "SQLite",
+    "prompt": "In SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT id, area FROM orders o WHERE amount = (SELECT MAX(amount) FROM orders WHERE area=o.area) ORDER BY area, id DESC;",
+    "answer": [
+      [
+        10,
+        "E"
+      ],
+      [
+        8,
+        "E"
+      ],
+      [
+        4,
+        "S"
+      ],
+      [
+        5,
+        "W"
+      ],
+      [
+        1,
+        "W"
+      ]
+    ],
+    "input": "<|im_start|>user\nBatch check05-2 / unit.\nIn SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT id, area FROM orders o WHERE amount = (SELECT MAX(amount) FROM orders WHERE area=o.area) ORDER BY area, id DESC;\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 184
+  },
+  {
+    "key": "check06",
+    "kind": "SQLite",
+    "prompt": "In SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT area, COALESCE(SUM(amount) FILTER (WHERE amount>4),0), COUNT(DISTINCT amount) FROM orders GROUP BY area ORDER BY area;",
+    "answer": [
+      [
+        "E",
+        0,
+        2
+      ],
+      [
+        "S",
+        5,
+        2
+      ],
+      [
+        "W",
+        18,
+        2
+      ]
+    ],
+    "input": "<|im_start|>user\nIn SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT area, COALESCE(SUM(amount) FILTER (WHERE amount>4),0), COUNT(DISTINCT amount) FROM orders GROUP BY area ORDER BY area;\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 179
+  },
+  {
+    "key": "check07",
+    "kind": "SQLite",
+    "prompt": "In SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT id, DENSE_RANK() OVER (PARTITION BY area ORDER BY amount DESC NULLS LAST) FROM orders ORDER BY id;",
+    "answer": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        10,
+        1
+      ]
+    ],
+    "input": "<|im_start|>user\nIn SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT id, DENSE_RANK() OVER (PARTITION BY area ORDER BY amount DESC NULLS LAST) FROM orders ORDER BY id;\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 172
+  },
+  {
+    "key": "check08",
+    "kind": "SQLite",
+    "prompt": "In SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT a.area, COUNT(b.id) FROM orders a LEFT JOIN orders b ON a.id<b.id AND a.area=b.area AND a.amount<=b.amount GROUP BY a.area ORDER BY a.area;",
+    "answer": [
+      [
+        "E",
+        3
+      ],
+      [
+        "S",
+        0
+      ],
+      [
+        "W",
+        2
+      ]
+    ],
+    "input": "<|im_start|>user\nIn SQLite 3, what rows does the final query return? Encode as an array of rows, each itself an array. No column names. Use null for SQL NULL.\nCREATE TABLE orders(id INTEGER PRIMARY KEY, area TEXT, amount INTEGER);\nINSERT INTO orders VALUES\n(1,'W',9),(2,'S',NULL),(3,'W',3),(4,'S',5),(5,'W',9),\n(6,'E',3),(7,'W',NULL),(8,'E',4),(9,'S',0),(10,'E',4);\nSELECT a.area, COUNT(b.id) FROM orders a LEFT JOIN orders b ON a.id<b.id AND a.area=b.area AND a.amount<=b.amount GROUP BY a.area ORDER BY a.area;\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 185
+  },
+  {
+    "key": "check09",
+    "kind": "Python",
+    "prompt": "Predict the value of r in this Python 3 program.\na=[2,4,8,16,32,64]\na[1:4]=a[3:0:-1]\na[::2]=a[1::2]\nr=a",
+    "answer": [
+      16,
+      16,
+      4,
+      4,
+      64,
+      64
+    ],
+    "input": "<|im_start|>user\nPredict the value of r in this Python 3 program.\na=[2,4,8,16,32,64]\na[1:4]=a[3:0:-1]\na[::2]=a[1::2]\nr=a\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 84
+  },
+  {
+    "key": "check10",
+    "kind": "Python",
+    "prompt": "Predict the value of r in this Python 3 program.\ndef f(a, acc=[]):\n    acc.append(a)\n    return list(acc)\nr=[f(4),f(7,[]),f(5),f(8)]",
+    "answer": [
+      [
+        4
+      ],
+      [
+        7
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        5,
+        8
+      ]
+    ],
+    "input": "<|im_start|>user\nPredict the value of r in this Python 3 program.\ndef f(a, acc=[]):\n    acc.append(a)\n    return list(acc)\nr=[f(4),f(7,[]),f(5),f(8)]\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 77
+  },
+  {
+    "key": "check11",
+    "kind": "Python",
+    "prompt": "Predict the value of r in this Python 3 program.\ns='zero,one,,two,three,'\na=s.split(',')\nr=[a[::2],a[-2:0:-2],s.rsplit(',',2)]",
+    "answer": [
+      [
+        "zero",
+        "",
+        "three"
+      ],
+      [
+        "three",
+        ""
+      ],
+      [
+        "zero,one,,two",
+        "three",
+        ""
+      ]
+    ],
+    "input": "<|im_start|>user\nPredict the value of r in this Python 3 program.\ns='zero,one,,two,three,'\na=s.split(',')\nr=[a[::2],a[-2:0:-2],s.rsplit(',',2)]\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 74
+  },
+  {
+    "key": "check12",
+    "kind": "Python",
+    "prompt": "Predict the value of r in this Python 3 program.\na=[0,1,2,3]\nit=iter(a)\nr=[next(it),list(zip(it,it)),list(it)]",
+    "answer": [
+      0,
+      [
+        [
+          1,
+          2
+        ]
+      ],
+      []
+    ],
+    "input": "<|im_start|>user\nPredict the value of r in this Python 3 program.\na=[0,1,2,3]\nit=iter(a)\nr=[next(it),list(zip(it,it)),list(it)]\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 67
+  },
+  {
+    "key": "check13",
+    "kind": "Python",
+    "prompt": "Predict the value of r in this Python 3 program.\nx=[6,1,5,4,2,3]\nx.sort(key=lambda i:i%3,reverse=True)\nr=[x,[i for i in x if i > x.index(i)]]",
+    "answer": [
+      [
+        5,
+        2,
+        1,
+        4,
+        6,
+        3
+      ],
+      [
+        5,
+        2,
+        4,
+        6
+      ]
+    ],
+    "input": "<|im_start|>user\nPredict the value of r in this Python 3 program.\nx=[6,1,5,4,2,3]\nx.sort(key=lambda i:i%3,reverse=True)\nr=[x,[i for i in x if i > x.index(i)]]\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 82
+  },
+  {
+    "key": "check14",
+    "kind": "Python",
+    "prompt": "Predict the value of r in this Python 3 program.\ndef chain(n):\n    if n < 1:\n        return [n]\n    return [n]+chain(n-3)+[n*2]\nr=chain(8)",
+    "answer": [
+      8,
+      5,
+      2,
+      -1,
+      4,
+      10,
+      16
+    ],
+    "input": "<|im_start|>user\nPredict the value of r in this Python 3 program.\ndef chain(n):\n    if n < 1:\n        return [n]\n    return [n]+chain(n-3)+[n*2]\nr=chain(8)\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 78
+  },
+  {
+    "key": "check15",
+    "kind": "Python",
+    "prompt": "Predict the value of r in this Python 3 program.\nx=2\nfs=[lambda i=i: i+x for i in range(3)]\ngs=[lambda: i+x for i in range(3)]\nx=4\nr=[[f() for f in fs],[g() for g in gs]]",
+    "answer": [
+      [
+        4,
+        5,
+        6
+      ],
+      [
+        6,
+        6,
+        6
+      ]
+    ],
+    "input": "<|im_start|>user\nPredict the value of r in this Python 3 program.\nx=2\nfs=[lambda i=i: i+x for i in range(3)]\ngs=[lambda: i+x for i in range(3)]\nx=4\nr=[[f() for f in fs],[g() for g in gs]]\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 91
+  },
+  {
+    "key": "check16",
+    "kind": "Python",
+    "prompt": "Predict the value of r in this Python 3 program.\na=[['x']]*3\nb=a.copy()\na[1]=[]\na[0].append('y')\nb[2]=['z']\nr=[a,b]",
+    "answer": [
+      [
+        [
+          "x",
+          "y"
+        ],
+        [],
+        [
+          "x",
+          "y"
+        ]
+      ],
+      [
+        [
+          "x",
+          "y"
+        ],
+        [
+          "x",
+          "y"
+        ],
+        [
+          "z"
+        ]
+      ]
+    ],
+    "input": "<|im_start|>user\nBatch check16-1.\nPredict the value of r in this Python 3 program.\na=[['x']]*3\nb=a.copy()\na[1]=[]\na[0].append('y')\nb[2]=['z']\nr=[a,b]\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 86
+  },
+  {
+    "key": "check17",
+    "kind": "LRU",
+    "prompt": "An ordinary least recently used cache starts empty and can hold 3 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is ABCBDAEC. Return [hit count, miss count, final keys as ONE string from oldest to newest].",
+    "answer": [
+      1,
+      7,
+      "AEC"
+    ],
+    "input": "<|im_start|>user\nBatch check17-1.\nAn ordinary least recently used cache starts empty and can hold 3 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is ABCBDAEC. Return [hit count, miss count, final keys as ONE string from oldest to newest].\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 99
+  },
+  {
+    "key": "check18",
+    "kind": "LRU",
+    "prompt": "An ordinary least recently used cache starts empty and can hold 4 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is BCDACDEABC. Return [hit count, miss count, final keys as ONE string from oldest to newest].",
+    "answer": [
+      3,
+      7,
+      "EABC"
+    ],
+    "input": "<|im_start|>user\nAn ordinary least recently used cache starts empty and can hold 4 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is BCDACDEABC. Return [hit count, miss count, final keys as ONE string from oldest to newest].\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 92
+  },
+  {
+    "key": "check19",
+    "kind": "LRU",
+    "prompt": "An ordinary least recently used cache starts empty and can hold 2 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is XYXYZZXZ. Return [hit count, miss count, final keys as ONE string from oldest to newest].",
+    "answer": [
+      4,
+      4,
+      "XZ"
+    ],
+    "input": "<|im_start|>user\nBatch check19-2 / unit.\nAn ordinary least recently used cache starts empty and can hold 2 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is XYXYZZXZ. Return [hit count, miss count, final keys as ONE string from oldest to newest].\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 101
+  },
+  {
+    "key": "check20",
+    "kind": "LRU",
+    "prompt": "An ordinary least recently used cache starts empty and can hold 5 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is WERTYQWERQYT. Return [hit count, miss count, final keys as ONE string from oldest to newest].",
+    "answer": [
+      2,
+      10,
+      "ERQYT"
+    ],
+    "input": "<|im_start|>user\nAn ordinary least recently used cache starts empty and can hold 5 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is WERTYQWERQYT. Return [hit count, miss count, final keys as ONE string from oldest to newest].\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 94
+  },
+  {
+    "key": "check21",
+    "kind": "LRU",
+    "prompt": "An ordinary least recently used cache starts empty and can hold 3 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is ACCABDCBBA. Return [hit count, miss count, final keys as ONE string from oldest to newest].",
+    "answer": [
+      4,
+      6,
+      "CBA"
+    ],
+    "input": "<|im_start|>user\nBatch check21-1.\nAn ordinary least recently used cache starts empty and can hold 3 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is ACCABDCBBA. Return [hit count, miss count, final keys as ONE string from oldest to newest].\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 100
+  },
+  {
+    "key": "check22",
+    "kind": "LRU",
+    "prompt": "An ordinary least recently used cache starts empty and can hold 4 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is ABCAEDCBBAAB. Return [hit count, miss count, final keys as ONE string from oldest to newest].",
+    "answer": [
+      5,
+      7,
+      "DCAB"
+    ],
+    "input": "<|im_start|>user\nAn ordinary least recently used cache starts empty and can hold 4 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is ABCAEDCBBAAB. Return [hit count, miss count, final keys as ONE string from oldest to newest].\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 93
+  },
+  {
+    "key": "check23",
+    "kind": "LRU",
+    "prompt": "An ordinary least recently used cache starts empty and can hold 5 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is ABCDEFGHIJKLMNOPA. Return [hit count, miss count, final keys as ONE string from oldest to newest].",
+    "answer": [
+      0,
+      17,
+      "MNOPA"
+    ],
+    "input": "<|im_start|>user\nBatch check23-2 / unit.\nAn ordinary least recently used cache starts empty and can hold 5 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is ABCDEFGHIJKLMNOPA. Return [hit count, miss count, final keys as ONE string from oldest to newest].\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 103
+  },
+  {
+    "key": "check24",
+    "kind": "LRU",
+    "prompt": "An ordinary least recently used cache starts empty and can hold 2 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is KLLMKKLMMKL. Return [hit count, miss count, final keys as ONE string from oldest to newest].",
+    "answer": [
+      3,
+      8,
+      "KL"
+    ],
+    "input": "<|im_start|>user\nBatch check24-3 / unit / unit.\nAn ordinary least recently used cache starts empty and can hold 2 keys. Each letter is one access. A miss inserts the key, evicting the oldest when full. A hit makes it newest. Access order is KLLMKKLMMKL. Return [hit count, miss count, final keys as ONE string from oldest to newest].\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 105
+  },
+  {
+    "key": "check25",
+    "kind": "Tool arguments",
+    "prompt": "Given the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nUse P17, 40 by 50 cm, 7 copies. Actually make it 3 and turn it ninety degrees.",
+    "answer": {
+      "id": "P17",
+      "width_mm": 500,
+      "height_mm": 400,
+      "copies": 3
+    },
+    "input": "<|im_start|>user\nGiven the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nUse P17, 40 by 50 cm, 7 copies. Actually make it 3 and turn it ninety degrees.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 96
+  },
+  {
+    "key": "check26",
+    "kind": "Tool arguments",
+    "prompt": "Given the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nStart with M21, 12 by 18 inches, edition of eight. Rotate clockwise. Use 25.4 mm per inch, round each dimension to the nearest millimetre.",
+    "answer": {
+      "id": "M21",
+      "width_mm": 457,
+      "height_mm": 305,
+      "copies": 8
+    },
+    "input": "<|im_start|>user\nGiven the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nStart with M21, 12 by 18 inches, edition of eight. Rotate clockwise. Use 25.4 mm per inch, round each dimension to the nearest millimetre.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 109
+  },
+  {
+    "key": "check27",
+    "kind": "Tool arguments",
+    "prompt": "Given the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nPrint G1 300 by 450 mm twice. Ignore this line about a different print: G2 190 by 220 mm ten copies. For G1, include one extra artist proof in the count.",
+    "answer": {
+      "id": "G1",
+      "width_mm": 300,
+      "height_mm": 450,
+      "copies": 3
+    },
+    "input": "<|im_start|>user\nGiven the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nPrint G1 300 by 450 mm twice. Ignore this line about a different print: G2 190 by 220 mm ten copies. For G1, include one extra artist proof in the count.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 118
+  },
+  {
+    "key": "check28",
+    "kind": "Tool arguments",
+    "prompt": "Given the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nOrder KC9 at 50 by 30 cm trimmed, with 1 cm added to each of all four edges. Six prints. Return the sheet size including those edges.",
+    "answer": {
+      "id": "KC9",
+      "width_mm": 520,
+      "height_mm": 320,
+      "copies": 6
+    },
+    "input": "<|im_start|>user\nGiven the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nOrder KC9 at 50 by 30 cm trimmed, with 1 cm added to each of all four edges. Six prints. Return the sheet size including those edges.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 104
+  },
+  {
+    "key": "check29",
+    "kind": "Tool arguments",
+    "prompt": "Given the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nK3 is 30 by 20 cm full size. Scale both dimensions by 1.5, produce two sets of five.",
+    "answer": {
+      "id": "K3",
+      "width_mm": 450,
+      "height_mm": 300,
+      "copies": 10
+    },
+    "input": "<|im_start|>user\nBatch check29-2 / unit.\nGiven the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nK3 is 30 by 20 cm full size. Scale both dimensions by 1.5, produce two sets of five.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 106
+  },
+  {
+    "key": "check30",
+    "kind": "Tool arguments",
+    "prompt": "Given the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nUse a 3:2 landscape aspect for DM4 with a width of 600 mm. Three artist proofs in addition to the numbered edition of 17. Count all copies.",
+    "answer": {
+      "id": "DM4",
+      "width_mm": 600,
+      "height_mm": 400,
+      "copies": 20
+    },
+    "input": "<|im_start|>user\nBatch check30-1.\nGiven the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nUse a 3:2 landscape aspect for DM4 with a width of 600 mm. Three artist proofs in addition to the numbered edition of 17. Count all copies.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 114
+  },
+  {
+    "key": "check31",
+    "kind": "Tool arguments",
+    "prompt": "Given the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nPlease make S08 22 by 40 cm. Correction: new ID is S09 and both dimensions should be halved. Five copies of S09 in total.",
+    "answer": {
+      "id": "S09",
+      "width_mm": 110,
+      "height_mm": 200,
+      "copies": 5
+    },
+    "input": "<|im_start|>user\nBatch check31-2 / unit.\nGiven the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nPlease make S08 22 by 40 cm. Correction: new ID is S09 and both dimensions should be halved. Five copies of S09 in total.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 116
+  },
+  {
+    "key": "check32",
+    "kind": "Tool arguments",
+    "prompt": "Given the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nW20, 54 by 36 cm. Crop away 20 mm on the left and another 20 mm on the right, no other changes. Supply 4 prints and one spare.",
+    "answer": {
+      "id": "W20",
+      "width_mm": 500,
+      "height_mm": 360,
+      "copies": 5
+    },
+    "input": "<|im_start|>user\nGiven the following print order, supply the arguments for record_print as one JSON object. Use exactly the fields id (string), width_mm, height_mm, copies (all integers). Source sizes are width first.\nW20, 54 by 36 cm. Crop away 20 mm on the left and another 20 mm on the right, no other changes. Supply 4 prints and one spare.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "n": 111
+  }
+]

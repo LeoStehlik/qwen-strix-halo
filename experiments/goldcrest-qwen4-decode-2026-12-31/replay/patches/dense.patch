@@ -1,0 +1,180 @@
+--- a/engine/src/kernels/cuda/iq_kernels.cu
++++ b/engine/src/kernels/cuda/iq_kernels.cu
+@@ -9318,7 +9318,14 @@
+         const size_t sh = (size_t) LDS_NT * (size_t) (L.n_embd / 32) * sizeof(block_q8_1);
+ #define STRATA_GU_FUSED_PDL(T) launch_pdl(native_gu_fused_kernel<T>, gl, dim3(256), sh, s, grp_ptr, grp_start, n_groups, ent_tok, X, L, hq, (const int32_t*) nullptr)
+ #define STRATA_GU_FUSED_PDL_512(T) launch_pdl(native_gu_fused_kernel<T, 512>, gl, dim3(512), sh, s, grp_ptr, grp_start, n_groups, ent_tok, X, L, hq, (const int32_t*) nullptr)
+-        const bool nt512 = gu_nt512() && L.n_embd == 2048 && (L.gu_type == 8 || (L.gu_type >= 10 && L.gu_type <= 13)
++        // Change only the gate/up block size. The down projection keeps
++        // its gfx1151 reduction tree at width 512.
++        bool gu_wide = gu_nt512();
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++        static const bool gu_only = strata::core::halo_q4_env("GOLDCREST_GU512_ONLY");
++        if (L.gu_type == 8 && L.n_ff == 512 && gu_only && strata::core::halo_q4_fast()) gu_wide = true;
++#endif
++        const bool nt512 = gu_wide && L.n_embd == 2048 && (L.gu_type == 8 || (L.gu_type >= 10 && L.gu_type <= 13)
+ #ifdef STRATA_Q6K_EXPERTS
+                                                                 || L.gu_type == 14
+ #endif
+--- a/engine/src/kernels/cuda/rdna_mmvq.cu
++++ b/engine/src/kernels/cuda/rdna_mmvq.cu
+@@ -23,6 +23,8 @@
+ #if defined(__HIP_PLATFORM_AMD__) && !defined(STRATA_HIP_GFX906)
+ #include "strata/kernels/hip_unsloth_wmma.hpp"
+ #include "strata/kernels/hip_unsloth_dp4a.hpp"
++#include "strata/kernels/dense_i8_tc.hpp"
++#include "strata/kernels/native_mmvq.hpp"
+ #endif
+ 
+ namespace strata::kernels {
+@@ -398,6 +400,74 @@
+     }
+ }
+ 
++// A CTA addresses one projection. The three may have different output
++// strides, but all read the same 2048-wide quantised input rows.
++struct HaloPart {
++    const Q80* data;
++    float* dest;
++    int rows;
++};
++struct HaloParts {
++    HaloPart part[3];
++};
++
++template <int NC, bool GROUP>
++__global__ void __launch_bounds__(256) halo_q80_dpp_2048(HaloParts parts, const Q81* __restrict__ x) {
++    const int lane = threadIdx.x & 31;
++    int row = blockIdx.x * 8 + (threadIdx.x >> 5);
++    HaloPart p = parts.part[0];
++    if constexpr (GROUP) {
++        if (row >= p.rows) {
++            row -= p.rows;
++            p = parts.part[1];
++            if (row >= p.rows) {
++                row -= p.rows;
++                p = parts.part[2];
++            }
++        }
++    }
++    const Q80* w = p.data + (size_t) row * 64;
++    const int q_off = (lane & 3) * 8;
++    float acc[NC] = {};
++    // Exactly the same eight blocks per lane, FP32 FMA order and DPP
++    // reduction as rdna_q80_dpp_kernel. No tail or bounds branch.
++#pragma unroll 2
++    for (int step = 0; step < 8; ++step) {
++        int blk = step * 8 + (lane >> 2);
++        const Q80* wb = w + blk;
++        const float wd = __half2float(wb->d);
++        const int w0 = (int) ld32_a2(wb->qs + q_off);
++        const int w1 = (int) ld32_a2(wb->qs + q_off + 4);
++#pragma unroll
++        for (int c = 0; c < NC; ++c) {
++            const Q81* xb = x + c * 64 + blk;
++            const int* qp = reinterpret_cast<const int*>(xb->qs + q_off);
++            int dot = dot4_s8(w0, qp[0], 0);
++            dot = dot4_s8(w1, qp[1], dot);
++            acc[c] = fmaf(wd * __low2float(xb->ds), (float) dot, acc[c]);
++        }
++    }
++#pragma unroll
++    for (int c = 0; c < NC; ++c) {
++        float v = wsum32(acc[c]);
++        if (lane == 0) p.dest[(size_t) c * p.rows + row] = v;
++    }
++}
++
++template <bool Group>
++bool halo_dense_launch(HaloParts parts, const void* input, int rows, int nc, void* stream) {
++    const auto* x = static_cast<const Q81*>(input);
++    const int blocks = rows / 8;
++    auto cs = (cudaStream_t) stream;
++#define HALO_RUN(C) case C: halo_q80_dpp_2048<C, Group><<<blocks, 256, 0, cs>>>(parts, x); return true
++    switch (nc) {
++        HALO_RUN(1); HALO_RUN(2); HALO_RUN(3); HALO_RUN(4);
++        HALO_RUN(5); HALO_RUN(6); HALO_RUN(7);
++        default: return false;
++    }
++#undef HALO_RUN
++}
++
+ bool arch_is_rdna3_or_4() {
+     static int ok[64] = {};
+     int dev = 0;
+@@ -422,6 +492,22 @@
+ }
+ 
+ }  // namespace
++
++bool halo_q8_fused(const DenseI8SegR97* seg, int n, const void* x, int ni, int t, void* stream) {
++    static const bool on = strata::core::halo_q4_env("GOLDCREST_GROUP_Q8");
++    if (!on || !strata::core::halo_q4_fast() || !rdna_q6k_enabled() || !seg || !x ||
++        ni != 2048 || t < 1 || t > 7 || n < 2 || n > 3) return false;
++    HaloParts parts = {};
++    int rows = 0;
++    for (int j = 0; j < n; ++j) {
++        const auto& s = seg[j];
++        if (s.ggml_type != 8 || !s.weights || !s.out || s.n_out <= 0 ||
++            s.n_out > 262144 || s.n_out % 8 || native_q8_0_is_inplace(s.weights)) return false;
++        rows += s.n_out;
++        parts.part[j] = {static_cast<const Q80*>(s.weights), s.out, s.n_out};
++    }
++    return halo_dense_launch<true>(parts, x, rows, t, stream);
++}
+ 
+ bool rdna_q6k_enabled() {
+     static const int env = [] {
+@@ -541,6 +627,12 @@
+     const auto* x = static_cast<const Q81*>(xq);
+     const unsigned blocks = (unsigned) ((n_out + 7) / 8);
+     cudaStream_t s = (cudaStream_t) stream;
++    static const bool fixed = strata::core::halo_q4_env("GOLDCREST_FIXED_Q8");
++    if (fixed && n_in == 2048 && n_out % 8 == 0 && strata::core::halo_q4_fast()) {
++        HaloParts parts = {};
++        parts.part[0] = {wb, y, n_out};
++        return halo_dense_launch<false>(parts, x, n_out, ncols, stream);
++    }
+     switch (ncols) {
+         case 1: rdna_q80_dpp_kernel<1><<<blocks, 256, 0, s>>>(wb, x, y, n_in, n_out); break;
+         case 2: rdna_q80_dpp_kernel<2><<<blocks, 256, 0, s>>>(wb, x, y, n_in, n_out); break;
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -213,6 +213,7 @@
+ 
+ #if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+ namespace strata::kernels {
++bool halo_q8_fused(const DenseI8SegR97*, int, const void*, int, int, void*);
+ void halo_q8_touch(const void* p, size_t bytes, const void* q, size_t bytes_q, void* stream);
+ }
+ #endif
+@@ -3103,7 +3104,8 @@
+                             {wqkv->native_type, wqkv->native_data, qkv + (size_t) tb * C, (int) C},
+                             {wg->native_type, wg->native_data, z_ + (size_t) tb * ZV, (int) ZV},
+                         };
+-                        gdn_z_fused = dense_i8_tc_mmvq_multi_r97(segs, 2, xq_, (int) N, n, cs);
++                        gdn_z_fused = strata::kernels::halo_q8_fused(segs, 2, xq_, (int) N, n, cs) ||
++                            dense_i8_tc_mmvq_multi_r97(segs, 2, xq_, (int) N, n, cs);
+                     }
+ #endif
+                     if (!gdn_z_fused) mm(wqkv, qkv + (size_t) tb * C, (int) N, (int) C);
+@@ -3117,7 +3119,8 @@
+                             {wqkv->native_type, wqkv->native_data, qkv + (size_t) tb * C, (int) C},
+                             {wg->native_type, wg->native_data, z_ + (size_t) tb * ZV, (int) ZV},
+                         };
+-                        gdn_z_fused = dense_i8_tc_mmvq_multi_r97(segs, 2, xq_, (int) N, n, cs);
++                        gdn_z_fused = strata::kernels::halo_q8_fused(segs, 2, xq_, (int) N, n, cs) ||
++                            dense_i8_tc_mmvq_multi_r97(segs, 2, xq_, (int) N, n, cs);
+                     }
+ #endif
+                     if (!gdn_z_fused) mm(wqkv, qkv + (size_t) tb * C, (int) N, (int) C);
+@@ -3994,7 +3997,8 @@
+                         {wk->native_type, wk->native_data, kcur_ + tb * NKV * HD, (int) (NKV * HD)},
+                         {wv->native_type, wv->native_data, vcur_ + tb * NKV * HD, (int) (NKV * HD)},
+                     };
+-                    qsa_qkv_fused = dense_i8_tc_mmvq_multi_r97(segs, 3, xq_, (int) N, n, cs);
++                    qsa_qkv_fused = strata::kernels::halo_q8_fused(segs, 3, xq_, (int) N, n, cs) ||
++                            dense_i8_tc_mmvq_multi_r97(segs, 3, xq_, (int) N, n, cs);
+                 }
+ #endif
+                 if (!sidem && !qsa_idx_fused) idx_key(cs);

@@ -1,0 +1,14 @@
+31 December 2026. A separate, short screening experiment.
+
+1. Shared expert stream on or off, in the refined candidate. Two paired
+orders and three modes on the two smallest inputs. Both conditions raise
+the PLE-ready flag before every launch. The setting is held fixed across
+these pairs and differs from the main panel. The endpoint is the pooled
+rate of the 127 token intervals, with the same-work subset reported too.
+2. Prefetch the outgoing projection and hyper-connection across a separate
+queue in the earlier exploration build. Compare on/off pairs with the
+same control flags. No cross-binary comparisons.
+3. Independently trace the first verification window on a few fixed prompts
+to determine whether the candidate kernel calls actually overlap.
+Standalone traces do not enter the timing estimates.
+Keep tools, launch order, output equivalence and failed runs visible.

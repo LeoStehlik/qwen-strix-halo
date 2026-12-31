@@ -1,0 +1,872 @@
+{
+  "ar": {
+    "pooled": {
+      "pairs": 12,
+      "pairs_faster": 12,
+      "control_s": 34.057909,
+      "trial_s": 32.979886,
+      "saved_s": 1.078023,
+      "control_rate": 44.747316,
+      "trial_rate": 46.209984,
+      "pct_rate": 3.268728,
+      "control_median": 44.895094,
+      "trial_median": 46.552485,
+      "same_ids": 12,
+      "same_work": 12,
+      "changed_counts": 0
+    },
+    "paired_same_work": {
+      "pairs": 12,
+      "pairs_faster": 12,
+      "control_s": 34.057909,
+      "trial_s": 32.979886,
+      "saved_s": 1.078023,
+      "control_rate": 44.747316,
+      "trial_rate": 46.209984,
+      "pct_rate": 3.268728,
+      "control_median": 44.895094,
+      "trial_median": 46.552485,
+      "same_ids": 12,
+      "same_work": 12,
+      "changed_counts": 0
+    },
+    "blocks": {
+      "C1": {
+        "pairs": 6,
+        "pairs_faster": 6,
+        "control_s": 17.016886,
+        "trial_s": 16.550592,
+        "saved_s": 0.466294,
+        "control_rate": 44.779051,
+        "trial_rate": 46.04065,
+        "pct_rate": 2.817388,
+        "control_median": 44.998171,
+        "trial_median": 46.339713,
+        "same_ids": 6,
+        "same_work": 6,
+        "changed_counts": 0
+      },
+      "C2": {
+        "pairs": 6,
+        "pairs_faster": 6,
+        "control_s": 17.041023,
+        "trial_s": 16.429295,
+        "saved_s": 0.611728,
+        "control_rate": 44.715626,
+        "trial_rate": 46.380567,
+        "pct_rate": 3.7234,
+        "control_median": 44.792017,
+        "trial_median": 46.569247,
+        "same_ids": 6,
+        "same_work": 6,
+        "changed_counts": 0
+      }
+    },
+    "by_case": {
+      "prose_4k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 5.674587,
+        "trial_s": 5.399852,
+        "saved_s": 0.274736,
+        "control_rate": 44.760964,
+        "trial_rate": 47.038329,
+        "pct_rate": 5.087839,
+        "control_median": 44.761514,
+        "trial_median": 47.04237,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "code_4k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 5.538411,
+        "trial_s": 5.432489,
+        "saved_s": 0.105922,
+        "control_rate": 45.86153,
+        "trial_rate": 46.75573,
+        "pct_rate": 1.949782,
+        "control_median": 45.861531,
+        "trial_median": 46.76217,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "prose_32k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 5.607836,
+        "trial_s": 5.446534,
+        "saved_s": 0.161302,
+        "control_rate": 45.293761,
+        "trial_rate": 46.635161,
+        "pct_rate": 2.961556,
+        "control_median": 45.293764,
+        "trial_median": 46.63518,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "code_32k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 5.640857,
+        "trial_s": 5.465917,
+        "saved_s": 0.17494,
+        "control_rate": 45.02862,
+        "trial_rate": 46.46979,
+        "pct_rate": 3.200564,
+        "control_median": 45.028674,
+        "trial_median": 46.46979,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "prose_128k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 5.758038,
+        "trial_s": 5.576982,
+        "saved_s": 0.181057,
+        "control_rate": 44.112245,
+        "trial_rate": 45.54435,
+        "pct_rate": 3.246501,
+        "control_median": 44.112247,
+        "trial_median": 45.544363,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "code_128k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 5.838179,
+        "trial_s": 5.658113,
+        "saved_s": 0.180066,
+        "control_rate": 43.506717,
+        "trial_rate": 44.891294,
+        "pct_rate": 3.182444,
+        "control_median": 43.506719,
+        "trial_median": 44.891294,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      }
+    },
+    "details": [
+      {
+        "block": "C1",
+        "case": "prose_4k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 102.399112
+      },
+      {
+        "block": "C1",
+        "case": "code_4k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 21.561607
+      },
+      {
+        "block": "C1",
+        "case": "prose_32k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 79.555122
+      },
+      {
+        "block": "C1",
+        "case": "code_32k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 84.16503
+      },
+      {
+        "block": "C1",
+        "case": "prose_128k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 89.502894
+      },
+      {
+        "block": "C1",
+        "case": "code_128k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 89.110581
+      },
+      {
+        "block": "C2",
+        "case": "prose_4k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 172.33664
+      },
+      {
+        "block": "C2",
+        "case": "code_4k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 84.360092
+      },
+      {
+        "block": "C2",
+        "case": "prose_32k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 81.747019
+      },
+      {
+        "block": "C2",
+        "case": "code_32k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 90.775111
+      },
+      {
+        "block": "C2",
+        "case": "prose_128k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 91.55386
+      },
+      {
+        "block": "C2",
+        "case": "code_128k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 90.955687
+      }
+    ]
+  },
+  "mtp": {
+    "pooled": {
+      "pairs": 12,
+      "pairs_faster": 12,
+      "control_s": 24.518623,
+      "trial_s": 23.466092,
+      "saved_s": 1.052531,
+      "control_rate": 62.156835,
+      "trial_rate": 64.944772,
+      "pct_rate": 4.485326,
+      "control_median": 62.986193,
+      "trial_median": 66.001467,
+      "same_ids": 12,
+      "same_work": 11,
+      "changed_counts": 1
+    },
+    "paired_same_work": {
+      "pairs": 11,
+      "pairs_faster": 11,
+      "control_s": 22.739108,
+      "trial_s": 21.768297,
+      "saved_s": 0.970811,
+      "control_rate": 61.436008,
+      "trial_rate": 64.175898,
+      "pct_rate": 4.459746,
+      "control_median": 63.178957,
+      "trial_median": 66.008825,
+      "same_ids": 11,
+      "same_work": 11,
+      "changed_counts": 0
+    },
+    "blocks": {
+      "C1": {
+        "pairs": 6,
+        "pairs_faster": 6,
+        "control_s": 12.273239,
+        "trial_s": 11.734682,
+        "saved_s": 0.538557,
+        "control_rate": 62.086301,
+        "trial_rate": 64.935718,
+        "pct_rate": 4.589446,
+        "control_median": 63.086166,
+        "trial_median": 66.024431,
+        "same_ids": 6,
+        "same_work": 6,
+        "changed_counts": 0
+      },
+      "C2": {
+        "pairs": 6,
+        "pairs_faster": 6,
+        "control_s": 12.245384,
+        "trial_s": 11.73141,
+        "saved_s": 0.513974,
+        "control_rate": 62.227529,
+        "trial_rate": 64.953828,
+        "pct_rate": 4.381177,
+        "control_median": 63.009646,
+        "trial_median": 65.978503,
+        "same_ids": 6,
+        "same_work": 5,
+        "changed_counts": 1
+      }
+    },
+    "by_case": {
+      "prose_4k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 4.684993,
+        "trial_s": 4.441701,
+        "saved_s": 0.243292,
+        "control_rate": 54.215664,
+        "trial_rate": 57.185304,
+        "pct_rate": 5.477459,
+        "control_median": 54.219113,
+        "trial_median": 57.185321,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "code_4k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 3.329345,
+        "trial_s": 3.177503,
+        "saved_s": 0.151842,
+        "control_rate": 76.29129,
+        "trial_rate": 79.936994,
+        "pct_rate": 4.778664,
+        "control_median": 76.291408,
+        "trial_median": 79.938357,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "prose_32k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 4.701139,
+        "trial_s": 4.524536,
+        "saved_s": 0.176603,
+        "control_rate": 54.029463,
+        "trial_rate": 56.138354,
+        "pct_rate": 3.903224,
+        "control_median": 54.029463,
+        "trial_median": 56.138448,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "code_32k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 3.480268,
+        "trial_s": 3.345379,
+        "saved_s": 0.134889,
+        "control_rate": 72.982889,
+        "trial_rate": 75.925625,
+        "pct_rate": 4.03209,
+        "control_median": 72.98289,
+        "trial_median": 75.925794,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "prose_128k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 4.782868,
+        "trial_s": 4.582051,
+        "saved_s": 0.200817,
+        "control_rate": 53.106207,
+        "trial_rate": 55.433687,
+        "pct_rate": 4.38269,
+        "control_median": 53.10667,
+        "trial_median": 55.433731,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "code_128k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 3.54001,
+        "trial_s": 3.394923,
+        "saved_s": 0.145088,
+        "control_rate": 71.751201,
+        "trial_rate": 74.817609,
+        "pct_rate": 4.273668,
+        "control_median": 71.753272,
+        "trial_median": 74.817612,
+        "same_ids": 2,
+        "same_work": 1,
+        "changed_counts": 1
+      }
+    },
+    "details": [
+      {
+        "block": "C1",
+        "case": "prose_4k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 141.541313
+      },
+      {
+        "block": "C1",
+        "case": "code_4k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 67.283996
+      },
+      {
+        "block": "C1",
+        "case": "prose_32k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 91.050957
+      },
+      {
+        "block": "C1",
+        "case": "code_32k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 69.881591
+      },
+      {
+        "block": "C1",
+        "case": "prose_128k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 105.431478
+      },
+      {
+        "block": "C1",
+        "case": "code_128k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 63.36759
+      },
+      {
+        "block": "C2",
+        "case": "prose_4k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 101.751008
+      },
+      {
+        "block": "C2",
+        "case": "code_4k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 84.558166
+      },
+      {
+        "block": "C2",
+        "case": "prose_32k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 85.551819
+      },
+      {
+        "block": "C2",
+        "case": "code_32k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 65.007108
+      },
+      {
+        "block": "C2",
+        "case": "prose_128k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 95.385619
+      },
+      {
+        "block": "C2",
+        "case": "code_128k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": false,
+        "delta_ms": 81.720119
+      }
+    ]
+  },
+  "df8": {
+    "pooled": {
+      "pairs": 12,
+      "pairs_faster": 12,
+      "control_s": 22.672018,
+      "trial_s": 21.618993,
+      "saved_s": 1.053025,
+      "control_rate": 67.219423,
+      "trial_rate": 70.49357,
+      "pct_rate": 4.870834,
+      "control_median": 69.526046,
+      "trial_median": 73.127005,
+      "same_ids": 12,
+      "same_work": 10,
+      "changed_counts": 1
+    },
+    "paired_same_work": {
+      "pairs": 10,
+      "pairs_faster": 10,
+      "control_s": 19.779349,
+      "trial_s": 18.822563,
+      "saved_s": 0.956786,
+      "control_rate": 64.208382,
+      "trial_rate": 67.472214,
+      "pct_rate": 5.083186,
+      "control_median": 54.532838,
+      "trial_median": 56.898016,
+      "same_ids": 10,
+      "same_work": 10,
+      "changed_counts": 0
+    },
+    "blocks": {
+      "C1": {
+        "pairs": 6,
+        "pairs_faster": 6,
+        "control_s": 11.353938,
+        "trial_s": 10.815655,
+        "saved_s": 0.538283,
+        "control_rate": 67.113279,
+        "trial_rate": 70.453431,
+        "pct_rate": 4.976887,
+        "control_median": 69.530229,
+        "trial_median": 73.178158,
+        "same_ids": 6,
+        "same_work": 5,
+        "changed_counts": 0
+      },
+      "C2": {
+        "pairs": 6,
+        "pairs_faster": 6,
+        "control_s": 11.318081,
+        "trial_s": 10.803338,
+        "saved_s": 0.514742,
+        "control_rate": 67.325904,
+        "trial_rate": 70.533754,
+        "pct_rate": 4.764659,
+        "control_median": 69.521863,
+        "trial_median": 73.055382,
+        "same_ids": 6,
+        "same_work": 5,
+        "changed_counts": 1
+      }
+    },
+    "by_case": {
+      "prose_4k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 4.746435,
+        "trial_s": 4.57664,
+        "saved_s": 0.169795,
+        "control_rate": 53.513842,
+        "trial_rate": 55.49923,
+        "pct_rate": 3.710044,
+        "control_median": 53.516773,
+        "trial_median": 55.504496,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "code_4k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 2.539278,
+        "trial_s": 2.313796,
+        "saved_s": 0.225482,
+        "control_rate": 100.028452,
+        "trial_rate": 109.776338,
+        "pct_rate": 9.745114,
+        "control_median": 100.028455,
+        "trial_median": 109.788407,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "prose_32k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 4.830659,
+        "trial_s": 4.625425,
+        "saved_s": 0.205234,
+        "control_rate": 52.580821,
+        "trial_rate": 54.913873,
+        "pct_rate": 4.437078,
+        "control_median": 52.580838,
+        "trial_median": 54.913876,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "code_32k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 3.005233,
+        "trial_s": 2.842563,
+        "saved_s": 0.16267,
+        "control_rate": 84.519251,
+        "trial_rate": 89.355994,
+        "pct_rate": 5.722653,
+        "control_median": 84.519253,
+        "trial_median": 89.355995,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "prose_128k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 4.657745,
+        "trial_s": 4.46414,
+        "saved_s": 0.193605,
+        "control_rate": 54.532829,
+        "trial_rate": 56.897857,
+        "pct_rate": 4.336889,
+        "control_median": 54.532838,
+        "trial_median": 56.898016,
+        "same_ids": 2,
+        "same_work": 2,
+        "changed_counts": 0
+      },
+      "code_128k": {
+        "pairs": 2,
+        "pairs_faster": 2,
+        "control_s": 2.892669,
+        "trial_s": 2.79643,
+        "saved_s": 0.096239,
+        "control_rate": 87.808167,
+        "trial_rate": 90.830092,
+        "pct_rate": 3.441508,
+        "control_median": 87.808167,
+        "trial_median": 90.856493,
+        "same_ids": 2,
+        "same_work": 0,
+        "changed_counts": 1
+      }
+    },
+    "details": [
+      {
+        "block": "C1",
+        "case": "prose_4k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 80.171564
+      },
+      {
+        "block": "C1",
+        "case": "code_4k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 100.393443
+      },
+      {
+        "block": "C1",
+        "case": "prose_32k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 104.562972
+      },
+      {
+        "block": "C1",
+        "case": "code_32k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 81.695169
+      },
+      {
+        "block": "C1",
+        "case": "prose_128k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 99.585811
+      },
+      {
+        "block": "C1",
+        "case": "code_128k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": false,
+        "delta_ms": 71.87399
+      },
+      {
+        "block": "C2",
+        "case": "prose_4k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 89.623817
+      },
+      {
+        "block": "C2",
+        "case": "code_4k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 125.088561
+      },
+      {
+        "block": "C2",
+        "case": "prose_32k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 100.670743
+      },
+      {
+        "block": "C2",
+        "case": "code_32k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 80.974829
+      },
+      {
+        "block": "C2",
+        "case": "prose_128k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": true,
+        "delta_ms": 94.01897
+      },
+      {
+        "block": "C2",
+        "case": "code_128k",
+        "output": [
+          128,
+          128
+        ],
+        "same_ids": true,
+        "same_schedule": false,
+        "delta_ms": 24.365361
+      }
+    ]
+  }
+}

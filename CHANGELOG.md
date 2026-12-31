@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31
+
+- Compared [ordinary, MTP and DFlash-2 decoding on Goldcrest and Gufo](experiments/goldcrest-qwen4-decode-2026-12-31/). Timed target windows at widths 1, 3 and 7. Added two incremental patches, paired checks on the released worker and a replay tool. The serving configuration remains unchanged.
+
 ## 2026-12-30
 
 - Measured [Qwen4 speculative verification on Strix Halo](experiments/goldcrest-qwen4-oracle-2026-12-30/) using the release worker, repeated the same errors at different widths and tested the effect of clustering. Added the ten-position escape test, a standalone MTP patch, accepted prefix counts by output type, per-round data and a budget calculator. The installed worker is unchanged.

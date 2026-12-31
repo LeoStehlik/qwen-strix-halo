@@ -1,0 +1,242 @@
+{
+  "code_128k": {
+    "goldcrest": {
+      "bulk_mtp": 32827,
+      "df_ms": 9.743185,
+      "df_ring": 2047,
+      "median_client_diff_ms": 73.4369020210579,
+      "mtp_ms": 113.74364299999999,
+      "n": 175533
+    },
+    "gufo": {
+      "chunks": 13,
+      "df": {
+        "att_ms": 17.830046,
+        "ffn_ms": 33.112761,
+        "final_ffn_rows": 1709,
+        "inject_ms": 75.877115,
+        "inject_post_projection_ms": 5.873913999999999
+      },
+      "df_post_projection": 2048,
+      "df_stores": 26624,
+      "df_tap_kernel_ms": 6.654185,
+      "median_client_diff_ms": 2874.2740110028535,
+      "median_engine_diff_ms": 2874.4347060000023,
+      "mtp": {
+        "att_ms": 1159.702158,
+        "ffn_ms": 571.30416,
+        "final_ffn_rows": 175533,
+        "inject_ms": 1370.310535,
+        "inject_post_projection_ms": 0
+      },
+      "mtp_bridges": 12,
+      "mtp_bulk": 175520,
+      "n": 175533,
+      "trace_diff": {
+        "att_ms": 1141.872112,
+        "ffn_ms": 538.191399,
+        "inject_ms": 1294.43342
+      }
+    }
+  },
+  "code_32k": {
+    "goldcrest": {
+      "bulk_mtp": 32827,
+      "df_ms": 9.592675,
+      "df_ring": 2047,
+      "median_client_diff_ms": 67.16291897464544,
+      "mtp_ms": 111.34443499999999,
+      "n": 43441
+    },
+    "gufo": {
+      "chunks": 4,
+      "df": {
+        "att_ms": 4.4454899999999995,
+        "ffn_ms": 10.921788999999999,
+        "final_ffn_rows": 561,
+        "inject_ms": 19.850559,
+        "inject_post_projection_ms": 2.379332
+      },
+      "df_post_projection": 817,
+      "df_stores": 6961,
+      "df_tap_kernel_ms": 1.6250669999999998,
+      "median_client_diff_ms": 610.869205032941,
+      "median_engine_diff_ms": 610.4649440000003,
+      "mtp": {
+        "att_ms": 188.69985,
+        "ffn_ms": 143.429295,
+        "final_ffn_rows": 43441,
+        "inject_ms": 338.737534,
+        "inject_post_projection_ms": 0
+      },
+      "mtp_bridges": 3,
+      "mtp_bulk": 43437,
+      "n": 43441,
+      "trace_diff": {
+        "att_ms": 184.25436,
+        "ffn_ms": 132.507506,
+        "inject_ms": 318.886975
+      }
+    }
+  },
+  "code_4k": {
+    "goldcrest": {
+      "bulk_mtp": 5074,
+      "df_ms": 14.531312,
+      "df_ring": 2047,
+      "median_client_diff_ms": -3.6220140173099935,
+      "mtp_ms": 21.026001,
+      "n": 5079
+    },
+    "gufo": {
+      "chunks": 1,
+      "df": {
+        "att_ms": 0.608879,
+        "ffn_ms": 3.2945729999999998,
+        "final_ffn_rows": 215,
+        "inject_ms": 6.07352,
+        "inject_post_projection_ms": 6.07352
+      },
+      "df_post_projection": 2048,
+      "df_stores": 2048,
+      "df_tap_kernel_ms": 0.49783499999999997,
+      "median_client_diff_ms": 69.30951401591301,
+      "median_engine_diff_ms": 69.36638900000003,
+      "mtp": {
+        "att_ms": 12.246506,
+        "ffn_ms": 18.316658999999998,
+        "final_ffn_rows": 5079,
+        "inject_ms": 42.411939,
+        "inject_post_projection_ms": 0
+      },
+      "mtp_bridges": 0,
+      "mtp_bulk": 5078,
+      "n": 5079,
+      "trace_diff": {
+        "att_ms": 11.637627,
+        "ffn_ms": 15.022085999999998,
+        "inject_ms": 36.338418999999995
+      }
+    }
+  },
+  "prose_128k": {
+    "goldcrest": {
+      "bulk_mtp": 32827,
+      "df_ms": 9.767547,
+      "df_ring": 2047,
+      "median_client_diff_ms": 58.69873001938686,
+      "mtp_ms": 110.59284199999999,
+      "n": 126126
+    },
+    "gufo": {
+      "chunks": 9,
+      "df": {
+        "att_ms": 12.466671999999999,
+        "ffn_ms": 23.769633,
+        "final_ffn_rows": 1198,
+        "inject_ms": 52.464132,
+        "inject_post_projection_ms": 5.8627329999999995
+      },
+      "df_post_projection": 2048,
+      "df_stores": 18432,
+      "df_tap_kernel_ms": 4.631193,
+      "median_client_diff_ms": 1920.8876910270192,
+      "median_engine_diff_ms": 1921.2701709999963,
+      "mtp": {
+        "att_ms": 689.375405,
+        "ffn_ms": 408.00199899999996,
+        "final_ffn_rows": 126126,
+        "inject_ms": 981.7645379999999,
+        "inject_post_projection_ms": 0
+      },
+      "mtp_bridges": 8,
+      "mtp_bulk": 126117,
+      "n": 126126,
+      "trace_diff": {
+        "att_ms": 676.908733,
+        "ffn_ms": 384.23236599999996,
+        "inject_ms": 929.300406
+      }
+    }
+  },
+  "prose_32k": {
+    "goldcrest": {
+      "bulk_mtp": 31264,
+      "df_ms": 9.932253,
+      "df_ring": 2047,
+      "median_client_diff_ms": 88.68441305821761,
+      "mtp_ms": 106.29198099999999,
+      "n": 31269
+    },
+    "gufo": {
+      "chunks": 3,
+      "df": {
+        "att_ms": 3.05225,
+        "ffn_ms": 7.778411999999999,
+        "final_ffn_rows": 421,
+        "inject_ms": 17.455038,
+        "inject_post_projection_ms": 5.832199
+      },
+      "df_post_projection": 2048,
+      "df_stores": 6144,
+      "df_tap_kernel_ms": 1.5458809999999998,
+      "median_client_diff_ms": 403.7660749745555,
+      "median_engine_diff_ms": 403.8074699999985,
+      "mtp": {
+        "att_ms": 119.01066499999999,
+        "ffn_ms": 102.30801699999999,
+        "final_ffn_rows": 31269,
+        "inject_ms": 242.786757,
+        "inject_post_projection_ms": 0
+      },
+      "mtp_bridges": 2,
+      "mtp_bulk": 31266,
+      "n": 31269,
+      "trace_diff": {
+        "att_ms": 115.95841499999999,
+        "ffn_ms": 94.52960499999999,
+        "inject_ms": 225.331719
+      }
+    }
+  },
+  "prose_4k": {
+    "goldcrest": {
+      "bulk_mtp": 3664,
+      "df_ms": 9.430131,
+      "df_ring": 2047,
+      "median_client_diff_ms": 67.80257995706052,
+      "mtp_ms": 13.379038999999999,
+      "n": 3669
+    },
+    "gufo": {
+      "chunks": 1,
+      "df": {
+        "att_ms": 0.461808,
+        "ffn_ms": 3.0550129999999998,
+        "final_ffn_rows": 213,
+        "inject_ms": 5.744155999999999,
+        "inject_post_projection_ms": 5.744155999999999
+      },
+      "df_post_projection": 2048,
+      "df_stores": 2048,
+      "df_tap_kernel_ms": 0.50601,
+      "median_client_diff_ms": 50.50515598850325,
+      "median_engine_diff_ms": 50.66484800000004,
+      "mtp": {
+        "att_ms": 7.559812,
+        "ffn_ms": 13.894893,
+        "final_ffn_rows": 3669,
+        "inject_ms": 29.544332999999998,
+        "inject_post_projection_ms": 0
+      },
+      "mtp_bridges": 0,
+      "mtp_bulk": 3668,
+      "n": 3669,
+      "trace_diff": {
+        "att_ms": 7.0980039999999995,
+        "ffn_ms": 10.83988,
+        "inject_ms": 23.800176999999998
+      }
+    }
+  }
+}

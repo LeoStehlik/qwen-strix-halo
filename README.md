@@ -4,6 +4,12 @@ I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx115
 
 **[Download Goldcrest 2026.12.5 for Qwen4](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.5)** · [Flash-Next R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Which model?](#pick-a-model) · [Deployment history](handoff.md)
 
+## 31 December · Why does Gufo write faster?
+
+[We timed the gaps between tokens](experiments/goldcrest-qwen4-decode-2026-12-31/). With DFlash-2, Goldcrest paused 341 times and Gufo paused 342. Gufo finished the six replies **2.23 seconds sooner**. With both drafters off, 2.04 seconds of that gap was already there.
+
+[Five changes to Goldcrest’s target kernels](experiments/goldcrest-qwen4-decode-2026-12-31/OPTIMISATION.md) improved DFlash-2 decode by 4.87% on the paired runs. All 12 replies matched the release token for token. Gufo still leads.
+
 ## 30 December · What if Qwen4 guessed every token correctly?
 
 [We gave Goldcrest the answers in advance](experiments/goldcrest-qwen4-oracle-2026-12-30/). The released verifier reached **222.3 tok/s** on four forced replays with free, perfect suggestions. The built-in drafter managed 73.9 tok/s generating its own text. In one test we put the same 51 mistakes in different places and got 137.6 or 90.1 tok/s. That changed which batch size won.

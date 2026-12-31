@@ -1,0 +1,113 @@
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -211,6 +211,11 @@
+ }  // namespace strata::metal_engine
+ #endif
+ 
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++namespace strata::kernels {
++void halo_q8_touch(const void* p, size_t bytes, const void* q, size_t bytes_q, void* stream);
++}
++#endif
+ namespace strata::core {
+ namespace {
+ 
+@@ -2830,6 +2835,32 @@
+             return gr_read(fa, n, xn_ + (size_t) tb * HC * N, cs, (prof_on_ && grp == 0) ? prof_ : nullptr,
+                                 (int) (l * kProfPer + (half == 0 ? 27 : 30)));
+         };
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++        // The output matrix and FFN hyper-connection are immutable resident weights.
++        // Pull their leading cache lines during the preceding recurrent or attention
++        // work. Finish the branch before the shared expert reuses this stream.
++        static const int ahead = [] { const char* e = std::getenv("GOLDCREST_READ_AHEAD"); return e ? std::atoi(e) : 0; }();
++        bool pulling = false;
++        const auto pull_output = [&](const WeightRef* projection, int kind) {
++            if (!(ahead & kind) || !strata::core::halo_q4_fast() || !ar_on() ||
++                G != 1 || batch_rec_ || prof_on_ || br || side_mixer || n > 8 ||
++                !sh_cs_ || !ev_fork_ || !ev_join_ || pulling || !projection ||
++                !projection->native_data || projection->native_bytes < 16) return;
++            static const unsigned kib = [] {
++                const char* e = std::getenv("GOLDCREST_AHEAD_KIB");
++                return e ? (unsigned) std::clamp(std::atoi(e), 0, 16384) : 4096u;
++            }();
++            const auto* down = (ahead & 4) ? wd[1]->hc_q8 : nullptr;
++            const size_t down_bytes = down ? (size_t) wd[1]->elements / 32 * 34 : 0;
++            const size_t bytes = std::min<size_t>(projection->native_bytes, (size_t) kib << 10);
++            if (!bytes && !down_bytes) return;
++            cudaEventRecord(ev_fork_, cs);
++            cudaStreamWaitEvent(sh_cs_, ev_fork_, 0);
++            strata::kernels::halo_q8_touch(projection->native_data, bytes, down, down_bytes, sh_cs_);
++            cudaEventRecord(ev_join_, sh_cs_);
++            pulling = true;
++        };
++#endif
+         const bool q8_attn = gr_read_group(0, pending, inj2_, inj_);   // true: xq_ holds mixed's q8_1 (STRATA_QFUSE)
+         // --draft-tap block-input: the tensor this layer's attention reads, after the hyper-connection mix and per-stream norm (gr_read
+         // above, into mixed_) and before any attention kernel - the Qwen4/RadixArk tap.  The default style taps the layer's completed output
+@@ -3200,6 +3231,9 @@
+                              (const float*) wsa->data, gate + (size_t) tb * HV, beta + (size_t) tb * HV, (int) N, (int) HV,
+                              n, cs);
+                 stamp(l, 4, grp);
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++                pull_output(wout, 1);
++#endif
+ #ifdef STRATA_WITH_LOOP
+                 if (!gdn_side_proj && !gdn_qkvz_fused && !gdn_z_fused) mm(wg, z_ + (size_t) tb * ZV, (int) N, (int) ZV);
+                 if (has_gdn_l) loop_lora_add(xm, (int) N, z_ + (size_t) tb * ZV, (int) ZV, pass, l, LoopTarget::kGdnZ, n, cs);
+@@ -4140,6 +4174,9 @@
+                     }
+                 }
+                 stamp(l, 10, grp);
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++                pull_output(wo, 2);
++#endif
+                 bool qsa_gated_q8_done = false;
+                 bool qsa_fused_gq = false;
+                 if (stream_opt_ok) {
+@@ -4419,6 +4456,9 @@
+                                 LoopTarget::kAttn, n, cs, cd_omega_ + tb);
+ #endif
+         stamp(l, 16, grp);
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++        if (pulling) cudaStreamWaitEvent(cs, ev_join_, 0);
++#endif
+         const bool q8_ffn = gr_read_group(1, true, inj_, inj2_);   // true: nat_xq_ holds the MoE input's q8_1 (STRATA_QFUSE)
+         stamp(l, 32, grp);   // the profile only: the FFN-side read ends here, the router starts
+         // with CPU experts in the window the shared expert forks off once the doorbell is published (it no longer
+--- a/engine/src/kernels/cuda/verify_kernels.cu
++++ b/engine/src/kernels/cuda/verify_kernels.cu
+@@ -5394,6 +5394,33 @@
+ }
+ }  // namespace
+ 
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++// Touch one word per 64-byte cache line. No output buffers or reductions.
++// Only complete words inside the two immutable buffers are read.
++__global__ void halo_q8_touch_kernel(const unsigned* p, size_t n, const unsigned* q, size_t m) {
++    const size_t lane = (size_t) blockIdx.x * blockDim.x + threadIdx.x;
++    const size_t stride = (size_t) blockDim.x * gridDim.x * 16;
++    for (size_t i = lane * 16; i < n; i += stride) {
++        const unsigned u = p[i];
++        asm volatile("" : : "v"(u) : "memory");
++    }
++    for (size_t i = lane * 16; i < m; i += stride) {
++        const unsigned u = q[i];
++        asm volatile("" : : "v"(u) : "memory");
++    }
++}
++
++void halo_q8_touch(const void* p, size_t bytes, const void* q, size_t bytes_q, void* stream) {
++    static const unsigned blocks = [] {
++        const char* e = std::getenv("GOLDCREST_AHEAD_BLOCKS");
++        return e ? (unsigned) std::clamp(std::atoi(e), 1, 64) : 12u;
++    }();
++    if (((uintptr_t) p | (uintptr_t) q) & 3u) return;
++    halo_q8_touch_kernel<<<blocks, 128, 0, (cudaStream_t) stream>>>(
++        (const unsigned*) p, bytes / 4, (const unsigned*) q, bytes_q / 4);
++}
++#endif
++
+ void l2_prefetch_ranges(const L2PrefetchSet& set, void* stream) {
+     if (set.n <= 0) return;
+     L2PrefetchSet s = set;

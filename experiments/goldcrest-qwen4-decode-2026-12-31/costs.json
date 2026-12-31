@@ -1,0 +1,186 @@
+{
+  "df8": {
+    "client_gap_ms": 2569.499036,
+    "gold_counts": {
+      "1": 62,
+      "2": 114,
+      "3": 68,
+      "4": 30,
+      "5": 17,
+      "6": 18,
+      "7": 14,
+      "8": 18
+    },
+    "gold_proposals": 708,
+    "gold_rows": 1049,
+    "gold_timed_windows": 341,
+    "gufo_counts": {
+      "1": 103,
+      "2": 110,
+      "3": 56,
+      "4": 22,
+      "5": 14,
+      "6": 14,
+      "7": 13,
+      "8": 13
+    },
+    "gufo_proposals": 583,
+    "gufo_rows": 928,
+    "gufo_timed_windows": 345,
+    "ms": {
+      "body": {
+        "change_ms": 1635.7682830000003,
+        "counts_ms": 308.4769550994497,
+        "unmatched_ms": 0,
+        "within_width_ms": 1327.2913279005504
+      },
+      "draft": {
+        "change_ms": 174.694569,
+        "counts_ms": -5.245897687096573,
+        "unmatched_ms": 0,
+        "within_width_ms": 179.94046668709666
+      },
+      "head": {
+        "change_ms": 17.709739000000013,
+        "counts_ms": -3.596562440549267,
+        "unmatched_ms": 0,
+        "within_width_ms": 21.306301440549277
+      },
+      "move": {
+        "change_ms": -25.546996,
+        "counts_ms": -0.2234208672175338,
+        "unmatched_ms": 0,
+        "within_width_ms": -25.323575132782466
+      },
+      "ns": {
+        "change_ms": 2566.9369019999995,
+        "counts_ms": 295.9123985840299,
+        "unmatched_ms": 0,
+        "within_width_ms": 2271.0245034159693
+      },
+      "other": {
+        "change_ms": -70.083549,
+        "counts_ms": 9.061094133195883,
+        "unmatched_ms": 0,
+        "within_width_ms": -79.14464313319588
+      },
+      "overlap": {
+        "change_ms": 281.143425,
+        "counts_ms": -1.4585232540353967,
+        "unmatched_ms": 0,
+        "within_width_ms": 282.6019482540354
+      },
+      "sync_only": {
+        "change_ms": 553.251431,
+        "counts_ms": -11.101246399716963,
+        "unmatched_ms": 0,
+        "within_width_ms": 564.3526773997171
+      }
+    },
+    "per_prompt_then_summed": {
+      "change_ms": 2566.936902,
+      "counts_ms": 279.749956222497,
+      "unmatched_ms": -27.656093999999996,
+      "within_width_ms": 2314.843039777503
+    },
+    "rows_extra": 121,
+    "widths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "mtp": {
+    "client_gap_ms": 3414.528972,
+    "gold_counts": {
+      "1": 76,
+      "2": 61,
+      "3": 232,
+      "5": 7
+    },
+    "gold_proposals": 553,
+    "gold_rows": 929,
+    "gold_timed_windows": 376,
+    "gufo_counts": {
+      "1": 35,
+      "2": 120,
+      "3": 67,
+      "4": 31,
+      "5": 16,
+      "6": 9,
+      "7": 10,
+      "8": 34
+    },
+    "gufo_proposals": 754,
+    "gufo_rows": 1076,
+    "gufo_timed_windows": 322,
+    "ms": {
+      "body": {
+        "change_ms": 1686.8065279999992,
+        "counts_ms": 3140.256621058605,
+        "unmatched_ms": -2433.390875,
+        "within_width_ms": 979.9407819413952
+      },
+      "draft": {
+        "change_ms": 734.8473650000001,
+        "counts_ms": 376.956193303182,
+        "unmatched_ms": -393.03058699999997,
+        "within_width_ms": 750.921758696818
+      },
+      "head": {
+        "change_ms": 116.73803700000008,
+        "counts_ms": 318.82712733586374,
+        "unmatched_ms": -197.12646999999998,
+        "within_width_ms": -4.962620335863631
+      },
+      "move": {
+        "change_ms": -52.655955000000006,
+        "counts_ms": 14.178709814504861,
+        "unmatched_ms": -21.053946,
+        "within_width_ms": -45.78071881450486
+      },
+      "ns": {
+        "change_ms": 3412.897651999998,
+        "counts_ms": 4242.565335377591,
+        "unmatched_ms": -3248.783194,
+        "within_width_ms": 2419.1155106224082
+      },
+      "other": {
+        "change_ms": -29.043444000000008,
+        "counts_ms": 33.03284404950079,
+        "unmatched_ms": -61.765702,
+        "within_width_ms": -0.31058604950078816
+      },
+      "overlap": {
+        "change_ms": 360.257648,
+        "counts_ms": 84.63466188691129,
+        "unmatched_ms": -7.9773,
+        "within_width_ms": 283.6002861130887
+      },
+      "sync_only": {
+        "change_ms": 595.947473,
+        "counts_ms": 274.67917792902347,
+        "unmatched_ms": -134.438314,
+        "within_width_ms": 455.7066090709764
+      }
+    },
+    "per_prompt_then_summed": {
+      "change_ms": 3412.8976520000006,
+      "counts_ms": 3803.3820084301233,
+      "unmatched_ms": -2603.434756,
+      "within_width_ms": 2212.950399569877
+    },
+    "rows_extra": -147,
+    "widths": [
+      1,
+      2,
+      3,
+      5
+    ]
+  }
+}

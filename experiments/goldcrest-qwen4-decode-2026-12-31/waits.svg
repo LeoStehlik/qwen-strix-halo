@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+<title id="t">341 vs 342 waits. A 2.23-second gap.</title>
+<desc id="d">DFlash-2 decode duration across six prompts. Lower chart compares fixed target windows at three widths. Both measurements use the released engines.</desc>
+<rect x="0" y="0" width="1200.000" height="760" rx="0" fill="#fcfcfa"/>
+<rect x="42" y="32" width="14.000" height="14" rx="3" fill="#de842d"/>
+<text x="70" y="46" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#4f6270" font-weight="700">GOLDCREST     /     QWEN4 Q8_0     /     AMD STRIX HALO</text>
+<text x="1156" y="46" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#4f6270" font-weight="700">31 DEC 2026</text>
+<text x="42" y="112" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="50" fill="#152936" font-weight="700">341 vs 342 waits. A 2.23-second gap.</text>
+<text x="43" y="154" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" fill="#4f6270" font-weight="400">DFlash-2  •  six prompts, 128 tokens each  •  mean of three runs  •  prefill excluded</text>
+<rect x="42" y="184" width="1114.000" height="1" rx="0" fill="#d1dce0"/>
+<text x="42" y="218" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#4f6270" font-weight="400">Release</text>
+<text x="460" y="218" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#4f6270" font-weight="400">Waits</text>
+<text x="783" y="218" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#4f6270" font-weight="400">Time per wait</text>
+<text x="1156" y="218" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#4f6270" font-weight="400">Decode time</text>
+<rect x="42" y="249" width="15.000" height="23" rx="3" fill="#1b5286"/>
+<text x="72" y="271" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#152936" font-weight="700">Goldcrest 2026.12.5</text>
+<text x="460" y="271" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#152936" font-weight="700">341</text>
+<text x="783" y="271" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#1b5286" font-weight="700">33.05 ms</text>
+<text x="1156" y="271" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#152936" font-weight="700">11.271 s</text>
+<rect x="42" y="308" width="15.000" height="23" rx="3" fill="#008268"/>
+<text x="72" y="330" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#152936" font-weight="700">Gufo 0.43.0</text>
+<text x="460" y="330" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#152936" font-weight="700">342</text>
+<text x="783" y="330" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#008268" font-weight="700">26.43 ms</text>
+<text x="1156" y="330" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#152936" font-weight="700">9.039 s</text>
+<rect x="42" y="362" width="1114.000" height="1" rx="0" fill="#d1dce0"/>
+<text x="42" y="412" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="30" fill="#152936" font-weight="700">How long did the target model take at the same width?</text>
+<text x="43" y="448" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" fill="#4f6270" font-weight="400">Separate GPU trace  •  same input IDs and accepted proposals  •  median milliseconds</text>
+<text x="42" y="513" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" fill="#152936" font-weight="700">1 row</text>
+<text x="1157" y="512" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" fill="#4f6270" font-weight="400">32 pairs</text>
+<rect x="175" y="484" width="388.553" height="15" rx="3" fill="#1b5286"/>
+<text x="577" y="499" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#1b5286" font-weight="700">22.33</text>
+<rect x="175" y="509" width="328.639" height="15" rx="3" fill="#008268"/>
+<text x="517" y="524" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#008268" font-weight="700">18.89</text>
+<text x="42" y="591" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" fill="#152936" font-weight="700">3 rows</text>
+<text x="1157" y="590" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" fill="#4f6270" font-weight="400">32 pairs</text>
+<rect x="175" y="562" width="507.647" height="15" rx="3" fill="#1b5286"/>
+<text x="696" y="577" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#1b5286" font-weight="700">29.18</text>
+<rect x="175" y="587" width="439.261" height="15" rx="3" fill="#008268"/>
+<text x="627" y="602" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#008268" font-weight="700">25.24</text>
+<text x="42" y="669" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" fill="#152936" font-weight="700">7 rows</text>
+<text x="1157" y="668" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" fill="#4f6270" font-weight="400">20 pairs</text>
+<rect x="175" y="640" width="716.389" height="15" rx="3" fill="#1b5286"/>
+<text x="904" y="655" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#1b5286" font-weight="700">41.17</text>
+<rect x="175" y="665" width="597.752" height="15" rx="3" fill="#008268"/>
+<text x="786" y="680" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#008268" font-weight="700">34.35</text>
+<text x="42" y="739" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#4f6270" font-weight="400">Wait = an interval above 5 ms between streamed tokens. Time per wait includes the shorter gaps.</text>
+</svg>

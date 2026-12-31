@@ -1,0 +1,9 @@
+ar-H ar-H-usedecode-settrial
+mtp-H-usedecode-settrial mtp-H
+df8-H df8-H-usedecode-settrial
+mtp-I mtp-I-usedecode-settrial
+df8-I-usedecode-settrial df8-I
+ar-I-usedecode-settrial ar-I
+df8-J df8-J-usedecode-settrial
+ar-J ar-J-usedecode-settrial
+mtp-J-usedecode-settrial mtp-J

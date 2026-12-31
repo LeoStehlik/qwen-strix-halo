@@ -1,0 +1,32 @@
+Before opening the score dumps or reading any completed task, 2026-12-31 01:53 UTC.
+
+Preserve three independent questions. Speed uses the original 6 raw prompts
+and 128-token cap, 3 launches of each arm. Exact agreement uses committed IDs
+for Goldcrest and exact UTF-8 bytes for Gufo, always relative to that worker's
+own ordinary decoding. Capture divergence on one additional un-timed launch
+of each Goldcrest mode. Require full replay and committed raw argmax checks.
+Compare ordinary vs each of the two, and MTP vs DFlash separately. Include
+both runners-up, the opposite winner and its rank. Do not equate any fixed
+logit threshold with task correctness.
+
+The speed tests explicitly ask for finished programs and essays, which 128
+tokens cannot deliver. Allow each original prompt up to 2,048 new tokens
+on all three Goldcrest modes in a separate run. Compare its prefix against
+the timed runs. Test the original answers without edits or added includes.
+For C++ use a disposable, offline, unprivileged GCC container, C++20 with
+assertions on, execute the submitted main and check at least 5 assertions.
+Independently test the three operations, LRU eviction after a hit, misses,
+reuse after erase and capacity against the interface written, in a separate
+harness where possible. Do not silently score features the prompt left open
+(e.g. insertion returning failure vs automatic eviction on a full cache).
+Record compile failure vs capped/unfinished separately. Keep essays separate.
+Score adherence to the narrative prompt and explicit exclusions (no bullet
+lists, numbers/formulas or headings from notes, no code blocks), no claims
+of prose quality. Blind the review labels until grading where practicable.
+These six are speed prompts, not a population test.
+
+Also prepare a small fixed answer key for short tasks with exact values,
+independent of the six prompts. Use normal chat markup, fixed conditions,
+no reasoning trace as in the original six. Score all outputs, including both
+gains and losses conditional on changes. Preserve unconstrained high-thinking
+observations separately. No production changes.

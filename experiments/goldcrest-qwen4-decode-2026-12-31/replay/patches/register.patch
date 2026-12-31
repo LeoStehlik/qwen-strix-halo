@@ -1,0 +1,99 @@
+--- a/engine/src/kernels/cuda/iq_kernels.cu
++++ b/engine/src/kernels/cuda/iq_kernels.cu
+@@ -8228,6 +8228,73 @@
+     }
+ }
+ 
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++// A single input is common even in wide verification. Read its packed Q8_1
++// image in registers, and keep only the completed block for the SwiGLU scale.
++// Reuse each weight for a second entry where possible. Group pointers, row
++// order, Warp32 sums, SwiGLU and the output quantiser follow mode 8.
++template<int NT, int PAIR>
++__global__ void __launch_bounds__(NT) halo_expert_q8_register(
++        const unsigned long long* __restrict__ group_ptr,
++        const int32_t* __restrict__ starts,
++        const int32_t* __restrict__ ng,
++        const int32_t* __restrict__ tokens,
++        const block_q8_1* __restrict__ input, size_t upbytes,
++        block_q8_1* __restrict__ result) {
++    constexpr int cols = 32;
++    constexpr int waves = NT / 32;
++    constexpr int nrows = 2 * cols / waves;
++    static_assert(QI8_0 / VDR_Q8_0 == 4 && VDR_Q8_0 == 2);
++    const int g = blockIdx.y;
++    if (g >= *ng) return;
++    const int start = starts[g], stop = starts[g + 1];
++    if (start >= stop) return;
++    const auto* base = reinterpret_cast<const uint8_t*>(group_ptr[g]);
++    const int wave = threadIdx.x >> 5, lane = threadIdx.x & 31;
++    const int offset = (lane & 3) * 2;
++    __shared__ float tile[PAIR][64];
++    for (int first = start; first < stop; first += PAIR) {
++        const int count = min(PAIR, stop - first);
++        const block_q8_1* x[PAIR];
++#pragma unroll
++        for (int j = 0; j < PAIR; ++j)
++            x[j] = input + 64 * (size_t)tokens[first + (j < count ? j : 0)];
++#pragma unroll 2
++        for (int t = 0; t < nrows; ++t) {
++            const int z = t * waves + wave;
++            const auto* w = base + (z < 32 ? 0 : upbytes) +
++                            (size_t)(blockIdx.x * 32 + (z & 31)) * 64 * sizeof(block_q8_0);
++            float sum[PAIR] = {};
++#pragma unroll 4
++            for (int s = 0; s < 8; ++s) {
++                const int b = (lane >> 2) + 8*s;
++                const auto packed = S27<8>::load(w, b, offset);
++#pragma unroll
++                for (int j = 0; j < PAIR; ++j)
++                    sum[j] += S27<8>::apply(packed, x[j] + b, offset);
++            }
++#pragma unroll
++            for (int j = 0; j < PAIR; ++j) {
++                const float v = warp_sum(sum[j]);
++                if (!lane) tile[j][z] = v;
++            }
++        }
++        __syncthreads();
++        if (wave < count) {
++            const float gg = tile[wave][lane], uu = tile[wave][32 + lane];
++            const float h = (gg / (1.0f + __expf(-gg))) * uu;
++            const float amax = warp_max(fabsf(h));
++            const float sum = warp_sum(h);
++            const float d = q8_1_finite(amax / 127.0f);
++            auto* q = result + (size_t)(first + wave)*16 + blockIdx.x;
++            q->qs[lane] = q8_1_quant(h, d, amax);
++            if (lane == 0) q->ds = q8_1_ds(d, sum);
++        }
++        if (first + PAIR < stop) __syncthreads();
++    }
++}
++#endif
++
+ // dflash2-kern: Strix Halo (gfx1151) & discrete RDNA3 (gfx1100..gfx1102) take mode 8 (gate/up + SwiGLU + q8_1 in one launch,
+ // the group's activations + codebook grid in LDS) for the IQ/NVFP4 packs' gate/up:
+ //   - gfx1151 IQ3_S: gate/up -25% (IQ2_S), -8% (IQ3_XXS), -6% (IQ3_S), bitwise equal to mode 0.
+@@ -9351,6 +9418,22 @@
+             }
+ #undef STRATA_GU_FUSED_PDL_256_COLD_S16
+ #undef STRATA_GU_FUSED_PDL_512_COLD
++        } else
++#endif
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++        static const int direct = [] {
++            const char* v = std::getenv("GOLDCREST_GU_DIRECT");
++            return v ? std::atoi(v) : 0;
++        }();
++        if (L.gu_type == 8 && L.n_embd == 2048 && L.n_ff == 512 && !L.gu_nib &&
++            !L.had_block && !L.tail_off && L.gu_row == 64 * sizeof(block_q8_0) &&
++            strata::core::halo_q4_fast() && direct >= 1 && direct <= 4) {
++#define HALO_EXPERT_GO(N,C) halo_expert_q8_register<N,C><<<gl,N,0,s>>>(grp_ptr,grp_start,n_groups,ent_tok,X,L.up_off,hq)
++            if (direct == 1) HALO_EXPERT_GO(256,1);
++            else if (direct == 2) HALO_EXPERT_GO(512,1);
++            else if (direct == 3) HALO_EXPERT_GO(1024,1);
++            else HALO_EXPERT_GO(512,2);
++#undef HALO_EXPERT_GO
+         } else
+ #endif
+         if (nt512) {

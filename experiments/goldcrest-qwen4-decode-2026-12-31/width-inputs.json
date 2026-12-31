@@ -1,0 +1,114 @@
+[
+  {
+    "case": "fixed_00",
+    "inputs": 384,
+    "prompt_hash": "c8d7b69e1c4f0141905f26947fabf56789122def3cf095c80d6285db8f453aa8",
+    "target": "def square(value: int) -> int:\n    return value * value",
+    "kind": "code"
+  },
+  {
+    "case": "fixed_01",
+    "inputs": 512,
+    "prompt_hash": "5581de3560c67655cae4088e8341451b052b04067e5521325fd3cc756260587c",
+    "target": "The quick brown fox jumps over the lazy dog.",
+    "kind": "prose"
+  },
+  {
+    "case": "fixed_02",
+    "inputs": 641,
+    "prompt_hash": "afc0e63766a02d3a3c8f5de271faa3d2c4fb57b1de0002033a83b95f9b1596ce",
+    "target": "for index, value in enumerate(values):\n    print(index, value)",
+    "kind": "code"
+  },
+  {
+    "case": "fixed_03",
+    "inputs": 768,
+    "prompt_hash": "ac1c186ad83832893fa3fcbaa3b78c0e85e14ce7a35d601e0ce8cdf558a6517d",
+    "target": "We hold these truths to be self-evident, that all men are created equal.",
+    "kind": "prose"
+  },
+  {
+    "case": "fixed_04",
+    "inputs": 896,
+    "prompt_hash": "d05324a398347a6eed39e2a577c78cd0ebccd6066e3ed9dd551c1757a25941c5",
+    "target": "#include <iostream>\n#include <vector>\nint main() { return 0; }",
+    "kind": "code"
+  },
+  {
+    "case": "fixed_05",
+    "inputs": 1024,
+    "prompt_hash": "544fc774b912757efb1b3014db387f35c89bd7e60cb7d94e8f65b02b2bef4edf",
+    "target": "The first thing to remember is that there is no such thing as a free lunch.",
+    "kind": "prose"
+  },
+  {
+    "case": "fixed_06",
+    "inputs": 1153,
+    "prompt_hash": "b49b468ce8b957777dcd0a17f814cb6a5ee7202fc372ecd904adb6223ad58ec7",
+    "target": "import json\nfrom pathlib import Path\nfrom typing import Optional",
+    "kind": "code"
+  },
+  {
+    "case": "fixed_07",
+    "inputs": 1280,
+    "prompt_hash": "65f6a8024daeb22ed0d9e1bb298b358888f33897959045730699b2bf217684c8",
+    "target": "Once upon a time, in a land far, far away, there lived a little bird.",
+    "kind": "prose"
+  },
+  {
+    "case": "fixed_08",
+    "inputs": 1408,
+    "prompt_hash": "82846479ca75c48904465ef8daae7c912583d383eb83ea2b5452fe6279c275cd",
+    "target": "def square(value: int) -> int:\n    return value * value",
+    "kind": "code"
+  },
+  {
+    "case": "fixed_09",
+    "inputs": 1536,
+    "prompt_hash": "a629ea8d07007e770a149bb57a6f4e3a516ab22388d92b36356616321d885986",
+    "target": "The quick brown fox jumps over the lazy dog.",
+    "kind": "prose"
+  },
+  {
+    "case": "fixed_10",
+    "inputs": 1664,
+    "prompt_hash": "d391a98114187251eebb12e49c19620027e24908c8a4ae2453c450d040345ea3",
+    "target": "for index, value in enumerate(values):\n    print(index, value)",
+    "kind": "code"
+  },
+  {
+    "case": "fixed_11",
+    "inputs": 1792,
+    "prompt_hash": "9fd7fa09d6ae7422757a82afdb37a043eb88626ead0a6a63641d156deccf2a78",
+    "target": "We hold these truths to be self-evident, that all men are created equal.",
+    "kind": "prose"
+  },
+  {
+    "case": "fixed_12",
+    "inputs": 1920,
+    "prompt_hash": "720ff2edfb1fb5f3e328ba5f349bff7b97c0e91cacca6ee4183e78302ebc14ca",
+    "target": "#include <iostream>\n#include <vector>\nint main() { return 0; }",
+    "kind": "code"
+  },
+  {
+    "case": "fixed_13",
+    "inputs": 2048,
+    "prompt_hash": "7c11ccbc2cabb8619942ae2b2c9c7f856c971dff28b68b20909aef09dd501c6b",
+    "target": "The first thing to remember is that there is no such thing as a free lunch.",
+    "kind": "prose"
+  },
+  {
+    "case": "fixed_14",
+    "inputs": 2176,
+    "prompt_hash": "c484d5e7f08d36c84bacf42b9a0faffc358ef21750af6a72d1df598ee3c1081a",
+    "target": "import json\nfrom pathlib import Path\nfrom typing import Optional",
+    "kind": "code"
+  },
+  {
+    "case": "fixed_15",
+    "inputs": 2304,
+    "prompt_hash": "ef753edbf9c58adcca832929a44eff141c226323ec18aba2ec8bae5e5b747dd9",
+    "target": "Once upon a time, in a land far, far away, there lived a little bird.",
+    "kind": "prose"
+  }
+]

@@ -1,0 +1,6 @@
+df8-C1 df8-C1-userefined-addr2
+ar-C1-userefined-addr2 ar-C1
+mtp-C1 mtp-C1-userefined-addr2
+mtp-C2-userefined-addr2 mtp-C2
+ar-C2 ar-C2-userefined-addr2
+df8-C2-userefined-addr2 df8-C2
