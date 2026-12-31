@@ -10,6 +10,8 @@ I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx115
 
 [Five changes to Goldcrest’s target kernels](experiments/goldcrest-qwen4-decode-2026-12-31/OPTIMISATION.md) improved DFlash-2 decode by 4.87% on the paired runs. All 12 replies matched the release token for token. Gufo still leads.
 
+[Goldcrest source and worker switches](https://github.com/LeoStehlik/goldcrest/blob/3964ab7e497281e249cf0d3675f92da0c9fda300/docs/QWEN4_DECODE.md) are available for the five-change build. The packaged 2026.12.5 worker remains the baseline.
+
 ## 30 December · What if Qwen4 guessed every token correctly?
 
 [We gave Goldcrest the answers in advance](experiments/goldcrest-qwen4-oracle-2026-12-30/). The released verifier reached **222.3 tok/s** on four forced replays with free, perfect suggestions. The built-in drafter managed 73.9 tok/s generating its own text. In one test we put the same 51 mistakes in different places and got 137.6 or 90.1 tok/s. That changed which batch size won.

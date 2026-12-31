@@ -12,6 +12,17 @@
 
 [The research patch](../../experiments/goldcrest-qwen4-decode-2026-12-31/) changes five target operations. It uses the 2026.12.5 release as the baseline. Installation instructions on this page still refer to the unchanged release.
 
+### Where the patches landed
+
+| Goldcrest source | Archived evidence | What it changes |
+|---|---|---|
+| [65aea1e](https://github.com/LeoStehlik/goldcrest/commit/65aea1edf0f9ca1bcc95dc620eed8e73a5b81272) | [decode.patch](../../experiments/goldcrest-qwen4-decode-2026-12-31/decode.patch) | Gate and up launch, residual mixing and register pressure |
+| [594eb86](https://github.com/LeoStehlik/goldcrest/commit/594eb86a7c69bb4a3f2ac7a40d9fecdb0902feaa) | [next-stage.patch](../../experiments/goldcrest-qwen4-decode-2026-12-31/next-stage.patch) | Expert down and small BF16 projections |
+
+The [worker settings](https://github.com/LeoStehlik/goldcrest/blob/3964ab7e497281e249cf0d3675f92da0c9fda300/docs/QWEN4_DECODE.md) select the new paths. Start at the second commit for all five changes. The [pinned replay instructions](../../experiments/goldcrest-qwen4-decode-2026-12-31/REPLAY.md) start from the earlier engine and apply the two patches in sequence. Use one route only. Source publication leaves the installed worker, download and default settings alone.
+
+The shared-expert queue experiment is a separate comparison. Its two short prompts used an 8,192-token context and an earlier PLE-ready signal. The [recorded timings and score checks](../../experiments/goldcrest-qwen4-decode-2026-12-31/OPTIMISATION.md#did-concurrent-work-help-goldcrest) explain why those gains stay separate from the main table.
+
 ## December 30 · How fast can Qwen4 check a draft?
 
 [We timed every verification round](../../experiments/goldcrest-qwen4-oracle-2026-12-30/). At 10% simulated mistakes, seven rows beat sixteen on all four prompts. At 5%, sixteen won on all four. The [calculator](../../experiments/goldcrest-qwen4-oracle-2026-12-30/estimate.py) shows how much time a real drafter has left. The installed model, MTP and service settings stayed the same.

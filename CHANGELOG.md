@@ -2,6 +2,8 @@
 
 ## 2026-12-31
 
+- Linked the two [Qwen4 decode patches](by-model/qwen4-35b-a3b/README.md#where-the-patches-landed) to their [Goldcrest implementation](https://github.com/LeoStehlik/goldcrest/blob/3964ab7e497281e249cf0d3675f92da0c9fda300/docs/QWEN4_DECODE.md). The measurement archive at `028caaf` is unchanged.
+
 - Compared [ordinary, MTP and DFlash-2 decoding on Goldcrest and Gufo](experiments/goldcrest-qwen4-decode-2026-12-31/). Timed target windows at widths 1, 3 and 7. Added two incremental patches, paired checks on the released worker and a replay tool. The serving configuration remains unchanged.
 
 ## 2026-12-30
