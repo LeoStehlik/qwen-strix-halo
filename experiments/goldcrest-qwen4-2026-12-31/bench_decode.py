@@ -61,9 +61,9 @@ def request(worker, name, ids, cap):
             reused = int(response[1])
         elif response[0] == "DONE":
             break
-    if not tokens or int(response[1]) != len(tokens) or int(response[2]) != len(ids):
+    if len(response) < 6 or not tokens or int(response[1]) != len(tokens) or int(response[2]) != len(ids):
         raise ValueError(f"Inconsistent worker counts for {name}")
-    if reused or len(tokens) > cap or (len(tokens) < cap and response[5] != "stop"):
+    if reused or len(tokens) > cap or not (response[5] == "stop" or (len(tokens) == cap and response[5] == "length")):
         raise ValueError(f"Unexpected reuse or stop for {name}")
     return dict(case=name, inputs=len(ids), prompt_hash=digest(ids), cap=cap,
                 output_tokens=len(tokens), output_hash=digest(tokens), cached=reused,

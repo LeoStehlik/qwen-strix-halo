@@ -21,7 +21,7 @@ Goldcrest ran on Ubuntu 26.04.1 LTS, Linux 7.0.0-56-generic, amdgpu and ROCm 7.1
 Use a full Goldcrest checkout. The starting commit already contains the five changes from the previous work. The patch covers the 18 engine files that changed after that point. This verification uses a temporary Git index and leaves the working tree unchanged.
 
 ```bash
-git clone https://github.com/LeoStehlik/goldcrest.git "$WORKSPACE/goldcrest"
+git clone --branch v2026.12.6 https://github.com/LeoStehlik/goldcrest.git "$WORKSPACE/goldcrest"
 SOURCE="$WORKSPACE/goldcrest"
 (
   set -e
@@ -69,7 +69,7 @@ python -IB run.py runs/gufo-repeat u43df-N
 
 Gufo used one session, `--context 262144 --cache-ram-bytes off --speculative dflash2`. Temperature was zero and prompt caching was off. The timing uses the first and last streamed completion events. Both engines used greedy decoding, with no sampling seed. Each engine controls its own microbatches.
 
-## Candidate runs
+## Release runs
 
 Set `APP` to the extracted Goldcrest 2026.12.6 package with its Python dependencies installed. Set `INPUTS` to the checked `bertens/data/speed` directory. The [standalone copy of the benchmark](bench_decode.py) verifies the ID files, uses a private state directory and invokes the package launcher. It requests a 16-token warm-up on a 14-token prompt and an unmeasured one-token separator between requests. Each measured request sets `ckpt=0`. Only one request runs at a time. The server and conversation cache are outside this timed path.
 
@@ -94,3 +94,43 @@ python -B "$HERE/grade.py" --package "$APP" --math "$MATH" --output answers.json
 The first command verifies the prompt hashes without GPU inference. The second runs the questions and saves hashes and grades only. JSON checks require natural termination, exact key sets, correct value types and no duplicate keys. High effort must close the thinking tag. Integer tasks accept only the correct signed decimal integer. Budgets are 513 tokens for the earlier direct questions, 512 for the new direct questions and 4,096 for high effort. A changed answer requires inspection even when its grade is unchanged.
 
 For cache tests, start each package with a fresh state directory and its normal 8 GiB conversation cache. Run `python tools/tiercel/replay_cache.py PATH_TO_PROFILE` against the resulting local profile. Keep the profile private. The three direct worker pairs use the short code prompt, the exact 32,768-token fixture and medium prose. Request up to 96 tokens, send a one-token separator with checkpointing disabled, prime the prompt without its final 16 IDs for one token, then request the complete prompt again. Compare reuse counts, stop reason and the generated ID digest within each mode.
+
+For a local run from the release, use the [packaged verifier](https://github.com/LeoStehlik/goldcrest/blob/v2026.12.6/tools/tiercel/qwen4_decode.py) to compare the saved output IDs with the 512-token reference in either order. The optional 1,024 limit is for a new experiment. This study has no saved 1,024-token reference.
+
+```bash
+for run in forward reverse; do
+    python3 -ISB "$APP/tools/tiercel/qwen4_decode.py" --package "$APP" --compare "$run.jsonl"
+done
+```
+
+## Replay the choice of verification width
+
+Check out [the release](https://github.com/LeoStehlik/goldcrest/tree/v2026.12.6) at `SOURCE`. The patch test above only changes a temporary Git index. The following test uses the header from the checkout itself. It runs with a C++17 compiler and needs no GPU, model or ROCm installation.
+
+```bash
+c++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic \
+    -I"$SOURCE/engine/include" "$HERE/check_windows.cpp" -o "$WORK/check_windows"
+"$WORK/check_windows" < "$HERE/windows.tsv"
+```
+
+The [fixture](windows.tsv) records the prompt label, absolute position, input length, chosen width, accepted draft count and available width. Pairs of parent row and reach probability describe each candidate after the root. The [test](check_windows.cpp) resets the controller at each prompt, asks it to choose, then updates it with that round’s actual acceptance. The expected width never enters the choice.
+
+We reproduced all 135 decisions over four prompts, including every width from one to eight. Truncating the recording or replacing the first set of probabilities with zeros failed the replay. The Python check separately matches the chosen parent paths to all 476 [score rows](scores.jsonl), including the four first-token decisions. This diagnostic is separate from the [1,186 timed steps](rounds.jsonl).
+
+## Rebuild the alternative drafts
+
+Set `RADIX` to the directory containing the two checkpoint files from the pinned revision above. The [repacking script](refit.py) uses the Goldcrest packer and checks the input files first. We used Python 3.12 and NumPy 2.5.3. The four outputs take about 1.6 GB. Choose a new directory outside the checkout.
+
+```bash
+SOURCE="$SOURCE" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+    python -B "$HERE/refit.py" "$RADIX" "$WORK/repacked" q4sel q4 q8 fit
+```
+
+| Mode | Draft matrices | Selector | File bytes |
+|---|---|---|---:|
+| `q4sel` | Q4_0 | Q4_0 | 222,655,488 |
+| `q4` | Q4_0 | BF16 | 405,419,008 |
+| `q8` | Q8_0 | BF16 | 539,374,592 |
+| `fit` | Q4_0 with refitted scales | BF16 | 405,419,008 |
+
+The [record](draft-packs.json) contains the file digests, the fit statistics and the checkpoint identities. The scale search reduced summed squared weight error by 10.93% relative to `q4`. The measured short-prompt trials included a 9.26-second pause in the refitted run. They gave us no reason to switch to a larger draft. Only `q4sel` is supported by the release. Both the selector and the scale experiment affect drafting alone.

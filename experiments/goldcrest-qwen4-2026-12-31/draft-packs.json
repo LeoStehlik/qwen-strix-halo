@@ -1,0 +1,32 @@
+{
+  "q4sel": {
+    "kind": "q4sel",
+    "size": 222655488,
+    "sha256": "5998c27230a728413d0011a3f9522ea9f856b1ccd8d7f078c4a3335b62ff008b"
+  },
+  "q4": {
+    "kind": "q4",
+    "size": 405419008,
+    "sha256": "0396fbc9a0569ec33e3890408491ccb1dc7e5c2fc5e771a58763293beed21d29"
+  },
+  "q8": {
+    "kind": "q8",
+    "size": 539374592,
+    "sha256": "1893319cd75f00ca72338a63bba42c810de7d9a02e38481a47026856fd835284"
+  },
+  "fit": {
+    "kind": "fit",
+    "size": 405419008,
+    "sha256": "51dc1c89b6bfe3fd1f99430849561cc4a588afd36ef8fb1376a0271846edda8d",
+    "values": 267911168,
+    "norm2": 3754682.461394441,
+    "stock_sse": 29549.417604943206,
+    "fitted_sse": 26318.88682916136,
+    "improved_blocks": 8319268,
+    "reduction": 0.10932637722245397
+  },
+  "source": {
+    "model.safetensors": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+    "config.json": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+  }
+}

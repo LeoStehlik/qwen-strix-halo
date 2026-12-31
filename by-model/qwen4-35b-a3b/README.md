@@ -2,9 +2,9 @@
 
 [All models](../../README.md) · [Flash-Next for coding](../qwen3.8-flash-next/) · [Deployment history](../../handoff.md)
 
-[Goldcrest 2026.12.5](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.5) runs Qwen4-35B-A3B on Linux with one AMD Strix Halo, 128 GB of unified memory and a 262,144-token context. One pass, Q8_0 backbone, BF16 per-layer embeddings, INT8 KV cache and three-token MTP. The wide expert kernels use FP16 activations and accumulate in FP32.
+[Goldcrest 2026.12.6](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.6) runs Qwen4-35B-A3B on Linux with one AMD Strix Halo, 128 GB of unified memory and a 262,144-token context. It uses one pass, a Q8_0 backbone, BF16 per-layer embeddings and INT8 KV. The default uses MTP at depth three. Pass `--dflash2 PACK` for the faster draft mode. The wide expert kernels use FP16 activations and accumulate in FP32.
 
-[Install, verify and roll back](https://github.com/LeoStehlik/goldcrest/blob/v2026.12.5/docs/QWEN4_GOLDCREST.md). The wide profile uses 32,768-row prefill batches and retains replay points every 4,096 rows. The conversation cache has an 8 GiB ceiling, four slots and a 16 GiB admission floor. Use `--prefill-mode parallel` for the older 4K batch and file-backed embedding path. The download contains the text worker. The vision component on Tiercel is separate.
+[Install, verify and roll back](https://github.com/LeoStehlik/goldcrest/blob/v2026.12.6/docs/QWEN4_DECODE.md). The wide profile uses 32,768-row prefill batches and retains replay points every 4,096 rows. The conversation cache has an 8 GiB ceiling, four slots and a 16 GiB admission floor. Use `--prefill-mode parallel` for the older 4K batch and file-backed embedding path. The download contains the text worker. The vision component on Tiercel is separate.
 
 ## December 31 · Sustained decode with the original target answers
 

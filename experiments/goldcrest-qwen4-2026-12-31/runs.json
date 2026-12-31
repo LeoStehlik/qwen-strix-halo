@@ -1,0 +1,34 @@
+{
+  "engine": "3f242502a4162d3dc62cda2cbab8d51aa55304c3",
+  "worker": "9b68898cf6c3944eb6ced518295f5c73f3e4aa09742417012b5b6d32997306ac",
+  "reference": "9cc8a1b4912251da157ca715b94a85c11c35fc5b99d186e4e1b7135b7c40499a",
+  "version": "2026.12.6",
+  "target": "gfx1151",
+  "ctest": [
+    "hip_halo_inject_parity",
+    "hip_halo_inject_verify",
+    "hip_halo_q8_parity",
+    "hip_halo_gates_parity",
+    "hip_halo_down_parity",
+    "hip_halo_down_verify",
+    "hip_select_long_parity",
+    "hip_select_long_parity_n3",
+    "hip_attn_v3_parity_0",
+    "hip_attn_v3_parity_1"
+  ],
+  "selftests": [
+    "gdn_parity --selftest",
+    "gr_parity --selftest"
+  ],
+  "draft": "5998c27230a728413d0011a3f9522ea9f856b1ccd8d7f078c4a3335b62ff008b",
+  "vocab": "10ced158ff7a74a9fd76148ed2a3f44b7a83cec93d32a78c1e945b507f858452",
+  "sha256": {
+    "timing": "db6d45389826dd6a4143791d489f92da04ec7c4506d5b93a67b8c77fa7700ab1",
+    "rounds": "6c1214e7b2eb1a75d66e713d8583f370626022bdf3fd557f1abd9ac2894d299b",
+    "reads": "17bc1837df774df4498d5de608d52ac0a280c2fe760d9f93da25e41ed4d9210d",
+    "quality": "7032beb2ef63fdc2052d205ac1568a642528fad091d1988953396967312bd114",
+    "scores": "1d317fd0e7b11b33766c7734fc65b847d41dbc8f006aab22bcef441102d1265c",
+    "cache": "36e563acd0e4f01bd1551b506282fa8f62983e04a6e9076e3be2c61c52449cde",
+    "conversations": "9dfe865e7de1a55f8bddecafe000849503d13d2e9a23a5c45c31645c0eec0a17"
+  }
+}

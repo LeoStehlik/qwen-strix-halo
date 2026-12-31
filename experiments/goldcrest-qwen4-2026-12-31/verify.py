@@ -153,6 +153,98 @@ def answers():
           {"math-direct": 4, "math-high": 19}, "Gufo grades")
 
 
+def release():
+    meta = json.loads((ROOT / "runs.json").read_text())
+    identity = json.loads((ROOT / "identity.json").read_text())
+    check(meta["version"] == identity["candidate"]["revision"] == "2026.12.6", "version")
+    check(meta["engine"] == identity["candidate"]["engine_source"] == "3f242502a4162d3dc62cda2cbab8d51aa55304c3",
+          "engine revision")
+    check((meta["worker"], meta["reference"], meta["target"]) == (WORKER, BASE, "gfx1151"), "workers")
+    check(len(set(meta["ctest"])) == 10 and len(set(meta["selftests"])) == 2, "GPU checks")
+    check(identity["helper_sha256"] == sha256((ROOT / "bench_decode.py").read_bytes()).hexdigest(), "benchmark")
+    names = {"timing", "rounds", "reads", "quality", "scores", "cache", "conversations"}
+    check(set(meta["sha256"]) == names, "evidence manifest")
+    for name in sorted(names):
+        check(sha256((ROOT / (name + ".jsonl")).read_bytes()).hexdigest() == meta["sha256"][name], name)
+    check(Counter(r["run"] for r in lines("timing")) ==
+          {k: 6 for k in ("ordinary", "fixed", "measured", "mtp-old", "mtp-new")}, "missing timing series")
+    files = identity["files_bytes_sha256"]
+    check(files["dflash2-vocab.bin"] == [66856 * 4, meta["vocab"]], "draft vocabulary")
+    packs = json.loads((ROOT / "draft-packs.json").read_text())
+    check(set(packs) == {"source", "q4sel", "q4", "fit", "q8"}, "pack list")
+    check(all(hashed(v) for v in packs["source"].values()) and len(packs["source"]) == 2, "checkpoint inputs")
+    for key, size in (("q4sel", 222655488), ("q4", 405419008), ("fit", 405419008), ("q8", 539374592)):
+        p = packs[key]
+        check(p["kind"] == key and p["size"] == size and hashed(p["sha256"]), "draft file")
+    check(packs["q4sel"]["sha256"] == meta["draft"] and
+          files["qwen4-35b-a3b-dflash2.q4_0-selq4.pack"] == [222655488, meta["draft"]], "release pack")
+    fit = packs["fit"]
+    drop = 1 - fit["fitted_sse"] / fit["stock_sse"]
+    check(abs(drop - fit["reduction"]) < 1e-12 and round(100 * drop, 2) == 10.93, "scale fit")
+    print("Release receipts, benchmark, four draft pack identities and 10.93% fit error reduction verified")
+
+
+def windows():
+    scores = defaultdict(list)
+    for r in lines("scores"):
+        scores[r["case"]].append(r)
+    sizes = {"prose_4k": 3669, "code_4k": 5079, "tools": 338, "effort_05": 63}
+    position, seen = sizes.copy(), Counter()
+    for row in (ROOT / "windows.tsv").read_text().splitlines():
+        key, *fields = row.split()
+        pos, start, width, accepted, cap = map(int, fields[:5])
+        check(start == sizes[key] and pos == position[key], "tree continuation")
+        check(0 <= accepted < width <= cap <= 8 and len(fields) == 5 + 2 * (cap - 1), "tree width")
+        parents = [None]
+        for j in range(5, len(fields), 2):
+            parent, prob = int(fields[j]), float(fields[j + 1])
+            check(0 <= parent < len(parents) and 0 <= prob <= 1, "proposal")
+            parents.append(parent)
+        previous = None
+        for depth in range(1 + accepted):
+            s = scores[key][pos - start + 1 + depth]
+            check((s["position"], s["width"], s["depth"]) == (pos, width, depth), "tree path")
+            check(parents[s["slot"]] == previous, "tree ancestor")
+            previous = s["slot"]
+        position[key] += 1 + accepted
+        seen[width] += 1
+    check(all(position[k] == sizes[k] + len(scores[k]) - 1 for k in sizes), "decision coverage")
+    check(sum(seen.values()) == 135 and set(seen) == set(range(1, 9)), "decision widths")
+    print("135 scheduling decisions map to the recorded score paths and cover widths 1 to 8")
+
+
+def cold_reads():
+    records = lines("reads")
+    check([(r["run"], r["inputs"]) for r in records] ==
+          [(k, n) for k in ("mtp-old", "first", "mtp-new", "second") for n in (32768, 131072)], "reads")
+    for j, r in enumerate(records):
+        check(r["order"] == j % 2 and r["cached"] == 0 and 0 < r["output_tokens"] <= 16, "cold sequence")
+        check(0 < r["prefill_ms"] * 1e6 <= r["first_ns"] and r["launch_to_ready_ns"] > 0, "prefill")
+        check(hashed(r["prompt_hash"]) and hashed(r["output_hash"]), "cold digest")
+        check(all(r[k] == records[j % 2][k] for k in ("prompt_hash", "output_tokens", "output_hash")),
+              "cold comparison")
+        print(f'{r["run"]:9} {r["inputs"]:6} input tokens, {r["inputs"] * 1000 / r["prefill_ms"]:7.1f} tok/s')
+
+
+def panel_checks():
+    rows = lines("quality")
+    check(Counter(r["run"] for r in rows) == {"ordinary": 112, "candidate": 112, "fixed": 72}, "series")
+    ref = {r["case"]: r for r in rows if r["run"] == "ordinary"}
+    json_cases = {k for k, r in ref.items() if r["group"].startswith("json-")}
+    for tag, expected in (("candidate", set(ref)), ("fixed", json_cases)):
+        data = {r["case"]: r for r in rows if r["run"] == tag}
+        check(set(data) == expected, "grade coverage")
+        for k, r in data.items():
+            check(all(r[t] == ref[k][t] for t in ("prompt_hash", "inputs", "cached", "group")), "panel input")
+            check(r["cached"] == 0 and hashed(r["output_hash"]), "panel digest")
+            if tag == "candidate":
+                check(all(v == ref[k][t] for t, v in r.items() if t != "run"), "candidate answer")
+        if tag == "fixed":
+            changed = {k for k, r in data.items() if (r["grade"] == "pass") != (ref[k]["grade"] == "pass")}
+            check(changed == {"fresh_25"} and ref["fresh_25"]["grade"] == "pass", "changed outcome")
+    print("Direct worker replay matched 112 answers. One direct JSON recovery versus fixed DFlash2.")
+
+
 def cache():
     pairs = lines("cache")
     check(len(pairs) == 12, "pairs")
@@ -174,6 +266,10 @@ def cache():
 
 if __name__ == "__main__":
     integrity()
+    release()
     trace(speed())
+    windows()
+    cold_reads()
+    panel_checks()
     answers()
     cache()

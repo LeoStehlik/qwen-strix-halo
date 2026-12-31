@@ -218,7 +218,7 @@
       "ded1eb843f10d516c4f85a9be0784c48c1c0c1fef7cf02bdbc38196ab68270ef"
     ]
   },
-  "helper_sha256": "36d61f55a88cd7d7bc3b529487ed0255df1fa87db12547a72ec20b4105afee26",
+  "helper_sha256": "4428e1c92183f3f1c101676d0d98be0487e5db86c2db4ff1222b6f107773cabb",
   "inputs": "https://github.com/JohannesBertens/strix-benchmarks/tree/2b048ecd0f2e9a0936e390e605890e3b55034d17",
   "machine": {
     "cpu": "AMD Ryzen AI Max+ 395",
@@ -341,6 +341,28 @@
       "swap_gib": [
         0.65427,
         0.80783
+      ]
+    },
+    "shipqual": {
+      "apu_w": [
+        37.484,
+        139.452
+      ],
+      "available_gib": [
+        62.43669,
+        119.9827
+      ],
+      "edge_c": [
+        45.0,
+        81.0
+      ],
+      "gtt_gib": [
+        0.01738,
+        52.842
+      ],
+      "swap_gib": [
+        0.68085,
+        1.94462
       ]
     },
     "visitnew": {

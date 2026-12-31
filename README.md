@@ -2,11 +2,11 @@
 
 I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx1151`) and 128 GB of unified memory. This is where I keep the measurements, the scripts to check them and the experiments that made things worse.
 
-**[Download Goldcrest 2026.12.5 for Qwen4](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.5)** · [Flash-Next R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Which model?](#pick-a-model) · [Deployment history](handoff.md)
+**[Download Goldcrest 2026.12.6 for Qwen4](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.6)** · [Flash-Next R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Which model?](#pick-a-model) · [Deployment history](handoff.md)
 
 ## 31 December · 90.17 tok/s across six Qwen4 prompts
 
-[Goldcrest’s new DFlash2 configuration](experiments/goldcrest-qwen4-2026-12-31/) generated 512 tokens for each of three prose and three code prompts on Tiercel. All 3,072 token IDs matched ordinary 2026.12.5. The two shortest prompts reached **95.78 tok/s** together. Gufo 0.43.0 reached 91.62 and 81.65 tok/s in two natural-stop runs.
+[Goldcrest 2026.12.6 with optional DFlash2](experiments/goldcrest-qwen4-2026-12-31/) generated 512 tokens for each of three prose and three code prompts on Tiercel. All 3,072 token IDs matched ordinary 2026.12.5. The two shortest prompts reached **95.78 tok/s** together. Gufo 0.43.0 reached 91.62 and 81.65 tok/s in two natural-stop runs.
 
 [Lab notes and rejected changes](experiments/goldcrest-qwen4-2026-12-31/LAB_NOTES.md) · [Check the timings and 112 answers](experiments/goldcrest-qwen4-2026-12-31/REPLAY.md) · [Detailed measurements](experiments/goldcrest-qwen4-2026-12-31/measurements/)
 
@@ -113,7 +113,7 @@ Both v0.2.33 builds passed on Tiercel. For this run Qwen4 was the default and Fl
 
 | Model | What I use it for | Where to start |
 | --- | --- | --- |
-| **[Qwen4-35B-A3B](by-model/qwen4-35b-a3b/)** | Chat through OpenClaw. Q8_0 weights, BF16 per-layer embeddings, one pass. | [Goldcrest 2026.12.5](experiments/goldcrest-qwen4-2026-12-30/) · [R2.2 server](experiments/strix-maintenance-2026-12-26/) · [R2 prefill](experiments/strata-v0.2.34-r2-2026-12-22/#qwen4-through-the-packaged-launcher) · [v0.2.34](experiments/strata-v0.2.34-2026-12-19/) · [180K returns](experiments/qwen4-conversation-cache-2026-12-18/) · [Strata vs Vulkan](experiments/strata-gfx1151-2026-12-16/) · [Faster prefill with identical answers](experiments/qwen4-exact-injection-2026-12-16/) |
+| **[Qwen4-35B-A3B](by-model/qwen4-35b-a3b/)** | Chat through OpenClaw. Q8_0 weights, BF16 per-layer embeddings, one pass. | [Goldcrest 2026.12.6](experiments/goldcrest-qwen4-2026-12-31/) · [2026.12.5 prefill](experiments/goldcrest-qwen4-2026-12-30/) · [R2.2 server](experiments/strix-maintenance-2026-12-26/) · [R2 prefill](experiments/strata-v0.2.34-r2-2026-12-22/#qwen4-through-the-packaged-launcher) · [v0.2.34](experiments/strata-v0.2.34-2026-12-19/) · [180K returns](experiments/qwen4-conversation-cache-2026-12-18/) · [Strata vs Vulkan](experiments/strata-gfx1151-2026-12-16/) · [Faster prefill with identical answers](experiments/qwen4-exact-injection-2026-12-16/) |
 | **[Qwen3.8 Flash-Next](by-model/qwen3.8-flash-next/)** | Coding in OpenCode. Two passes with the Fateev adapter and DFlash2, in an isolated coding session. | [R2.2 image check](experiments/strix-maintenance-2026-12-26/#why-flash-next-needed-a-new-executable) · [R2 adapter](experiments/strata-v0.2.34-r2-2026-12-22/#flash-next-head-order) · [v0.2.34](experiments/strata-v0.2.34-2026-12-19/#flash-next-window-comparison) · [Loop tests](experiments/strata-flash-next-loop/) · [Coding results](https://github.com/LeoStehlik/local-llm-coding-bakeoff) |
 | **[Qwen3.8-27B](by-model/qwen3.8-27b/)** | Earlier dense model on llama.cpp Vulkan. The launch scripts at the root of this repo belong to this setup. | [Install](docs/INSTALL.md) · [Q4 and Q5 measurements](docs/BENCHMARKS.md) |
 | **[Qwen3.6-35B-A3B](by-model/qwen3.6-35b-a3b/)** | Earlier ROCm FP4 and MTP experiments. Retired from daily use. | [Original setup](docs/QWEN36-ROCMFP4-MTP.md) · [Why we stopped using it](https://github.com/LeoStehlik/qwen3.6-35b-a3b-strix-halo/blob/main/docs/OPERATIONAL-SETBACK.md) |
@@ -140,6 +140,7 @@ python3 -ISB experiments/qwen4-t2-2026-12-29/continuation/verify.py
 python3 -ISB experiments/gufo-qwen4-prefill-2026-12-29/verify.py
 python3 -ISB experiments/gufo-qwen4-prefill-2026-12-29/recheck.py
 python3 -ISB experiments/goldcrest-qwen4-2026-12-30/verify.py
+python3 -ISB experiments/goldcrest-qwen4-2026-12-31/verify.py
 python3 -ISB experiments/qwen4-light-2026-12-30/verify.py
 python3 -ISB experiments/qwen4-early-2026-12-30/verify.py
 python3 -B experiments/strata-v0.2.34-2026-12-19/verify.py
