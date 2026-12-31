@@ -6,9 +6,15 @@ I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx115
 
 ## 31 December · 90.17 tok/s across six Qwen4 prompts
 
+[Tiercel now serves the new DFlash2 profile](experiments/goldcrest-qwen4-2026-12-31/RELEASE.md) with its existing vision helper. The Linux download keeps three-token MTP as its default.
+
 [Goldcrest 2026.12.6 with optional DFlash2](experiments/goldcrest-qwen4-2026-12-31/) generated 512 tokens for each of three prose and three code prompts on Tiercel. All 3,072 token IDs matched ordinary 2026.12.5. The two shortest prompts reached **95.78 tok/s** together. Gufo 0.43.0 reached 91.62 and 81.65 tok/s in two natural-stop runs.
 
 [Lab notes and rejected changes](experiments/goldcrest-qwen4-2026-12-31/LAB_NOTES.md) · [Check the timings and 112 answers](experiments/goldcrest-qwen4-2026-12-31/REPLAY.md) · [Detailed measurements](experiments/goldcrest-qwen4-2026-12-31/measurements/)
+
+## 31 December · What changed in Gufo 0.46 and Halogen?
+
+[The comparison](experiments/qwen4-halogen-gufo-2026-12-31/) separates Sébastien Chandonnet’s historical test, the Halogen HT5 model card and Gufo’s newer release data from our measurements. Across [all ten published depths](experiments/qwen4-halogen-gufo-2026-12-31/GUFO.md#release-data-versus-measured-builds), Gufo’s ordinary Q8 decode improved at ten and its Q8 DFlash2 rate improved at four. The proposed same-weight test would isolate engine changes.
 
 ## 31 December · Why does Gufo write faster?
 
@@ -141,6 +147,7 @@ python3 -ISB experiments/gufo-qwen4-prefill-2026-12-29/verify.py
 python3 -ISB experiments/gufo-qwen4-prefill-2026-12-29/recheck.py
 python3 -ISB experiments/goldcrest-qwen4-2026-12-30/verify.py
 python3 -ISB experiments/goldcrest-qwen4-2026-12-31/verify.py
+python3 -ISB experiments/qwen4-halogen-gufo-2026-12-31/verify.py
 python3 -ISB experiments/qwen4-light-2026-12-30/verify.py
 python3 -ISB experiments/qwen4-early-2026-12-30/verify.py
 python3 -B experiments/strata-v0.2.34-2026-12-19/verify.py

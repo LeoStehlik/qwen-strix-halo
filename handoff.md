@@ -4,13 +4,21 @@
 
 The canonical repository is [LeoStehlik/qwen-strix-halo](https://github.com/LeoStehlik/qwen-strix-halo), branch `main`. The 16 December rename preserved the history, evidence paths and service names. The checkout directory on a working machine can stay as it is.
 
+## December 31 · Goldcrest Qwen4 2026.12.6
+
+[Public release](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.6) · [Release and picker checks](experiments/goldcrest-qwen4-2026-12-31/RELEASE.md) · [Study](experiments/goldcrest-qwen4-2026-12-31/) · [Rebuild and rollback](https://github.com/LeoStehlik/goldcrest/blob/v2026.12.6/docs/QWEN4_DECODE.md)
+
+Tiercel switched to the optional DFlash2 profile at 12:36 UTC. The public download defaults to MTP. The deployed worker matches the measured binary. It retains a 262,144-token context, high reasoning effort, the 8 GiB conversation cache and the previous vision helper. All three text requests and the image check passed through the picker. We kept the 2026.12.5 installation available for rollback.
+
+The downloaded archive and every entry of its inner manifest matched. The [engine](https://github.com/LeoStehlik/goldcrest/tree/3f242502a4162d3dc62cda2cbab8d51aa55304c3) and [release tree](https://github.com/LeoStehlik/goldcrest/tree/f9e946e510394565c47e8d0bbc15dbb6af940935) identify the build and packaging separately. One direct worker pass measured 90.17 tok/s over six 512-token answers. The shorter pair gave 95.78 tok/s.
+
 ## December 30 · Goldcrest Qwen4 2026.12.5
 
 [Release](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.5) · [Measurements](experiments/goldcrest-qwen4-2026-12-30/) · [Rebuild and rollback](https://github.com/LeoStehlik/goldcrest/blob/v2026.12.5/docs/QWEN4_GOLDCREST.md)
 
 We downloaded the public archive again, checked its manifest and verified the worker against the tested binary. The worker SHA-256 starts with `9cc8a1b49122`. [Engine revision](https://github.com/LeoStehlik/goldcrest/tree/5e4005bb91e3364f56bad1de4648ff3a251799d9) and [release tree](https://github.com/LeoStehlik/goldcrest/tree/b448e7ee97749090d8f13c1dade78a0b9902281a) identify the source and packaging separately.
 
-Tiercel serves this worker with the wide profile, 10,240 expert slots, RAM-backed per-layer embeddings and one active slot. The existing vision component stayed in place. We checked the live text and image path through the picker. These checks are separate from the direct-worker timing. The previous binary remains available for rollback.
+Tiercel served this worker with the wide profile, 10,240 expert slots, RAM-backed per-layer embeddings and one active slot. The existing vision component stayed in place. We checked the live text and image path through the picker. These checks are separate from the direct-worker timing. The previous binary remains available for rollback.
 
 ## December 29 · Qwen4 2026.12.4
 

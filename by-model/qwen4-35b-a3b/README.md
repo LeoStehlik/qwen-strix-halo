@@ -6,6 +6,12 @@
 
 [Install, verify and roll back](https://github.com/LeoStehlik/goldcrest/blob/v2026.12.6/docs/QWEN4_DECODE.md). The wide profile uses 32,768-row prefill batches and retains replay points every 4,096 rows. The conversation cache has an 8 GiB ceiling, four slots and a 16 GiB admission floor. Use `--prefill-mode parallel` for the older 4K batch and file-backed embedding path. The download contains the text worker. The vision component on Tiercel is separate.
 
+[On Tiercel](../../experiments/goldcrest-qwen4-2026-12-31/RELEASE.md) the December 31 deployment enables DFlash2 and retains high reasoning effort, the vision helper and the existing conversation cache. The direct speed benchmark closes the thinking section.
+
+## December 31 · Reading the Halogen and Gufo reports
+
+[The Halogen review](../../experiments/qwen4-halogen-gufo-2026-12-31/HALOGEN.md) traces the older comparison with Gufo 0.40, HT4 and HT5 settings, timing methods and a matched test. [The Gufo 0.46 analysis](../../experiments/qwen4-halogen-gufo-2026-12-31/GUFO.md) covers the cached prefix, the Q4 and Q8 files, the full depth sweep and the target kernel changes. These are reported results from other systems. Our local Gufo comparison below used 0.43.0.
+
 ## December 31 · Sustained decode with the original target answers
 
 [The 512-token comparison](../../experiments/goldcrest-qwen4-2026-12-31/) measured **90.17 tok/s** with optional DFlash2 across six prompts from 3,669 to 175,533 tokens. The short pair alone reached 95.78. We measured 70.25 tok/s on prose and 125.86 on code. The comparison counts every gap from the first to last token in each response.

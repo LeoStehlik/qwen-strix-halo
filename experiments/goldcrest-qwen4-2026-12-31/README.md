@@ -2,7 +2,7 @@
 
 **90.17 tok/s** across six prompts, with all **3,072 generated token IDs** identical to ordinary Goldcrest 2026.12.5. The two shortest prompts reached **95.78 tok/s** together. These are first-to-last generation rates on Tiercel, a Ryzen AI Max+ 395 with 128 GB and a 40-CU Radeon 8060S.
 
-[Download Goldcrest 2026.12.6](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.6) · [Full experiment log](LAB_NOTES.md) · [Reproduce the measurements](REPLAY.md) · [Supporting measurements](measurements/) · [Earlier 128-token study](../goldcrest-qwen4-decode-2026-12-31/) · [Model guide](../../by-model/qwen4-35b-a3b/)
+[Download Goldcrest 2026.12.6](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.6) · [Verify the download and serving checks](RELEASE.md) · [Full experiment log](LAB_NOTES.md) · [Reproduce the measurements](REPLAY.md) · [Supporting measurements](measurements/) · [Earlier 128-token study](../goldcrest-qwen4-decode-2026-12-31/) · [Model guide](../../by-model/qwen4-35b-a3b/)
 
 ## Six prompts, 512 output tokens each
 
