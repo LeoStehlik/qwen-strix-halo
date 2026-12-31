@@ -1,0 +1,1762 @@
+diff --git a/engine/include/strata/core/dflash2.hpp b/engine/include/strata/core/dflash2.hpp
+index f83f9b1b0..1dc959920 100644
+--- a/engine/include/strata/core/dflash2.hpp
++++ b/engine/include/strata/core/dflash2.hpp
+@@ -282,6 +282,11 @@ private:
+     int head_type_ = -1;
+     int64_t n_dvocab_ = 0;
+     int32_t* dvocab_ = nullptr;
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    uint8_t* draft_screen_ = nullptr;
++    float* draft_estimates_ = nullptr;
++    int screen_stride_ = 1;
++#endif
+     uint8_t* dhead_ = nullptr;      ///< the draft vocabulary's head rows (owned), or null with head_w_ the whole head
+     SharedHead shared_;             ///< offered by the MTP drafter (DF-05)
+     bool dhead_shared_ = false;     ///< dhead_ / dvocab_ are the MTP drafter's, not freed here
+diff --git a/engine/include/strata/core/halo_q4.hpp b/engine/include/strata/core/halo_q4.hpp
+index 706ec89b6..6cd60daea 100644
+--- a/engine/include/strata/core/halo_q4.hpp
++++ b/engine/include/strata/core/halo_q4.hpp
+@@ -92,6 +92,17 @@ inline bool halo_q4_exact() {
+ /// The fast (lossy) parts: the switch on, the card matched, STRATA_HALO_Q4_EXACT unset.
+ inline bool halo_q4_fast() { return halo_q4_active() && !halo_q4_exact(); }
+ 
++/// Optional Qwen4 verification and DFlash2 kernels for the resident wide build.
++/// The standard MTP launch does not request this mode.
++inline bool halo_q4_dflash2() {
++#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    static const bool on = halo_q4_env("GOLDCREST_Q4_DFLASH2") && halo_q4_fast();
++    return on;
++#else
++    return false;
++#endif
++}
++
+ /// A sub-switch of the Strix Halo set (STRATA_HALO_Q4_<NAME>=0 turns one part off; default on while the set is active).  Callers pass the
+ /// name as a string literal (tools/settings_register.py finds the reads by the `_env` in this function's name).
+ inline bool halo_q4_env_part(const char* name) {
+diff --git a/engine/include/strata/core/halo_window.hpp b/engine/include/strata/core/halo_window.hpp
+new file mode 100644
+index 000000000..59b354f34
+--- /dev/null
++++ b/engine/include/strata/core/halo_window.hpp
+@@ -0,0 +1,58 @@
++#pragma once
++
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++
++namespace strata::core {
++
++// One controller per request. Decide a prefix of the draft tree from its
++// reach probabilities and the recent rate of accepted tokens. The sampling
++// path and the target model never consult these estimates.
++struct HaloWindow {
++    bool enabled = false;
++    double earned = 7.0;
++    double elapsed = 88.0;
++
++    static double cost(int width) {
++        // Approximate milliseconds for DFlash2 and Q8_0 verification on
++        // gfx1151. Fixed costs keep the choice independent of host timing.
++        constexpr double msec[9] = {0, 21.8, 25.6, 28.5, 31.0, 33.1, 35.9, 37.5, 40.8};
++        return msec[width];
++    }
++
++    void observe(int width, int accepted) {
++        if (width < 1 || width > 8 || accepted < 0 || accepted >= width) return;
++        earned = earned * 0.94 + (1 + accepted);
++        elapsed = elapsed * 0.94 + cost(width);
++    }
++
++    int choose(const float* confidence, int limit, const int32_t* parent) const {
++        const double rate = std::clamp(earned / elapsed, 0.048, 0.157);
++        double survival = 1.0, best = 0.0, gain = 0.0;
++        int n = 1;
++        int depth[8] = {};
++        for (int t = 2; t <= std::min(limit, 8); ++t) {
++            const double q = std::clamp((double) confidence[t - 2], 0.0, 1.0);
++            if (parent) {
++                // Reach already includes the probability of the parent.
++                // Longer paths are more likely to overestimate acceptance.
++                const int p = parent[t - 1];
++                if (p < 0 || p >= t - 1) break;
++                depth[t - 1] = depth[p] + 1;
++                gain += std::pow(q, 1.0 + 0.1 * depth[p]);
++            } else {
++                // Linear proposals give a conditional probability per row.
++                survival *= q;
++                gain += survival;
++            }
++            // The first row is necessary. Charge the extra rows for the
++            // progress the next step could make in the same time.
++            const double value = gain - rate * (cost(t) - cost(1));
++            if (value > best) { best = value; n = t; }
++        }
++        return n;
++    }
++};
++
++}  // namespace strata::core
+diff --git a/engine/include/strata/core/verify.hpp b/engine/include/strata/core/verify.hpp
+index c0172419a..4aa8d45b0 100644
+--- a/engine/include/strata/core/verify.hpp
++++ b/engine/include/strata/core/verify.hpp
+@@ -147,6 +147,10 @@ public:
+     /// One window: `tokens[0..T)` at positions pos0.., the pool served per layer; `out[t]` = argmax after token t.
+     /// The PLE rows are gathered here from `ss.ple_prev` and the tokens.  Captures the T-token graph on first use.
+     bool run(int T, const int32_t* tokens, int64_t pos0, PoolMultiFn pool, void* user, int32_t* out, std::string& err);
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    bool run_reference_prompt(int T, const int32_t* tokens, int64_t pos0, PoolMultiFn pool, void* user,
++                              int32_t* out, std::string& err);
++#endif
+     /// Spec S2 (STRATA_UBTREE): verify a compact T<=8 rooted tree (Bole/TreeWY GDN + QSA ancestor append).
+     bool run_tree(int T, const strata::spec::TreePlan& tree, int64_t pos0, PoolMultiFn pool, void* user,
+                   int32_t* out, std::string& err);
+@@ -935,6 +939,12 @@ private:
+     // scores; see run()); without it only [0] is ever captured
+     // (per window size T = 1..kVerifyLongT: a solo window is at most 8 rows (16 with --lookup-max-t), but a merge window of a wide batch is not)
+     cudaGraphExec_t exec_[2][strata::kernels::kVerifyLongT + 1] = {};
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    // Resident prompt windows with the reference arithmetic, never used for decoding.
++    cudaGraphExec_t prompt_exec_[2][9] = {};
++    bool prompt_launched_[2][9] = {};
++    size_t drop_prompt_graphs();
++#endif
+     const strata::spec::TreePlan* active_tree_ = nullptr;
+     const strata::spec::TreePlan16* active_tree16_ = nullptr;
+     bool has_active_tree() const { return active_tree_ != nullptr || active_tree16_ != nullptr; }
+@@ -1069,6 +1079,7 @@ private:
+     uint8_t* xil_ = nullptr;                                  // fork F4: the interleaved copy of xq_'s 2-4 columns
+     uint8_t* sh_xq_ = nullptr;                                // T columns of q8_1 for shared expert branch
+     float *qkv_L_ = nullptr, *h_L_ = nullptr, *gate_L_ = nullptr, *beta_L_ = nullptr;   // per GDN layer
++    float* gdn_delta_L_ = nullptr;  // optional [GDN layer, speculative node, value head, column]
+     float *z_ = nullptr, *y_ = nullptr, *y_dummy_ = nullptr;
+     float *qfull_ = nullptr, *qcur_ = nullptr, *kcur_ = nullptr, *vcur_ = nullptr, *idx_raw_L_ = nullptr;
+     float *qidx_ = nullptr, *scores_ = nullptr, *attn_ = nullptr, *attn32_ = nullptr, *attn_scratch_ = nullptr;
+diff --git a/engine/include/strata/kernels/tree_verify_kernels.hpp b/engine/include/strata/kernels/tree_verify_kernels.hpp
+index 2cd635713..8955b65bd 100644
+--- a/engine/include/strata/kernels/tree_verify_kernels.hpp
++++ b/engine/include/strata/kernels/tree_verify_kernels.hpp
+@@ -36,7 +36,7 @@ void gdn_tree_wy_norm(const float* state, const float* hbuf, int C, const float*
+                       const float* beta, const float* z, const float* gamma, float eps,
+                       float* y, int h_k, int h_v, int T, const int32_t* d_parent,
+                       const uint32_t* d_anc_mask, void* stream, void* xq_q8_1 = nullptr,
+-                      const int32_t* d_dfs_ops = nullptr);
++                      const int32_t* d_dfs_ops = nullptr, float* saved_delta = nullptr);
+ 
+ /// Append inclusive tree-ancestor staging cell IDs `{pos0 + a : a in inc_mask[u]}` onto each node's
+ /// top-K committed history selection, writing the updated per-node widths to `step_attn` (leaving `step_in` immutable).
+@@ -54,6 +54,17 @@ void qsa_tree_remap_sel_ids(int32_t* sel, const int32_t* step_in, const int32_t*
+ void qsa_tree_append_ancestors(int32_t* sel, const int32_t* step_in, int32_t* step_attn,
+                                const uint32_t* d_anc_mask, int T, int64_t cap, void* stream);
+ 
++#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++// Full, unsplit Qwen4 verifier. The single-row self-commit path remains separate.
++void halo_gdn_save(float* state, const float* h, const float* gate, const float* beta,
++                   const float* z, const float* gamma, float eps, float* y, int T, void* xq,
++                   float* saved_delta, void* stream);
++void halo_gdn_apply(float* state, int64_t state_stride, const float* qkv, const float* h,
++                    const float* gate, const float* saved_delta, int max_t, const int32_t* keep, void* stream);
++void halo_gdn_linear_state(float* state, int64_t state_stride, const float* h, const float* gate,
++                           const float* saved_delta, int max_t, const int32_t* keep, void* stream);
++#endif
++
+ /// Batched GDN conv + state commit across all `n_layers` along accepted tree path in `d_tree_commit`:
+ /// `d_tree_commit[0] = n_keep`, `d_tree_commit[1] = pos0`, `d_tree_commit[2..2+n_keep-1] = path[0..n_keep-1]`.
+ void gdn_tree_commit_layers(float* state_base, int64_t state_layer_stride, int64_t conv_offset,
+@@ -61,7 +72,7 @@ void gdn_tree_commit_layers(float* state_base, int64_t state_layer_stride, int64
+                             const float* h_base, int64_t h_layer_stride,
+                             const float* gate_base, const float* beta_base, int64_t gb_layer_stride,
+                             int C, int h_k, int h_v, int n_layers, const int32_t* d_tree_commit,
+-                            void* stream);
++                            void* stream, const float* saved_delta = nullptr);
+ 
+ /// Per-layer descriptor for QSA tree KV cell compaction (supports FP16, INT8/FP8, Q4_0, Hybrid K8V4 + host mirror).
+ struct QsaTreeKvLayers {
+diff --git a/engine/src/core/dflash2.cpp b/engine/src/core/dflash2.cpp
+index 43ad96539..1b44d3a13 100644
+--- a/engine/src/core/dflash2.cpp
++++ b/engine/src/core/dflash2.cpp
+@@ -5,6 +5,7 @@
+ #include "strata/core/geometry.hpp"
+ #include "strata/core/kqp_amd.hpp"
+ #include "strata/core/r9700_q4_draft.hpp"
++#include "strata/core/halo_q4.hpp"
+ #ifdef STRATA_RTX30_CUDA
+ #include "strata/core/rtx30_q4.hpp"
+ #endif  // STRATA_RTX30_CUDA
+@@ -46,6 +47,14 @@
+ #include <vector>
+ #endif  // STRATA_RTX30_CUDA
+ 
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#include <numeric>
++namespace strata::kernels {
++void halo_draft_prepare(const void*, void*, int, int);
++bool halo_draft_project(const void*, const void*, const void*, float*, float*, int, int, void*);
++}
++#endif
++
+ namespace strata::core {
+ namespace {
+ 
+@@ -200,6 +209,9 @@ Dflash2Drafter::~Dflash2Drafter() {
+     fr(fcy_); fr(hctx_); fr(kc_); fr(vc_); fr(h_); fr(xn_); fr(xc_); fr(dyn_); fr(q_); fr(qn_); fr(k_); fr(v_); fr(kblk_); fr(ao_); fr(o_);
+     fr(gate_); fr(up_); fr(mlp_); fr(part_); fr(fn_); fr(logits_); fr(topval_); fr(hsel_); fr(toptok_); fr(topscratch_);
+     if (!dhead_shared_ && !blob_shared_) { fr(dvocab_); fr(dhead_); }
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    fr(draft_screen_); fr(draft_estimates_);
++#endif
+     if (h_meta_) cudaFreeHost(h_meta_);
+     if (h_out_) cudaFreeHost(h_out_);
+     if (cs_) cudaStreamDestroy(cs_);
+@@ -878,7 +890,9 @@ bool Dflash2Drafter::bind(const WeightTable& wt, const NativeHead* head, const s
+     int eff_head_type = head->type();
+     int64_t eff_row_bytes = row_bytes;
+ #ifdef STRATA_DF2_Q4_HEAD
+-    if (!vocab.empty() && dhead_ != nullptr && !dhead_shared_ && eff_head_type != GGML_Q4_0 && (N_ % 32) == 0 &&
++    const bool retain_q8 = strata::core::kqp_strix_active() && eff_head_type == GGML_Q8_0 &&
++                           strata::core::halo_q4_dflash2();
++    if (!retain_q8 && !vocab.empty() && dhead_ != nullptr && !dhead_shared_ && eff_head_type != GGML_Q4_0 && (N_ % 32) == 0 &&
+         (r9700_q4_draft_part("STRATA_R9700_Q4_DF2_HEAD_Q4", true) || strata::core::kqp_amd_active())) {
+         const size_t in_rb = (size_t) row_bytes;
+         const size_t out_rb = (size_t) (N_ / 32) * 18;
+@@ -914,6 +928,29 @@ bool Dflash2Drafter::bind(const WeightTable& wt, const NativeHead* head, const s
+     }
+ #endif
+     if (!bind_raw(embed, hw, eff_head_type, head_rows, vocab, err)) return false;
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    if (strata::core::halo_q4_dflash2() && strata::core::kqp_strix_active() && !draft_screen_ &&
++        N_ == 2048 && head_type_ == GGML_Q8_0 && n_dvocab_ >= 8192 && n_dvocab_ <= 248320) {
++        screen_stride_ = 4099;
++        // An invertible permutation separates consecutive word fragments before shortlisting.
++        while (std::gcd((int)n_dvocab_, screen_stride_) != 1) --screen_stride_;
++        const size_t storage = (n_dvocab_ + 15) / 16 * 16 * 896;
++        const size_t scratch = 7 * n_dvocab_ * sizeof(float);
++        if (cudaMalloc((void**) &draft_screen_, storage) != cudaSuccess ||
++            cudaMalloc((void**) &draft_estimates_, scratch) != cudaSuccess) {
++            err = "dflash2: the optional draft shortlist does not fit";
++            return false;
++        }
++        kernels::halo_draft_prepare(head_w_, draft_screen_, (int)n_dvocab_, screen_stride_);
++        if (cudaGetLastError() != cudaSuccess || cudaDeviceSynchronize() != cudaSuccess) {
++            err = "dflash2: preparing the shortlisting matrix failed";
++            return false;
++        }
++        vram_ += storage + scratch;
++        std::fprintf(stderr, "Goldcrest: 3-bit draft shortlist, stride %d, %lld candidates\n",
++                     screen_stride_, (long long) n_dvocab_);
++    }
++#endif
+     std::fprintf(stderr, "strata dflash2: %lld-token draft head (%.1f MiB%s), drafter %.0f MiB of VRAM (%s weights)\n", (long long) n_dvocab_,
+                  (double) (n_dvocab_ * eff_row_bytes) / 1048576.0, dhead_shared_ ? ", the MTP drafter's copy, no second one" : "", (double) vram_ / 1048576.0, q4_ ? "Q4_0" : "Q8_0");
+     // the pack's selector codebooks as Q4_0 rows (tools/dflash2_pack.py --q4_0-selector; strata_control/drafting.py reads this text from the program to know it can use that pack)
+@@ -1093,6 +1130,13 @@ bool Dflash2Drafter::record_block(cudaStream_t cs, std::string& err, bool rope)
+         if (!skip_part("head")) {
+             // the verify window's head kernel (interleaved activations, rows a warp by the card's table): bitwise native_mmvq's output, so the drafts are the same
+             static const bool il_on = [] { const char* e = std::getenv("STRATA_DF2_HEAD_IL"); return !(e && e[0] == '0'); }();
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++            if (draft_screen_ && ndraft_ == 7 &&
++                halo_draft_project(head_w_, draft_screen_, xq_, draft_estimates_, logits_, (int)n_dvocab_,
++                                   screen_stride_, cs)) {
++                // The normal top-k and selector consume the rescored subset.
++            } else
++#endif
+             if (il_on && native_mmvq_il_supported(head_type_, ndraft_, (int) n_dvocab_)) {
+                 native_q8_1_interleave(xq_, xil_, N_, ndraft_, cs);
+                 native_mmvq_il(head_type_, head_w_, xq_, xil_, logits_, N_, (int) n_dvocab_, ndraft_, cs);
+diff --git a/engine/src/core/verify.cpp b/engine/src/core/verify.cpp
+index d6a8c82b2..232d4de2d 100644
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -211,6 +211,10 @@ bool window_taps(void* w, const std::vector<int>& layers, const float** tap_dev,
+ }  // namespace strata::metal_engine
+ #endif
+ 
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++namespace strata::kernels { bool set_halo_read_original(bool on); }
++#endif
++
+ namespace strata::core {
+ namespace {
+ 
+@@ -934,6 +938,9 @@ Verifier::~Verifier() {
+     if (pcie_cs_) cudaStreamSynchronize(pcie_cs_);
+ #ifdef STRATA_WITH_LOOP
+     if (bypass_loaded_) select_loop_bypass(false);
++#endif
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    drop_prompt_graphs();
+ #endif
+     for (auto& row : exec_)
+         for (auto& e : row)
+@@ -1218,6 +1225,11 @@ bool Verifier::enable_taps_ready_event(std::string& err) {
+         err = "verify: taps_ready_event requires single-stage tapping verifier";
+         return false;
+     }
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    for (const auto& row : prompt_exec_)
++        for (auto e : row)
++            if (e) { err = "verify: taps_ready_event must be enabled before graph capture"; return false; }
++#endif
+     for (const auto& row : exec_)
+         for (cudaGraphExec_t e : row)
+             if (e != nullptr) { err = "verify: taps_ready_event must be enabled before graph capture"; return false; }
+@@ -1645,6 +1657,15 @@ bool Verifier::init(const WeightTable& wt, const ModelGeometry& g, SessionState&
+         xil_ = b.take<uint8_t>(strata::kernels::native_q8_1_il_bytes(max_in, std::max(4, qcols)));   // 147-verify: 5-8 columns too
+         qkv_L_ = b.take<float>(nG * T * C); h_L_ = b.take<float>(nG * T * C);
+         gate_L_ = b.take<float>(nG * T * HV); beta_L_ = b.take<float>(nG * T * HV);
++        gdn_delta_L_ = nullptr;
++#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++        // The DFS stores one FP32 correction per node and value column.
++        // Leave the original h/qkv buffers intact for non-tree windows.
++        if (strata::core::halo_q4_dflash2() &&
++            nG == 30 && C == 8192 && HV == 32 && ZV == 4096 && g.ssm_k_heads == 16 &&
++            T <= 8 && lb_ == 0 && le_ == g.n_layers)
++            gdn_delta_L_ = b.take<float>(nG * T * ZV);
++#endif
+         z_ = b.take<float>(T * ZV);
+         if (!head_union) y_ = b.take<float>(T * ZV);
+         y_dummy_ = b.take<float>(T * ZV);
+@@ -3312,11 +3333,18 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+                     gdn_tree_wy_norm(state, hb, (int) C, gate, beta, z_, (const float*) wnm->data, EPS, y_,
+                                      (int) HK, (int) HV, te, d_tree_parent_, d_tree_anc_, cs,
+                                      gdn_qfuse ? (void*) xq_ : nullptr,
+-                                     d_tree_parent_ + kTreeCap);
++                                     d_tree_parent_ + kTreeCap,
++                                     gdn_delta_L_ ? gdn_delta_L_ + (size_t) gi * MT * ZV : nullptr);
+                 } else
+ #endif
+                 {
+                     ss.flush_gdn_deferred_layer(gi, cs);
++#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++                    if (gdn_delta_L_ && !self_commit && !tree_rec_ && !split_) {
++                        halo_gdn_save(state, hb, gate, beta, z_, (const float*) wnm->data, EPS, y_, te,
++                                      gdn_qfuse ? (void*) xq_ : nullptr, gdn_delta_L_ + (size_t) gi * MT * ZV, cs);
++                    } else
++#endif
+                     gdn_step_norm_multi(state, hb, (int) C, gate, beta, z_, (const float*) wnm->data, EPS, y_, (int) HK,
+                                         (int) HV, te, self_commit ? one_ : nullptr, cs, tb, gdn_qfuse ? (void*) xq_ : nullptr);
+                 }
+@@ -5682,10 +5710,27 @@ std::string Verifier::profile_report() {
+     return out;
+ }
+ 
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++size_t Verifier::drop_prompt_graphs() {
++    size_t count = 0;
++    for (int s = 0; s < 2; ++s) {
++        for (int t = 2; t <= 8; ++t) {
++            auto& e = prompt_exec_[s][t];
++            if (e) { (void) cudaGraphExecDestroy(e); e = nullptr; ++count; }
++            prompt_launched_[s][t] = false;
++        }
++    }
++    return count;
++}
++#endif
++
+ void Verifier::invalidate_solo_graphs() {
+     if (device_ < 0 || prelaunched_ != 0) return;
+     const OnDevice on_dev(device_);
+     if (cs_) (void) cudaStreamSynchronize(cs_);
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    drop_prompt_graphs();
++#endif
+     for (int s = 0; s < 2; ++s) {
+         for (int t = 0; t <= strata::kernels::kVerifyLongT; ++t) {
+             for (cudaGraphExec_t* e : {&exec_[s][t], &exec_nr_[s][t]})
+@@ -6015,6 +6060,13 @@ bool Verifier::capture_commit(std::string& err) {
+                     norms_ok = need(LayerView(*wt_, l), "ssm_norm.weight", err) != nullptr;
+                 }
+             if (!norms_ok) ok = false;
++#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++            else if (gdn_delta_L_ && !split_ && n_gdn == 30) {
++                halo_gdn_apply(ss.gdn_state, (int64_t) gdn_floats, qkv_L_, h_L_, gate_L_, gdn_delta_L_,
++                               (int) MT, commit_, cs_);
++                gdn_batched = true;
++            }
++#endif
+             else if (n_gdn > 0)
+                 gdn_batched = gdn_commit_layers(
+                     ss.gdn_state + (size_t) (gdn_index - ss.gdn_ord0) * gdn_floats, (int64_t) gdn_floats,
+@@ -6434,6 +6486,32 @@ static inline void metal_fold_nf(uint32_t nf_mask, uint32_t scan, int T, const i
+ }
+ #endif
+ 
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++bool Verifier::run_reference_prompt(int T, const int32_t* tokens, int64_t pos0, PoolMultiFn pool, void* user,
++                                    int32_t* out, std::string& err) {
++    if (T < 2 || T > 8 || T > max_t_ || next_ || lb_ != 0 || prelaunched_ || has_active_tree() ||
++        head_sampling_ || !ar_live()) {
++        return run(T, tokens, pos0, pool, user, out, err);
++    }
++    // The usual resident launch takes care of both QSA lengths, including the
++    // cold-launch flag. Keep the two sets of graphs independent on every exit.
++    struct PromptGraph {
++        Verifier& v;
++        int t;
++        bool old;
++        void exchange() {
++            for (int s = 0; s < 2; ++s) {
++                std::swap(v.exec_[s][t], v.prompt_exec_[s][t]);
++                std::swap(v.launched_[s][t], v.prompt_launched_[s][t]);
++            }
++        }
++        PromptGraph(Verifier& owner, int width) : v(owner), t(width), old(kernels::set_halo_read_original(true)) { exchange(); }
++        ~PromptGraph() { exchange(); kernels::set_halo_read_original(old); }
++    } guard(*this, T);
++    return run(T, tokens, pos0, pool, user, out, err);
++}
++#endif
++
+ bool Verifier::run(int T, const int32_t* tokens, int64_t pos0, PoolMultiFn pool, void* user, int32_t* out,
+                    std::string& err) {
+     if (ss_ == nullptr || ss_->meta_only) {
+@@ -7134,6 +7212,9 @@ void Verifier::megakernel_off() {
+ #ifdef STRATA_WITH_LOOP
+     const bool was_bypass = bypass_loaded_;
+     if (was_bypass) select_loop_bypass(false);
++#endif
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    drop_prompt_graphs();
+ #endif
+     for (auto& row : exec_)
+         for (auto& e : row)
+@@ -7430,7 +7511,8 @@ bool Verifier::capture_commit_tree(std::string& err) {
+                 ss.gdn_state, (int64_t) gdn_floats,
+                 (int64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size,
+                 qkv_L_, MT * C, h_L_, MT * C, gate_L_, beta_L_, MT * HV,
+-                (int) C, (int) g.ssm_k_heads, (int) HV, (int) n_gdn, d_tree_commit_, cs_);
++                (int) C, (int) g.ssm_k_heads, (int) HV, (int) n_gdn, d_tree_commit_, cs_,
++                tree_seq_gdn_ ? nullptr : gdn_delta_L_);
+         }
+         if (n_qsa > 0) {
+             QsaTreeKvLayers kvl{};
+@@ -8679,6 +8761,9 @@ bool Verifier::drop_window_graphs(int& dropped, std::string& err) {
+                 bank.launched[s][t] = bank.launched_nr[s][t] = false;
+             }
+     };
++#endif
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    dropped += drop_prompt_graphs();
+ #endif
+     for (int s = 0; s < 2; ++s)
+         for (int t = 0; t <= strata::kernels::kVerifyLongT; ++t) {
+diff --git a/engine/src/kernels/cuda/dflash2.cu b/engine/src/kernels/cuda/dflash2.cu
+index 54cb219b8..5a30bb197 100644
+--- a/engine/src/kernels/cuda/dflash2.cu
++++ b/engine/src/kernels/cuda/dflash2.cu
+@@ -8,6 +8,7 @@
+ #include "strata/core/kqp_cuda.hpp"
+ #include "strata/core/per_device_flag.hpp"
+ #include "strata/core/r9700_q4_draft.hpp"
++#include "strata/core/halo_q4.hpp"
+ #include "strata/core/sm120_series.hpp"
+ #include "strata/core/nv8211.hpp"
+ #include "s26_tsum.cuh"
+@@ -26,6 +27,10 @@
+ #include <stdexcept>
+ #include <string>
+ 
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++#include "halo_draft.cuh"
++#endif
++
+ namespace strata::kernels {
+ namespace {
+ 
+@@ -1773,7 +1778,7 @@ __global__ void __launch_bounds__(WARPS * 32) gemm4_kernel(Df2Segs segs, const i
+ // The Q4_0 GEMM with R rows a warp (R = 4, 2, 1) instead of 8, as gemm_rows_kernel is to gemm8_kernel: a group of 8 rows is shared by 8 / R warps, each reading only its
+ // rows' nibbles and scales; every output keeps the arithmetic of gemm4_kernel (same steps in the same order per lane, the same xsum and shuffle tree), so the result is bitwise
+ // the same.  The activations' per-column sum is recomputed by each of the group's warps (4 dp4a a column and step).
+-template <int WARPS, int R, int UNR>
++template <int WARPS, int R, int UNR, bool Signed = false>
+ __global__ void __launch_bounds__(WARPS * 32) gemm4_rows_kernel(Df2Segs segs, const int8_t* xq_, const float* xd_, int n_in, int ncols) {
+     const int8_t* DF2_PDL_RESTRICT xq = xq_;
+     const float* DF2_PDL_RESTRICT xd = xd_;
+@@ -1799,7 +1804,17 @@ __global__ void __launch_bounds__(WARPS * 32) gemm4_rows_kernel(Df2Segs segs, co
+ #pragma unroll
+         for (int r = 0; r < R; ++r) {
+             const uint2 raw = wq[(size_t) st * 256 + r * 32];
+-            w[r] = make_int4((int) (raw.x & 0x0F0F0F0Fu), (int) ((raw.x >> 4) & 0x0F0F0F0Fu), (int) (raw.y & 0x0F0F0F0Fu), (int) ((raw.y >> 4) & 0x0F0F0F0Fu));
++            if constexpr (Signed) {
++                // Add 120 to each 0..15 nibble and flip the high bit of
++                // each byte. No carries cross bytes. This folds the -8
++                // zero point into the integer dot, once per weight.
++                auto centered = [](uint32_t t) {
++                    return (int) (((t & 0x0f0f0f0fu) + 0x78787878u) ^ 0x80808080u);
++                };
++                w[r] = make_int4(centered(raw.x), centered(raw.x >> 4), centered(raw.y), centered(raw.y >> 4));
++            } else {
++                w[r] = make_int4((int) (raw.x & 0x0F0F0F0Fu), (int) ((raw.x >> 4) & 0x0F0F0F0Fu), (int) (raw.y & 0x0F0F0F0Fu), (int) ((raw.y >> 4) & 0x0F0F0F0Fu));
++            }
+             dw[r] = __half2float(wd[(size_t) st * 128 + r * 16]);
+         }
+         if constexpr (kDf2PdlPrefetch) { if (st == 0) pdl_wait(); }
+@@ -1809,10 +1824,13 @@ __global__ void __launch_bounds__(WARPS * 32) gemm4_rows_kernel(Df2Segs segs, co
+ #pragma unroll
+         for (int c = 0; c < 8; ++c) {
+             const int4 x = xv[(size_t) c * (n_in / 16) + st * 32];
+-            int xsum = STRATA_DP4A(0x01010101, x.x, 0);
+-            xsum = STRATA_DP4A(0x01010101, x.y, xsum);
+-            xsum = STRATA_DP4A(0x01010101, x.z, xsum);
+-            xsum = STRATA_DP4A(0x01010101, x.w, xsum);
++            int xsum = 0;
++            if constexpr (!Signed) {
++                xsum = STRATA_DP4A(0x01010101, x.x, 0);
++                xsum = STRATA_DP4A(0x01010101, x.y, xsum);
++                xsum = STRATA_DP4A(0x01010101, x.z, xsum);
++                xsum = STRATA_DP4A(0x01010101, x.w, xsum);
++            }
+ #pragma unroll
+             for (int r = 0; r < R; ++r) {
+                 int isum = STRATA_DP4A(w[r].x, x.x, 0);
+@@ -1824,7 +1842,16 @@ __global__ void __launch_bounds__(WARPS * 32) gemm4_rows_kernel(Df2Segs segs, co
+         }
+     }
+     pdl_trigger();
+-    df2_reduce_store_cols<R>(acc, lane, ncols, sg, row0 + sub * R);
++    if constexpr (Signed) {
++        static_assert(R == 1);
++        // Keep the 16,8,4,2,1 XOR addition order, distributing the
++        // eight column sums over the wave. Only store active columns.
++        const float total = s26ts::tsum<8>(acc[0], lane);
++        const int c = s26ts::tsum_token<8>(lane);
++        if (lane == s26ts::tsum_lane<8>(c) && c < ncols) sg.y[(size_t)c * sg.n_out + row0 + sub] = total;
++    } else {
++        df2_reduce_store_cols<R>(acc, lane, ncols, sg, row0 + sub * R);
++    }
+ }
+ 
+ // Clean-room MIT sm_80+ INT8 Tensor Core DFlash2 GEMM (Ampere RTX 3090 + Blackwell RTX 5090 / PRO 5000).
+@@ -3474,6 +3501,15 @@ void df2_gemm(const Df2Mat* mats, int n, const void* xq, const float* xd, int n_
+ #endif
+     if (mats[0].q4) {   // the Q4_0 pack: 4 warps a block when the rows allow, else 2; the rows-a-warp variants (bitwise the same results) by matrix size
+         static const int tune4 = [] { const char* e = std::getenv("STRATA_DF2_GEMM4"); return e ? std::atoi(e) : 0; }();   // 0: the table; 1: 8 rows a warp as before; 10 and up: that variant for every matrix (bench / A/B)
++#if defined(__HIP_PLATFORM_AMD__) && !defined(STRATA_HIP_GFX906)
++        static const bool signed_q4 = strata::core::halo_q4_dflash2();
++        if (signed_q4 && g_gemm_variant == 0 && tune4 == 0 && strata::core::kqp_strix_active() &&
++            (n_in == 2048 || n_in == 6144) && ncols > 0 && ncols <= 8) {
++            launch_pdl(gemm4_rows_kernel<1, 1, 1, true>, dim3(rows), dim3(32), 0, st, segs, xqp, xd, n_in, ncols);
++            check("draft_q4_signed");
++            return;
++        }
++#endif
+         int v4 = g_gemm_variant != 0 ? g_gemm_variant : tune4 >= 10 ? tune4 : tune4 != 0 ? 1 : DF2_Q4_AUTO(rows);
+ #if defined(__HIP_PLATFORM_AMD__)
+         if (g_gemm_variant == 0 && tune4 == 0 && df2_attn_wmma_g12_enabled() && (rows % 16) == 0 &&
+diff --git a/engine/src/kernels/cuda/fused_gr.cu b/engine/src/kernels/cuda/fused_gr.cu
+index 115b4a209..4ed067be2 100644
+--- a/engine/src/kernels/cuda/fused_gr.cu
++++ b/engine/src/kernels/cuda/fused_gr.cu
+@@ -8694,11 +8694,148 @@ __global__ void __launch_bounds__(512, 1) gr_up_q8_r97_kernel(GrContigR97 g, int
+     }
+ }
+ 
++#if defined(STRATA_HALO_Q4_BUILD)
++// On gfx1151 the small intermediate vector fits in each up workgroup.
++// Recreate it in shared memory from the down projection's partials. Only
++// workgroup zero publishes the per-token results. No other group reads
++// those stores. Keep the two 1024-column sums and the four streams in
++// their original order, including rounding before the last reduction.
++template <int T>
++__global__ void __launch_bounds__(512) halo_gr_mid_up(
++        GrContigR97 v, const float* __restrict__ part, const float* __restrict__ ssg) {
++    constexpr int P = s26ts::pow2_ceil(T);
++    __shared__ __align__(16) float lo[T][LR];
++    __shared__ float rs[T][HC], gate[T][HC][32];
++    const int t = threadIdx.x, lane = t & 31, warp = t >> 5, d0 = blockIdx.x * 32;
++    const auto& a = v.a0;
++    if (t < T * HC) {
++        float ss = 0.f;
++#pragma unroll
++        for (int j = 0; j < Q8_CPS; ++j) {
++            float s = 0.f;
++#pragma unroll
++            for (int w = 0; w < WARPS; ++w) s += ssg[(t * Q8_CPS + j) * WARPS + w];
++            ss += s;
++        }
++        const float r = rsqrtf(ss / (float) N + a.eps);
++        rs[t / HC][t % HC] = r;
++        if (blockIdx.x == 0) a.rs[t] = r;
++    }
++    __syncthreads();
++    auto down = [&](int k, int col) {
++        float sum = 0.f;
++#pragma unroll
++        for (int c = 0; c < HC; ++c) {
++            const float* row = part + (k * Q8_NKC + c * Q8_CPS) * PR + col;
++            sum = fmaf(rs[k][c], row[0] + row[PR], sum);
++        }
++        return sum;
++    };
++#pragma unroll
++    for (int base = 0; base < T; base += 2) {
++        const int k = base + (t >> 8), col = t & 255;
++        if (k < T) {
++            const float x = down(k, col) / (float) HC;
++            const float y = x / (1.0f + __expf(-x));
++            lo[k][col] = y;
++            if (blockIdx.x == 0) a.lo[k * LR + col] = y;
++        }
++    }
++    if (blockIdx.x == 0 && t < T * HC && v.has_inj)
++        a.inject_out[t] = down(t / HC, LR + t % HC);
++    __syncthreads();
++
++    float4 vec[T][2];
++#pragma unroll
++    for (int k = 0; k < T; ++k) {
++        vec[k][0] = *reinterpret_cast<const float4*>(&lo[k][4 * lane]);
++        vec[k][1] = *reinterpret_cast<const float4*>(&lo[k][4 * lane + 128]);
++    }
++    // Read a pair of rows per wave. Keep the original eight FMA steps,
++    // transposing the independent sums across the wave after the products.
++    struct Pack { uint32_t q; float d; };
++#pragma unroll 1
++    for (int j = 0; j < 8; j += 2) {
++        Pack pair[2][2];
++#pragma unroll
++        for (int b = 0; b < 2; ++b) {
++            const int row = warp + (j + b) * 16;
++            const int i = (row / 32) * N + d0 + row % 32;
++#pragma unroll
++            for (int h = 0; h < 2; ++h) {
++                const int col = 128 * h + 4 * lane;
++                const auto blk = a.q8_up + (i * 8 + (col >> 5)) * Q8B;
++                pair[b][h] = {gr_r97_ld32_u(blk + 2 + (col & 31)), q8_half(q8_ld16(blk))};
++            }
++        }
++#pragma unroll
++        for (int b = 0; b < 2; ++b) {
++            const int row = warp + (j + b) * 16;
++            float acc[P] = {};
++            float4 w[2];
++#pragma unroll
++            for (int h = 0; h < 2; ++h) w[h] = q8_four(pair[b][h].q, pair[b][h].d);
++#pragma unroll
++            for (int k = 0; k < T; ++k) {
++                float sum = 0.f;
++#pragma unroll
++                for (int h = 0; h < 2; ++h) {
++                    const float4 x = vec[k][h];
++                    sum = fmaf(w[h].x, x.x, sum); sum = fmaf(w[h].y, x.y, sum);
++                    sum = fmaf(w[h].z, x.z, sum); sum = fmaf(w[h].w, x.w, sum);
++                }
++                acc[k] = sum;
++            }
++            const int k = s26ts::tsum_token<P>(lane);
++            const float y = s26ts::tsum<P>(acc, lane);
++            if (k < T && lane == s26ts::tsum_lane<P>(k)) gate[k][row / 32][row % 32] = y;
++        }
++    }
++    __syncthreads();
++    if (warp >= T) return;
++    const float bo = a.apply ? a.bo_prev[warp * N + d0 + lane] : 0.f;
++    float sum = 0.f;
++#pragma unroll
++    for (int c = 0; c < HC; ++c) {
++        const int i = c * N + d0 + lane;
++        float rv = a.R[warp * D + i];
++        if (a.apply) {
++            rv = fmaf(bo, 2.0f * sigmoidf_(a.inj_prev[warp * HC + c] / (float) HC), rv);
++            a.R_out[warp * D + i] = rv;
++        }
++        float product = rv * a.w_norm[i] * rs[warp][c] * sigmoidf_(gate[warp][c][lane]);
++        // Match the rounded product in the original shared-memory handoff.
++        asm volatile("" : "+v"(product));
++        sum += product;
++    }
++    const float xi = sum / (float) HC;
++    a.mixed[warp * N + d0 + lane] = xi;
++    if (!v.want_q8) return;
++    float amax = fabsf(xi);
++#pragma unroll
++    for (int o = 16; o > 0; o >>= 1) amax = fmaxf(amax, __shfl_xor_sync(0xffffffffu, amax, o));
++    const float d = q8_1_finite(q81_div(amax, 127.0f));
++    GrQ81* y = reinterpret_cast<GrQ81*>(a.q8_mixed) + warp * (N / 32) + d0 / 32;
++    y->qs[lane] = q8_1_quant(xi, d, amax);
++    const float total = s26ts::tplain<16>(xi);
++    if (lane == 0) y->ds = q8_1_ds(d, total);
++}
++#endif
++
+ template <int T>
+ static void launch_gr_q8_r97_t(const GrContigR97& g, float* part, float* ssg_w, cudaStream_t st,
+                                unsigned long long* stamp_buf, int stamp_i0) {
+     if (stamp_buf) gpu_stamp(stamp_buf, stamp_i0, (void*) st);
+     gr_down_q8_r97_kernel<T><<<dim3(LR / (WARPS * 2) + 1, Q8_NKC), THREADS, 0, st>>>(g, part, ssg_w);
++#if defined(STRATA_HALO_Q4_BUILD)
++    if constexpr (kR97GrGeom && T <= 8) {
++        static const bool fold = strata::core::halo_q4_dflash2();
++        if (fold && !stamp_buf && strata::core::halo_q4_fast()) {
++            halo_gr_mid_up<T><<<N / 32, 512, 0, st>>>(g, part, ssg_w);
++            return;
++        }
++    }
++#endif
+     gr_mid_q8_r97_kernel<T><<<T, THREADS, 0, st>>>(g, part, ssg_w);
+     if (stamp_buf) gpu_stamp(stamp_buf, stamp_i0 + 1, (void*) st);
+     gr_up_q8_r97_kernel<T><<<N / 32, 512, 0, st>>>(g);
+diff --git a/engine/src/kernels/cuda/halo_draft.cuh b/engine/src/kernels/cuda/halo_draft.cuh
+new file mode 100644
+index 000000000..6dc8b3c1b
+--- /dev/null
++++ b/engine/src/kernels/cuda/halo_draft.cuh
+@@ -0,0 +1,208 @@
++// Greedy DFlash-2 proposals on the gfx1151 build. The three-bit estimate
++// only chooses draft candidates for an exact Q8_0 re-score. The target's
++// vocabulary projection and its scores are independent of this buffer.
++#pragma once
++
++namespace strata::kernels::halo_screen {
++struct Q80 { half d; int8_t qs[32]; };
++struct Q81 { half2 ds; int8_t qs[32]; };
++static_assert(sizeof(Q80) == 34 && sizeof(Q81) == 36);
++
++// One row covers 2,048 inputs. Store the low two bits separately from the
++// third bit so a wave can unpack four groups of signed bytes per lane.
++struct alignas(128) DraftRow {
++    uint32_t low[128], high[64];
++    half d[64];
++};
++static_assert(sizeof(DraftRow) == 896);
++
++__device__ __forceinline__ float reduce_gc(float v) {
++#define GC_ADD(N) v += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(v), N, 0xf, 0xf, false))
++    GC_ADD(0x161); GC_ADD(0x162); GC_ADD(0x164); GC_ADD(0x168);
++#undef GC_ADD
++    v += __int_as_float(__builtin_amdgcn_permlanex16(0, __float_as_int(v), 0x76543210, 0xfedcba98, false, false));
++    return v;
++}
++
++// Fit one scale per Q8_0 block to the signed levels ±1, ±3, ±5 and ±7.
++// Start from peak and RMS estimates. Each update solves for the scale
++// with the levels held fixed. Only the original weights enter the fit.
++__global__ void fit_draft(const Q80* __restrict__ w, DraftRow* __restrict__ out, int n, int stride) {
++    const int i = blockIdx.x * blockDim.x + threadIdx.x;
++    const int r = i >> 6, b = i & 63;
++    const Q80& a = w[((r * stride) % n) * 64 + b];
++    float q[32], ss = 0.f, peak = 0.f;
++#pragma unroll
++    for (int j = 0; j < 32; ++j) {
++        q[j] = float(a.qs[j]);
++        ss = fmaf(q[j], q[j], ss);
++        peak = fmaxf(peak, fabsf(q[j]));
++    }
++    float best = 0.f, scale = 1.f;
++    for (int attempt = 0; attempt < 3; ++attempt) {
++        const float initial = attempt == 0 ? peak / 7 * .99f
++            : .29f * sqrtf(ss / 32.f) * (attempt == 1 ? .88f : 1.04f);
++        float test = fmaxf(.01f, initial);
++        for (int iter = 0; iter < 6; ++iter) {
++            float dot = 0.f, energy = 0.f;
++            const float inv = .5f / test;
++#pragma unroll
++            for (int j = 0; j < 32; ++j) {
++                const float v = fabsf(q[j]);
++                const int g = 2 * min(int(v * inv), 3) + 1;
++                dot = fmaf(v, float(g), dot);
++                energy += float(g * g);
++            }
++            const float next = dot / energy;
++            const float improvement = test * (dot + dot - test * energy);
++            if (improvement > best) {
++                scale = test;
++                best = improvement;
++            }
++            if (test == next || next <= 0.f) break;
++            test = next;
++        }
++    }
++    uint32_t high = 0;
++#pragma unroll
++    for (int z = 0; z < 2; ++z) {
++        uint32_t low = 0;
++#pragma unroll
++        for (int j = 0; j < 16; ++j) {
++            const float v = q[z * 16 + j];
++            const int k = min(int(fabsf(v) * (.5f / scale)), 3);
++            const unsigned val = v < 0.f ? 3 - k : 4 + k;
++            low |= (val & 3u) << (8 * (j % 4) + 2 * (j / 4));
++            high |= (val >> 2) << (8 * (j % 4) + j / 4 + z * 4);
++        }
++        out[r].low[2 * b + z] = low;
++    }
++    out[r].high[b] = high;
++    out[r].d[b] = __float2half(__half2float(a.d) * scale);
++}
++
++__device__ __forceinline__ int unpack(uint32_t low, uint32_t high, int j, int off) {
++    const uint32_t u = ((low >> (j * 2)) & 0x03030303u) | (((high >> (j + off)) & 0x01010101u) << 2);
++    // Convert four indices to 2 * u - 7 without carries between bytes.
++    return (int) (((u * 2u) + 0x79797979u) ^ 0x80808080u);
++}
++
++// A wave screens two rows for all seven draft positions. We initialize a
++// padded last pair during fitting but never write an extra output element.
++__global__ void __launch_bounds__(128) draft_screen(const DraftRow* __restrict__ w,
++                                                    const Q81* __restrict__ x, float* __restrict__ y, int n) {
++    const int lane = threadIdx.x & 31;
++    const int r = (blockIdx.x * 4 + (threadIdx.x >> 5)) * 2;
++    if (r >= n) return;
++    float sum[2][7] = {};
++#pragma unroll 1
++    for (int group = 0; group < 4; ++group) {
++        const int block = group * 16 + (lane >> 1);
++        uint32_t low[2], high[2];
++        float d[2];
++#pragma unroll
++        for (int k = 0; k < 2; ++k) {
++            low[k] = w[r + k].low[32 * group + lane];
++            high[k] = w[r + k].high[block];
++            d[k] = __half2float(w[r + k].d[block]);
++        }
++#pragma unroll
++        for (int c = 0; c < 7; ++c) {
++            const Q81* a = x + 64 * c + block;
++            const int* v = reinterpret_cast<const int*>(a->qs + 16 * (lane & 1));
++            const float dx = __low2float(a->ds);
++#pragma unroll
++            for (int j = 0; j < 2; ++j) {
++                int t = 0;
++#pragma unroll
++                for (int l = 0; l < 4; ++l) {
++                    const int value = unpack(low[j], high[j], l, (lane & 1) * 4);
++                    t = __builtin_amdgcn_sudot4(true, value, true, v[l], t, false);
++                }
++                sum[j][c] = fmaf(float(t), d[j] * dx, sum[j][c]);
++            }
++        }
++    }
++#pragma unroll
++    for (int k = 0; k < 2; ++k) {
++#pragma unroll
++        for (int c = 0; c < 7; ++c) {
++            const float s = reduce_gc(sum[k][c]);
++            if (lane == 0 && r + k < n) y[c * n + r + k] = s;
++        }
++    }
++}
++
++// Select four candidates per permuted group of 256. Restore the original
++// vocabulary indices for the existing top-k and pair selector.
++__global__ void __launch_bounds__(128) draft_refine(
++        const float* __restrict__ approx, const Q80* __restrict__ w, const Q81* __restrict__ x,
++        float* __restrict__ y, int n, int stride) {
++    const int lane = threadIdx.x & 31;
++    const int base = (blockIdx.x * 4 + (threadIdx.x >> 5)) * 256, c = blockIdx.y;
++    if (base >= n) return;
++    float s[8];
++#pragma unroll
++    for (int k = 0; k < 8; ++k) {
++        const int id = base + 32 * k + lane;
++        s[k] = id < n ? approx[c * n + id] : -INFINITY;
++    }
++#pragma unroll
++    for (int it = 0; it < 4; ++it) {
++        float best = -INFINITY;
++        int code = 0;
++#pragma unroll
++        for (int k = 0; k < 8; ++k) {
++            if (s[k] > best) { best = s[k]; code = k; }
++        }
++        float peak = best;
++#pragma unroll
++        for (int h = 1; h < 32; h *= 2) peak = fmaxf(peak, __shfl_xor(peak, h));
++        if (peak == -INFINITY) return;
++        const int lead = __ffs((unsigned) __ballot(best == peak)) - 1;
++        const int tag = base + lead + 32 * __shfl(code, lead);
++        const int r = (tag * stride) % n;
++        if (lane == lead) {
++#pragma unroll
++            for (int k = 0; k < 8; ++k) if (k == code) s[k] = -INFINITY;
++        }
++        float acc = 0.f;
++#pragma unroll
++        for (int m = 0; m < 8; ++m) {
++            const int bi = m * 8 + (lane >> 2), offset = (lane & 3) * 8;
++            const auto* xb = x + 64 * c + bi;
++            const auto* a = w + 64 * r + bi;
++            int2 q;
++            __builtin_memcpy(&q, a->qs + offset, 8);
++            const int* v = reinterpret_cast<const int*>(xb->qs + offset);
++            int dot = __builtin_amdgcn_sudot4(true, q.x, true, v[0], 0, false);
++            dot = __builtin_amdgcn_sudot4(true, q.y, true, v[1], dot, false);
++            acc = fmaf(__half2float(a->d) * __low2float(xb->ds), float(dot), acc);
++        }
++        const float val = reduce_gc(acc);
++        if (lane == 0) y[c * n + r] = val;
++    }
++}
++}  // namespace strata::kernels::halo_screen
++
++namespace strata::kernels {
++void halo_draft_prepare(const void* weights, void* packed, int n, int stride) {
++    using namespace halo_screen;
++    const int padded = (n + 15) / 16 * 16;
++    fit_draft<<<(padded * 64) / 256, 256>>>(
++        static_cast<const Q80*>(weights), static_cast<DraftRow*>(packed), n, stride);
++}
++
++bool halo_draft_project(const void* weights, const void* packed, const void* x, float* approx,
++                        float* out, int n, int stride, void* stream) {
++    using namespace halo_screen;
++    const auto cs = static_cast<cudaStream_t>(stream);
++    draft_screen<<<(n + 7) / 8, 128, 0, cs>>>(
++        static_cast<const DraftRow*>(packed), static_cast<const Q81*>(x), approx, n);
++    // 0xfefefefe is a finite negative value far below an ordinary logit.
++    if (cudaMemsetAsync(out, 0xfe, 7ull * n * sizeof(float), cs) != cudaSuccess) return false;
++    draft_refine<<<dim3((n + 1023) / 1024, 7), 128, 0, cs>>>(
++        approx, static_cast<const Q80*>(weights), static_cast<const Q81*>(x), out, n, stride);
++    return true;
++}
++}  // namespace strata::kernels
+diff --git a/engine/src/kernels/cuda/qsa_select.cu b/engine/src/kernels/cuda/qsa_select.cu
+index 1f4bdd2e9..1a52b7494 100644
+--- a/engine/src/kernels/cuda/qsa_select.cu
++++ b/engine/src/kernels/cuda/qsa_select.cu
+@@ -1,4 +1,8 @@
+ #include "strata/core/halo_wide.hpp"
++#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++#include "strata/core/halo_q4.hpp"
++#include "s26_tsum.cuh"
++#endif
+ #include <string>
+ // src/kernels/cuda/qsa_select.cu - see include/strata/kernels/qsa_select.hpp.
+ #include "strata/core/emulate.hpp"
+@@ -2579,6 +2583,83 @@ __global__ void __launch_bounds__(TK_T) block_topk_wide_kernel(const float* __re
+ }
+ 
+ 
++#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++// Indexer scores from FP32 pooled keys. Four neighboring values per lane,
++// the original high-bit-first reduction and the original head order.
++template <int T, int B>
++__global__ void __launch_bounds__(B) halo_index_kernel(const float4* __restrict__ pooled,
++    const float4* __restrict__ tail, const float4* __restrict__ query,
++    const int* __restrict__ steps, int max_blocks, float* __restrict__ output) {
++    static_assert(IDX_HEADS == 4 && IDX_DIM == 128 && R == 4);
++    constexpr int heads = IDX_HEADS;
++    constexpr int lanes = 32;
++    constexpr int warps = B / lanes;
++    const int lane = threadIdx.x & 31;
++    const int warp = threadIdx.x >> 5;
++    const int begin = blockIdx.x * warps + warp;
++    int high = 0;
++    int bid[T], bonus[T];
++#pragma unroll
++    for (int i = 0; i < T; ++i) {
++        const int* row = steps + i * kStepCount;
++        bid[i] = row[kStepNBid];
++        bonus[i] = row[kStepNKv] & 3;
++        high = max(high, bid[i]);
++    }
++    high = min(high, max_blocks - 1);
++    if (begin > high) return;
++    float4 qr[T][heads];
++#pragma unroll
++    for (int i = 0; i < T; ++i) {
++#pragma unroll
++        for (int h = 0; h < heads; ++h) qr[i][h] = query[(i * heads + h) * lanes + lane];
++    }
++    const int stride = gridDim.x * warps;
++#pragma unroll 1
++    for (int b = begin; b <= high; b += stride) {
++        const float4 key = pooled[b * lanes + lane];
++#pragma unroll
++        for (int i = 0; i < T; ++i) {
++            if (b > bid[i]) continue;
++            float4 k = key;
++            if (b == bid[i]) k = tail[lane];
++            float partial[4];
++#pragma unroll
++            for (int h = 0; h < heads; ++h) {
++                const float4 q = qr[i][h];
++                // LLVM contracts the reference gfx1151 multiply-adds
++                // differently on alternate heads. Preserve the rounded
++                // first product explicitly before each sequence of FMAs.
++                float d = (h & 1) ? k.y * q.y : k.x * q.x;
++                asm volatile("" : "+v"(d));
++                d = (h & 1) ? fmaf(k.x, q.x, d) : fmaf(k.y, q.y, d);
++                d = fmaf(k.z, q.z, d);
++                partial[h] = fmaf(k.w, q.w, d);
++            }
++            float d = s26ts::tsum<4>(partial, lane);
++            d = d > 0.0f ? d : 0.0f;
++            const float h1 = s26ts::xmov<8>(d);
++            const float h2 = s26ts::xmov<16>(d);
++            const float h3 = s26ts::xmov<8>(h2);
++            if (lane == 0) {
++                float score = d + h1 + h2 + h3;
++                if (b == bid[i] && bonus[i]) score += 1e9f;
++                output[i * max_blocks + b] = score;
++            }
++        }
++    }
++}
++
++template <int T>
++static void halo_index_launch(const float* pooled, const float* dead, const float* q_idx, const int32_t* steps,
++                              int max_blocks, float* scores, cudaStream_t stream) {
++    constexpr int threads = T >= 7 ? 128 : 256;
++    halo_index_kernel<T, threads><<<65536 / threads, threads, 0, stream>>>(
++        reinterpret_cast<const float4*>(pooled), reinterpret_cast<const float4*>(dead),
++        reinterpret_cast<const float4*>(q_idx), steps, max_blocks, scores);
++}
++#endif
++
+ // Block scores with every key block read ONCE for all of a call's queries (block_scores_kernel's grid is
+ // (max_blocks / 8) x nq: ~24,600 mostly-idle blocks per layer at a decode window, each key re-read per query).  A fixed
+ // grid strides over the blocks; per (block, query) the same arithmetic in the same order as block_scores_kernel.
+@@ -4173,6 +4254,30 @@ void qsa_block_scores(const ::strata::operations::SelectorOp& dispatch_policy, c
+         std::fprintf(stderr, "qsa_block_scores: unsupported indexer geometry\n");
+         std::exit(1);
+     }
++#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++    // Captured, non-paged Qwen4 decode. Retain the generic path for explicit
++    // row overrides and wide/prefill calls with a known active-block count.
++    static const bool halo_index = strata::core::halo_q4_dflash2();
++    if (halo_index && dispatch_policy.multi && !dispatch_policy.rows && active_blocks <= 0 && nq <= MQ &&
++        max_blocks > 0 && max_blocks <= 0x03ffffff && strata::core::halo_q4_fast()) {
++        switch (nq) {
++#define HALO_INDEX_CASE(T) \
++            case T: halo_index_launch<T>(pooled, dead, q_idx, steps, (int) max_blocks, scores, (cudaStream_t) stream); break
++            HALO_INDEX_CASE(1);
++            HALO_INDEX_CASE(2);
++            HALO_INDEX_CASE(3);
++            HALO_INDEX_CASE(4);
++            HALO_INDEX_CASE(5);
++            HALO_INDEX_CASE(6);
++            HALO_INDEX_CASE(7);
++            HALO_INDEX_CASE(8);
++#undef HALO_INDEX_CASE
++        }
++        const cudaError_t e = cudaGetLastError();
++        if (e != cudaSuccess) { std::fprintf(stderr, "qsa_block_scores halo: %s\n", cudaGetErrorString(e)); std::exit(1); }
++        return;
++    }
++#endif
+ #if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
+     if ((strata::core::r9700_q4_qsa_scores_thread() || strata::core::kqp_amd_dec()) && dispatch_policy.multi && active_blocks <= 0 && nq >= 4 && nq <= 32) {
+         cudaStream_t st = (cudaStream_t) stream;
+diff --git a/engine/src/kernels/cuda/rdna_mmvq.cu b/engine/src/kernels/cuda/rdna_mmvq.cu
+index cd3f15ee6..56e7e7971 100644
+--- a/engine/src/kernels/cuda/rdna_mmvq.cu
++++ b/engine/src/kernels/cuda/rdna_mmvq.cu
+@@ -9,6 +9,7 @@
+ #include "strata/kernels/gfx_arch.hpp"
+ #include "strata/core/rdna23_opt.hpp"
+ #include "strata/core/halo_q4.hpp"
++#include "s26_tsum.cuh"
+ #include "strata/core/r9700_q4.hpp"
+ #define GGML_COMMON_DECL_CUDA
+ #define GGML_COMMON_IMPL_CUDA
+@@ -38,6 +39,13 @@ bool rdna_q80_wmma_mmvq(const void* w, const void* xq, float* y, int n_in, int n
+ bool rdna_q80_dpp_mmvq(const void* w, const void* xq, float* y, int n_in, int n_out, int ncols, void* stream);
+ 
+ #if defined(__HIP_PLATFORM_AMD__) && !defined(STRATA_HIP_GFX906)
++// Only consulted while recording the optional graphs for prompt windows.
++static thread_local bool halo_read_original = false;
++bool set_halo_read_original(bool on) {
++    const bool old = halo_read_original;
++    halo_read_original = on;
++    return old;
++}
+ namespace {
+ 
+ struct Q81 {
+@@ -359,14 +367,78 @@ __device__ __forceinline__ uint32_t ld32_a2(const void* p) {
+     return *reinterpret_cast<const u32_a2_t*>(p);
+ }
+ 
+-// Strix Halo (gfx1151, STRATA_HALO_Q4=1 fast mode): Wave32 DPP Q8_0 x Q8_1 decode GEMV (8 rows/CTA, 0 LDS, 0 extra VRAM).
+-// Replaces 248,320 separate 4-warp LDS CTAs on UD-Q8_K_XL lm_head with 31,040 single-wave-per-row CTAs.
++// Fold several output columns in parallel while preserving the original
++// low-bit-first DPP butterfly. After the first step, odd lanes retain the
++// sum for column 1 and even lanes the sum for column 0 of each pair.
++template <int P, int Offset = 1>
++__device__ __forceinline__ float halo_columns(float* r, int lane) {
++    if constexpr (P > 1) {
++        const bool hi = lane & Offset;
++#pragma unroll
++        for (int j = 0; j < P / 2; ++j) {
++            float a = r[2 * j], b = r[2 * j + 1];
++            r[j] = (hi ? b : a) + s26ts::xmov<Offset>(hi ? a : b);
++        }
++        return halo_columns<P / 2, Offset * 2>(r, lane);
++    } else if constexpr (Offset < 32) {
++        float v = r[0] + s26ts::xmov<Offset>(r[0]);
++        return halo_columns<1, Offset * 2>(&v, lane);
++    } else return r[0];
++}
++
++template <int T>
++__global__ void __launch_bounds__(32) halo_q80_columns_kernel(
++    const Q80* __restrict__ w, const Q81* __restrict__ x, float* __restrict__ y, int nb, int n) {
++    const int row = blockIdx.x, lane = threadIdx.x;
++    const int block = lane >> 2, offset = (lane & 3) * 8;
++    const Q80* wp = w + (size_t) row * nb;
++    constexpr int P = s26ts::pow2_ceil(T);
++    float r[P] = {};
++#pragma unroll 1
++    for (int k = 0; k < nb / 16; ++k) {
++        int2 qty[2];
++        float d[2];
++#pragma unroll
++        for (int part = 0; part < 2; ++part) {
++            const auto& g = wp[k * 16 + part * 8 + block];
++            __builtin_memcpy(&qty[part], g.qs + offset, 8);
++            d[part] = __half2float(g.d);
++        }
++#pragma unroll
++        for (int c = 0; c < T; ++c) {
++#pragma unroll
++            for (int part = 0; part < 2; ++part) {
++                const auto& q = x[c * nb + k * 16 + part * 8 + block];
++                const int* v = reinterpret_cast<const int*>(q.qs + offset);
++                int dz = dot4_s8(qty[part].x, v[0], 0);
++                dz = dot4_s8(qty[part].y, v[1], dz);
++                r[c] = fmaf(__low2float(q.ds) * d[part], (float) dz, r[c]);
++            }
++        }
++    }
++    const float v = halo_columns<P>(r, lane);
++    if (lane < T) y[lane * n + row] = v;
++}
++
++bool halo_q80_columns(const Q80* w, const Q81* x, float* y, int in, int out, int t, cudaStream_t s) {
++    static const bool on = strata::core::halo_q4_dflash2();
++    if (!on || !strata::core::halo_q4_fast() ||
++        !((in == 2048 && (out == 4096 || out == 8192 || out == 512)) ||
++          (out == 2048 && (in == 4096 || in == 512)))) return false;
++#define HALO_COLS(N) case N: halo_q80_columns_kernel<N><<<out, 32, 0, s>>>(w, x, y, in / 32, out); break
++    switch (t) {
++        HALO_COLS(1); HALO_COLS(2); HALO_COLS(3); HALO_COLS(4);
++        HALO_COLS(5); HALO_COLS(6); HALO_COLS(7); HALO_COLS(8);
++        default: return false;
++    }
++#undef HALO_COLS
++    return true;
++}
++
+ template <int NC>
+-__global__ void __launch_bounds__(256) rdna_q80_dpp_kernel(const Q80* __restrict__ w, const Q81* __restrict__ x,
+-                                                           float* __restrict__ y, int n_in, int n_out) {
++__device__ __forceinline__ void q80_row(const Q80* __restrict__ w, const Q81* __restrict__ x,
++                                         float* __restrict__ y, int n_in, int n_out, int row) {
+     const int lane = threadIdx.x & 31;
+-    const int row = blockIdx.x * 8 + (threadIdx.x >> 5);
+-    if (row >= n_out) return;
+     const int nb = n_in / 32;
+     const int b_lane = lane >> 2;      // 0..7 blocks processed in parallel per wave step
+     const int q_off = (lane & 3) * 8;  // 8 int8s (2 int32 words) per lane within a 32-element block
+@@ -398,6 +470,25 @@ __global__ void __launch_bounds__(256) rdna_q80_dpp_kernel(const Q80* __restrict
+     }
+ }
+ 
++// Strix Halo (gfx1151, STRATA_HALO_Q4=1 fast mode): Wave32 DPP Q8_0 x Q8_1 decode GEMV (8 rows/CTA, 0 LDS, 0 extra VRAM).
++// Replaces 248,320 separate 4-warp LDS CTAs on UD-Q8_K_XL lm_head with 31,040 single-wave-per-row CTAs.
++template <int NC, int Threads = 256>
++__global__ void __launch_bounds__(Threads) rdna_q80_dpp_kernel(const Q80* __restrict__ w, const Q81* __restrict__ x,
++                                                           float* __restrict__ y, int n_in, int n_out) {
++    const int row = blockIdx.x * (Threads / 32) + (threadIdx.x >> 5);
++    if (row >= n_out) return;
++    q80_row<NC>(w, x, y, n_in, n_out, row);
++}
++
++// Keep the shared gate and up projections in one launch. Both halves
++// follow exactly the same dot products and reduction as one row above.
++template <int NC>
++__global__ void __launch_bounds__(32) halo_q80_pair_kernel(const Q80* w0, const Q80* w1,
++                                                            const Q81* x, float* y0, float* y1) {
++    const bool up = blockIdx.x >= 512;
++    q80_row<NC>(up ? w1 : w0, x, up ? y1 : y0, 2048, 512, blockIdx.x & 511);
++}
++
+ bool arch_is_rdna3_or_4() {
+     static int ok[64] = {};
+     int dev = 0;
+@@ -518,6 +609,27 @@ bool rdna_q6k_mmvq2(const void* w, const void* xq, float* y, int n_in, int n_out
+     return true;
+ }
+ 
++bool halo_q80_shared_pair(const void* gate, const void* up, const void* xq, float* y0, float* y1,
++                          int ncols, void* stream) {
++    static const bool on = strata::core::halo_q4_dflash2();
++    if (!on || halo_read_original || ncols < 1 || ncols > 8 || !rdna_q6k_enabled() || !strata::core::halo_q4_fast()) return false;
++    const auto* w0 = static_cast<const Q80*>(gate);
++    const auto* w1 = static_cast<const Q80*>(up);
++    const auto* x = static_cast<const Q81*>(xq);
++    cudaStream_t s = (cudaStream_t) stream;
++    switch (ncols) {
++        case 1: halo_q80_pair_kernel<1><<<1024, 32, 0, s>>>(w0, w1, x, y0, y1); break;
++        case 2: halo_q80_pair_kernel<2><<<1024, 32, 0, s>>>(w0, w1, x, y0, y1); break;
++        case 3: halo_q80_pair_kernel<3><<<1024, 32, 0, s>>>(w0, w1, x, y0, y1); break;
++        case 4: halo_q80_pair_kernel<4><<<1024, 32, 0, s>>>(w0, w1, x, y0, y1); break;
++        case 5: halo_q80_pair_kernel<5><<<1024, 32, 0, s>>>(w0, w1, x, y0, y1); break;
++        case 6: halo_q80_pair_kernel<6><<<1024, 32, 0, s>>>(w0, w1, x, y0, y1); break;
++        case 7: halo_q80_pair_kernel<7><<<1024, 32, 0, s>>>(w0, w1, x, y0, y1); break;
++        case 8: halo_q80_pair_kernel<8><<<1024, 32, 0, s>>>(w0, w1, x, y0, y1); break;
++    }
++    return true;
++}
++
+ bool rdna_q80_wmma_mmvq(const void* w, const void* xq, float* y, int n_in, int n_out, int ncols, void* stream) {
+     if (!rdna_q6k_enabled()) return false;
+     static const bool wmma_dec_off = [] {
+@@ -529,6 +641,17 @@ bool rdna_q80_wmma_mmvq(const void* w, const void* xq, float* y, int n_in, int n
+     if (!arch_is_gfx11_wmma()) {
+         return strata::kernels::hip_unsloth::hip_unsloth_wmma_q80_mmvq(w, xq, y, n_in, n_out, ncols, stream);
+     }
++    if (ncols == 8) {
++        if (!halo_read_original && strata::core::halo_q4_dflash2()) {
++            const auto* wb = static_cast<const Q80*>(w);
++            const auto* x = static_cast<const Q81*>(xq);
++            const auto s = (cudaStream_t) stream;
++            if (halo_q80_columns(wb, x, y, n_in, n_out, 8, s)) return true;
++            // Keep the same DPP order as the narrower verification windows.
++            rdna_q80_dpp_kernel<8><<<(n_out + 7) / 8, 256, 0, s>>>(wb, x, y, n_in, n_out);
++            return true;
++        }
++    }
+     const unsigned blocks = (unsigned) ((n_out + 63) / 64);
+     rdna_q80_wmma_t8_kernel<<<blocks, 128, 0, (cudaStream_t) stream>>>(
+         static_cast<const Q80*>(w), static_cast<const Q81*>(xq), y, n_in, n_out, ncols);
+@@ -541,6 +664,23 @@ bool rdna_q80_dpp_mmvq(const void* w, const void* xq, float* y, int n_in, int n_
+     const auto* x = static_cast<const Q81*>(xq);
+     const unsigned blocks = (unsigned) ((n_out + 7) / 8);
+     cudaStream_t s = (cudaStream_t) stream;
++    if (!halo_read_original && halo_q80_columns(wb, x, y, n_in, n_out, ncols, s)) return true;
++    // Short projections have few workgroups at eight rows per block.
++    // Spread the same wave-per-row calculation across more compute units.
++    static const bool single = strata::core::halo_q4_dflash2();
++    if (single && ((n_in == 512 && n_out == 2048) || (n_in == 2048 && n_out == 512)) &&
++        strata::core::halo_q4_fast()) {
++        switch (ncols) {
++            case 1: rdna_q80_dpp_kernel<1, 32><<<n_out, 32, 0, s>>>(wb, x, y, n_in, n_out); break;
++            case 2: rdna_q80_dpp_kernel<2, 32><<<n_out, 32, 0, s>>>(wb, x, y, n_in, n_out); break;
++            case 3: rdna_q80_dpp_kernel<3, 32><<<n_out, 32, 0, s>>>(wb, x, y, n_in, n_out); break;
++            case 4: rdna_q80_dpp_kernel<4, 32><<<n_out, 32, 0, s>>>(wb, x, y, n_in, n_out); break;
++            case 5: rdna_q80_dpp_kernel<5, 32><<<n_out, 32, 0, s>>>(wb, x, y, n_in, n_out); break;
++            case 6: rdna_q80_dpp_kernel<6, 32><<<n_out, 32, 0, s>>>(wb, x, y, n_in, n_out); break;
++            case 7: rdna_q80_dpp_kernel<7, 32><<<n_out, 32, 0, s>>>(wb, x, y, n_in, n_out); break;
++        }
++        return true;
++    }
+     switch (ncols) {
+         case 1: rdna_q80_dpp_kernel<1><<<blocks, 256, 0, s>>>(wb, x, y, n_in, n_out); break;
+         case 2: rdna_q80_dpp_kernel<2><<<blocks, 256, 0, s>>>(wb, x, y, n_in, n_out); break;
+diff --git a/engine/src/kernels/cuda/shared_expert.cu b/engine/src/kernels/cuda/shared_expert.cu
+index 761f49acb..3b9a381ff 100644
+--- a/engine/src/kernels/cuda/shared_expert.cu
++++ b/engine/src/kernels/cuda/shared_expert.cu
+@@ -54,6 +54,10 @@
+ #include <stdexcept>
+ 
+ namespace strata::kernels {
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++bool halo_q80_shared_pair(const void* gate, const void* up, const void* xq, float* y0, float* y1,
++                          int ncols, void* stream);
++#endif
+ namespace {
+ 
+ constexpr int THREADS = 128;
+@@ -1933,6 +1937,13 @@ void shared_expert_multi(int n_tok, const float* x, const uint16_t* x_bf16, cons
+     const bool use_gu_il = (nw.q8_1_il != nullptr) && (n_tok >= 2) &&
+                            (native_mmvq_il_supported(nw.gate_type, n_tok, (int) n_ff) ||
+                             native_mmvq_il_supported(nw.up_type, n_tok, (int) n_ff));
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++    if (n_embd == 2048 && n_ff == 512 && nw.gate_type == 8 && nw.up_type == 8 &&
++        !native_q8_0_is_inplace(nw.gate_data) && !native_q8_0_is_inplace(nw.up_data) &&
++        halo_q80_shared_pair(nw.gate_data, nw.up_data, x_q8_1, gate, up, n_tok, stream)) {
++        // Both projections are ready for the usual SwiGLU and down path.
++    } else
++#endif
+     if (use_gu_il) {
+         native_q8_1_interleave(x_q8_1, nw.q8_1_il, (int) n_embd, n_tok, stream);
+         native_mmvq_il(nw.gate_type, nw.gate_data, x_q8_1, nw.q8_1_il, gate, (int) n_embd, (int) n_ff, n_tok, stream);
+diff --git a/engine/src/kernels/cuda/tree_verify_kernels.cu b/engine/src/kernels/cuda/tree_verify_kernels.cu
+index 29af562b2..c99698694 100644
+--- a/engine/src/kernels/cuda/tree_verify_kernels.cu
++++ b/engine/src/kernels/cuda/tree_verify_kernels.cu
+@@ -391,11 +391,11 @@ constexpr int kTreeDfsCols = 8;
+ constexpr int kTreeDfsRG = 4;
+ constexpr int kTreeDfsRPG = S / kTreeDfsRG;  // 32
+ 
+-template <int kMaxStack>
++template <int kMaxStack, bool Save = false>
+ __global__ void __launch_bounds__(32) gdn_tree_dfs_split8_kernel(
+     const float* state_, const float* hbuf_, int C,
+     const float* gate_, const float* beta_, float* y_raw_,
+-    int h_k, int h_v, int T, const int32_t* d_dfs_ops_) {
++    int h_k, int h_v, int T, const int32_t* d_dfs_ops_, float* saved_delta) {
+     __shared__ __align__(16) float sk[S], sq[S];
+     __shared__ float s_stack[kMaxStack][kTreeDfsRPG][32];
+ 
+@@ -452,6 +452,8 @@ __global__ void __launch_bounds__(32) gdn_tree_dfs_split8_kernel(
+         const float kv_col = k0 + k1 + k2 + k3;
+ 
+         const float delta = (ht[2 * qk + head * S + col] - g * kv_col) * beta[(size_t) u * h_v + head];
++        if constexpr (Save)
++            if (rg == 0) saved_delta[(size_t) u * value_dim + head * S + col] = delta;
+         float o = 0.0f;
+ #pragma unroll
+         for (int r = 0; r < kTreeDfsRPG; ++r) {
+@@ -640,6 +642,53 @@ constexpr int kCommitCols = 32;
+ constexpr int kCommitRG = 4;
+ constexpr int kCommitRPG = S / kCommitRG;
+ 
++#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__)
++// The accepted nodes can be non-consecutive. The correction at each was
++// formed from its parent's state in the verifier. Replay just the FP32
++// multiply and FMA on that path, in the same order, for each state tile.
++constexpr int kReplayCols = 4;
++constexpr int kReplayRows = 4;
++template <bool Tree>
++__global__ void __launch_bounds__(256) halo_gdn_replay_kernel(
++    float* __restrict__ bank, int64_t state_stride, const float* __restrict__ hbuf, int64_t h_stride,
++    const float* __restrict__ gate, int64_t gate_stride, const float* __restrict__ saved_delta,
++    const int32_t* __restrict__ path) {
++    constexpr int HV = 32, HK = 16, C = 8192, D = HV * S;
++    constexpr int lanes = S / kReplayCols;
++    const unsigned i = blockDim.x * blockIdx.x + threadIdx.x;
++    const int layer = blockIdx.y;
++    const int row = (i / (HV * lanes)) * kReplayRows;
++    const int head = (i / lanes) % HV;
++    const int col = (i % lanes) * kReplayCols;
++    const int qh = STRATA_GDN_QH(head, HK, HV);
++    float* state = bank + layer * state_stride + row * D + head * S + col;
++    const float* keys = hbuf + layer * h_stride + (HK + qh) * S + row;
++    const float* updates = saved_delta + layer * gate_stride * S + head * S + col;
++    const float* g = gate + layer * gate_stride + head;
++    float s[kReplayRows][kReplayCols];
++#pragma unroll
++    for (int r = 0; r < kReplayRows; ++r)
++        __builtin_memcpy(s[r], __builtin_assume_aligned(state + r * D, 16), 16);
++    const int n = path[0];
++#pragma unroll 1
++    for (int t = 0; t < n; ++t) {
++        const int node = Tree ? path[2 + t] : t;
++        const float decay = __expf(g[node * HV]);
++        float d[kReplayCols];
++        __builtin_memcpy(d, __builtin_assume_aligned(updates + node * D, 16), 16);
++#pragma unroll
++        for (int r = 0; r < kReplayRows; ++r) {
++            const float k = keys[node * C + r];
++#pragma unroll
++            for (int j = 0; j < kReplayCols; ++j) s[r][j] = fmaf(decay, s[r][j], k * d[j]);
++        }
++    }
++#pragma unroll
++    for (int r = 0; r < kReplayRows; ++r)
++        __builtin_memcpy(__builtin_assume_aligned(state + r * D, 16), s[r], 16);
++}
++#endif
++
+ __global__ void __launch_bounds__(kCommitCols * kCommitRG) gdn_tree_state_commit_layers_kernel(
+     float* __restrict__ state_base, int64_t state_layer_stride,
+     const float* __restrict__ h_base, int64_t h_layer_stride,
+@@ -1031,7 +1080,7 @@ void gdn_tree_wy_norm(const float* state, const float* hbuf, int C, const float*
+                       const float* beta, const float* z, const float* gamma, float eps,
+                       float* y, int h_k, int h_v, int T, const int32_t* d_parent,
+                       const uint32_t* d_anc_mask, void* stream, void* xq_q8_1,
+-                      const int32_t* d_dfs_ops) {
++                      const int32_t* d_dfs_ops, float* saved_delta) {
+     (void) d_anc_mask;
+     if (T < 1 || T > 32) throw std::invalid_argument("gdn_tree_wy_norm: T out of range [1, 32]");
+     if (d_dfs_ops == nullptr) throw std::invalid_argument("gdn_tree_wy_norm: d_dfs_ops required");
+@@ -1054,15 +1103,23 @@ void gdn_tree_wy_norm(const float* state, const float* hbuf, int C, const float*
+ #endif
+     cudaStream_t cs = static_cast<cudaStream_t>(stream);
+     const dim3 dfs_grid((unsigned) h_v, (unsigned) (S / kTreeDfsCols));
++#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__)
++    if (saved_delta && T <= kTreeMaxT) {
++        launch_pdl(gdn_tree_dfs_split8_kernel<2, true>, dfs_grid, dim3(32), 0, cs,
++                   state, hbuf, C, gate, beta, y, h_k, h_v, T, d_dfs_ops, saved_delta);
++    } else
++#else
++    (void) saved_delta;
++#endif
+     if (T <= kTreeMaxT) {
+         launch_pdl(gdn_tree_dfs_split8_kernel<2>, dfs_grid, dim3(32), 0, cs,
+-                   state, hbuf, C, gate, beta, y, h_k, h_v, T, d_dfs_ops);
++                   state, hbuf, C, gate, beta, y, h_k, h_v, T, d_dfs_ops, static_cast<float*>(nullptr));
+     } else if (T <= 16) {
+         launch_pdl(gdn_tree_dfs_split8_kernel<3>, dfs_grid, dim3(32), 0, cs,
+-                   state, hbuf, C, gate, beta, y, h_k, h_v, T, d_dfs_ops);
++                   state, hbuf, C, gate, beta, y, h_k, h_v, T, d_dfs_ops, static_cast<float*>(nullptr));
+     } else {
+         launch_pdl(gdn_tree_dfs_split8_kernel<4>, dfs_grid, dim3(32), 0, cs,
+-                   state, hbuf, C, gate, beta, y, h_k, h_v, T, d_dfs_ops);
++                   state, hbuf, C, gate, beta, y, h_k, h_v, T, d_dfs_ops, static_cast<float*>(nullptr));
+     }
+     const dim3 norm_grid((unsigned) h_v, (unsigned) T);
+     if (xq_q8_1 != nullptr) {
+@@ -1100,17 +1157,41 @@ void qsa_tree_append_ancestors(int32_t* sel, const int32_t* step_in, int32_t* st
+     check("qsa_tree_append_ancestors");
+ }
+ 
++#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__)
++void halo_gdn_linear_state(float* state, int64_t state_stride, const float* h, const float* gate,
++                           const float* saved_delta, int max_t, const int32_t* keep, void* stream) {
++    constexpr int tiles = S * 32 * S / (kReplayRows * kReplayCols);
++    halo_gdn_replay_kernel<false><<<dim3(tiles / 256, 30), 256, 0, (cudaStream_t) stream>>>(
++        state, state_stride, h, max_t * 8192, gate, max_t * 32, saved_delta, keep);
++    check("halo_gdn_linear_state");
++}
++#endif
++
+ void gdn_tree_commit_layers(float* state_base, int64_t state_layer_stride, int64_t conv_offset,
+                             const float* qkv_base, int64_t qkv_layer_stride,
+                             const float* h_base, int64_t h_layer_stride,
+                             const float* gate_base, const float* beta_base, int64_t gb_layer_stride,
+                             int C, int h_k, int h_v, int n_layers, const int32_t* d_tree_commit,
+-                            void* stream) {
++                            void* stream, const float* saved_delta) {
+     if (n_layers <= 0) return;
+     gdn_tree_conv_commit_layers_kernel<<<dim3((unsigned) ((C + 255) / 256), (unsigned) n_layers), 256, 0,
+                                          (cudaStream_t) stream>>>(
+         state_base, state_layer_stride, conv_offset, qkv_base, qkv_layer_stride, C, d_tree_commit);
+     check("gdn_tree_conv_commit_layers");
++#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__)
++    if (saved_delta && C == 8192 && h_k == 16 && h_v == 32 && n_layers == 30 &&
++        gb_layer_stride <= 8 * h_v && !(state_layer_stride % 4) &&
++        !(reinterpret_cast<uintptr_t>(state_base) % 16) && !(reinterpret_cast<uintptr_t>(saved_delta) % 16)) {
++        constexpr int tiles = S * 32 * S / (kReplayRows * kReplayCols);
++        halo_gdn_replay_kernel<true><<<dim3(tiles / 256, (unsigned) n_layers), 256, 0, (cudaStream_t) stream>>>(
++            state_base, state_layer_stride, h_base, h_layer_stride, gate_base,
++            gb_layer_stride, saved_delta, d_tree_commit);
++        check("halo_gdn_tree_replay");
++        return;
++    }
++#else
++    (void) saved_delta;
++#endif
+     gdn_tree_state_commit_layers_kernel<<<dim3((unsigned) h_v, (unsigned) (S / kCommitCols), (unsigned) n_layers),
+                                           dim3(kCommitCols, kCommitRG), 0, (cudaStream_t) stream>>>(
+         state_base, state_layer_stride, h_base, h_layer_stride, gate_base, beta_base, gb_layer_stride,
+diff --git a/engine/src/kernels/cuda/verify_kernels.cu b/engine/src/kernels/cuda/verify_kernels.cu
+index d10570650..781902a63 100644
+--- a/engine/src/kernels/cuda/verify_kernels.cu
++++ b/engine/src/kernels/cuda/verify_kernels.cu
+@@ -3,6 +3,9 @@
+ // The per-token arithmetic of every kernel here is transcribed from its single-token original (fused_gdn.cu,
+ // elementwise.cu) with the same operation order, so a verify window reproduces plain decode bit for bit.
+ #include "strata/kernels/verify_kernels.hpp"
++#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__)
++#include "strata/kernels/tree_verify_kernels.hpp"
++#endif
+ #include "strata/kernels/gdn_pairing.hpp"
+ #include "strata/core/bw_dense_defaults.hpp"
+ #include "strata/core/geometry.hpp"
+@@ -762,14 +765,14 @@ __global__ void __launch_bounds__(S * RG) gdn_deferred_flush_kernel(float* state
+ // norm kernel below has the old kernel's code shape (S x RG threads, rg 0 holding oc), which makes it bitwise equal -
+ // the 128-thread version differed from the old kernel by 1 ulp in ~7% of the outputs.
+ constexpr int GS_COLS = 32;
+-template<bool OUT>
++template<bool OUT, bool Save = false>
+ __global__ void __launch_bounds__(GS_COLS * RG) gdn_step_split_kernel(float* __restrict__ state,
+                                                                       const float* __restrict__ hbuf, int C,
+                                                                       const float* __restrict__ gate,
+                                                                       const float* __restrict__ beta,
+                                                                       float* __restrict__ y, int h_k, int h_v, int T,
+                                                                       const int32_t* __restrict__ n_keep,
+-                                                                      int t_out_begin) {
++                                                                      int t_out_begin, float* saved_delta = nullptr) {
+     __shared__ float sk[S], sq[S];
+     __shared__ float red[RG][GS_COLS];
+     const int head = blockIdx.x;
+@@ -800,6 +803,8 @@ __global__ void __launch_bounds__(GS_COLS * RG) gdn_step_split_kernel(float* __r
+         __syncthreads();
+         const float kv_col = red[0][lc] + red[1][lc] + red[2][lc] + red[3][lc];
+         const float delta = (ht[2 * qk + head * S + col] - g * kv_col) * beta[(size_t) t * h_v + head];
++        if constexpr (Save)
++            if (rg == 0) saved_delta[(size_t) t * value_dim + head * S + col] = delta;
+         float o = 0.0f;
+ #pragma unroll
+         for (int r = 0; r < RPG; ++r) {
+@@ -2270,6 +2275,31 @@ void gdn_conv_commit_groups(const GdnGroups& groups, int64_t conv_off, const flo
+ }
+ #endif  // !__HIPCC__
+ 
++#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__)
++void halo_gdn_save(float* state, const float* h, const float* gate, const float* beta,
++                   const float* z, const float* gamma, float eps, float* y, int T, void* xq,
++                   float* saved_delta, void* stream) {
++    cudaStream_t st = (cudaStream_t) stream;
++    constexpr int HV = 32;
++    const dim3 grid(HV, S / GS_COLS), block(GS_COLS, RG), ng(HV, (unsigned) T);
++    gdn_step_split_kernel<true, true><<<grid, block, 0, st>>>(
++        state, h, 8192, gate, beta, y, 16, HV, T, nullptr, 0, saved_delta);
++    if (xq)
++        gdn_out_norm_kernel<true><<<ng, dim3(S, RG), 0, st>>>(z, gamma, eps, y, HV, T, nullptr, 0, static_cast<GdnQ81*>(xq));
++    else
++        gdn_out_norm_kernel<false><<<ng, dim3(S, RG), 0, st>>>(z, gamma, eps, y, HV, T, nullptr, 0, nullptr);
++    check("halo_gdn_save");
++}
++void halo_gdn_apply(float* state, int64_t state_stride, const float* qkv, const float* h,
++                    const float* gate, const float* saved_delta, int max_t, const int32_t* keep, void* stream) {
++    constexpr int C = 8192;
++    gdn_conv_commit_layers_kernel<<<dim3(C / 256, 30), 256, 0, (cudaStream_t) stream>>>(
++        state + S * 32 * S, state_stride, qkv, max_t * C, C, keep);
++    check("halo_gdn_apply");
++    halo_gdn_linear_state(state, state_stride, h, gate, saved_delta, max_t, keep, stream);
++}
++#endif
++
+ bool gdn_commit_layers(float* state, int64_t state_stride, int64_t conv_off, const float* qkv, int64_t qkv_stride,
+                        const float* h, int64_t h_stride, const float* gate, const float* beta, int64_t gb_stride,
+                        int conv_channels, int h_k, int h_v, int n_max, int n_layers, const int32_t* n_keep, void* stream) {
+diff --git a/engine/src/kernels/cuda/vhead_bitplane.cu b/engine/src/kernels/cuda/vhead_bitplane.cu
+index 0f3da0e4c..e9044cafe 100644
+--- a/engine/src/kernels/cuda/vhead_bitplane.cu
++++ b/engine/src/kernels/cuda/vhead_bitplane.cu
+@@ -36,6 +36,11 @@
+ #include <cuda_fp16.h>
+ #include <cuda_runtime.h>
+ 
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++#include "strata/core/halo_q4.hpp"
++#include "s26_tsum.cuh"
++#endif
++
+ #include <algorithm>
+ #include <cmath>
+ #include <cstdint>
+@@ -841,9 +846,38 @@ __device__ __forceinline__ float exact_dot_q45_k_warp(const uint8_t* __restrict_
+     return sum;
+ }
+ 
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++// Keep the original bounds, but evaluate the seed and surviving rows with
++// the same 8-byte lane slices, FMA order and reduction as rdna_q80_dpp_kernel.
++constexpr int kHaloQ8Dpp = -8;
++__device__ __forceinline__ float halo_q8_score(const uint8_t* w, int row, const Q81Block* x, int lane) {
++    typedef uint32_t word_t __attribute__((aligned(2), may_alias));
++    float sum = 0.0f;
++    const int off = (lane & 3) * 8;
++#pragma unroll
++    for (int b = lane >> 2; b < 64; b += 8) {
++        const auto* blk = w + ((size_t) row * 64 + b) * 34;
++        const float d = __half2float(__ushort_as_half(*reinterpret_cast<const uint16_t*>(blk)));
++        const auto* a = reinterpret_cast<const word_t*>(blk + 2 + off);
++        const auto* z = reinterpret_cast<const int*>(x[b].qs + off);
++        const int dp = STRATA_DP4A((int) a[1], z[1], STRATA_DP4A((int) a[0], z[0], 0));
++        sum = fmaf(d * __low2float(x[b].ds), (float) dp, sum);
++    }
++    sum += s26ts::xmov<1>(sum);
++    sum += s26ts::xmov<2>(sum);
++    sum += s26ts::xmov<4>(sum);
++    sum += s26ts::xmov<8>(sum);
++    sum += s26ts::xmov<16>(sum);
++    return sum;
++}
++#endif
++
+ template <int TYPE>
+ __device__ __forceinline__ float exact_dot_dispatch(const uint8_t* __restrict__ raw_w, int row,
+                                                     const Q81Block* __restrict__ xt, int n_in, int lane) {
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++    if constexpr (TYPE == kHaloQ8Dpp) return halo_q8_score(raw_w, row, xt, lane);
++#endif
+     if constexpr (TYPE == kTypeQ6_K) return exact_dot_q6_k_warp(raw_w, row, xt, n_in, lane);
+     else if constexpr (TYPE == kTypeQ4_K) return exact_dot_q45_k_warp<false>(raw_w, row, xt, n_in, lane);
+     else if constexpr (TYPE == kTypeQ5_K) return exact_dot_q45_k_warp<true>(raw_w, row, xt, n_in, lane);
+@@ -1226,6 +1260,16 @@ bool vhead_bitplane_argmax(BitplaneHeadHandle* h, const void* x_q8_1, int T, int
+         vhead_stage2_tiles_kernel<kTypeQ5_K><<<grid_s2, 128, 0, s>>>(
+             reinterpret_cast<const uint8_t*>(h->raw_w), xq, h->n_in, h->n_out, h->n_tiles,
+             h->d_max_lo, h->d_tile_hi, h->d_best);
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++    } else if (h->n_in == 2048 && h->type == kTypeQ8_0 && strata::core::halo_q4_fast() &&
++               strata::core::halo_q4_dflash2()) {
++        const dim3 grid_dpp(128u, (unsigned) T);
++        vhead_eval_seed_kernel<kHaloQ8Dpp><<<(unsigned) T, 32, 0, s>>>(
++            reinterpret_cast<const uint8_t*>(h->raw_w), xq, h->n_in, h->n_out, h->d_seed_best, h->d_max_lo, h->d_best);
++        vhead_stage2_tiles_kernel<kHaloQ8Dpp><<<grid_dpp, 128, 0, s>>>(
++            reinterpret_cast<const uint8_t*>(h->raw_w), xq, h->n_in, h->n_out, h->n_tiles,
++            h->d_max_lo, h->d_tile_hi, h->d_best);
++#endif
+     } else {
+         vhead_eval_seed_kernel<kTypeQ8_0><<<(unsigned) T, 32, 0, s>>>(
+             reinterpret_cast<const uint8_t*>(h->raw_w), xq, h->n_in, h->n_out, h->d_seed_best, h->d_max_lo, h->d_best);
+diff --git a/engine/src/prefill/prefill.cpp b/engine/src/prefill/prefill.cpp
+index 60e1ef268..dca801956 100644
+--- a/engine/src/prefill/prefill.cpp
++++ b/engine/src/prefill/prefill.cpp
+@@ -6566,6 +6566,7 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+ #endif
+ #endif
+                 float* const mixed_out = need_mixed_f32 ? m.mixed : nullptr;
++#if defined(STRATA_HALO_Q8_PREFILL)
+                 const uint16_t* xp = nullptr;
+                 bool packbf = false;
+                 // Only skip full-width materialisation in the resident Q8 layout.
+@@ -6573,6 +6574,7 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+                                   m.group_cap == 0 && !loop_on && !kva_state_only;
+                 const bool lean_fp = wide && T >= 4089 && half == 1;
+                 const bool lean_h = wide && T >= 4089;
++#endif
+ 
+                 uint16_t* const mixed_h_out = need_mixed_h ? m.mixed_h : nullptr;
+                 bool upmixed = false;
+@@ -6605,8 +6607,9 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+                                                    mixed_out, m.mixed_bf, m.mixed_h, T, m.cs);
+                         } else
+ #endif
+-                            if (!use_r16 && wide && need_mixed_h && m.mixed_h && !m.f16_io && pf_pad() && T >= 2048 &&
+-                                T <= 32768 && N == 2048 && !kva_state_only && !loop_on) {
++#if defined(STRATA_HALO_Q8_PREFILL)
++                        if (!use_r16 && wide && need_mixed_h && m.mixed_h && !m.f16_io && pf_pad() && T >= 2048 &&
++                            T <= 32768 && N == 2048 && !kva_state_only && !loop_on) {
+                             if (!m.aux.xp && cudaMalloc((void**)&m.aux.xp, 32768 * 2048 * 2) != cudaSuccess) {
+                                 err = "alloc xp";
+                                 return false;
+@@ -6620,6 +6623,7 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+                                                  m.cs, m.aux.xp, carried ? m.bo : nullptr, carried, packbf);
+                             xp = m.aux.xp;
+                         } else
++#endif
+                             upmixed = gr_upmix(m.lo16, (const uint16_t*)wu->data,
+                                                use_r16 ? reinterpret_cast<const float*>(m.Rb16) : m.R, m.grs,
+                                                (const float*)wn->data, mixed_out, m.mixed_bf, mixed_h_out, T, m.cs, use_r16);
+@@ -6695,6 +6699,7 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+ 
+                 auto xproj = [&](Gemm& gm, const core::WeightRef* w, const uint16_t* X, float* Y, int64_t rows,
+                                  const std::string& name, std::string& err, int64_t ldy, int64_t ldx, const uint16_t* xb) {
++#if defined(STRATA_HALO_Q8_PREFILL)
+                     if (xp && X == m.mixed_h && w->native_data && w->native_type == 8 && w->ne0 == 2048 && !ldx && !ldy &&
+                         rows == T && w->ne1 >= 512 && w->ne1 % 256 == 0 && w->ne1 * 2112 <= gm.scratch_elems() &&
+                         gm.scratch()) {
+@@ -6712,6 +6717,7 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+                         err = "declined lean panel " + name;
+                         return false;
+                     }
++#endif
+                     return native_proj(gm, w, X, Y, rows, name, err, ldy, ldx, xb);
+                 };
+ #if defined(STRATA_HAVE_DFLASH2)
+diff --git a/engine/src/program/generate.cpp b/engine/src/program/generate.cpp
+index 1151b55eb..d5ac48b43 100644
+--- a/engine/src/program/generate.cpp
++++ b/engine/src/program/generate.cpp
+@@ -144,6 +144,7 @@
+ #if defined(STRATA_HAVE_DFLASH2)
+ #include "strata/core/dflash2.hpp"
+ #include "strata/core/r9700_q4_draft.hpp"
++#include "strata/core/halo_window.hpp"
+ #include "strata/core/draft_cap.hpp"
+ #include "strata/kernels/r9700_suffix_sam.hpp"
+ #endif
+@@ -28833,11 +28834,21 @@ int main(int argc, char** argv) {
+                     ~NoHeadSampling() { v.set_head_sampling(true); }
+                 } no_head_sampling(ver);
+                 std::vector<int32_t> win((size_t) S), outw((size_t) S), nxt((size_t) S);
+-                const int direct_win_cap = batch_direct_slot
++                int direct_win_cap = batch_direct_slot
+                     ? strata::program::batch_direct_slot::direct_window_cap(
+                           S, ver.max_t(), (int) strata::kernels::kVerifyMaxT,
+                           (int) strata::kernels::kVerifyNarrowT, multi_gpu)
+                     : S;
++                bool reference_read = false;
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++                // Match the released --spec 3 prompt window even with wider draft trees.
++                if (strata::core::halo_q4_dflash2() &&
++                    !batch_direct_slot && !multi_gpu && !pipe && n_stages == 1 && all_experts_resident &&
++                    g.n_embd == 2048 && g.n_layers == 40 && strata::core::halo_q4_fast()) {
++                    direct_win_cap = std::min(direct_win_cap, 3);
++                    reference_read = true;
++                }
++#endif
+                 if (batch_direct_slot) {
+                     strata::kernels::SamplerParams greedy_rw{};
+                     greedy_rw.greedy = true;
+@@ -28852,7 +28863,7 @@ int main(int argc, char** argv) {
+                     int T = (int) std::min<int64_t>(direct_win_cap, b - q);
+                     // --lookup-max-t: the prompt's windows take the allowed sizes too (each size is a graph of its own);
+                     // one whose graph finds no VRAM is dropped as in decode
+-                    if (!batch_direct_slot && o.lookup_max_t > 0) {
++                    if (!reference_read && !batch_direct_slot && o.lookup_max_t > 0) {
+                         T = graph_fits(policy.fit(T));
+                         if (T < 0) { e = err; return false; }
+                     }
+@@ -28870,7 +28881,12 @@ int main(int argc, char** argv) {
+                         for (int t = 0; t < T; ++t) { d_rows[t] = direct_slot; d_pos[t] = q + t; }
+                         rw_ok = ver.run_slot_rows(d_rows, T, win.data(), d_pos, win_pool_fn, win_pool_user, outw.data(), e);
+                     } else {
+-                        rw_ok = ver.run(T, win.data(), q, win_pool_fn, win_pool_user, outw.data(), e);
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++                        if (reference_read)
++                            rw_ok = ver.run_reference_prompt(T, win.data(), q, win_pool_fn, win_pool_user, outw.data(), e);
++                        else
++#endif
++                            rw_ok = ver.run(T, win.data(), q, win_pool_fn, win_pool_user, outw.data(), e);
+                     }
+                     if (!rw_ok || drive.d.failed) {
+                         if (drive.d.failed && drive.d.fail) e = drive.d.fail;
+@@ -32479,6 +32495,14 @@ int main(int argc, char** argv) {
+ #endif  // STRATA_RTX30_CUDA
+             static thread_local strata::core::R9700BigramSuffix srv_bigram;
+             const bool srv_dink_on = !(hs_on && req_df2) && (req_df2 || srv_mtp_tree) && strata::core::r9700_q4_draft_part("STRATA_R9700_Q4_DF2_DINK", true) && !o.draft_conf_set;
++            strata::core::HaloWindow halo_window;
++            if (srv_dink_on && req_df2 && !batch_direct_slot && !multi_gpu && S_mtp <= 8 && req_sp.greedy &&
++                req_sp.temperature <= 0.0f && hist_n == 0 && !req_sp.logit_bias && req_logprobs < 0 && fol == nullptr &&
++                strata::core::kqp_strix_active()) {
++                halo_window.enabled = strata::core::halo_q4_dflash2();
++            }
++            const bool halo_nodes = halo_window.enabled && df2_trace && strata::core::halo_env_truthy(std::getenv("GOLDCREST_WINDOW_TRACE"));
++
+ #ifdef STRATA_RTX30_CUDA
+             const bool srv_rtx30_ev_on = !(hs_on && req_df2) && (req_df2 || use_mtp) &&
+                 ((!o.draft_conf_set && strata::core::rtx30_q4_feature_fast("STRATA_RTX30_Q4_SPEC_EV", true)) ||
+@@ -33292,7 +33316,8 @@ int main(int argc, char** argv) {
+                         }
+                     }
+ #else  // not STRATA_RTX30_CUDA: the base text
+-                    if (room_lin >= 2) T = srv_dink.choose_T(dprob.data(), room_lin);
++                    if (room_lin >= 2) T = halo_window.enabled ? halo_window.choose(dprob.data(), room_lin, nullptr)
++                                                          : srv_dink.choose_T(dprob.data(), room_lin);
+ #endif  // STRATA_RTX30_CUDA
+                 }
+                 bool srv_round_tree = false;
+@@ -33464,6 +33489,16 @@ int main(int argc, char** argv) {
+ #else  // not STRATA_RTX30_CUDA: the base text
+                             : srv_dink.choose_tree16_T(srv_tree16, tree_cap, sam_fast_skip_round ? (df2.sparse_kv_enabled() ? 1.48 : 1.25) : 0.0);
+ #endif  // STRATA_RTX30_CUDA
++                        if (halo_window.enabled && !from_sfx && !sam_fast_skip_round) {
++                            T_tree = halo_window.choose(srv_tree16.reach + 1, std::min(tree_cap, srv_tree16.T), srv_tree16.parent);
++                            if (T_tree == 1) T = 1;
++                        }
++                        if (halo_nodes) {
++                            std::fprintf(df2_trace, "B %lld %d %d %d", (long long) p, T_tree, tree_cap, srv_tree16.T);
++                            for (int v = 1; v < srv_tree16.T; ++v)
++                                std::fprintf(df2_trace, " %d %d %.7g", (int) srv_tree16.parent[v], (int) srv_tree16.tok[v], (double) srv_tree16.reach[v]);
++                            std::fputc('\n', df2_trace);
++                        }
+                         if (T_tree >= 2 && (!srv_tree16.is_linear_prefix(T_tree) || T_tree - 1 > (int) drafts.size())) {
+                             T = T_tree;
+                             srv_round_tree = true;
+@@ -33822,6 +33857,11 @@ int main(int argc, char** argv) {
+                     int32_t srv_tree_emitted[strata::spec::TreePlan16::kMaxT] = {};
+                     a = strata::spec::walk_tree16_greedy(srv_tree16, T, outv.data(), srv_tree_path, srv_tree_emitted);
+                     if (srv_dink_on) srv_dink.observe_tree_path(srv_tree_path, a + 1, T);
++                    if (halo_nodes) {
++                        std::fprintf(df2_trace, "P %lld %d", (long long) p, a + 1);
++                        for (int j = 0; j <= a; ++j) std::fprintf(df2_trace, " %d", (int) srv_tree_path[j]);
++                        std::fputc('\n', df2_trace);
++                    }
+                     for (int i = 0; i <= a; ++i) {
+                         outv[(size_t) i] = srv_tree_emitted[i];
+                         window[(size_t) i] = srv_tree16.tok[srv_tree_path[i]];
+@@ -34181,6 +34221,7 @@ int main(int argc, char** argv) {
+                     if (r_ms > 0.1) {
+                         const double r_rate = (double) (a + 1) / r_ms;
+                         srv_ub_ema_rate = (srv_ub_ema_rate <= 0.0) ? r_rate : (0.85 * srv_ub_ema_rate + 0.15 * r_rate);
++                        if (halo_window.enabled && !merged) halo_window.observe(T, a);
+                         if (req_df2 && !merged) srv_dink.observe(T, sam_fast_skip_round ? (r_ms + (df2.sparse_kv_enabled() ? 1.48 : 1.25)) : r_ms);
+ #ifdef STRATA_RTX30_CUDA
+                         if (srv_rtx30_ev_on && !merged) {

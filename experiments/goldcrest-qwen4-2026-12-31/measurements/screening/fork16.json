@@ -1,0 +1,114 @@
+[
+ {
+  "i": 0,
+  "key": "control",
+  "pooled": 95.688,
+  "exact": 1024,
+  "max_ms": 44.93
+ },
+ {
+  "i": 1,
+  "key": "after_route",
+  "pooled": 90.016,
+  "exact": 1024,
+  "max_ms": 684.96
+ },
+ {
+  "i": 2,
+  "key": "after_plan",
+  "pooled": 65.92,
+  "exact": 1024,
+  "max_ms": 4671.17
+ },
+ {
+  "i": 3,
+  "key": "wide_first",
+  "pooled": 95.715,
+  "exact": 1024,
+  "max_ms": 51.52
+ },
+ {
+  "i": 4,
+  "key": "narrow_after",
+  "pooled": 95.52,
+  "exact": 1024,
+  "max_ms": 50.85
+ },
+ {
+  "i": 5,
+  "key": "control",
+  "pooled": 95.477,
+  "exact": 1024,
+  "max_ms": 73.36
+ },
+ {
+  "i": 6,
+  "key": "one_clear",
+  "pooled": 95.722,
+  "exact": 1024,
+  "max_ms": 45.07
+ },
+ {
+  "i": 7,
+  "key": "both_clear",
+  "pooled": 95.826,
+  "exact": 1024,
+  "max_ms": 51.55
+ },
+ {
+  "i": 8,
+  "key": "only_serial",
+  "pooled": 95.42,
+  "exact": 1024,
+  "max_ms": 52.08
+ },
+ {
+  "i": 9,
+  "key": "only_clear",
+  "pooled": 95.448,
+  "exact": 1024,
+  "max_ms": 43.47
+ },
+ {
+  "i": 10,
+  "key": "voc32",
+  "pooled": 88.513,
+  "exact": 1024,
+  "max_ms": 467.38
+ },
+ {
+  "i": 11,
+  "key": "voc48",
+  "pooled": 94.88,
+  "exact": 1024,
+  "max_ms": 51.29
+ },
+ {
+  "i": 12,
+  "key": "voc56",
+  "pooled": 50.328,
+  "exact": 1024,
+  "max_ms": 9190.0
+ },
+ {
+  "i": 13,
+  "key": "voc80",
+  "pooled": 94.638,
+  "exact": 1024,
+  "max_ms": 54.25
+ },
+ {
+  "i": 14,
+  "key": "bf16sel",
+  "pooled": 94.634,
+  "exact": 1024,
+  "max_ms": 99.38
+ },
+ {
+  "i": 15,
+  "key": "newq4",
+  "pooled": 50.707,
+  "exact": 1024,
+  "max_ms": 9258.77
+ }
+]

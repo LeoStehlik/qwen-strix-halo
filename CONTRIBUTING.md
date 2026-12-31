@@ -57,6 +57,7 @@ python3 -ISB experiments/qwen4-early-2026-12-30/verify.py
 python3 -ISB experiments/qwen4-light-2026-12-30/verify.py
 python3 -ISB experiments/goldcrest-qwen4-oracle-2026-12-30/verify.py
 python3 -ISB experiments/goldcrest-qwen4-decode-2026-12-31/verify.py
+python3 -ISB experiments/goldcrest-qwen4-2026-12-31/verify.py
 ```
 
 For the dense Qwen3.8-27B launchers, use the following checks after downloading the runtime and weights.

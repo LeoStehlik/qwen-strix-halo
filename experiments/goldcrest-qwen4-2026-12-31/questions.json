@@ -1,0 +1,419 @@
+[
+  {
+    "key": "fresh_01",
+    "kind": "quantities",
+    "high": false,
+    "prompt": "<|im_start|>user\nThe trains depart every 15 minutes starting at 7:05. I arrive at 7:37. How many whole minutes until the next departure?\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": 13,
+    "inputs": 58,
+    "prompt_hash": "89a27e47c61e77e5b32b3b1e67d7bec6a55d82e484672eaee6469e8620e876bd"
+  },
+  {
+    "key": "fresh_02",
+    "kind": "quantities",
+    "high": false,
+    "prompt": "<|im_start|>user\nSix trays each hold twelve blue plates and six yellow plates. How many blue plates are there?\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": 72,
+    "inputs": 43,
+    "prompt_hash": "280a6f57e00758f9848e501a465772a09e3f6276807e076afa6258312e7dc173"
+  },
+  {
+    "key": "fresh_03",
+    "kind": "quantities",
+    "high": false,
+    "prompt": "<|im_start|>user\nA can holds 750 ml. How many full cans must I buy to supply at least 3.2 litres?\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": 5,
+    "inputs": 50,
+    "prompt_hash": "9067e758f732c2ac72ed4a933e9f4e6587fd62a5b4e78b067f89f5d9d0c2b44b"
+  },
+  {
+    "key": "fresh_04",
+    "kind": "quantities",
+    "high": false,
+    "prompt": "<|im_start|>user\nA workshop has 31 adults and 14 children. At most six people fit in a boat. How many occupied boats are needed at minimum?\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": 8,
+    "inputs": 55,
+    "prompt_hash": "cea03c8f5fdad89408fb1dce5a0f832ee592f3cd051e285ae1de49a657618bf3"
+  },
+  {
+    "key": "fresh_05",
+    "kind": "quantities",
+    "high": false,
+    "prompt": "<|im_start|>user\nInvert the ratio 3 to 5. Return the result as an array of two integers.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": [
+      5,
+      3
+    ],
+    "inputs": 44,
+    "prompt_hash": "3512213b03f1dbf66d66dffef78ce91171d0c7922d887f2b08776c293286f9d6"
+  },
+  {
+    "key": "fresh_06",
+    "kind": "quantities",
+    "high": false,
+    "prompt": "<|im_start|>user\nAt 09:24 the laundry cycle has been running for 35 minutes. Return its start time in 24-hour HH:MM format as a JSON string.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": "08:49",
+    "inputs": 61,
+    "prompt_hash": "aa2897d5a4c90292cd6fffdd031ceaa82af8c0fe4157e453d3ac550895487636"
+  },
+  {
+    "key": "fresh_07",
+    "kind": "quantities",
+    "high": false,
+    "prompt": "<|im_start|>user\nAn archive has 28 folders. A quarter are digitised and a further three are duplicates. How many are neither digitised nor duplicates?\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": 18,
+    "inputs": 53,
+    "prompt_hash": "405c2bb58157631ba2b8c6a86a3eadf928a7769c6d0a0486849bbbc78a269c64"
+  },
+  {
+    "key": "fresh_08",
+    "kind": "quantities",
+    "high": false,
+    "prompt": "<|im_start|>user\nThe ticket numbers run from 81 through 96 inclusive. How many are strictly between 86 and 91?\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": 4,
+    "inputs": 51,
+    "prompt_hash": "3c456352869e26c869e92ff5a6f036352b60963f99d7205303615156da67fa16"
+  },
+  {
+    "key": "fresh_09",
+    "kind": "programs",
+    "high": false,
+    "prompt": "<|im_start|>user\nIn Python 3, what value does r hold after these statements?\na=\"raven\"\nr=a[-2:]+a[:2]\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": "enra",
+    "inputs": 54,
+    "prompt_hash": "0fe85dd78ad013080576b498f32840d729f2e55f9530f5f5f29b16f19c2f4e04"
+  },
+  {
+    "key": "fresh_10",
+    "kind": "programs",
+    "high": false,
+    "prompt": "<|im_start|>user\nIn Python 3, what value does r hold after these statements?\na=[4,9,1,7,3]\nr=a[1::2]\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": [
+      9,
+      7
+    ],
+    "inputs": 59,
+    "prompt_hash": "12c3738a3eda8c82cc6baa3a63b30d3a0f796fa9180793d50112262e7023e4d0"
+  },
+  {
+    "key": "fresh_11",
+    "kind": "programs",
+    "high": false,
+    "prompt": "<|im_start|>user\nIn Python 3, what value does r hold after these statements?\nx={\"a\":3,\"b\":5}\nr=x.get(\"c\",8)-x[\"b\"]\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": 3,
+    "inputs": 62,
+    "prompt_hash": "549ec47cea45481ce6f7457effc222972f1a544fda712ffee009a04dcf04a5ac"
+  },
+  {
+    "key": "fresh_12",
+    "kind": "programs",
+    "high": false,
+    "prompt": "<|im_start|>user\nIn Python 3, what value does r hold after these statements?\nr=[i*i for i in range(5) if i%2]\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": [
+      1,
+      9
+    ],
+    "inputs": 55,
+    "prompt_hash": "2aa2462e9f210c043584c50ad05c3f8b45f2b1d9d1de5ad05a8489c2638d4835"
+  },
+  {
+    "key": "fresh_13",
+    "kind": "programs",
+    "high": false,
+    "prompt": "<|im_start|>user\nIn Python 3, what value does r hold after these statements?\na=[[5]]*3\na[0].append(6)\nr=a\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": [
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "inputs": 57,
+    "prompt_hash": "98f52b91704609d16bd7b480aa9f6265fbf206b64a059cb22ac75e9873552c92"
+  },
+  {
+    "key": "fresh_14",
+    "kind": "programs",
+    "high": false,
+    "prompt": "<|im_start|>user\nIn Python 3, what value does r hold after these statements?\na=[2,4,8]\nb=a.copy()\nb[0]=1\nr=[sum(a),sum(b)]\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": [
+      14,
+      13
+    ],
+    "inputs": 67,
+    "prompt_hash": "3d55cb48e6ab8e63caab74af0e336808672f8821c0f5da4e49c7cdd75c826ebf"
+  },
+  {
+    "key": "fresh_15",
+    "kind": "programs",
+    "high": false,
+    "prompt": "<|im_start|>user\nIn Python 3, what value does r hold after these statements?\na=[(8,3),(5,1),(4,1)]\nr=[x for x,y in sorted(a,key=lambda z:z[1])]\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": [
+      5,
+      4,
+      8
+    ],
+    "inputs": 72,
+    "prompt_hash": "c76b83e764b7a4a8e88d39b28ccce73a80dd2422a7988a20c78d78e9d6f76c33"
+  },
+  {
+    "key": "fresh_16",
+    "kind": "programs",
+    "high": false,
+    "prompt": "<|im_start|>user\nIn Python 3, what value does r hold after these statements?\ns=\"zebra\"\nr=[s.index(c) for c in \"bar\"]\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": [
+      2,
+      4,
+      3
+    ],
+    "inputs": 57,
+    "prompt_hash": "a7bdedb7a539e44b685d19f19d5cb5165672ca2a27677408334bfb4d0f2d56c3"
+  },
+  {
+    "key": "fresh_17",
+    "kind": "records",
+    "high": false,
+    "prompt": "<|im_start|>user\nThe following array contains records of [ID, category, price, in_stock].\n[[\"E3\", \"ink\", 13, true], [\"M9\", \"paper\", 7, true], [\"A2\", \"ink\", 9, false], [\"T7\", \"paper\", 18, true], [\"F4\", \"film\", 3, false], [\"J6\", \"film\", 20, true]]\nReturn the ID of the most expensive available paper.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": "T7",
+    "inputs": 128,
+    "prompt_hash": "9175e1a9609937eefaf7b0531adcf2cc73e14ad2580208af84fca925deffb248"
+  },
+  {
+    "key": "fresh_18",
+    "kind": "records",
+    "high": false,
+    "prompt": "<|im_start|>user\nThe following array contains records of [ID, category, price, in_stock].\n[[\"E3\", \"ink\", 13, true], [\"M9\", \"paper\", 7, true], [\"A2\", \"ink\", 9, false], [\"T7\", \"paper\", 18, true], [\"F4\", \"film\", 3, false], [\"J6\", \"film\", 20, true]]\nList the IDs that have stock, in record order.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": [
+      "E3",
+      "M9",
+      "T7",
+      "J6"
+    ],
+    "inputs": 129,
+    "prompt_hash": "1df7e89447703e542884ced2f8775dda9e71ac7b7a16d8fe7d48c919ce9df44e"
+  },
+  {
+    "key": "fresh_19",
+    "kind": "records",
+    "high": false,
+    "prompt": "<|im_start|>user\nThe following array contains records of [ID, category, price, in_stock].\n[[\"E3\", \"ink\", 13, true], [\"M9\", \"paper\", 7, true], [\"A2\", \"ink\", 9, false], [\"T7\", \"paper\", 18, true], [\"F4\", \"film\", 3, false], [\"J6\", \"film\", 20, true]]\nWhat is the price of A2 if it is in stock? If it is out of stock, return null.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": null,
+    "inputs": 141,
+    "prompt_hash": "95cdb8e7998e29f69d97b6143659c5f10f47db5e9fbe558c88b9f31d86f460de"
+  },
+  {
+    "key": "fresh_20",
+    "kind": "records",
+    "high": false,
+    "prompt": "<|im_start|>user\nThe following array contains records of [ID, category, price, in_stock].\n[[\"E3\", \"ink\", 13, true], [\"M9\", \"paper\", 7, true], [\"A2\", \"ink\", 9, false], [\"T7\", \"paper\", 18, true], [\"F4\", \"film\", 3, false], [\"J6\", \"film\", 20, true]]\nReturn the ID and price of the cheapest in-stock item as a two-element array.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": [
+      "M9",
+      7
+    ],
+    "inputs": 135,
+    "prompt_hash": "72c0f5af6a5f8b06a033425f1ccb8f177a708f68a558bbc1cbe7b986ec1b4f1e"
+  },
+  {
+    "key": "fresh_21",
+    "kind": "records",
+    "high": false,
+    "prompt": "<|im_start|>user\nThe following array contains records of [ID, category, price, in_stock].\n[[\"E3\", \"ink\", 13, true], [\"M9\", \"paper\", 7, true], [\"A2\", \"ink\", 9, false], [\"T7\", \"paper\", 18, true], [\"F4\", \"film\", 3, false], [\"J6\", \"film\", 20, true]]\nReturn a JSON object mapping every film ID to its price.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": {
+      "F4": 3,
+      "J6": 20
+    },
+    "inputs": 130,
+    "prompt_hash": "412f0d086f6501e44a0e0bda932ac2982d300fdac45ecae33a5f6f1ededf7cbb"
+  },
+  {
+    "key": "fresh_22",
+    "kind": "records",
+    "high": false,
+    "prompt": "<|im_start|>user\nThe following array contains records of [ID, category, price, in_stock].\n[[\"E3\", \"ink\", 13, true], [\"M9\", \"paper\", 7, true], [\"A2\", \"ink\", 9, false], [\"T7\", \"paper\", 18, true], [\"F4\", \"film\", 3, false], [\"J6\", \"film\", 20, true]]\nHow many items cost less than 10, including out-of-stock items?\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": 3,
+    "inputs": 134,
+    "prompt_hash": "76aac175b24a240d700e13a87b857fa80894e198acec3e98fa40d456d89da070"
+  },
+  {
+    "key": "fresh_23",
+    "kind": "records",
+    "high": false,
+    "prompt": "<|im_start|>user\nThe following array contains records of [ID, category, price, in_stock].\n[[\"E3\", \"ink\", 13, true], [\"M9\", \"paper\", 7, true], [\"A2\", \"ink\", 9, false], [\"T7\", \"paper\", 18, true], [\"F4\", \"film\", 3, false], [\"J6\", \"film\", 20, true]]\nList all the IDs in alphabetical order, including all out-of-stock items.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": [
+      "A2",
+      "E3",
+      "F4",
+      "J6",
+      "M9",
+      "T7"
+    ],
+    "inputs": 133,
+    "prompt_hash": "75df77454f2d247ca2fca052c698e6ffce4f23b4b2dfa0b97f5a39278bf31e27"
+  },
+  {
+    "key": "fresh_24",
+    "kind": "records",
+    "high": false,
+    "prompt": "<|im_start|>user\nThe following array contains records of [ID, category, price, in_stock].\n[[\"E3\", \"ink\", 13, true], [\"M9\", \"paper\", 7, true], [\"A2\", \"ink\", 9, false], [\"T7\", \"paper\", 18, true], [\"F4\", \"film\", 3, false], [\"J6\", \"film\", 20, true]]\nIf I bought one of each in-stock item, what would the total be?\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": 58,
+    "inputs": 134,
+    "prompt_hash": "bb72004ac8dad58cfe618ce89bab6e64f279db6e761f73127ad6c83b7662ba58"
+  },
+  {
+    "key": "fresh_25",
+    "kind": "languages",
+    "high": false,
+    "prompt": "<|im_start|>user\nZ věty „Karel koupil čtyři knihy a dvě mapy“ vypiš počet knih jako celé číslo.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": 4,
+    "inputs": 50,
+    "prompt_hash": "a5570c3e161810329a4e16aec8480c513eb6372f07d77e8ccca0bcd635d9a9e1"
+  },
+  {
+    "key": "fresh_26",
+    "kind": "languages",
+    "high": false,
+    "prompt": "<|im_start|>user\nThe French sentence is “La lettre est arrivée mardi à Bordeaux.” Return the name of the city exactly as written.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": "Bordeaux",
+    "inputs": 47,
+    "prompt_hash": "b4363dd79c67ac744716d1e2062f4215efc15ee02e68b371b60771416fba8fe5"
+  },
+  {
+    "key": "fresh_27",
+    "kind": "languages",
+    "high": false,
+    "prompt": "<|im_start|>user\nAus dem Satz „Am Freitag öffnet der Laden um neun Uhr“ gib nur den Wochentag zurück.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": "Freitag",
+    "inputs": 46,
+    "prompt_hash": "fbe4371630f60bcc922e9aed0836e1062f22893fc735b35999bbb776bb8233f0"
+  },
+  {
+    "key": "fresh_28",
+    "kind": "languages",
+    "high": false,
+    "prompt": "<|im_start|>user\nLea este pedido en español y devuelva una lista de los colores en el orden indicado. “Una taza roja y dos tazas verdes”. Use los colores tal y como aparecen escritos.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": [
+      "roja",
+      "verdes"
+    ],
+    "inputs": 62,
+    "prompt_hash": "dccc38169041d0bd89b3ebfa1ce0e71244012e45ea052db229b22e8d43d0b2d1"
+  },
+  {
+    "key": "fresh_29",
+    "kind": "languages",
+    "high": false,
+    "prompt": "<|im_start|>user\n「箱には赤い玉が三つ、青い玉が五つある。」青い玉の数を整数で答えてください。\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": 5,
+    "inputs": 53,
+    "prompt_hash": "1d6f5919cfcd79122b7b456efde79cd90642b1779aedd15fe0f17553ef44945a"
+  },
+  {
+    "key": "fresh_30",
+    "kind": "languages",
+    "high": false,
+    "prompt": "<|im_start|>user\n请从句子“周三小星在广州买了五个苹果”中提取城市名称。\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": "广州",
+    "inputs": 40,
+    "prompt_hash": "a24283a9342d54e3d90b6f7fafa6867fb6858825626cce08a84cc2ed5111fce9"
+  },
+  {
+    "key": "fresh_31",
+    "kind": "languages",
+    "high": false,
+    "prompt": "<|im_start|>user\nDoplň chybějící slovo v české řadě „středa, čtvrtek, ___, sobota“. Piš malými písmeny.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": "pátek",
+    "inputs": 59,
+    "prompt_hash": "aab58cf07815d6829579676ff4499375cb1e33da45876fb4b91f27a429020742"
+  },
+  {
+    "key": "fresh_32",
+    "kind": "languages",
+    "high": false,
+    "prompt": "<|im_start|>user\nReturn only the two-letter country code given in this receipt, preserving its case. “Factuur 03 · Landcode NL · leverdatum 31 december”.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+    "answer": "NL",
+    "inputs": 58,
+    "prompt_hash": "3141e57c6a47b4864c838bc31aa43b19b088346da1a9dd53af46adb49ff271e5"
+  },
+  {
+    "key": "effort_01",
+    "kind": "reasoning",
+    "high": true,
+    "prompt": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>user\nA warehouse packs only boxes of 13 or 17 vials. How many unordered pairs of nonnegative integer box counts give exactly 1,193 vials? Return an integer.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think>",
+    "answer": 5,
+    "inputs": 77,
+    "prompt_hash": "04a4562bab6060beac3d335e08b9e87fea2aff29e157e9abda7f3a30fd8f2982"
+  },
+  {
+    "key": "effort_02",
+    "kind": "reasoning",
+    "high": true,
+    "prompt": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>user\nFive distinct books A, B, C, D, E are put in a row. A must precede B and C must be adjacent to D. In how many orders can the books be arranged?\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think>",
+    "answer": 24,
+    "inputs": 77,
+    "prompt_hash": "8f5157848a7d3a54a1b3cbf16f3579cd077bb1e5b410464b4a543ce8e7f57891"
+  },
+  {
+    "key": "effort_03",
+    "kind": "reasoning",
+    "high": true,
+    "prompt": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>user\nA theatre has 25 seats in the first row. Each successive row has two more seats than the previous row. How many seats are in rows six through fifteen combined, counting from one?\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think>",
+    "answer": 440,
+    "inputs": 75,
+    "prompt_hash": "36288bebcdbbbad889eb0e021c310c797459d98854ccc747e858d51a040b4b32"
+  },
+  {
+    "key": "effort_04",
+    "kind": "reasoning",
+    "high": true,
+    "prompt": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>user\nA delivery van makes a round trip over exactly the same road, at 48 km/h out and 72 km/h back, with no stops. What is the average speed in km/h? Return a number.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think>",
+    "answer": 57.6,
+    "inputs": 81,
+    "prompt_hash": "a17ffb3c855ff9c39d503998ee7755bf6daefbb88c88cb33affc1b4304267186"
+  },
+  {
+    "key": "effort_05",
+    "kind": "reasoning",
+    "high": true,
+    "prompt": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>user\nA team of nine has three left-handed players. How many distinct groups of four can it form with at least two left-handed players?\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think>",
+    "answer": 51,
+    "inputs": 63,
+    "prompt_hash": "3c6e29727f5ba180acdfc7dd78f6d09b2d1fe79f2195d7fab93be647aa211a68"
+  },
+  {
+    "key": "effort_06",
+    "kind": "reasoning",
+    "high": true,
+    "prompt": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>user\nHow many three-digit positive integers have three different digits and a digit sum of eight?\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think>",
+    "answer": 24,
+    "inputs": 53,
+    "prompt_hash": "b2c1138877144c7b5878ecdc376f5aedf2f74ddc597a5903edc2bcd8f0781488"
+  },
+  {
+    "key": "effort_07",
+    "kind": "reasoning",
+    "high": true,
+    "prompt": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>user\nMachines A and B make a part in 6 and 10 minutes respectively. They both start at noon. Machine A stops after 33 minutes, discarding any incomplete piece. Machine B runs until 13:15. How many completed parts are there?\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think>",
+    "answer": 12,
+    "inputs": 93,
+    "prompt_hash": "4716501abad429ac03b5e08a46dadaf95836feb334ab1abea1db729a7c92120c"
+  },
+  {
+    "key": "effort_08",
+    "kind": "reasoning",
+    "high": true,
+    "prompt": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>user\nA bag contains five black and four white marbles. Three marbles are drawn without replacement. Give the probability that all three are the same colour as [numerator, denominator] in lowest terms.\nReply with only the JSON value, without any explanation or markdown.<|im_end|>\n<|im_start|>assistant\n<think>",
+    "answer": [
+      1,
+      6
+    ],
+    "inputs": 76,
+    "prompt_hash": "1ba5fb0ff1006507e6bcb173b43c307445cbea984077862621e20b45a60b1e69"
+  }
+]

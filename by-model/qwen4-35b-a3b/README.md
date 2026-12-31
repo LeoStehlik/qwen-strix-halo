@@ -6,6 +6,12 @@
 
 [Install, verify and roll back](https://github.com/LeoStehlik/goldcrest/blob/v2026.12.5/docs/QWEN4_GOLDCREST.md). The wide profile uses 32,768-row prefill batches and retains replay points every 4,096 rows. The conversation cache has an 8 GiB ceiling, four slots and a 16 GiB admission floor. Use `--prefill-mode parallel` for the older 4K batch and file-backed embedding path. The download contains the text worker. The vision component on Tiercel is separate.
 
+## December 31 · Sustained decode with the original target answers
+
+[The 512-token comparison](../../experiments/goldcrest-qwen4-2026-12-31/) measured **90.17 tok/s** with optional DFlash2 across six prompts from 3,669 to 175,533 tokens. The short pair alone reached 95.78. We measured 70.25 tok/s on prose and 125.86 on code. The comparison counts every gap from the first to last token in each response.
+
+[The full notebook](../../experiments/goldcrest-qwen4-2026-12-31/LAB_NOTES.md) traces the move from 72.07 tok/s, including a quality regression with the wrong reference width and the fix. All six final answers, all 112 separate grading cases and all 476 selected score vectors matched ordinary Goldcrest 2026.12.5. [Reproduction and scope](../../experiments/goldcrest-qwen4-2026-12-31/REPLAY.md).
+
 ## December 31 · Checking the same tokens in Goldcrest and Gufo
 
 [Gufo was quicker in all 84 matched target windows](../../experiments/goldcrest-qwen4-decode-2026-12-31/DECODE.md) at one, three and seven rows. With DFlash-2, Goldcrest averaged 53.64 tok/s on prose and 91.40 on code. The [first different token and task outcomes](../../experiments/goldcrest-qwen4-decode-2026-12-31/QUALITY.md) explain why a faster decode rate alone cannot predict a better answer.

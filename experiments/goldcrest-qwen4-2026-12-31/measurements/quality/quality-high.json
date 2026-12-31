@@ -1,0 +1,702 @@
+{
+ "batch": {
+  "ar-Q-w8": {
+   "effort_01": {
+    "task": "effort_01",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "09474976fe6ed58797146313b64e7ef683270e682b26ee14494745c8dc946262",
+    "n": 370,
+    "reason": "stop"
+   },
+   "effort_02": {
+    "task": "effort_02",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "869ac9b7b9ffcd5f5705d540fc4224d7978b7e4ab4311f5993df77e46db0f74a",
+    "n": 83,
+    "reason": "stop"
+   },
+   "effort_03": {
+    "task": "effort_03",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "b054295acf3eb7de17c2d0d3b0af9d7d875d0b067530a07b6fd7401cf1debe27",
+    "n": 173,
+    "reason": "stop"
+   },
+   "effort_04": {
+    "task": "effort_04",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "f50da150bd65afe9bba81f160a67d527190fb61117eb371226e3fb3a357bd491",
+    "n": 41,
+    "reason": "stop"
+   },
+   "effort_05": {
+    "task": "effort_05",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "4c8f466a3649cb3323d4dee7f951edb9c707ef48d8c8e16f1dcf9a6dc0efba1d",
+    "n": 92,
+    "reason": "stop"
+   },
+   "effort_06": {
+    "task": "effort_06",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "value",
+    "output_hash": "fb6793cbe14f18e9092d52ce9530559ce49de2b8812afac847ce543d1cadde0d",
+    "n": 1027,
+    "reason": "stop"
+   },
+   "effort_07": {
+    "task": "effort_07",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "290d6063560d6535328bf446db27b7a9f5392c604bd4ce12db81f9f184aa9807",
+    "n": 268,
+    "reason": "stop"
+   },
+   "effort_08": {
+    "task": "effort_08",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "1fb3cf1a638c7cf53544b8bca80e5c133f02b1dbc490cbd208ce18ff54ba6b12",
+    "n": 83,
+    "reason": "stop"
+   }
+  },
+  "df8-Q": {
+   "effort_01": {
+    "task": "effort_01",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "value",
+    "output_hash": "1f2c933d474b9179748bbd72b655cc698eaba69da5034ec4fbea5fab9e5bcec4",
+    "n": 380,
+    "reason": "stop"
+   },
+   "effort_02": {
+    "task": "effort_02",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "ee6fe0c2881ffb31e96388040170fa4f63a3d532ccace3efbd053a60aa130754",
+    "n": 110,
+    "reason": "stop"
+   },
+   "effort_03": {
+    "task": "effort_03",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "b054295acf3eb7de17c2d0d3b0af9d7d875d0b067530a07b6fd7401cf1debe27",
+    "n": 173,
+    "reason": "stop"
+   },
+   "effort_04": {
+    "task": "effort_04",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "f50da150bd65afe9bba81f160a67d527190fb61117eb371226e3fb3a357bd491",
+    "n": 41,
+    "reason": "stop"
+   },
+   "effort_05": {
+    "task": "effort_05",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "4c8f466a3649cb3323d4dee7f951edb9c707ef48d8c8e16f1dcf9a6dc0efba1d",
+    "n": 92,
+    "reason": "stop"
+   },
+   "effort_06": {
+    "task": "effort_06",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "d6ff991751efd1bee725a819872bf53ccb647d456350a3235de68fad3a788758",
+    "n": 477,
+    "reason": "stop"
+   },
+   "effort_07": {
+    "task": "effort_07",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "415a0efd561cf12949f715e186f6a8cb1f81884335a4770aeb33b3c6656f755c",
+    "n": 232,
+    "reason": "stop"
+   },
+   "effort_08": {
+    "task": "effort_08",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "1fb3cf1a638c7cf53544b8bca80e5c133f02b1dbc490cbd208ce18ff54ba6b12",
+    "n": 83,
+    "reason": "stop"
+   }
+  },
+  "ar-Q-usepaired-addr2-addforkple-addsingle-addup-addaligned-addbig-w8": {
+   "effort_01": {
+    "task": "effort_01",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "value",
+    "output_hash": "59bd8c73482037d01824f6a27a6b6d99708c54cdb041f532dd886c4269d9a19d",
+    "n": 561,
+    "reason": "stop"
+   },
+   "effort_02": {
+    "task": "effort_02",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "4af2e87b8e98594dc290f08db3342456a6123582e0c81bfbbec605b9e614c73f",
+    "n": 111,
+    "reason": "stop"
+   },
+   "effort_03": {
+    "task": "effort_03",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "b054295acf3eb7de17c2d0d3b0af9d7d875d0b067530a07b6fd7401cf1debe27",
+    "n": 173,
+    "reason": "stop"
+   },
+   "effort_04": {
+    "task": "effort_04",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "f50da150bd65afe9bba81f160a67d527190fb61117eb371226e3fb3a357bd491",
+    "n": 41,
+    "reason": "stop"
+   },
+   "effort_05": {
+    "task": "effort_05",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "value",
+    "output_hash": "ddc3c15c51e085417fe85d62bd913f0e4259c17a9e9b125a85e424ff37902bab",
+    "n": 97,
+    "reason": "stop"
+   },
+   "effort_06": {
+    "task": "effort_06",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "1495a6303f246124c36a50f1edc79c254e40bf43f1af61797c75076f6409f198",
+    "n": 389,
+    "reason": "stop"
+   },
+   "effort_07": {
+    "task": "effort_07",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "aeeae6295f9c76136c09dccd39abb6e4174e7193462592b90c27efb2772e842f",
+    "n": 262,
+    "reason": "stop"
+   },
+   "effort_08": {
+    "task": "effort_08",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "1fb3cf1a638c7cf53544b8bca80e5c133f02b1dbc490cbd208ce18ff54ba6b12",
+    "n": 83,
+    "reason": "stop"
+   }
+  },
+  "df8-Q-usepaired-addr2-addforkple-addsingle-addup-addaligned-addbig": {
+   "effort_01": {
+    "task": "effort_01",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "value",
+    "output_hash": "59bd8c73482037d01824f6a27a6b6d99708c54cdb041f532dd886c4269d9a19d",
+    "n": 561,
+    "reason": "stop"
+   },
+   "effort_02": {
+    "task": "effort_02",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "4af2e87b8e98594dc290f08db3342456a6123582e0c81bfbbec605b9e614c73f",
+    "n": 111,
+    "reason": "stop"
+   },
+   "effort_03": {
+    "task": "effort_03",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "b054295acf3eb7de17c2d0d3b0af9d7d875d0b067530a07b6fd7401cf1debe27",
+    "n": 173,
+    "reason": "stop"
+   },
+   "effort_04": {
+    "task": "effort_04",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "f50da150bd65afe9bba81f160a67d527190fb61117eb371226e3fb3a357bd491",
+    "n": 41,
+    "reason": "stop"
+   },
+   "effort_05": {
+    "task": "effort_05",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "value",
+    "output_hash": "ddc3c15c51e085417fe85d62bd913f0e4259c17a9e9b125a85e424ff37902bab",
+    "n": 97,
+    "reason": "stop"
+   },
+   "effort_06": {
+    "task": "effort_06",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "1495a6303f246124c36a50f1edc79c254e40bf43f1af61797c75076f6409f198",
+    "n": 389,
+    "reason": "stop"
+   },
+   "effort_07": {
+    "task": "effort_07",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "aeeae6295f9c76136c09dccd39abb6e4174e7193462592b90c27efb2772e842f",
+    "n": 262,
+    "reason": "stop"
+   },
+   "effort_08": {
+    "task": "effort_08",
+    "kind": "reasoning",
+    "batch": "high",
+    "result": "pass",
+    "output_hash": "1fb3cf1a638c7cf53544b8bca80e5c133f02b1dbc490cbd208ce18ff54ba6b12",
+    "n": 83,
+    "reason": "stop"
+   }
+  }
+ },
+ "vs": {
+  "ar-Q-w8": {
+   "ar-Q-w8": {
+    "high": {
+     "by": {
+      "pass": 7,
+      "value": 1
+     },
+     "same": 8,
+     "gain": [],
+     "loss": []
+    },
+    "total": {
+     "by": {
+      "pass": 7,
+      "value": 1
+     },
+     "same": 8,
+     "gain": [],
+     "loss": []
+    }
+   },
+   "df8-Q": {
+    "high": {
+     "by": {
+      "value": 1,
+      "pass": 7
+     },
+     "same": 4,
+     "gain": [
+      "effort_06"
+     ],
+     "loss": [
+      "effort_01"
+     ]
+    },
+    "total": {
+     "by": {
+      "value": 1,
+      "pass": 7
+     },
+     "same": 4,
+     "gain": [
+      "effort_06"
+     ],
+     "loss": [
+      "effort_01"
+     ]
+    }
+   },
+   "ar-Q-usepaired-addr2-addforkple-addsingle-addup-addaligned-addbig-w8": {
+    "high": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 3,
+     "gain": [
+      "effort_06"
+     ],
+     "loss": [
+      "effort_01",
+      "effort_05"
+     ]
+    },
+    "total": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 3,
+     "gain": [
+      "effort_06"
+     ],
+     "loss": [
+      "effort_01",
+      "effort_05"
+     ]
+    }
+   },
+   "df8-Q-usepaired-addr2-addforkple-addsingle-addup-addaligned-addbig": {
+    "high": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 3,
+     "gain": [
+      "effort_06"
+     ],
+     "loss": [
+      "effort_01",
+      "effort_05"
+     ]
+    },
+    "total": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 3,
+     "gain": [
+      "effort_06"
+     ],
+     "loss": [
+      "effort_01",
+      "effort_05"
+     ]
+    }
+   }
+  },
+  "df8-Q": {
+   "ar-Q-w8": {
+    "high": {
+     "by": {
+      "pass": 7,
+      "value": 1
+     },
+     "same": 4,
+     "gain": [
+      "effort_01"
+     ],
+     "loss": [
+      "effort_06"
+     ]
+    },
+    "total": {
+     "by": {
+      "pass": 7,
+      "value": 1
+     },
+     "same": 4,
+     "gain": [
+      "effort_01"
+     ],
+     "loss": [
+      "effort_06"
+     ]
+    }
+   },
+   "df8-Q": {
+    "high": {
+     "by": {
+      "value": 1,
+      "pass": 7
+     },
+     "same": 8,
+     "gain": [],
+     "loss": []
+    },
+    "total": {
+     "by": {
+      "value": 1,
+      "pass": 7
+     },
+     "same": 8,
+     "gain": [],
+     "loss": []
+    }
+   },
+   "ar-Q-usepaired-addr2-addforkple-addsingle-addup-addaligned-addbig-w8": {
+    "high": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 3,
+     "gain": [],
+     "loss": [
+      "effort_05"
+     ]
+    },
+    "total": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 3,
+     "gain": [],
+     "loss": [
+      "effort_05"
+     ]
+    }
+   },
+   "df8-Q-usepaired-addr2-addforkple-addsingle-addup-addaligned-addbig": {
+    "high": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 3,
+     "gain": [],
+     "loss": [
+      "effort_05"
+     ]
+    },
+    "total": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 3,
+     "gain": [],
+     "loss": [
+      "effort_05"
+     ]
+    }
+   }
+  },
+  "ar-Q-usepaired-addr2-addforkple-addsingle-addup-addaligned-addbig-w8": {
+   "ar-Q-w8": {
+    "high": {
+     "by": {
+      "pass": 7,
+      "value": 1
+     },
+     "same": 3,
+     "gain": [
+      "effort_01",
+      "effort_05"
+     ],
+     "loss": [
+      "effort_06"
+     ]
+    },
+    "total": {
+     "by": {
+      "pass": 7,
+      "value": 1
+     },
+     "same": 3,
+     "gain": [
+      "effort_01",
+      "effort_05"
+     ],
+     "loss": [
+      "effort_06"
+     ]
+    }
+   },
+   "df8-Q": {
+    "high": {
+     "by": {
+      "value": 1,
+      "pass": 7
+     },
+     "same": 3,
+     "gain": [
+      "effort_05"
+     ],
+     "loss": []
+    },
+    "total": {
+     "by": {
+      "value": 1,
+      "pass": 7
+     },
+     "same": 3,
+     "gain": [
+      "effort_05"
+     ],
+     "loss": []
+    }
+   },
+   "ar-Q-usepaired-addr2-addforkple-addsingle-addup-addaligned-addbig-w8": {
+    "high": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 8,
+     "gain": [],
+     "loss": []
+    },
+    "total": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 8,
+     "gain": [],
+     "loss": []
+    }
+   },
+   "df8-Q-usepaired-addr2-addforkple-addsingle-addup-addaligned-addbig": {
+    "high": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 8,
+     "gain": [],
+     "loss": []
+    },
+    "total": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 8,
+     "gain": [],
+     "loss": []
+    }
+   }
+  },
+  "df8-Q-usepaired-addr2-addforkple-addsingle-addup-addaligned-addbig": {
+   "ar-Q-w8": {
+    "high": {
+     "by": {
+      "pass": 7,
+      "value": 1
+     },
+     "same": 3,
+     "gain": [
+      "effort_01",
+      "effort_05"
+     ],
+     "loss": [
+      "effort_06"
+     ]
+    },
+    "total": {
+     "by": {
+      "pass": 7,
+      "value": 1
+     },
+     "same": 3,
+     "gain": [
+      "effort_01",
+      "effort_05"
+     ],
+     "loss": [
+      "effort_06"
+     ]
+    }
+   },
+   "df8-Q": {
+    "high": {
+     "by": {
+      "value": 1,
+      "pass": 7
+     },
+     "same": 3,
+     "gain": [
+      "effort_05"
+     ],
+     "loss": []
+    },
+    "total": {
+     "by": {
+      "value": 1,
+      "pass": 7
+     },
+     "same": 3,
+     "gain": [
+      "effort_05"
+     ],
+     "loss": []
+    }
+   },
+   "ar-Q-usepaired-addr2-addforkple-addsingle-addup-addaligned-addbig-w8": {
+    "high": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 8,
+     "gain": [],
+     "loss": []
+    },
+    "total": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 8,
+     "gain": [],
+     "loss": []
+    }
+   },
+   "df8-Q-usepaired-addr2-addforkple-addsingle-addup-addaligned-addbig": {
+    "high": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 8,
+     "gain": [],
+     "loss": []
+    },
+    "total": {
+     "by": {
+      "value": 2,
+      "pass": 6
+     },
+     "same": 8,
+     "gain": [],
+     "loss": []
+    }
+   }
+  }
+ }
+}
