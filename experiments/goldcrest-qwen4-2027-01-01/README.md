@@ -1,6 +1,6 @@
 # Goldcrest v2027.1.1 on one Radeon 8060S
 
-[Linux release](https://github.com/LeoStehlik/goldcrest/releases/tag/v2027.1.1) · [Run the study](REPLAY.md) · [Lab notebook](lab/) · [Calibration](projection/) · [Strata comparisons](STRATA.md) · [Identities](identity.json)
+[Linux release](https://github.com/LeoStehlik/goldcrest/releases/tag/v2027.1.1) · [Package and serving checks](RELEASE.md) · [Run the study](REPLAY.md) · [Lab notebook](lab/) · [Calibration](projection/) · [Strata comparisons](STRATA.md) · [Identities](identity.json)
 
 **100.597 generated tokens/s** across four full runs of Qwen4-35B-A3B Q8_0 and BF16 per-layer embeddings. This is the pooled decode rate for six fixed prompts, a single 128 GB Ryzen AI Max+ 395 and the optional DFlash2 pack. The full passes varied from 98.836 to 104.501 tok/s. The download keeps three-token MTP as its default.
 

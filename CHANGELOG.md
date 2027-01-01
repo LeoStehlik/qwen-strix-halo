@@ -5,6 +5,8 @@
 - Added [Goldcrest v2027.1.1](experiments/goldcrest-qwen4-2027-01-01/) performance, quality and session checks. The DFlash2 worker averaged 101 tok/s across four complete passes on Strix Halo.
 - Published [the calibration recipe](experiments/goldcrest-qwen4-2027-01-01/projection/), [research patches and rejected experiments](experiments/goldcrest-qwen4-2027-01-01/lab/) and [the scope of the upstream Strata comparison](experiments/goldcrest-qwen4-2027-01-01/STRATA.md).
 
+- Added the [archive verifier and API results](experiments/goldcrest-qwen4-2027-01-01/RELEASE.md) for both Qwen4 draft modes.
+
 ## 2026-12-31
 
 - Linked the two [Qwen4 decode patches](by-model/qwen4-35b-a3b/README.md#where-the-patches-landed) to their [Goldcrest implementation](https://github.com/LeoStehlik/goldcrest/blob/3964ab7e497281e249cf0d3675f92da0c9fda300/docs/QWEN4_DECODE.md). The measurement archive at `028caaf` is unchanged.

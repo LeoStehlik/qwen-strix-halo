@@ -190,8 +190,42 @@ def release(ref, controls, vectors):
     print("Release answers, scores, sessions and cold replays verified.")
 
 
+def service():
+    """Compare the public package with the December API and prefix records."""
+    worker = json.loads((HERE / "measurements/release.json").read_text())["binary"]
+    cases = {
+        "cache": ("case", "prompt_hash", "output_hash", "output_tokens", "finish"),
+        "conversations": ("spec", "payload_sha256", "answer_sha256"),
+    }
+    for case, keys in cases.items():
+        filename = case + ".jsonl"
+        before, now = read(OLD / filename), read("measurements/" + filename)
+        check(len(now) == 12, case + " request count")
+        for mode, old_name in (("df", "df"), ("mtp", "new")):
+            prior = [t for t in before if t["variant"] == old_name]
+            fresh = [t for t in now if t["variant"] == mode]
+            check(len(fresh) == len(prior) == 6, case + " cases per mode")
+            for a, b in zip(fresh, prior):
+                check(a["worker"] == worker and a["cached"] + a["fresh"] == a["prompt_tokens"],
+                      "package or token accounting")
+                check(all(a[k] == b[k] for k in (*keys, "cached", "fresh", "prompt_tokens")),
+                      "changed " + case + " in " + mode)
+                if case == "conversations":
+                    expected = a["spec"].split("-")[0].encode("ascii")
+                    check(hashlib.sha256(expected).hexdigest() == a["answer_sha256"], "reference number")
+                    check(0 < a["first_s"] <= a["seconds"], "API time")
+                else:
+                    check(a["prefill_ms"] >= 0, "prefill time")
+            if case == "cache":
+                for a, b in zip(fresh[::2], fresh[1::2]):
+                    check(a["cached"] == 0 < b["cached"] and
+                          all(a[k] == b[k] for k in keys[1:]), "cached continuation")
+    print("Both draft modes matched December on 12 API requests and six cold/warm pairs.")
+
+
 if __name__ == "__main__":
     sums()
     baseline, mtp, full = lab()
     upstream(baseline)
     release(baseline, mtp, full)
+    service()

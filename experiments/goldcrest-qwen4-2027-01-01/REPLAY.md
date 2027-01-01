@@ -13,6 +13,8 @@ python3 -ISB verify.py
 
 The verifier recomputes rates from every nanosecond interval. It checks ordered prompt IDs and hashes, output lengths, stopping reasons, the ordinary and MTP references, recorded quality grades, per-position score digests, cache hits, and the six incomplete-plan labels. The verifier can detect changes to the recorded answers and rerun the arithmetic. Checking the raw logits requires running the model.
 
+The [release checks](RELEASE.md) also compare the archived worker and recorded evidence against the public download. The verifier compares the API and cache samples with the previous release.
+
 ## Reproduce the supported worker
 
 Use [Goldcrest v2027.1.1](https://github.com/LeoStehlik/goldcrest/releases/tag/v2027.1.1) on one 40-CU Radeon 8060S. Follow the [install and model preparation instructions](https://github.com/LeoStehlik/goldcrest/blob/v2027.1.1/docs/QWEN4_SUSTAIN.md#install-on-linux-x86-64) and define `args` and `PACK` there. Set `INPUTS` to the directory containing the [six public .ids files](https://github.com/JohannesBertens/strix-benchmarks/tree/2b048ecd0f2e9a0936e390e605890e3b55034d17/data/speed). Stop all other model workers before timing. Use the extracted release as the working directory.

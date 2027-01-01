@@ -4,6 +4,12 @@
 
 The canonical repository is [LeoStehlik/qwen-strix-halo](https://github.com/LeoStehlik/qwen-strix-halo), branch `main`. The 16 December rename preserved the history, evidence paths and service names. The checkout directory on a working machine can stay as it is.
 
+## January 1 · Goldcrest Qwen4 2027.1.1 released
+
+[Linux release](https://github.com/LeoStehlik/goldcrest/releases/tag/v2027.1.1) · [Package and serving checks](experiments/goldcrest-qwen4-2027-01-01/RELEASE.md) · [Measurements](experiments/goldcrest-qwen4-2027-01-01/) · [Installation](https://github.com/LeoStehlik/goldcrest/blob/v2027.1.1/docs/QWEN4_SUSTAIN.md)
+
+We verified a fresh public download against two independent packaging runs. Both MTP and DFlash2 returned the expected answers over the local API and reproduced the earlier cache behaviour. These tests used separate temporary state on Tiercel. The production service remained configured for [v2026.12.6](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.6).
+
 ## December 31 · Goldcrest Qwen4 2026.12.6
 
 [Public release](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.6) · [Release and picker checks](experiments/goldcrest-qwen4-2026-12-31/RELEASE.md) · [Study](experiments/goldcrest-qwen4-2026-12-31/) · [Rebuild and rollback](https://github.com/LeoStehlik/goldcrest/blob/v2026.12.6/docs/QWEN4_DECODE.md)

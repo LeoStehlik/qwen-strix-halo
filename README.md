@@ -8,7 +8,7 @@ I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx115
 
 [Goldcrest v2027.1.1](experiments/goldcrest-qwen4-2027-01-01/) is 12% faster than the December checkpoint on the six-prompt mix. The four complete passes ranged from 99 to 105 tok/s, including all pauses. With the optional DFlash2 pack, all 12,288 generated token IDs matched ordinary decoding. The 112 quality answers also matched, including the reference errors. The download still defaults to MTP.
 
-[Reproduce the result](experiments/goldcrest-qwen4-2027-01-01/REPLAY.md) · [Inspect all 56 experiments](experiments/goldcrest-qwen4-2027-01-01/lab/) · [Build the draft table](experiments/goldcrest-qwen4-2027-01-01/projection/) · [Compare Strata](experiments/goldcrest-qwen4-2027-01-01/STRATA.md)
+[Check the Linux archive](experiments/goldcrest-qwen4-2027-01-01/RELEASE.md) · [Reproduce the result](experiments/goldcrest-qwen4-2027-01-01/REPLAY.md) · [Inspect all 56 experiments](experiments/goldcrest-qwen4-2027-01-01/lab/) · [Build the draft table](experiments/goldcrest-qwen4-2027-01-01/projection/) · [Compare Strata](experiments/goldcrest-qwen4-2027-01-01/STRATA.md)
 
 ## 31 December · 90.17 tok/s across six Qwen4 prompts
 
