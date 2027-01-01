@@ -2,11 +2,17 @@
 
 I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx1151`) and 128 GB of unified memory. This is where I keep the measurements, the scripts to check them and the experiments that made things worse.
 
-**[Download Goldcrest 2026.12.6 for Qwen4](https://github.com/LeoStehlik/goldcrest/releases/tag/v2026.12.6)** · [Flash-Next R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Which model?](#pick-a-model) · [Deployment history](handoff.md)
+**[Download Goldcrest 2027.1.1 for Qwen4](https://github.com/LeoStehlik/goldcrest/releases/tag/v2027.1.1)** · [Flash-Next R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) · [Which model?](#pick-a-model) · [Deployment history](handoff.md)
+
+## 1 January · Goldcrest averages 101 tok/s on Qwen4
+
+[Goldcrest v2027.1.1](experiments/goldcrest-qwen4-2027-01-01/) is 12% faster than the December checkpoint on the six-prompt mix. The four complete passes ranged from 99 to 105 tok/s, including all pauses. With the optional DFlash2 pack, all 12,288 generated token IDs matched ordinary decoding. The 112 quality answers also matched, including the reference errors. The download still defaults to MTP.
+
+[Reproduce the result](experiments/goldcrest-qwen4-2027-01-01/REPLAY.md) · [Inspect all 56 experiments](experiments/goldcrest-qwen4-2027-01-01/lab/) · [Build the draft table](experiments/goldcrest-qwen4-2027-01-01/projection/) · [Compare Strata](experiments/goldcrest-qwen4-2027-01-01/STRATA.md)
 
 ## 31 December · 90.17 tok/s across six Qwen4 prompts
 
-[Tiercel now serves the new DFlash2 profile](experiments/goldcrest-qwen4-2026-12-31/RELEASE.md) with its existing vision helper. The Linux download keeps three-token MTP as its default.
+[The December deployment enabled DFlash2 on Tiercel](experiments/goldcrest-qwen4-2026-12-31/RELEASE.md) with its existing vision helper. The Linux download keeps three-token MTP as its default.
 
 [Goldcrest 2026.12.6 with optional DFlash2](experiments/goldcrest-qwen4-2026-12-31/) generated 512 tokens for each of three prose and three code prompts on Tiercel. All 3,072 token IDs matched ordinary 2026.12.5. The two shortest prompts reached **95.78 tok/s** together. Gufo 0.43.0 reached 91.62 and 81.65 tok/s in two natural-stop runs.
 

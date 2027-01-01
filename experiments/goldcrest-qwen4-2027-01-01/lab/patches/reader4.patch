@@ -1,0 +1,336 @@
+diff --git a/engine/cmake/strata_gpu_engine.cmake b/engine/cmake/strata_gpu_engine.cmake
+index de3fcb09f..212ca73b4 100644
+--- a/engine/cmake/strata_gpu_engine.cmake
++++ b/engine/cmake/strata_gpu_engine.cmake
+@@ -114,6 +114,7 @@ if(STRATA_ENABLE_CUDA OR STRATA_ENABLE_HIP)
+   if(STRATA_ENABLE_HIP)
+     target_sources(strata_kernels PRIVATE
+       src/kernels/cuda/nvfp4_decode_sm120_absent.cpp
++      src/kernels/hip/gold_reader.cu
+       src/kernels/hip/hip_unsloth_wmma.cu
+       src/kernels/hip/hip_unsloth_dp4a.cu)
+   endif()
+diff --git a/engine/src/core/verify.cpp b/engine/src/core/verify.cpp
+index 232d4de2d..f9625ea63 100644
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -215,6 +215,19 @@ bool window_taps(void* w, const std::vector<int>& layers, const float** tap_dev,
+ namespace strata::kernels { bool set_halo_read_original(bool on); }
+ #endif
+ 
++#if defined(STRATA_USE_HIP) && defined(STRATA_HALO_Q4_BUILD)
++namespace strata::core::warm {
++void setup(const WeightTable&);
++void begin(void*);
++void ready(int);
++void end(void*);
++void slot(int);
++void tune();
++}
++#define GC_RX(action) do{ if(lab_read) warm::action; }while(0)
++#else
++#define GC_RX(action) do {} while(0)
++#endif
+ namespace strata::core {
+ namespace {
+ 
+@@ -2270,6 +2283,7 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+     using namespace strata::kernels;
+     last_rec_bitplane_ = -1;
+     const ModelGeometry& g = *g_;
++    const bool lab_read = std::getenv("GC_READER") && !batch_rec_ && ar_on() && lb_==0 && le_==40 && T<=8;
+     const WeightTable& wt = *wt_;
+     SessionState& ss = *ss_;
+     const int64_t N = g.n_embd, HC = g.hc, K = ss.k, C = g.ssm_conv_channels, ZV = g.ssm_value_dim;
+@@ -2851,6 +2865,7 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+             return gr_read(fa, n, xn_ + (size_t) tb * HC * N, cs, (prof_on_ && grp == 0) ? prof_ : nullptr,
+                                 (int) (l * kProfPer + (half == 0 ? 27 : 30)));
+         };
++        GC_RX(slot(l));
+         const bool q8_attn = gr_read_group(0, pending, inj2_, inj_);   // true: xq_ holds mixed's q8_1 (STRATA_QFUSE)
+         // --draft-tap block-input: the tensor this layer's attention reads, after the hyper-connection mix and per-stream norm (gr_read
+         // above, into mixed_) and before any attention kernel - the Qwen4/RadixArk tap.  The default style taps the layer's completed output
+@@ -5847,6 +5862,8 @@ bool Verifier::capture(int T, std::string& err) {
+     cuda_provider::WindowPlan moe_plan;
+     if (!prepare_window(T, false, is_tree, moe_plan, err)) return false;
+ #endif
++    const bool lab_read = std::getenv("GC_READER") && ar_on() && lb_==0 && le_==40 && T<=8;
++    GC_RX(setup(*wt_));
+     if (cudaStreamBeginCapture(cs_, cudaStreamCaptureModeThreadLocal) != cudaSuccess) {
+         err = "verify: begin capture failed";
+         return false;
+@@ -5857,11 +5874,13 @@ bool Verifier::capture(int T, std::string& err) {
+ #endif
+     std::string rerr;
+     tree_rec_ = is_tree;
++
+ #if defined(STRATA_MOE_PROVIDER) && STRATA_MOE_PROVIDER
+     const bool ok = record_window(T, cs_, rerr, moe_plan);
+ #else
+     const bool ok = record_window(T, cs_, rerr);
+ #endif
++    GC_RX(end(cs_));
+     tree_rec_ = false;
+     cudaGraph_t graph = nullptr;
+     const cudaError_t ce = cudaStreamEndCapture(cs_, &graph);
+@@ -6518,6 +6537,9 @@ bool Verifier::run(int T, const int32_t* tokens, int64_t pos0, PoolMultiFn pool,
+         err = "verify: solo run() cannot execute on a metadata-only session (use run_slot_rows)";
+         return false;
+     }
++#if defined(STRATA_USE_HIP) && defined(STRATA_HALO_Q4_BUILD)
++    if(std::getenv("GC_READER")) warm::tune();
++#endif
+     const bool measure = spec_measure_;
+     // Clear this borrow and propagated stage borrows on every exit.
+     struct ProposalBorrow {
+@@ -6734,6 +6756,9 @@ bool Verifier::run(int T, const int32_t* tokens, int64_t pos0, PoolMultiFn pool,
+         cudaGraphExec_t run_exec = has_active_tree()
+             ? (ar_off_ ? exec_tree_nr_[sel_long_][T] : exec_tree_[sel_long_][T])
+             : (ar_off_ ? exec_nr_[sel_long_][T] : exec_[sel_long_][T]);
++#if defined(STRATA_USE_HIP) && defined(STRATA_HALO_Q4_BUILD)
++        if(std::getenv("GC_READER") && ar_on() && lb_==0 && le_==40 && T<=8)warm::begin(cs_);
++#endif
+         launch_o.emplace(run_exec, cs_, device_, threaded_launch,
+                          [this] { (void) release_gpu_waits(5000); });
+         const cudaError_t le = launch_o->status();
+@@ -7021,6 +7046,9 @@ bool Verifier::run(int T, const int32_t* tokens, int64_t pos0, PoolMultiFn pool,
+     trace_ev("SYNC", -1, -1, 0);
+     const cudaError_t se = cudaStreamSynchronize(cs_);
+     trace_ev("SYNCED", -1, -1, (int64_t) se);
++#if defined(STRATA_USE_HIP) && defined(STRATA_HALO_Q4_BUILD)
++    if(std::getenv("GC_READER") && ar_on() && lb_==0 && le_==40 && T<=8)warm::ready(T);
++#endif
+     if (se != cudaSuccess) { err = std::string("verify: ") + cudaGetErrorString(se); return false; }
+     if (handoff_failed(err)) return false;   // a stale hand-off: nothing of this window is used
+     if ((ar_on() || layer_ar_.active) && h_plan_err_ != nullptr && *(volatile uint32_t*) h_plan_err_ != 0) {   // #871: refresh_ar saw the table whole
+diff --git a/engine/src/kernels/cuda/rdna_mmvq.cu b/engine/src/kernels/cuda/rdna_mmvq.cu
+index 56e7e7971..7b3e03bee 100644
+--- a/engine/src/kernels/cuda/rdna_mmvq.cu
++++ b/engine/src/kernels/cuda/rdna_mmvq.cu
+@@ -26,6 +26,9 @@
+ #include "strata/kernels/hip_unsloth_dp4a.hpp"
+ #endif
+ 
++#if defined(STRATA_HALO_Q4_BUILD)
++namespace strata::core::warm { unsigned *pulse(int*); }
++#endif
+ namespace strata::kernels {
+ 
+ bool rdna_q6k_enabled();
+@@ -388,8 +391,10 @@ __device__ __forceinline__ float halo_columns(float* r, int lane) {
+ 
+ template <int T>
+ __global__ void __launch_bounds__(32) halo_q80_columns_kernel(
+-    const Q80* __restrict__ w, const Q81* __restrict__ x, float* __restrict__ y, int nb, int n) {
++    const Q80* __restrict__ w, const Q81* __restrict__ x, float* __restrict__ y, int nb, int n, unsigned* progress, unsigned marker, int trigger) {
+     const int row = blockIdx.x, lane = threadIdx.x;
++    if (row==trigger && lane==0 && progress)
++        atomicMax(progress,marker<<8);
+     const int block = lane >> 2, offset = (lane & 3) * 8;
+     const Q80* wp = w + (size_t) row * nb;
+     constexpr int P = s26ts::pow2_ceil(T);
+@@ -425,7 +430,16 @@ bool halo_q80_columns(const Q80* w, const Q81* x, float* y, int in, int out, int
+     if (!on || !strata::core::halo_q4_fast() ||
+         !((in == 2048 && (out == 4096 || out == 8192 || out == 512)) ||
+           (out == 2048 && (in == 4096 || in == 512)))) return false;
+-#define HALO_COLS(N) case N: halo_q80_columns_kernel<N><<<out, 32, 0, s>>>(w, x, y, in / 32, out); break
++    unsigned* dest=nullptr;
++    int base=0,marker=0,trigger=-1;
++#if defined(STRATA_HALO_Q4_BUILD)
++    if(in==2048 && out==8192){
++        dest=strata::core::warm::pulse(&base); marker=base+2; trigger=out-1024;
++    }else if(in==4096 && out==2048){
++        dest=strata::core::warm::pulse(&base); marker=base+3; trigger=out-256;
++    }
++#endif
++#define HALO_COLS(N) case N: halo_q80_columns_kernel<N><<<out, 32, 0, s>>>(w, x, y, in / 32, out, dest, marker, trigger); break
+     switch (t) {
+         HALO_COLS(1); HALO_COLS(2); HALO_COLS(3); HALO_COLS(4);
+         HALO_COLS(5); HALO_COLS(6); HALO_COLS(7); HALO_COLS(8);
+diff --git a/engine/src/kernels/hip/gold_reader.cu b/engine/src/kernels/hip/gold_reader.cu
+new file mode 100644
+index 000000000..5d71417e0
+--- /dev/null
++++ b/engine/src/kernels/hip/gold_reader.cu
+@@ -0,0 +1,181 @@
++// Narrow verification experiment. All data touched here is immutable model storage.
++#include <hip/hip_runtime.h>
++#include "strata/core/weights.hpp"
++#include <vector>
++#include <cstdlib>
++#include <cstdio>
++#include <cstring>
++#include <algorithm>
++namespace strata::core::warm {
++#define CALL(x) do {auto z=(x);if(z!=hipSuccess){fprintf(stderr,"reader line %d %s\n",__LINE__,hipGetErrorString(z)); std::abort();}}while(0)
++struct Span {
++    const unsigned* a;
++    int count;
++    unsigned tag;
++};
++struct Config {
++    int waves,mask,lead,early;
++};
++struct Pilot {
++    unsigned progress;
++    unsigned sink[128];
++    unsigned groups[162];
++    uint64_t stamps[162];
++    unsigned seen[128], lastseen[128], read[128];
++    int offsets[162];
++    Span work[2048];
++};
++struct State {
++    Pilot* device=nullptr;
++    Config* conf=nullptr;
++    Config* address=nullptr;
++    hipStream_t stream=nullptr;
++    hipEvent_t start=nullptr,finished=nullptr;
++};
++static thread_local State zstate;
++static thread_local int layer=-1;
++void slot(int l){layer=l;}
++unsigned *pulse(int* base) {
++    if(layer<0||!zstate.device)return nullptr;
++    *base=4*layer;
++    return &zstate.device->progress;
++}
++__global__ void point(Pilot* d,unsigned stage,const int* n){
++    if(!threadIdx.x){d->stamps[stage]=wall_clock64();d->groups[stage]=n?*n:0;}
++    if(threadIdx.x==0) __hip_atomic_store(&d->progress,stage*256u+unsigned(n?*n:0),__ATOMIC_RELAXED,__HIP_MEMORY_SCOPE_AGENT);
++}
++__device__ __forceinline__ uint32_t current(Pilot* d) {
++    return __builtin_amdgcn_readfirstlane(__hip_atomic_load(&d->progress,__ATOMIC_RELAXED,__HIP_MEMORY_SCOPE_AGENT));
++}
++__device__ __forceinline__ uint64_t ticks(){return (uint64_t)wall_clock64();}
++__global__ __launch_bounds__(512) void advance(Pilot* d,const Config* cfg) {
++    const int blocks=cfg->waves,mask=cfg->mask,lead=cfg->lead;
++    const int block=blockIdx.x*(blockDim.x>>5)+(threadIdx.x>>5),lane=threadIdx.x&31;
++    if(block>=blocks)return;
++    unsigned sum=0;
++    int last=0;
++    unsigned timeout=0,seen=0,read=0,stop=0;
++    while(last<159){
++        auto poll=ticks();
++        uint32_t status=current(d);
++        int stage=status>>8;
++        while(stage<=last){
++            __builtin_amdgcn_s_sleep(3);
++            status=current(d);stage=status>>8;
++            if(ticks()-poll>300000){timeout=1;break;}
++        }
++        if(timeout||stage>160){stop=stage; break;}
++        last=stage; ++seen;
++        if (lead>0 && stage%4==2) {
++            unsigned wait=lead*100;
++            const auto start=ticks();
++            while(ticks()-start<wait && (int)(current(d)>>8)==stage)__builtin_amdgcn_s_sleep(3);
++        }
++        for(int k=d->offsets[stage-1];k<d->offsets[stage];k++){
++            if((int)(current(d)>>8)>stage)break;
++            Span w=d->work[k];
++            if(!(mask&w.tag))continue;
++            int len=w.count;
++            int pos=(block*32+lane);
++            const int stride=blocks*32;
++            for(int i=pos;i<len;i+=stride*16){
++                unsigned acc=0;
++#pragma unroll
++                for(int u=0;u<16;u++){
++                    int j=i+u*stride;
++                    if(j<len)acc+=w.a[j*16];
++                }
++                sum+=acc;read+=min(16,(len-1-i)/stride+1);
++                if((int)(current(d)>>8)>stage)break;
++            }
++        }
++    }
++    if(!lane){d->groups[block]=stop;d->sink[block]=sum;d->lastseen[block]=last+timeout*256;d->seen[block]=seen;d->read[block]=read;}
++}
++void tune() {
++    auto& p=zstate;
++    if(!p.conf)return;
++    Config v={32,24,0,2};
++    if(FILE* f=std::fopen("read.cfg","r")) {
++        int ok=fscanf(f,"%d%d%d%d",&v.waves,&v.mask,&v.lead,&v.early);
++        fclose(f); if(ok!=4||v.waves<0||v.waves>128||v.early<0||v.early>16||v.lead<0||v.lead>512)std::abort();
++    }
++    if(memcmp(&v,p.conf,sizeof(v))) {
++        memcpy(p.conf,&v,sizeof(v));
++        fprintf(stderr,"GC reader %d waves mask %d lead %d early %d\n",v.waves,v.mask,v.lead,v.early);
++    }
++}
++void setup(const WeightTable& wt){
++    auto& p=zstate;
++    if(p.device)return;
++    CALL(hipMalloc((void**)&p.device,sizeof(Pilot)));
++    CALL(hipHostMalloc((void**)&p.conf,sizeof(Config),hipHostMallocMapped));
++    CALL(hipHostGetDevicePointer((void**)&p.address,p.conf,0));
++    if(getenv("GC_QMASK")){
++        uint32_t mask[2]={0xffffffff,0xff};
++        CALL(hipExtStreamCreateWithCUMask(&p.stream,2,mask));
++    }else CALL(hipStreamCreateWithPriority(&p.stream,hipStreamNonBlocking,-1));
++    CALL(hipEventCreateWithFlags(&p.start,hipEventDisableTiming));CALL(hipEventCreateWithFlags(&p.finished,hipEventDisableTiming));
++    Pilot plan{};
++    int n=0;
++    size_t size=0;
++    for(int l=0;l<40;l++){
++        auto add=[&](int layer,const char* key,unsigned tag,size_t cap=0){
++            auto name=std::string("blk.")+std::to_string(layer)+"."+key+".weight";
++            auto w=wt.find(name);
++            if(!w)return;
++            const void* ptr=w->hc_q8?w->hc_q8:w->native_data?w->native_data:w->data;
++            size_t b=w->hc_q8?(w->elements/32*34):w->native_data?w->native_bytes:w->bytes;
++            if(!ptr ||b==0||b>32u*1024*1024||(uintptr_t(ptr)%4))std::abort();
++            if(cap&&b>cap)b=cap;
++            if(n>=2048)std::abort();
++            plan.work[n++]={(const unsigned*)ptr,int(b/64),tag};
++            if(tag<32)size+=b;
++        };
++        plan.offsets[4*l]=n;
++        add(l,"hc_attn_down",1);add(l,"hc_attn_up",1);
++        add(l,"attn_k",4);add(l,"attn_v",4);add(l,"indexer.k_proj",4);add(l,"indexer.q_proj",4);
++        add(l,"attn_gate",4);add(l,"attn_qkv",2);add(l,"attn_q",2);
++        plan.offsets[4*l+1]=n;
++        add(l,"ssm_out",8);add(l,"attn_output",8);
++        add(l,"hc_ffn_down",16);add(l,"hc_ffn_up",16);
++        plan.offsets[4*l+2]=n;
++        add(l,"ffn_gate_inp",16);add(l,"ffn_gate_shexp",16);add(l,"ffn_up_shexp",16);add(l,"ffn_down_shexp",16);
++        plan.offsets[4*l+3]=n;
++        if(l+1<40){
++            add(l+1,"hc_attn_down",1);add(l+1,"hc_attn_up",1);
++            add(l+1,"attn_qkv",32);add(l+1,"attn_q",32);
++        }
++        plan.offsets[4*l+4]=n;
++    }
++    fprintf(stderr,"GC reader %d spans %.3f MiB\n",n,size/1048576.);
++    CALL(hipMemcpy(p.device,&plan,sizeof(plan),hipMemcpyHostToDevice));
++    *p.conf={-1,0,0,0};tune();
++}
++void mark(void* cs,int stage,const int* groups){
++    if(!zstate.device)return;
++    point<<<1,32,0,(hipStream_t)cs>>>(zstate.device,stage,groups);
++}
++void begin(void* cs) {
++    auto& p=zstate;
++    if(!p.device || !p.conf->waves)return;
++    mark(p.stream,0,nullptr);
++    const int per=std::max(1,p.conf->early);
++    advance<<<(p.conf->waves+per-1)/per,32*per,0,p.stream>>>(p.device,p.address);
++}
++void end(void* cs){ slot(-1); mark(cs,161,nullptr); }
++void ready(int t) {
++    auto& p=zstate;if(!p.device)return;
++    if(p.conf->waves)CALL(hipStreamSynchronize(p.stream));
++    static int i=0;
++    ++i;
++    if(!getenv("GC_STAMPS"))return;
++    Pilot v;
++    CALL(hipMemcpy(&v,p.device,offsetof(Pilot,offsets),hipMemcpyDeviceToHost));
++    int seen=0,total=0,fail=0;
++    for(int b=0;b<p.conf->waves;b++){
++        seen+=v.seen[b];total+=v.read[b];fail+=v.lastseen[b]>200;
++    }
++    fprintf(stderr,"STAMP %d t %d waves %d seen %.2f MiB %.2f failed %d last %d stop %u\n",i,t,p.conf->waves,seen/(float)(p.conf->waves?p.conf->waves:1),total/512.,fail,v.lastseen[0],v.groups[0]);
++}
++}

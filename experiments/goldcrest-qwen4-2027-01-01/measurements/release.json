@@ -1,0 +1,60 @@
+{
+  "version": "2027.1.1",
+  "engine": "b5726838c66b1706b148e7fdbe2348ec7f27c0c0",
+  "binary": "d2f56a39518d026e82213b270108e2a6c849e5ac2d2c0d43a6fec333dc9764eb",
+  "target": "gfx1151",
+  "model": "Qwen4-35B-A3B",
+  "drafter": {
+    "pack_sha256": "5998c27230a728413d0011a3f9522ea9f856b1ccd8d7f078c4a3335b62ff008b",
+    "vocab_sha256": "babbc134538fd9a85f9ee812cdcf51c910ea324d7acf94a94cc1afee981617d9",
+    "env": {
+      "GOLDCREST_Q4_DFLASH2": "1",
+      "GOLDCREST_Q4_DECODE": "1",
+      "GOLDCREST_EXPERT_DOWN": "1",
+      "GOLDCREST_ROWS": "1",
+      "STRATA_SH_STREAM": "1",
+      "STRATA_VERIFY_EARLY_PLE_FLAG": "1",
+      "STRATA_FUSE_HITS": "1",
+      "STRATA_FUSE_WAIT": "1",
+      "STRATA_SIDE_MIXER": "2",
+      "STRATA_VERIFY_QDEDUP": "1",
+      "STRATA_KQP_AMD_BATCH": "0",
+      "STRATA_KQP_AMD_DEC": "1",
+      "STRATA_KQP_AMD_WMMA_DENSE": "0",
+      "STRATA_KQP_STRIX": "1",
+      "STRATA_KQP_STRIX_EXACT": "1",
+      "STRATA_UBTREE": "1",
+      "GOLDCREST_Q4_SUSTAIN": "1",
+      "DEBUG_HIP_GRAPH_SEGMENT_SCHEDULING": "2"
+    },
+    "projection_sha256": "2671958e5e6c95614bc1e19c9335173bb055f2b1d6d401f41ce06e98a2bc4c3a",
+    "projection_bytes": 14902912,
+    "projection": "data/qwen4-draft-r256.bin"
+  },
+  "helper": "4428e1c92183f3f1c101676d0d98be0487e5db86c2db4ff1222b6f107773cabb",
+  "launcher": "539b04177742d15f8e0572b89933e939bfd8400fb2a99bcf19a105a1c89dc380",
+  "ctest": [
+    "hip_halo_inject_parity",
+    "hip_halo_inject_verify",
+    "hip_halo_q8_parity",
+    "hip_halo_gates_parity",
+    "hip_halo_down_parity",
+    "hip_halo_down_verify",
+    "hip_select_long_parity",
+    "hip_select_long_parity_n3",
+    "hip_attn_v3_parity_0",
+    "hip_attn_v3_parity_1"
+  ],
+  "selftests": [
+    "gdn_parity --selftest",
+    "gr_parity --selftest"
+  ],
+  "sha256": {
+    "rounds": "9db9da2d2e2659e35a96588ec285c73ffd1581ea13d465b412957e211d5de334",
+    "quality": "371679e790b4e559c3de257ecc115c28e899909468759be78d2aec42e92c57d8",
+    "scores": "76919dca9ab37f1cac1c452cceeaa3fd1364e7ff8d29982bc3dc7001e4442f67",
+    "sessions": "8b6262b1051458c6463bab0f79f8568ad2a0d64ff6917a2efdd0e3215941957a",
+    "other": "70dae6a09acd3b3a7cd20f44b0e2d97d53d803be518c98dbed09b0922b141ddd",
+    "timing": "8dbdb93acc596ef50acab7717af7d16eeb59e892d111990dfb130950fbe9c455"
+  }
+}
