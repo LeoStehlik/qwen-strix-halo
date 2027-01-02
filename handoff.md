@@ -4,6 +4,12 @@
 
 The canonical repository is [LeoStehlik/qwen-strix-halo](https://github.com/LeoStehlik/qwen-strix-halo), branch `main`. The 16 December rename preserved the history, evidence paths and service names. The checkout directory on a working machine can stay as it is.
 
+## January 2 · Goldcrest v2027.1.2 for Qwen3.8 Flash-Next
+
+[Linux release](https://github.com/LeoStehlik/goldcrest/releases/tag/v2027.1.2) · [Package and serving checks](experiments/goldcrest-flash-next-2027-01-02/RELEASE.md) · [Measurements](experiments/goldcrest-flash-next-2027-01-02/) · [Qwen4 v2027.1.1](https://github.com/LeoStehlik/goldcrest/releases/tag/v2027.1.1)
+
+The new Linux archive targets Flash-Next with two passes and the UD-Q4_K_XL weights. Use `--fast-decode` for the measured path. We checked both launch modes and optional still images on a local server. The public download matched the final local package byte for byte. This release keeps Qwen4 on its own v2027.1.1 worker.
+
 ## January 1 · Goldcrest Qwen4 2027.1.1 released
 
 [Linux release](https://github.com/LeoStehlik/goldcrest/releases/tag/v2027.1.1) · [Package and serving checks](experiments/goldcrest-qwen4-2027-01-01/RELEASE.md) · [Measurements](experiments/goldcrest-qwen4-2027-01-01/) · [Installation](https://github.com/LeoStehlik/goldcrest/blob/v2027.1.1/docs/QWEN4_SUSTAIN.md)

@@ -1,0 +1,16 @@
+{
+  "name": "goldcrest-v2027.1.2-gfx1151-qwen3.8-flash-next-t2.tar.gz",
+  "tag": "v2027.1.2",
+  "title": "Goldcrest v2027.1.2 · Qwen3.8 Flash-Next",
+  "commit": "15918f3fda38fef4fa5265330a1055a8290884e6",
+  "bytes": 64416645,
+  "checksummed_files": 1237,
+  "sha256": "ec8989bff1b83fbccb13cbff17c7a2d1abf23488625bbbe12fd8d814c5c36b26",
+  "scripts": {
+    "start.py": "444fc2f3f21fbea677810cfa09832b244349ef12e53680016e5f4dfcf3f1d32b",
+    "tools/tiercel/flash_next.py": "7869797dba50c5ab60cbced0e9be9fcd4b06d640d13d437a799590b40544a216",
+    "tools/tiercel/flash_next_results.py": "b19df665cb69ee7e2f82f81775efd72c060db209b1c5ce5452342be268cd1f71",
+    "tools/tiercel/flash_next_images.py": "4277d92964d592869e5d2aea1c25620fd2826405d2a1f6fb798f9135f92b3c27",
+    "tools/tiercel/bench_decode.py": "4428e1c92183f3f1c101676d0d98be0487e5db86c2db4ff1222b6f107773cabb"
+  }
+}

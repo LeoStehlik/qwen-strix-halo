@@ -8,7 +8,7 @@ I run Qwen on **Tiercel**, an AMD Ryzen AI Max+ 395 with a Radeon 8060S (`gfx115
 
 On the six-prompt mix, [Goldcrest v2027.1.2](experiments/goldcrest-flash-next-2027-01-02/) averaged **43 generated tokens/s** against **34 tok/s** for [R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2). Prose averaged 32 tok/s and code 65 tok/s. All 6,144 tokens across both prompt orders matched ordinary two-pass decoding. We kept the tiled adapter and changed how the draft proposes tokens and how the target checks them.
 
-Use `--fast-decode` for this result. The [Qwen4 worker](https://github.com/LeoStehlik/goldcrest/releases/tag/v2027.1.1) has its own release. [Install Flash-Next](https://github.com/LeoStehlik/goldcrest/blob/v2027.1.2/docs/FLASH_NEXT_DECODE.md) · [Repeat the comparison](experiments/goldcrest-flash-next-2027-01-02/REPLAY.md) · [Check output agreement](experiments/goldcrest-flash-next-2027-01-02/checks/) · [See the experiments](experiments/goldcrest-flash-next-2027-01-02/lab/)
+Use `--fast-decode` for this result. The [Qwen4 worker](https://github.com/LeoStehlik/goldcrest/releases/tag/v2027.1.1) has its own release. [Install Flash-Next](https://github.com/LeoStehlik/goldcrest/blob/v2027.1.2/docs/FLASH_NEXT_DECODE.md) · [Check the Linux archive](experiments/goldcrest-flash-next-2027-01-02/RELEASE.md) · [Repeat the comparison](experiments/goldcrest-flash-next-2027-01-02/REPLAY.md) · [Check output agreement](experiments/goldcrest-flash-next-2027-01-02/checks/) · [See the experiments](experiments/goldcrest-flash-next-2027-01-02/lab/)
 
 ## 1 January · Goldcrest averages 101 tok/s on Qwen4
 

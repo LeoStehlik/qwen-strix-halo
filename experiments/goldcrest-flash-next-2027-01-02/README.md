@@ -1,6 +1,6 @@
 # Qwen3.8 Flash-Next · Goldcrest v2027.1.2
 
-[Linux release](https://github.com/LeoStehlik/goldcrest/releases/tag/v2027.1.2) · [Install and enable fast decoding](https://github.com/LeoStehlik/goldcrest/blob/v2027.1.2/docs/FLASH_NEXT_DECODE.md) · [Reproduce the measurements](REPLAY.md) · [Check the answers](checks/) · [Earlier builds and experiments](lab/)
+[Linux release](https://github.com/LeoStehlik/goldcrest/releases/tag/v2027.1.2) · [Package checks](RELEASE.md) · [Install and enable fast decoding](https://github.com/LeoStehlik/goldcrest/blob/v2027.1.2/docs/FLASH_NEXT_DECODE.md) · [Reproduce the measurements](REPLAY.md) · [Check the answers](checks/) · [Earlier builds and experiments](lab/)
 
 **On one 128 GB Ryzen AI Max+ 395, Goldcrest averaged 42.966 generated tokens/s, up 27.589% from 33.675 on [Flash-Next R2.2](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2).** The change varied by task. Prose reached 32.036 tok/s and code 65.213 tok/s. The fast worker matched ordinary two-pass decoding on all **6,144 generated tokens** in the timed comparison.
 
