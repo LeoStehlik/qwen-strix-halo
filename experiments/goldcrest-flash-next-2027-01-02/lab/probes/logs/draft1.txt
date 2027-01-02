@@ -1,0 +1,36 @@
+START 0 000
+976 rounds, 3651.0 ms recorded draft time, 3889.4 ms total (includes all transfers and capture)
+strata dflash2: timing b1=976 rds 3.733 ms_gpu/rd (wall 3.741 ms/rd), eagle_b2=0 rds 0.000 ms_gpu/call, 2br=0 rds 0.000 ms_gpu/call (total_gpu 3.733 ms/rd)
+3cca7a9a43dd851b717ba7f9cb21bd8cd61891eb6c5d23579e38a5de0ea5b14b  results
+START 1 001
+976 rounds, 2199.7 ms recorded draft time, 2370.2 ms total (includes all transfers and capture)
+strata dflash2: timing b1=976 rds 2.247 ms_gpu/rd (wall 2.254 ms/rd), eagle_b2=0 rds 0.000 ms_gpu/call, 2br=0 rds 0.000 ms_gpu/call (total_gpu 2.247 ms/rd)
+fad7902087bb668819de3432b5068499b7c1601f9b6e7e1192774b75e40d05ca  results
+START 2 101
+976 rounds, 2116.1 ms recorded draft time, 2284.9 ms total (includes all transfers and capture)
+strata dflash2: timing b1=976 rds 2.161 ms_gpu/rd (wall 2.168 ms/rd), eagle_b2=0 rds 0.000 ms_gpu/call, 2br=0 rds 0.000 ms_gpu/call (total_gpu 2.161 ms/rd)
+fad7902087bb668819de3432b5068499b7c1601f9b6e7e1192774b75e40d05ca  results
+START 3 011
+976 rounds, 2029.1 ms recorded draft time, 2181.3 ms total (includes all transfers and capture)
+strata dflash2: timing b1=976 rds 2.072 ms_gpu/rd (wall 2.079 ms/rd), eagle_b2=0 rds 0.000 ms_gpu/call, 2br=0 rds 0.000 ms_gpu/call (total_gpu 2.072 ms/rd)
+fad7902087bb668819de3432b5068499b7c1601f9b6e7e1192774b75e40d05ca  results
+START 4 021
+976 rounds, 1998.6 ms recorded draft time, 2177.4 ms total (includes all transfers and capture)
+strata dflash2: timing b1=976 rds 2.041 ms_gpu/rd (wall 2.048 ms/rd), eagle_b2=0 rds 0.000 ms_gpu/call, 2br=0 rds 0.000 ms_gpu/call (total_gpu 2.041 ms/rd)
+fad7902087bb668819de3432b5068499b7c1601f9b6e7e1192774b75e40d05ca  results
+START 5 121
+976 rounds, 1920.1 ms recorded draft time, 2105.8 ms total (includes all transfers and capture)
+strata dflash2: timing b1=976 rds 1.961 ms_gpu/rd (wall 1.967 ms/rd), eagle_b2=0 rds 0.000 ms_gpu/call, 2br=0 rds 0.000 ms_gpu/call (total_gpu 1.961 ms/rd)
+fad7902087bb668819de3432b5068499b7c1601f9b6e7e1192774b75e40d05ca  results
+START 6 111
+976 rounds, 1954.0 ms recorded draft time, 2109.5 ms total (includes all transfers and capture)
+strata dflash2: timing b1=976 rds 1.995 ms_gpu/rd (wall 2.002 ms/rd), eagle_b2=0 rds 0.000 ms_gpu/call, 2br=0 rds 0.000 ms_gpu/call (total_gpu 1.995 ms/rd)
+fad7902087bb668819de3432b5068499b7c1601f9b6e7e1192774b75e40d05ca  results
+START 7 001
+976 rounds, 2200.0 ms recorded draft time, 2368.9 ms total (includes all transfers and capture)
+strata dflash2: timing b1=976 rds 2.247 ms_gpu/rd (wall 2.254 ms/rd), eagle_b2=0 rds 0.000 ms_gpu/call, 2br=0 rds 0.000 ms_gpu/call (total_gpu 2.247 ms/rd)
+fad7902087bb668819de3432b5068499b7c1601f9b6e7e1192774b75e40d05ca  results
+START 8 000
+976 rounds, 3629.2 ms recorded draft time, 3805.0 ms total (includes all transfers and capture)
+strata dflash2: timing b1=976 rds 3.711 ms_gpu/rd (wall 3.718 ms/rd), eagle_b2=0 rds 0.000 ms_gpu/call, 2br=0 rds 0.000 ms_gpu/call (total_gpu 3.711 ms/rd)
+3cca7a9a43dd851b717ba7f9cb21bd8cd61891eb6c5d23579e38a5de0ea5b14b  results

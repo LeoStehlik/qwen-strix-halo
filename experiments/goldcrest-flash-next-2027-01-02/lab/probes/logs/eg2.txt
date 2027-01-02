@@ -1,0 +1,3 @@
+hash b5542b0532702d98
+layer  1 12     /7      G 28 T 2 | mode -1: all   454.1 us  gu   234.6 us (220 GB/s)  down  185.2 us (186 GB/s) | mode 8: all   456.8 us  gu   235.3 us (219 GB/s)  down  185.8 us (185 GB/s) | bitwise equal
+native_expert_bench: 0 differing

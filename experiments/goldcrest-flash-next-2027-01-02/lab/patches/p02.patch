@@ -1,0 +1,1588 @@
+diff --git a/engine/CMakeLists.txt b/engine/CMakeLists.txt
+index 8e3c00296..068009ae7 100644
+--- a/engine/CMakeLists.txt
++++ b/engine/CMakeLists.txt
+@@ -60,6 +60,9 @@ if(STRATA_NVME_L3 AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
+     target_compile_definitions(strata_session_io INTERFACE STRATA_SESSION_URING)
+   endif()
+ endif()
++if(GOLDCREST_FLASH_T2 AND (NOT STRATA_NVME_L3 OR NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT OpenSSL_Crypto_FOUND))
++  message(FATAL_ERROR "GOLDCREST_FLASH_T2 needs Linux, STRATA_NVME_L3 and OpenSSL Crypto to verify the projection")
++endif()
+ add_compile_definitions(STRATA_VERSION="${PROJECT_VERSION}")
+ include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/strata_symbols.cmake)   # -DSTRATA_KEEP_SYMBOLS=ON: host debug information, same machine code (release scripts keep the symbol files)
+ # issue #31: release builds keep a PDB beside the exe (not shipped in it), so a minidump from a stalled engine can
+diff --git a/engine/cmake/strata_geometry.cmake b/engine/cmake/strata_geometry.cmake
+index 34becb0a0..97dd708e4 100644
+--- a/engine/cmake/strata_geometry.cmake
++++ b/engine/cmake/strata_geometry.cmake
+@@ -36,6 +36,15 @@ endif()
+ # Qwen4 Lite uses the upstream dual-coda adapter. Tiercel also supports the gated-workspace
+ # adapter on Flash-Next HIP; the switch permits a baseline build from the same source.
+ option(STRATA_FLASH_NEXT_HIP_LOOP "Compile the Flash-Next recurrent adapter on HIP" ON)
++option(GOLDCREST_FLASH_T2 "Build the optional gfx1151 Flash-Next T2 decoder" OFF)
++if(GOLDCREST_FLASH_T2)
++  if(NOT STRATA_ENABLE_HIP OR NOT STRATA_FLASH_NEXT_HIP_LOOP OR STRATA_GEOMETRY_FILE OR
++     NOT STRATA_GEOMETRY STREQUAL "flash_next" OR NOT CMAKE_HIP_ARCHITECTURES STREQUAL "gfx1151")
++    message(FATAL_ERROR "GOLDCREST_FLASH_T2 needs flash_next, the HIP loop adapter and gfx1151")
++  endif()
++  add_compile_definitions(GOLDCREST_FLASH_T2_BUILD=1)
++endif()
++
+ set(STRATA_WITH_LOOP_BUILD OFF)
+ if(NOT STRATA_GEOMETRY_FILE AND (STRATA_GEOMETRY STREQUAL "q4_lite" OR
+    (STRATA_GEOMETRY STREQUAL "flash_next" AND STRATA_ENABLE_HIP AND STRATA_FLASH_NEXT_HIP_LOOP)))
+diff --git a/engine/include/strata/core/flash_t2.hpp b/engine/include/strata/core/flash_t2.hpp
+new file mode 100644
+index 000000000..95ef8a28b
+--- /dev/null
++++ b/engine/include/strata/core/flash_t2.hpp
+@@ -0,0 +1,32 @@
++// Single-worker, two-pass Flash-Next on gfx1151. The host enables this only
++// after checking the serve options. Device kernels are selected at capture.
++#pragma once
++
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++namespace strata::core::flash {
++
++inline bool enabled = false;
++
++// Short prompts use the original eight-row BLAS graph. For verification,
++// width eight must accumulate in the same order as widths one through seven.
++enum class Phase { normal, read, decode };
++inline thread_local Phase phase = Phase::normal;
++struct Scope {
++    Phase saved = phase;
++    explicit Scope(Phase next) { phase = next; }
++    ~Scope() { phase = saved; }
++    Scope(const Scope&) = delete;
++    Scope& operator=(const Scope&) = delete;
++};
++
++inline bool aligned() { return enabled && phase == Phase::decode; }
++
++inline constexpr int vocabulary = 248320;
++inline constexpr int rank = 256;
++inline constexpr int blocks = 2560 / 32;
++inline constexpr int candidates = 4;
++inline constexpr int entries = candidates * (vocabulary / 256);
++static_assert(vocabulary % 256 == 0 && entries == 3880);
++
++} // namespace strata::core::flash
++#endif
+diff --git a/engine/include/strata/core/verify.hpp b/engine/include/strata/core/verify.hpp
+index 4aa8d45b0..c7d17e321 100644
+--- a/engine/include/strata/core/verify.hpp
++++ b/engine/include/strata/core/verify.hpp
+@@ -943,6 +943,12 @@ private:
+     // Resident prompt windows with the reference arithmetic, never used for decoding.
+     cudaGraphExec_t prompt_exec_[2][9] = {};
+     bool prompt_launched_[2][9] = {};
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++    // Only the eight-row T2 prompt graph differs from its decode graph.
++    // Keep a second copy for temporary loss of expert residency.
++    cudaGraphExec_t flash_prompt_nr_[2] = {};
++    bool flash_launched_nr_[2] = {};
++#endif
+     size_t drop_prompt_graphs();
+ #endif
+     const strata::spec::TreePlan* active_tree_ = nullptr;
+diff --git a/engine/include/strata/kernels/halo_history.hpp b/engine/include/strata/kernels/halo_history.hpp
+index 6a0a386cf..91e71211b 100644
+--- a/engine/include/strata/kernels/halo_history.hpp
++++ b/engine/include/strata/kernels/halo_history.hpp
+@@ -1,5 +1,8 @@
+ #pragma once
+ #include "strata/core/halo_q4.hpp"
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++#include "strata/core/flash_t2.hpp"
++#endif
+ #include <cstdint>
+ #include <cstdlib>
+ 
+@@ -14,9 +17,28 @@ struct alignas(64) HaloHistory {
+     float change[15][128];
+ };
+ 
++// Only one of these two geometries is compiled in a worker. Flash-Next
++// revisits twelve of its 36 recurrent layers on the second pass.
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++inline constexpr int kHistoryHeads = 48;
++inline constexpr int kHistoryLayers = 36 + 12;
++inline int halo_history_limit() { return ::strata::core::flash::enabled ? 8 : 0; }
++
++void flash_history_conv(float* bank, int64_t stride, const float* qkv, int max_t,
++                        const int32_t* keep, void* stream);
++void flash_history_verify(float* bank, const float* h, const float* gate, const float* beta, float* y,
++                          int T, float* saved, const float* z, const float* gamma, float eps, void* xq,
++                          void* records, void* stream);
++void flash_history_accept(float* bank, int64_t stride, const float* qkv, const float* h,
++                          const float* gate, const float* saved, int max_t, const int32_t* keep,
++                          void* records, void* stream);
++#else
++inline constexpr int kHistoryHeads = 32;
++inline constexpr int kHistoryLayers = 30;
+ inline int halo_history_limit() {
+     return ::strata::core::halo_q4_sustained() ? 8 : 0;
+ }
++#endif
+ 
+ void halo_history_finish(float* bank, int64_t stride, void* records, int layers, void* stream);
+ void halo_history_verify(float* bank, const float* h, const float* gate, const float* beta,
+diff --git a/engine/src/core/dflash2.cpp b/engine/src/core/dflash2.cpp
+index 6a932f59c..6e0f90704 100644
+--- a/engine/src/core/dflash2.cpp
++++ b/engine/src/core/dflash2.cpp
+@@ -1,4 +1,9 @@
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++#include "strata/core/flash_t2.hpp"
++#include "strata/core/conversation_file.hpp"
++#include <exception>
++#endif
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+ namespace strata::kernels { int halo_ring_mode(); }
+ #endif
+ // src/core/dflash2.cpp - see include/strata/core/dflash2.hpp.
+@@ -54,6 +59,9 @@ namespace strata::kernels { int halo_ring_mode(); }
+ #include <numeric>
+ namespace strata::kernels {
+ void halo_joint_pick(const float*,const float*,const int*,const void*,const void*,const int*,int*,float*,const float*,void*,void*);
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++void halo_flash_project(const void*, const void*, const void*, float*, float*, void*, float*, int*);
++#endif
+ void halo_draft_prepare(const void*, void*, int, int);
+ bool halo_draft_project(const void*, const void*, const void*, float*, float*, int, int, void*, const int32_t*, float*, int*, int, int, int);
+ }
+@@ -595,7 +603,7 @@ bool Dflash2Drafter::alloc(std::string& err) {
+     ring_bf16_ = kernels::df2_bf16_ring_supported() ||
+                  (!strata::core::kqp_strix_active() && r9700_q4_draft_part("STRATA_R9700_Q4_DF2_SPARSE_KV", true));
+     bool compact_ring = ring_bf16_;
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+     compact_ring = compact_ring || kernels::halo_ring_mode();
+ #endif
+     const size_t ring_bytes = (size_t) kRing * (size_t) NKV_ * (size_t) HD_ * (compact_ring ? sizeof(uint16_t) : sizeof(float));
+@@ -936,6 +944,47 @@ bool Dflash2Drafter::bind(const WeightTable& wt, const NativeHead* head, const s
+     }
+ #endif
+     if (!bind_raw(embed, hw, eff_head_type, head_rows, vocab, err)) return false;
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++    if (flash::enabled) {
++        constexpr size_t bytes = flash::rank * flash::blocks * 34 + flash::vocabulary * (flash::rank / 32) * 18;
++        constexpr size_t scratch = 7 * (flash::vocabulary + 2 * flash::entries) * sizeof(float);
++        static_assert(bytes == 36454400);
++        const char* path = std::getenv("GOLDCREST_FLASH_PROJECTION");
++        if (!path || !*path || draft_screen_ || N_ != 2560 || head_type_ != GGML_Q8_0 || !head_native ||
++            n_dvocab_ != flash::vocabulary || dvocab_ || rank_ != flash::rank || ndraft_ != 7 || !q4_) {
++            err = "Flash-Next T2 needs the rank-256 projection, native Q8_0 head and seven Q4_0 drafts";
++            return false;
++        }
++        std::vector<uint8_t> data(bytes);
++        auto* fp = std::fopen(path, "rb");
++        if (!fp) { err = "cannot open GOLDCREST_FLASH_PROJECTION"; return false; }
++        const bool ok = std::fread(data.data(), 1, bytes, fp) == bytes && std::fgetc(fp) == EOF && !std::ferror(fp);
++        std::fclose(fp);
++        constexpr SessionDigest expected = {
++            0x6b, 0x56, 0xfc, 0x59, 0x1a, 0x7d, 0xb0, 0x57,
++            0xc5, 0x4e, 0x8c, 0x3d, 0x7c, 0x1a, 0x8d, 0x49,
++            0xe3, 0x9b, 0xa8, 0xfd, 0x48, 0x91, 0xb7, 0x12,
++            0x73, 0xc5, 0x49, 0x12, 0x08, 0x1d, 0x2c, 0x22
++        };
++        try {
++            if (!ok || session_sha256(data.data(), bytes) != expected) {
++                err = "Flash-Next T2 projection size or SHA-256 mismatch";
++                return false;
++            }
++        } catch (const std::exception& e) {
++            err = e.what();
++            return false;
++        }
++        if (cudaMalloc((void**) &draft_screen_, bytes) != cudaSuccess ||
++            cudaMalloc((void**) &draft_estimates_, scratch) != cudaSuccess ||
++            cudaMemcpy(draft_screen_, data.data(), bytes, cudaMemcpyHostToDevice) != cudaSuccess) {
++            err = "Flash-Next T2 projection could not be uploaded";
++            return false;
++        }
++        vram_ += bytes + scratch;
++        std::fprintf(stderr, "Goldcrest: Flash-Next T2 rank-256 draft, 248320 rows screened, 3880 re-scored in Q8_0\n");
++    }
++#endif
+ #if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+     if (strata::core::halo_q4_dflash2() && strata::core::kqp_strix_active() && !draft_screen_ &&
+         N_ == 2048 && head_type_ == GGML_Q8_0 && n_dvocab_ >= 8192 && n_dvocab_ <= 248320) {
+@@ -1165,6 +1214,16 @@ bool Dflash2Drafter::record_block(cudaStream_t cs, std::string& err, bool rope)
+             const int sparse = projected ? 2 : 0;
+             const int rank = projected ? 256 : 0;
+             const int policy = projected ? 5 : 2;
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++            if (flash::enabled && draft_screen_) {
++                if (tree_mode_ || tree16_mode_ || ndraft_ != 7) {
++                    err = "Flash-Next T2 needs a seven-position linear draft";
++                    return false;
++                }
++                halo_flash_project(head_w_, draft_screen_, xq_, draft_estimates_, logits_, cs, topval_, toptok_);
++                sparse_done = true;
++            } else
++#endif
+             if (draft_screen_ && ndraft_ == 7 &&
+                 halo_draft_project(head_w_, draft_screen_, xq_, draft_estimates_, logits_, (int)n_dvocab_,
+                                    screen_stride_,cs,dvocab_,topval_,toptok_,sparse,rank,policy)) {
+@@ -1186,7 +1245,7 @@ bool Dflash2Drafter::record_block(cudaStream_t cs, std::string& err, bool rope)
+         const auto& pred_t = find("candidate_selector.predecessor_codebook");
+         const auto& succ_t = find("candidate_selector.successor_codebook");
+         const bool cb_q4 = pred_t.dtype == "q4_0";
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+         if (draft_screen_ && tree_mode_ && !tree16_mode_ && tree_sink_ && cb_q4 &&
+             ndraft_==7 && rank_==256 && ::strata::core::halo_q4_sustained()) {
+             static_assert(kDf2TopK==16 && kDf2TopBlocks>=64);
+@@ -1335,7 +1394,7 @@ bool Dflash2Drafter::copy_state_from(Dflash2Drafter& src, std::string& err) {
+     const OnDevice on_device(device_);
+     if (cudaStreamSynchronize(src.cs_) != cudaSuccess || cudaStreamSynchronize(cs_) != cudaSuccess) { err = "dflash2: sync before a state copy"; return false; }
+     bool compact_ring = ring_bf16_;
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+     compact_ring = compact_ring || kernels::halo_ring_mode();
+ #endif
+     const size_t ring_bytes = (size_t) kRing * (size_t) NKV_ * (size_t) HD_ * (compact_ring ? sizeof(uint16_t) : sizeof(float));
+@@ -2524,7 +2583,7 @@ bool Dflash2Drafter::debug_ring(std::vector<float>& kv, std::vector<int64_t>& ta
+     kv.resize((size_t) L_ * 2 * per);
+     tags.resize((size_t) kRing);
+     if (cudaDeviceSynchronize() != cudaSuccess) { err = "dflash2: debug ring sync"; return false; }
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+     if (!ring_bf16_ && kernels::halo_ring_mode()) {
+         std::vector<_Float16> tmp(per);
+         for (int l = 0; l < L_; ++l) for (int k = 0; k < 2; ++k) {
+diff --git a/engine/src/core/session.cpp b/engine/src/core/session.cpp
+index 594f5f027..daf7d5dab 100644
+--- a/engine/src/core/session.cpp
++++ b/engine/src/core/session.cpp
+@@ -1,4 +1,4 @@
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+ #include "strata/kernels/halo_history.hpp"
+ #endif
+ // src/core/session.cpp - one token through all 48 layers.  See the header for why the graphs are per-layer.
+@@ -454,7 +454,7 @@ bool session_init_meta(const ModelGeometry& g, int64_t max_cells, int64_t k, Ses
+ }
+ 
+ bool SessionState::init_gdn_deferred(const ModelGeometry& g, int device, std::string& error) {
+-#if defined(STRATA_GPU_METAL) || (defined(STRATA_USE_HIP) && (!defined(STRATA_HALO_Q4_BUILD) || defined(STRATA_HIP_GFX906)))
++#if defined(STRATA_GPU_METAL) || (defined(STRATA_USE_HIP) && (!(defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) || defined(STRATA_HIP_GFX906)))
+     (void) g; (void) device; error = "deferred GDN is CUDA-only"; return false;
+ #else
+     if (gdn_defer) {
+@@ -472,8 +472,9 @@ bool SessionState::init_gdn_deferred(const ModelGeometry& g, int device, std::st
+     if (g.ssm_state_size != strata::kernels::kGdnDeferredS || g.ssm_v_heads <= 0 || !gdn_state) {
+         error = "deferred GDN requires a valid 128-wide GDN state"; return false;
+     }
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+-    if (g.ssm_v_heads != 32 || g.ssm_k_heads != 16 || gdn_alloc != 30 || gdn_ord0 != 0 ||
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    if (g.ssm_v_heads != strata::kernels::kHistoryHeads || g.ssm_k_heads != 16 ||
++        gdn_alloc != strata::kernels::kHistoryLayers || gdn_ord0 != 0 ||
+         !strata::kernels::halo_history_limit()) {
+         error = "ordered GDN history requires an unsplit Strix Halo verifier"; return false;
+     }
+@@ -505,7 +506,7 @@ bool SessionState::init_gdn_deferred(const ModelGeometry& g, int device, std::st
+ }
+ 
+ void SessionState::flush_gdn_deferred_layer(int64_t ordinal, void* stream) const {
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+     if (!gdn_defer) return;
+     if (ordinal < gdn_ord0 || ordinal >= gdn_ord0 + gdn_defer_layers) {
+         std::fprintf(stderr, "ordered GDN history: layer outside session\n"); std::abort();
+@@ -528,7 +529,7 @@ void SessionState::flush_gdn_deferred_layer(int64_t ordinal, void* stream) const
+ }
+ 
+ void SessionState::flush_gdn_deferred(void* stream) const {
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+     if (gdn_defer) strata::kernels::halo_history_finish(gdn_state, gdn_defer_state_stride, gdn_defer,
+                                                         (int)gdn_defer_layers, stream);
+ #else
+@@ -537,7 +538,7 @@ void SessionState::flush_gdn_deferred(void* stream) const {
+ }
+ 
+ bool SessionState::reset_gdn_deferred(void* stream) const {
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+     if (gdn_defer) return cudaMemsetAsync(gdn_defer, 0,
+         (size_t)gdn_alloc * gdn_defer_heads * sizeof(strata::kernels::HaloHistory),
+         (cudaStream_t)stream) == cudaSuccess;
+diff --git a/engine/src/core/verify.cpp b/engine/src/core/verify.cpp
+index 9aae4f34a..82803c482 100644
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -1,4 +1,7 @@
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++#include "strata/core/flash_t2.hpp"
++#endif
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+ #include "strata/kernels/halo_history.hpp"
+ #endif
+ #if defined(STRATA_PAIRED_Q8_BUILD) && STRATA_VERIFY_MAX_T == 32 && !defined(STRATA_USE_HIP) && !defined(STRATA_GPU_METAL)
+@@ -1250,6 +1253,10 @@ bool Verifier::enable_taps_ready_event(std::string& err) {
+         return false;
+     }
+ #if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++    for (auto e : flash_prompt_nr_)
++        if (e) { err = "verify: taps_ready_event must be enabled before graph capture"; return false; }
++#endif
+     for (const auto& row : prompt_exec_)
+         for (auto e : row)
+             if (e) { err = "verify: taps_ready_event must be enabled before graph capture"; return false; }
+@@ -1693,6 +1700,14 @@ bool Verifier::init(const WeightTable& wt, const ModelGeometry& g, SessionState&
+             nG == 30 && C == 8192 && HV == 32 && ZV == 4096 && g.ssm_k_heads == 16 &&
+             T <= 8 && lb_ == 0 && le_ == g.n_layers)
+             gdn_delta_L_ = b.take<float>(nG * T * ZV);
++#endif
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++        // The extra twelve GDN visits have separate state slots, shared weights.
++        const char* batch = std::getenv("STRATA_COMMIT_BATCH");
++        if (flash::enabled && (!batch || *batch != '0') && g_qfuse() && !one_token_self_commit() &&
++            nG == strata::kernels::kHistoryLayers && C == 10240 && HV == strata::kernels::kHistoryHeads &&
++            ZV == 6144 && g.ssm_k_heads == 16 && T <= 8 && lb_ == 0 && le_ == 48 && !split_)
++            gdn_delta_L_ = b.take<float>(nG * T * ZV);
+ #endif
+         z_ = b.take<float>(T * ZV);
+         if (!head_union) y_ = b.take<float>(T * ZV);
+@@ -1815,8 +1830,9 @@ bool Verifier::init(const WeightTable& wt, const ModelGeometry& g, SessionState&
+     Bump real;
+     real.base = (uint8_t*) arena_;
+     carve(real);
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+-    if (gdn_delta_L_ && !ss.meta_only && !split_ && ss.gdn_ord0 == 0 && ss.gdn_alloc == 30 &&
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    if (gdn_delta_L_ && !ss.meta_only && !split_ && ss.gdn_ord0 == 0 &&
++        ss.gdn_alloc == strata::kernels::kHistoryLayers &&
+         strata::kernels::halo_history_limit() && !ss.init_gdn_deferred(g, device_, err)) return false;
+ #endif
+     {
+@@ -2338,6 +2354,10 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+     // fork 34a35db: the GDN gates and the QSA indexer beside the projections (STRATA_SIDE_MIXER=1; 0 / unset = in line)
+ #ifdef STRATA_WITH_LOOP
+     const bool loop_on = loop_adapter().loaded() && !bypass_loaded_;
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++    flash::Scope phase(T == 8 && loop_on && !batch_rec_ && flash::phase != flash::Phase::read
++                           ? flash::Phase::decode : flash::Phase::normal);
++#endif
+     const int side_mixer_mode = loop_on ? 0 : g_side_mixer();
+ #else
+     const int side_mixer_mode = g_side_mixer();
+@@ -3371,6 +3391,14 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+                                             (int) HK, (int) HV, t - first, keep_rows ? one_ : nullptr, cs, 0);
+                     }
+                 } else
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++                if (ss.gdn_defer && gdn_delta_L_ && loop_on && !split_ && !batch_rec_ && !tree_rec_ &&
++                    !self_commit && gdn_qfuse && tb == 0 && te >= 1 && te <= 8) {
++                    auto* hist = static_cast<HaloHistory*>(ss.gdn_defer) + gi * HV;
++                    flash_history_verify(state, hb, gate, beta, y_, te, gdn_delta_L_ + (size_t)gi * MT * ZV,
++                                         z_, (const float*)wnm->data, EPS, xq_, hist, cs);
++                } else
++#endif
+ #if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+                 if (ss.gdn_defer && gdn_delta_L_ && !split_ && gdn_qfuse && te >= 1 && te <= 8 &&
+                     (tree_rec_ ? !tree_seq_gdn_ : !self_commit)) {
+@@ -5787,6 +5815,11 @@ size_t Verifier::drop_prompt_graphs() {
+             if (e) { (void) cudaGraphExecDestroy(e); e = nullptr; ++count; }
+             prompt_launched_[s][t] = false;
+         }
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++        auto& nr = flash_prompt_nr_[s];
++        if (nr) { (void) cudaGraphExecDestroy(nr); nr = nullptr; ++count; }
++        flash_launched_nr_[s] = false;
++#endif
+     }
+     return count;
+ }
+@@ -6106,7 +6139,9 @@ bool Verifier::capture_commit(std::string& err) {
+     }
+     bool ok = true;
+     try {
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++        const bool keep_history = ss.gdn_defer && gdn_delta_L_ && !split_ && loop_adapter().loaded() && !bypass_loaded_;
++#elif defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+         const bool keep_history = ss.gdn_defer && gdn_delta_L_ && !split_;
+ #else
+         constexpr bool keep_history = false;
+@@ -6160,6 +6195,13 @@ bool Verifier::capture_commit(std::string& err) {
+                     beta_L_ + (size_t) gdn_index * MT * HV, MT * HV, (int) C, (int) g.ssm_k_heads, (int) HV, (int) MT,
+                     (int) n_gdn, commit_, cs_);
+         }
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++        if (keep_history && !gdn_batched && commit_loop_on) {
++            flash_history_accept(ss.gdn_state, (int64_t)gdn_floats, qkv_L_, h_L_, gate_L_, gdn_delta_L_,
++                                 (int)MT, commit_, ss.gdn_defer, cs_);
++            gdn_batched = true;
++        }
++#endif
+         if (keep_history && !gdn_batched) ss.flush_gdn_deferred(cs_);
+         // the QSA layers' tail restore + indexer append, one launch for all of them (one block per layer)
+         bool qsa_batched = false;
+@@ -6575,8 +6617,13 @@ static inline void metal_fold_nf(uint32_t nf_mask, uint32_t scan, int T, const i
+ #if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+ bool Verifier::run_reference_prompt(int T, const int32_t* tokens, int64_t pos0, PoolMultiFn pool, void* user,
+                                     int32_t* out, std::string& err) {
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++    const bool flash_read = flash::enabled && T == 8;
++#else
++    constexpr bool flash_read = false;
++#endif
+     if (T < 2 || T > 8 || T > max_t_ || next_ || lb_ != 0 || prelaunched_ || has_active_tree() ||
+-        head_sampling_ || !ar_live()) {
++        (!flash_read && (head_sampling_ || !ar_live()))) {
+         return run(T, tokens, pos0, pool, user, out, err);
+     }
+     // The usual resident launch takes care of both QSA lengths, including the
+@@ -6589,11 +6636,20 @@ bool Verifier::run_reference_prompt(int T, const int32_t* tokens, int64_t pos0,
+             for (int s = 0; s < 2; ++s) {
+                 std::swap(v.exec_[s][t], v.prompt_exec_[s][t]);
+                 std::swap(v.launched_[s][t], v.prompt_launched_[s][t]);
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++                if (flash::enabled && t == 8) {
++                    std::swap(v.exec_nr_[s][t], v.flash_prompt_nr_[s]);
++                    std::swap(v.launched_nr_[s][t], v.flash_launched_nr_[s]);
++                }
++#endif
+             }
+         }
+         PromptGraph(Verifier& owner, int width) : v(owner), t(width), old(kernels::set_halo_read_original(true)) { exchange(); }
+         ~PromptGraph() { exchange(); kernels::set_halo_read_original(old); }
+     } guard(*this, T);
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++    flash::Scope phase(flash::Phase::read);
++#endif
+     return run(T, tokens, pos0, pool, user, out, err);
+ }
+ #endif
+diff --git a/engine/src/kernels/cuda/dflash2.cu b/engine/src/kernels/cuda/dflash2.cu
+index 120703419..58479142c 100644
+--- a/engine/src/kernels/cuda/dflash2.cu
++++ b/engine/src/kernels/cuda/dflash2.cu
+@@ -1,3 +1,6 @@
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++#include "strata/core/flash_t2.hpp"
++#endif
+ #include <type_traits>
+ // src/kernels/cuda/dflash2.cu - the small kernels of the DFlash2 drafter.  See include/strata/kernels/dflash2.hpp.
+ #include "strata/kernels/dflash2.hpp"
+@@ -567,7 +570,7 @@ __global__ void __launch_bounds__(128) attn_part_wmma_gfx11_kernel(
+ #endif
+ }
+ 
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+ template<bool Fast>
+ __global__ void __launch_bounds__(128) halo_attn_ring_kernel(
+     const float* __restrict__ q, const float* __restrict__ kring, const float* __restrict__ vring,
+@@ -2038,7 +2041,7 @@ __global__ void __launch_bounds__(WARPS * 32) gemm4_rows_kernel(Df2Segs segs, co
+     }
+ }
+ 
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+ // Exact signed Q4_0 products with the zero point folded into bit 7.
+ // Multiplying the integer by 16 and the floating scale by 1/16 leaves
+ // each partial sum unchanged. T is the next power of two above ncols.
+@@ -2828,7 +2831,7 @@ __global__ void kv_ring_kernel(const float* kin_, const float* vin_, const float
+     if (tag != nullptr && h == 0 && d == 0) tag[slot] = ((int64_t) *epoch_ptr << 32) | (int64_t) pos[r];
+ }
+ 
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+ __global__ void halo_ring_save(const float* kin_, const float* vin_, const float* gk, const int32_t* pos_,
+                                const float* table_, float* kring_, float* vring_, int slots, int heads, float eps,
+                                int64_t* tag_, const int32_t* epoch_ptr_) {
+@@ -3430,8 +3433,11 @@ void df2_copy_rows(const float* in, float* out, const int32_t* pos, int slot_mod
+     check("copy_rows");
+ }
+ 
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+ int halo_ring_mode() {
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++    if (strata::core::flash::enabled && df2_attn_wmma_enabled()) return 2;
++#endif
+     static const int mode = ::strata::core::halo_q4_sustained() ? 2 : 0;
+     if (mode < 1 || mode > 2 || !strata::core::halo_q4_dflash2() || !df2_attn_wmma_enabled()) return 0;
+     return mode;
+@@ -3523,7 +3529,7 @@ void df2_attention(const float* q, const float* kring, const float* vring, const
+     const dim3 grid(groups, kDf2MaxChunks);
+     cudaStream_t st = (cudaStream_t) stream;
+ #if defined(__HIP_PLATFORM_AMD__)
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+     if (const int mode = halo_ring_mode()) {
+         if (g_attn_variant != 0) throw std::invalid_argument("half draft ring requires the gfx11 attention path");
+         if (mode == 2 && ring_slots == 2064)
+@@ -3625,7 +3631,7 @@ void df2_norm_rope_qk(const float* q, const float* k, const float* gq, const flo
+ 
+ void df2_kv_ring(const float* kin, const float* vin, const float* gk, const int32_t* pos, const float* table, float* kring, float* vring, int slots, int rows,
+                  int heads, float eps, void* stream, int64_t* tag, const int32_t* epoch) {
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+     if (halo_ring_mode()) {
+         halo_ring_save<<<dim3(rows,heads),HD,0,(cudaStream_t)stream>>>(kin,vin,gk,pos,table,kring,vring,slots,heads,eps,tag,epoch);
+         check("halo_ring_save");
+@@ -3822,7 +3828,25 @@ void df2_gemm(const Df2Mat* mats, int n, const void* xq, const float* xd, int n_
+         static const int tune4 = [] { const char* e = std::getenv("STRATA_DF2_GEMM4"); return e ? std::atoi(e) : 0; }();   // 0: the table; 1: 8 rows a warp as before; 10 and up: that variant for every matrix (bench / A/B)
+ #if defined(__HIP_PLATFORM_AMD__) && !defined(STRATA_HIP_GFX906)
+         static const bool signed_q4 = strata::core::halo_q4_dflash2();
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++        if (strata::core::flash::enabled && g_gemm_variant == 0 && tune4 == 0 && ncols <= 8 &&
++            (n_in == 2560 || n_in == 4096 || n_in == 7680 || n_in == 12800)) {
++            auto launch = [&](auto width) {
++                constexpr int N = decltype(width)::value;
++                if (ncols == 1) halo_draft_dot<1, N, true><<<rows, 32, 0, st>>>(segs, xqp, xd, n_in, ncols);
++                else if (ncols <= 2) halo_draft_dot<2, N, true><<<rows, 32, 0, st>>>(segs, xqp, xd, n_in, ncols);
++                else if (ncols <= 4) halo_draft_dot<4, N, true><<<rows, 32, 0, st>>>(segs, xqp, xd, n_in, ncols);
++                else halo_draft_dot<8, N, true><<<rows, 32, 0, st>>>(segs, xqp, xd, n_in, ncols);
++            };
++            if (n_in == 2560) launch(std::integral_constant<int, 2560>{});
++            else if (n_in == 4096) launch(std::integral_constant<int, 4096>{});
++            else if (n_in == 7680) launch(std::integral_constant<int, 7680>{});
++            else launch(std::integral_constant<int, 12800>{});
++            check("flash_draft_dot");
++            return;
++        }
++#endif
+         static const int dot_fast = ::strata::core::halo_q4_sustained() ? 2 : 0;
+         if ((dot_fast==1 || dot_fast==2) && signed_q4 && g_gemm_variant==0 && tune4==0 && strata::core::kqp_strix_active() &&
+             ncols>0 && ncols<=8 && (n_in==2048 || n_in==6144 || n_in==10240)) {
+diff --git a/engine/src/kernels/cuda/flash_experts.cuh b/engine/src/kernels/cuda/flash_experts.cuh
+new file mode 100644
+index 000000000..5452db1e8
+--- /dev/null
++++ b/engine/src/kernels/cuda/flash_experts.cuh
+@@ -0,0 +1,139 @@
++// Specializations for the 2560 x 640 UD-Q4_K_XL expert matrices on gfx1151.
++// Included by iq_kernels.cu, inside its local namespace.
++#pragma once
++
++// Two half-blocks of a Q5_1 weight row contribute to each Q8_1 activation
++// block. Load the high bits once and reuse the expanded weights for all
++// tokens routed to this expert.
++struct FlashQ5Pair {
++    float2 dm;
++    int a, b, c, d;
++};
++
++__device__ __forceinline__ uint32_t flash_hi(uint32_t q) {
++    // Each bit in the low nibble becomes bit 4 of a separate byte.
++    return ((q & 15u) * 0x02040810u) & 0x10101010u;
++}
++
++__device__ __forceinline__ FlashQ5Pair flash_get(const block_q5_1* row, int k) {
++    const auto* src = row + (k >> 1);
++    const uint32_t hi = uint32_t(get_int_b4(src->qh, 0)) >> ((k & 1) * 8);
++    const uint32_t a = get_int_b4(src->qs, (k & 1) * 2), b = get_int_b4(src->qs, (k & 1) * 2 + 1);
++    constexpr uint32_t lo = 0x0f0f0f0fu;
++    return {__half22float2(src->dm), int((a & lo) | flash_hi(hi)), int((b & lo) | flash_hi(hi >> 4)),
++            int(((a >> 4) & lo) | flash_hi(hi >> 16)), int(((b >> 4) & lo) | flash_hi(hi >> 20))};
++}
++
++__device__ __forceinline__ float flash_apply(const FlashQ5Pair& w, const block_q8_1* x, int k) {
++    const auto* q = x + (k >> 1);
++    const int i = (k & 1) * 2;
++    const int a = get_int_b4(q->qs, i), b = get_int_b4(q->qs, i + 1);
++    const int c = get_int_b4(q->qs, i + 4), d = get_int_b4(q->qs, i + 5);
++    constexpr int one = 0x01010101;
++    const int m = ggml_cuda_dp4a(w.d, d, ggml_cuda_dp4a(w.c, c, ggml_cuda_dp4a(w.b, b, ggml_cuda_dp4a(w.a, a, 0))));
++    const int t = ggml_cuda_dp4a(one, d, ggml_cuda_dp4a(one, c, ggml_cuda_dp4a(one, b, ggml_cuda_dp4a(one, a, 0))));
++    const float s = __low2float(q->ds);
++    return m * (w.dm.x * s) + t * (w.dm.y * s);
++}
++
++__global__ void __launch_bounds__(128) flash_down(
++        const unsigned long long* __restrict__ ptr, const int32_t* __restrict__ start,
++        const int32_t* __restrict__ groups, const int32_t* __restrict__ dst,
++        const block_q8_1* __restrict__ hq, size_t offset, float* __restrict__ out) {
++    static_assert(sizeof(block_q5_1) == 24);
++    const int lane = threadIdx.x % 8, row = blockIdx.x * 16 + threadIdx.x / 8;
++    const int count = *groups;
++    for (int g = blockIdx.y; g < count; g += gridDim.y) {
++        const int lo = start[g], hi = start[g + 1];
++        if (lo >= hi) continue;
++        const auto* w = reinterpret_cast<const block_q5_1*>(ptr[g] + offset) + row * 20;
++        FlashQ5Pair pairs[5];
++#pragma unroll
++        for (int j = 0; j < 5; ++j) pairs[j] = flash_get(w, lane + j * 8);
++        for (int e = lo; e < hi; ++e) {
++            float v[5];
++#pragma unroll
++            for (int j = 0; j < 5; ++j) v[j] = flash_apply(pairs[j], hq + e * 20, lane + j * 8);
++            // Reproduce the original 32-lane reduction over 40 half-blocks.
++            // Add k + 32 to lane k before the XOR-16 and XOR-8 stages.
++            float acc = __fadd_rn(__fadd_rn(__fadd_rn(v[0], v[4]), v[2]), __fadd_rn(v[1], v[3]));
++            acc = subwarp_sum<8>(acc);
++            if (!lane) out[dst[e] * 2560 + row] = acc;
++        }
++    }
++}
++
++// One wave handles two rows per pass. The ten blocks of a Flash-Next row
++// take five iterations. The order of products, the 32-lane sum and the
++// hidden activation quantizer are those of native_gu_fused_kernel<12>.
++__global__ void __launch_bounds__(256) flash_gate(
++        const unsigned long long* __restrict__ ptr, const int* __restrict__ start,
++        const int* __restrict__ groups, const int* __restrict__ token,
++        const block_q8_1* __restrict__ x, block_q8_1* __restrict__ out, size_t up_bytes) {
++    static_assert(sizeof(block_q4_K) == 144 && sizeof(block_q8_1) == 36);
++    const int g = blockIdx.y;
++    if (g >= *groups) return;
++    const int first = start[g], last = start[g + 1];
++    if (first >= last) return;
++    const int wave = threadIdx.x / 32, lane = threadIdx.x % 32;
++    const int pair = (lane / 4) % 4;
++    const auto* base = reinterpret_cast<const uint8_t*>(ptr[g]);
++    __shared__ float result[4][64];
++    for (int i = first; i < last; i += 4) {
++        const int count = min(4, last - i);
++        if (i > first) __syncthreads();
++        auto dot = [&](auto columns) {
++            constexpr int C = decltype(columns)::value;
++            const block_q8_1* src[C];
++#pragma unroll
++            for (int j = 0; j < C; ++j) src[j] = x + 80 * token[i + j];
++#pragma unroll 1
++            for (int row = wave; row < 64; row += 16) {
++                float acc[2][C] = {};
++#pragma unroll
++                for (int k = 0; k < 5; ++k) {
++                    const int b = 2 * k + lane / 16;
++#pragma unroll
++                    for (int r = 0; r < 2; ++r) {
++                        const int idx = row + r * 8;
++                        const auto* rows = reinterpret_cast<const block_q4_K*>(base + (idx >= 32 ? up_bytes : 0));
++                        const auto& w = rows[(blockIdx.x * 32 + idx % 32) * 10 + b];
++                        const int* nib = reinterpret_cast<const int*>(w.qs) + 8 * pair + lane % 4;
++                        S27<12>::W z;
++                        z.v[0] = __builtin_nontemporal_load(nib);
++                        z.v[1] = __builtin_nontemporal_load(nib + 4);
++                        k_scale_min(w.scales, 2 * pair, z.aux);
++                        z.dm = w.dm;
++#pragma unroll
++                        for (int j = 0; j < C; ++j)
++                            acc[r][j] += S27<12>::apply(z, src[j] + 8 * b, 2 * (lane % 16));
++                    }
++                }
++#pragma unroll
++                for (int r = 0; r < 2; ++r) {
++#pragma unroll
++                    for (int j = 0; j < C; ++j) {
++                        float a = warp_sum(acc[r][j]);
++                        if (lane == 0) result[j][row + r * 8] = a;
++                    }
++                }
++            }
++        };
++        switch (count) {
++            case 1: dot(std::integral_constant<int, 1>{}); break;
++            case 2: dot(std::integral_constant<int, 2>{}); break;
++            case 3: dot(std::integral_constant<int, 3>{}); break;
++            default: dot(std::integral_constant<int, 4>{}); break;
++        }
++        __syncthreads();
++        if (wave < count) {
++            const float gg = result[wave][lane], uu = result[wave][32 + lane];
++            const float v = (gg / (1.0f + __expf(-gg))) * uu;
++            const float amax = warp_max(fabsf(v)), sum = warp_sum(v);
++            float scale = q8_1_finite(amax / 127.0f);
++            auto& dst = out[(i + wave) * 20 + blockIdx.x];
++            dst.qs[lane] = q8_1_quant(v, scale, amax);
++            if (!lane) dst.ds = q8_1_ds(scale, sum);
++        }
++    }
++}
+diff --git a/engine/src/kernels/cuda/fused_gr.cu b/engine/src/kernels/cuda/fused_gr.cu
+index 42414697a..49eb4619d 100644
+--- a/engine/src/kernels/cuda/fused_gr.cu
++++ b/engine/src/kernels/cuda/fused_gr.cu
+@@ -1,4 +1,7 @@
+ // src/kernels/cuda/fused_gr.cu - see include/strata/kernels/fused_gr.hpp.
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++#include "strata/core/flash_t2.hpp"
++#endif
+ #include "strata/core/emulate.hpp"
+ #include "strata/core/sm75_series.hpp"
+ #include "strata/core/sm120_series.hpp"
+@@ -5971,7 +5974,15 @@ template <int T> void launch_q8_t(const GrMulti& m, float* part, float* ssg, cud
+     if (m.a[0].q8_mixed != nullptr && qfuse_hc_local()) {   // HIP (not gfx906): the block owns a q8_1 group
+         static const int upg = [] { const char* v = std::getenv("STRATA_GR_Q32_G"); const int g = v ? std::atoi(v) : 1; return g == 2 || g == 4 || g == 8 ? g : 1; }();
+ #if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
+-        if constexpr (N == 2048 && HC == 4 && LR == 256 && T <= 8) {
++    #if defined(GOLDCREST_FLASH_T2_BUILD)
++    if constexpr (N == 2560 && HC == 4 && LR == 320 && T <= 8) {
++        if (strata::core::flash::enabled && upg == 1) {
++            gr_up_q8_q32_kernel<T, 1, true><<<Q32_BLOCKS, Q32_THREADS, 0, st>>>(m, part, ssg);
++            return;
++        }
++    }
++#endif
++    if constexpr (N == 2048 && HC == 4 && LR == 256 && T <= 8) {
+             static const bool active = strata::core::halo_q4_env("GOLDCREST_Q4_DECODE");
+             if (active && upg == 1 && strata::core::halo_q4_fast()) {
+                 gr_up_q8_q32_kernel<T, 1, true><<<Q32_BLOCKS, Q32_THREADS, 0, st>>>(m, part, ssg);
+diff --git a/engine/src/kernels/cuda/halo_draft.cuh b/engine/src/kernels/cuda/halo_draft.cuh
+index 0877b4538..2d7e129fa 100644
+--- a/engine/src/kernels/cuda/halo_draft.cuh
++++ b/engine/src/kernels/cuda/halo_draft.cuh
+@@ -135,21 +135,22 @@ __global__ void __launch_bounds__(128) draft_screen(const DraftRow* __restrict__
+ 
+ // Optional compressed draft screen. These two matrices propose rows to re-score.
+ // Only the original seven Q8_0 scores per row enter selection or verification.
++template<int Blocks>
+ __global__ void __launch_bounds__(128) halo_draft_basis(const Q80* __restrict__ w,
+         const Q81* __restrict__ x, float* __restrict__ y, int rank) {
+     const int lane=threadIdx.x&31;
+     const int r=blockIdx.x*4+threadIdx.x/32;
+     float z[7]={};
+ #pragma unroll 2
+-    for(int j=0;j<8;++j){
++    for(int j=0;j<Blocks/8;++j){
+         const int block=j*8+lane/4, off=(lane&3)*8;
+-        const Q80& a=w[r*64+block];
++        const Q80& a=w[r*Blocks+block];
+         int2 ww;
+         __builtin_memcpy(&ww,a.qs+off,8);
+         const float sc=__half2float(a.d);
+ #pragma unroll
+         for(int t=0;t<7;t++) {
+-            const Q81& h=x[t*64+block];
++            const Q81& h=x[t*Blocks+block];
+             const int* v=reinterpret_cast<const int*>(h.qs+off);
+             int dot=__builtin_amdgcn_sudot4(true,ww.x,true,v[0],0,false);
+             dot=__builtin_amdgcn_sudot4(true,ww.y,true,v[1],dot,false);
+@@ -276,12 +277,13 @@ __global__ void __launch_bounds__(128) halo_basis_short(const unsigned* __restri
+     if(t<7)approx[t*n+first+r]=u;
+ }
+ 
++template<int Blocks>
+ static void halo_project_basis(const void* packed,const Q81* input,float* tmp,float* approx,int n,int rank,int policy,hipStream_t stream){
+     const auto* b=static_cast<const Q80*>(packed);
+-    auto* wt=reinterpret_cast<const unsigned*>(b+rank*64);
++    auto* wt=reinterpret_cast<const unsigned*>(b+rank*Blocks);
+     auto* factors=reinterpret_cast<const half*>(wt+n*(rank/8));
+     auto* low=reinterpret_cast<Q81*>(tmp+7*rank);
+-    halo_draft_basis<<<rank/4,128,0,stream>>>(b,input,tmp,rank);
++    halo_draft_basis<Blocks><<<rank/4,128,0,stream>>>(b,input,tmp,rank);
+     halo_basis_quant<<<7*rank/128,128,0,stream>>>(tmp,low);
+     if(policy==5 && rank==256 && !(n&3))
+         halo_basis_short<<<(n+15)/16,128,0,stream>>>(wt,factors,low,approx,n);
+@@ -343,7 +345,7 @@ __global__ void __launch_bounds__(B) halo_sparse_pick(
+ 
+ // Select four candidates per permuted group of 256. Restore the original
+ // vocabulary indices for the existing top-k and pair selector.
+-template<bool Sparse>
++template<bool Sparse, int Blocks = 64>
+ __global__ void __launch_bounds__(128) draft_refine(
+         const float* __restrict__ approx, const Q80* __restrict__ w, const Q81* __restrict__ x,
+         float* __restrict__ y, int n, int stride, ShortlistEntry* __restrict__ compact) {
+@@ -377,10 +379,10 @@ __global__ void __launch_bounds__(128) draft_refine(
+         }
+         float acc = 0.f;
+ #pragma unroll
+-        for (int m = 0; m < 8; ++m) {
++        for (int m = 0; m < Blocks/8; ++m) {
+             const int bi = m * 8 + (lane >> 2), offset = (lane & 3) * 8;
+-            const auto* xb = x + 64 * c + bi;
+-            const auto* a = w + 64 * r + bi;
++            const auto* xb = x + Blocks * c + bi;
++            const auto* a = w + Blocks * r + bi;
+             int2 q;
+             __builtin_memcpy(&q, a->qs + offset, 8);
+             const int* v = reinterpret_cast<const int*>(xb->qs + offset);
+@@ -390,7 +392,7 @@ __global__ void __launch_bounds__(128) draft_refine(
+         }
+         const float val = reduce_gc(acc);
+         if (lane == 0) {
+-            y[c * n + r] = val;
++            if constexpr (Blocks == 64) y[c * n + r] = val;
+             if constexpr(Sparse) compact[4*(c*((n+255)/256)+base/256)+it]={val,r};
+         }
+     }
+@@ -405,12 +407,30 @@ void halo_draft_prepare(const void* weights, void* packed, int n, int stride) {
+         static_cast<const Q80*>(weights), static_cast<DraftRow*>(packed), n, stride);
+ }
+ 
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++// The Flash-Next path only uses the linear selector. It needs the top 16
++// scores, with no dense logits or tail probability. Reuse logits as workspace.
++void halo_flash_project(const void* weights, const void* packed, const void* x, float* approx, float* work,
++                        void* stream, float* val, int* tok) {
++    using namespace halo_screen;
++    namespace opt = strata::core::flash;
++    constexpr int n = opt::vocabulary, stride = 4099;
++    static_assert(opt::entries <= 512 * 8 && opt::candidates == 4 && opt::blocks == 80);
++    const auto cs = static_cast<cudaStream_t>(stream);
++    halo_project_basis<opt::blocks>(packed, static_cast<const Q81*>(x), work, approx, n, opt::rank, 5, cs);
++    auto* compact = reinterpret_cast<ShortlistEntry*>(approx + 7 * n);
++    draft_refine<true, opt::blocks><<<dim3((n + 1023) / 1024, 7), 128, 0, cs>>>(
++        approx, static_cast<const Q80*>(weights), static_cast<const Q81*>(x), work, n, stride, compact);
++    halo_sparse_pick<512, 8><<<7, 512, 0, cs>>>(compact, opt::entries, nullptr, val, tok);
++}
++#endif
++
+ bool halo_draft_project(const void* weights, const void* packed, const void* x, float* approx,
+                         float* out, int n, int stride, void* stream, const int32_t* ids, float* val, int* tok, int sparse, int rank, int policy) {
+     using namespace halo_screen;
+     const auto cs = static_cast<cudaStream_t>(stream);
+     if(rank){
+-        halo_project_basis(packed,static_cast<const Q81*>(x),out,approx,n,rank,policy,cs);
++        halo_project_basis<64>(packed,static_cast<const Q81*>(x),out,approx,n,rank,policy,cs);
+     }else
+         draft_screen<<<(n + 7) / 8, 128, 0, cs>>>(
+         static_cast<const DraftRow*>(packed), static_cast<const Q81*>(x), approx, n);
+diff --git a/engine/src/kernels/cuda/iq_kernels.cu b/engine/src/kernels/cuda/iq_kernels.cu
+index 060d416ac..ba2028c5c 100644
+--- a/engine/src/kernels/cuda/iq_kernels.cu
++++ b/engine/src/kernels/cuda/iq_kernels.cu
+@@ -5,6 +5,9 @@
+ // MIT license, third_party/ggml/LICENSE).  The block structs and codebook grids come from its ggml-common.h,
+ // included unchanged.
+ #include "strata/kernels/iq_kernels.hpp"
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++#include "strata/core/flash_t2.hpp"
++#endif
+ #include "strata/kernels/window_limits.hpp"
+ #include "strata/kernels/nvfp4_decode_sm120.hpp"
+ #include "strata/core/defaults_026.hpp"
+@@ -2798,6 +2801,10 @@ __global__ void swiglu_entries_kernel(const float* __restrict__ gate, const floa
+     h[i] = (g / (1.0f + __expf(-g))) * up[i];
+ }
+ 
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++#include "flash_experts.cuh"
++#endif
++
+ template<int TD>
+ __global__ void __launch_bounds__(256) native_down_kernel(const unsigned long long* __restrict__ grp_ptr,
+                                                           const int32_t* __restrict__ grp_start,
+@@ -9512,6 +9519,12 @@ void native_expert_grouped(const NativeExpertLayout& L, const unsigned long long
+ #undef STRATA_GU_FUSED_PDL_256_COLD_S16
+ #undef STRATA_GU_FUSED_PDL_512_COLD
+         } else
++#endif
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++        if (strata::core::flash::enabled && !g_old_kernels && L.gu_type == 12 && L.n_embd == 2560 &&
++            L.n_ff == 640 && L.gu_row == 1440 && !L.tail_off && !L.had_block && cap_entries <= 80) {
++            flash_gate<<<gl, 256, 0, s>>>(grp_ptr, grp_start, n_groups, ent_tok, X, hq, L.up_off);
++        } else
+ #endif
+         if (nt512) {
+             switch (L.gu_type) {
+@@ -9812,6 +9825,14 @@ void native_expert_grouped(const NativeExpertLayout& L, const unsigned long long
+         check("native_expert_grouped/down ws");
+         return;
+     }
++#endif
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++    if (strata::core::flash::enabled && !g_old_kernels && L.d_type == 7 && L.n_embd == 2560 &&
++        L.n_ff == 640 && L.d_row == 480 && !L.tail_off && !L.had_block) {
++        flash_down<<<dim3(160, gy), 128, 0, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L.down_off, out);
++        check("Flash-Next Q5_1 down");
++        return;
++    }
+ #endif
+     if (sm86_down_ws(L, gy, cap_groups, s, grp_ptr, grp_start, n_groups, ent_dst, hq, out)) {
+         check("native_expert_grouped/down sm86_ws");
+diff --git a/engine/src/kernels/cuda/loop_adapter.cu b/engine/src/kernels/cuda/loop_adapter.cu
+index 3333ec2c4..05866b9f7 100644
+--- a/engine/src/kernels/cuda/loop_adapter.cu
++++ b/engine/src/kernels/cuda/loop_adapter.cu
+@@ -1,5 +1,11 @@
+ // src/kernels/cuda/loop_adapter.cu - Looped Qwen3.8-Flash-Next (qwen4_exp) safetensors loader & CUDA kernels.
+ #include "strata/kernels/loop_adapter.hpp"
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++#include "strata/core/flash_t2.hpp"
++#endif
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++#include "s26_tsum.cuh"
++#endif
+ #include "strata/core/pinned.hpp"
+ #include "strata/core/geometry.hpp"
+ #include "../loop_vheads.hpp"
+@@ -31,6 +37,13 @@ constexpr int kMaxDevices = 16;
+ constexpr int kCublasMinTok = 8;
+ constexpr float kRmsEps = 1e-6f;
+ 
++bool loop_blas_eligible(int n_tok, cublasHandle_t handle) {
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++    if (n_tok == 8 && strata::core::flash::aligned()) return false;
++#endif
++    return n_tok >= kCublasMinTok && handle != nullptr;
++}
++
+ struct HostTensor {
+     std::vector<int64_t> shape;
+     std::vector<float> data;
+@@ -381,6 +394,90 @@ __global__ void grouped_rmsnorm_kernel(const float* __restrict__ x, const float*
+     }
+ }
+ 
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++// 32 output channels by up to eight tokens. Adjacent lanes read consecutive
++// weights, then the block reuses them across the window. Padding keeps the
++// per-channel reads in distinct LDS banks. Keep the original accumulation order.
++__global__ void flash_mixer_kernel(const float* __restrict__ x, const float* __restrict__ tmp,
++                                   const float* __restrict__ mix_b, const float* __restrict__ g_eff,
++                                   const float* __restrict__ dk_eff, float* __restrict__ out, int nt) {
++    constexpr int width = 10240, rank = 128;
++    const int tid = threadIdx.x;
++    const int first = blockIdx.x * 32;
++    const int j = first + tid % 32;
++    const int t = tid / 32;
++    __shared__ float panel[32][rank + 1];
++#pragma unroll 4
++    for (int k = tid; k < 32 * rank; k += 256) panel[k / rank][k % rank] = mix_b[first * rank + k];
++    __syncthreads();
++    if (t >= nt) return;
++    float delta = 0.0f;
++#pragma unroll 16
++    for (int r = 0; r < rank; ++r) delta += tmp[t * rank + r] * panel[tid % 32][r];
++    const int idx = t * width + j;
++    const float xv = x[idx];
++    out[idx] = xv + dk_eff[j] * xv + g_eff[j] * delta;
++}
++
++// Blocks and 32-lane sums follow lora_proj_a_f32_kernel. For the mixer,
++// reuse each weight for four consecutive tokens with independent sums.
++template<int Inputs, int Group, int Unroll>
++__global__ void __launch_bounds__(256) flash_lora_a(
++        const float* __restrict__ x, int ld, const float* __restrict__ a,
++        float* __restrict__ tmp, int rank, int nt) {
++    const int row = blockIdx.x, first = Group * blockIdx.y, tid = threadIdx.x;
++    const auto* w = a + row * Inputs;
++    float sum[Group] = {};
++    const float* src[Group];
++#pragma unroll
++    for (int j = 0; j < Group; ++j) src[j] = x + (Group == 1 ? first : min(first + j, nt - 1)) * ld;
++#pragma unroll Unroll
++    for (int k = tid; k < Inputs; k += 256) {
++        const float v = w[k];
++#pragma unroll
++        for (int j = 0; j < Group; ++j) sum[j] += src[j][k] * v;
++    }
++    __shared__ float part[Group][8];
++    const int lane = tid % 32, wave = tid / 32;
++#pragma unroll
++    for (int j = 0; j < Group; ++j) {
++        float p = s26ts::tplain<16>(sum[j]);
++        if (lane == 0) part[j][wave] = p;
++    }
++    __syncthreads();
++    if (wave < Group) {
++        float p = s26ts::tplain<16>(lane < 8 ? part[wave][lane] : 0.0f);
++        if (lane == 0 && first + wave < nt) tmp[(first + wave) * rank + row] = p;
++    }
++}
++
++__global__ void __launch_bounds__(256) flash_lora_b(
++        const float* __restrict__ tmp, const float* __restrict__ b,
++        float* __restrict__ y, int ld, int cols) {
++    const int row = 256 * blockIdx.x + threadIdx.x, t = blockIdx.y;
++    if (row >= cols) return;
++    float acc = 0.0f;
++#pragma unroll
++    for (int i = 0; i < 16; ++i) acc += tmp[t * 16 + i] * b[row * 16 + i];
++    y[t * ld + row] += acc;
++}
++
++static bool flash_lora(const float* x, int ld, const float* a, float* tmp,
++                       int dim, int rank, int nt, cudaStream_t cs) {
++    if (nt < 1 || nt > 8) return false;
++    if (rank == 128 && dim == 10240) {
++        flash_lora_a<10240, 4, 5><<<dim3(rank, (nt + 3) / 4), 256, 0, cs>>>(x, ld, a, tmp, rank, nt);
++    } else if (rank == 16 && dim == 2560) {
++        flash_lora_a<2560, 1, 5><<<dim3(rank, nt), 256, 0, cs>>>(x, ld, a, tmp, rank, nt);
++    } else if (rank == 16 && dim == 6144) {
++        flash_lora_a<6144, 1, 24><<<dim3(rank, nt), 256, 0, cs>>>(x, ld, a, tmp, rank, nt);
++    } else if (rank == 16 && dim == 640) {
++        flash_lora_a<640, 1, 3><<<dim3(rank, nt), 256, 0, cs>>>(x, ld, a, tmp, rank, nt);
++    } else return false;
++    return true;
++}
++#endif
++
+ // Project A: tmp[t, r] = sum_k x[t, k] * A[r, k]
+ // Launch: grid(rank, n_tok), block(256)
+ __global__ void lora_proj_a_f32_kernel(const float* __restrict__ x, int x_ld, const float* __restrict__ a,
+@@ -1520,7 +1617,7 @@ void loop_workspace_entry(const float* anchor, const float* m_prev, float* R_out
+     const int n_embd = (int) la.n_embd;
+     const int hc = (int) la.hc;
+     const int rank = la.entry_rank;
+-    const bool use_blas = (n_tok >= kCublasMinTok && st.blas != nullptr);
++    const bool use_blas = (loop_blas_eligible(n_tok, st.blas));
+     const float one = 1.0f, zero = 0.0f;
+     if (use_blas) cublasSetStream(st.blas, cs);
+ 
+@@ -1568,7 +1665,7 @@ void loop_cross_pass_mixer(const float* x, const float* m_prev, float* R_out, in
+     const int n_embd = (int) la.n_embd;
+     const int hc = (int) la.hc;
+     const int rank = la.mixer_rank;
+-    const bool use_blas = (n_tok >= kCublasMinTok && st.blas != nullptr);
++    const bool use_blas = (loop_blas_eligible(n_tok, st.blas));
+     const float one = 1.0f, zero = 0.0f;
+     if (use_blas) cublasSetStream(st.blas, cs);
+ 
+@@ -1616,6 +1713,14 @@ void loop_cross_pass_mixer(const float* x, const float* m_prev, float* R_out, in
+             mixer_combine_delta_kernel<<<dim3((unsigned) ((hc_dim + 255) / 256), (unsigned) nt), 256, 0, cs>>>(
+                 x_ptr, st.d_ws_na, mx.g_eff[(size_t) pass_idx], mx.dk_eff[(size_t) pass_idx], o_ptr, hc_dim);
+         } else {
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++            if (strata::core::flash::enabled && rank == 128 && hc_dim == 10240 &&
++                flash_lora(st.d_ws_ns, hc_dim, mx.mix_a, st.d_lora_tmp, hc_dim, rank, nt, cs)) {
++                flash_mixer_kernel<<<320, 256, 0, cs>>>(x_ptr, st.d_lora_tmp, mx.mix_b,
++                    mx.g_eff[(size_t) pass_idx], mx.dk_eff[(size_t) pass_idx], o_ptr, nt);
++                continue;
++            }
++#endif
+             lora_proj_a_f32_kernel<<<dim3((unsigned) rank, (unsigned) nt), 256, 0, cs>>>(
+                 st.d_ws_ns, hc_dim, mx.mix_a, st.d_lora_tmp, hc_dim, rank);
+             mixer_combine_kernel<<<dim3((unsigned) ((hc_dim + 255) / 256), (unsigned) nt), 256, 0, cs>>>(
+@@ -1635,7 +1740,7 @@ void loop_lora_add(const float* x, int x_ld, float* y, int y_ld, int pass, int64
+         (target == LoopTarget::kShGate || target == LoopTarget::kShUp || target == LoopTarget::kShDown);
+     float* tmp = is_sh ? st.d_sh_lora_tmp : st.d_lora_tmp;
+     // Note: shared_expert in verify decode runs on a side stream (n_tok <= 8); prefill is single-stream.
+-    const bool use_blas = (n_tok >= kCublasMinTok && st.blas != nullptr);
++    const bool use_blas = (loop_blas_eligible(n_tok, st.blas));
+     const float one = 1.0f, zero = 0.0f;
+     if (use_blas) cublasSetStream(st.blas, cs);
+ 
+@@ -1649,6 +1754,14 @@ void loop_lora_add(const float* x, int x_ld, float* y, int y_ld, int pass, int64
+             cublasSgemm(st.blas, CUBLAS_OP_T, CUBLAS_OP_N, lp->out_dim, nt, lp->rank, &one, lp->b_eff, lp->rank, tmp,
+                         lp->rank, &one, yp, y_ld);
+         } else {
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++            if (strata::core::flash::enabled && lp->rank == 16 &&
++                flash_lora(xp, x_ld, lp->a, tmp, lp->in_dim, lp->rank, nt, cs)) {
++                flash_lora_b<<<dim3((lp->out_dim + 255) / 256, nt), 256, 0, cs>>>(
++                    tmp, lp->b_eff, yp, y_ld, lp->out_dim);
++                continue;
++            }
++#endif
+             lora_proj_a_f32_kernel<<<dim3((unsigned) lp->rank, (unsigned) nt), 256, 0, cs>>>(xp, x_ld, lp->a, tmp,
+                                                                                              lp->in_dim, lp->rank);
+             lora_proj_b_add_kernel<<<dim3((unsigned) ((lp->out_dim + 255) / 256), (unsigned) nt), 256, 0, cs>>>(
+@@ -1666,7 +1779,7 @@ void loop_lora_add_f16(const uint16_t* x_f16, int x_ld, float* y, int y_ld, int
+     const bool is_sh =
+         (target == LoopTarget::kShGate || target == LoopTarget::kShUp || target == LoopTarget::kShDown);
+     float* tmp = is_sh ? st.d_sh_lora_tmp : st.d_lora_tmp;
+-    const bool use_blas = (n_tok >= kCublasMinTok && st.blas != nullptr && st.d_f16_tmp != nullptr &&
++    const bool use_blas = (loop_blas_eligible(n_tok, st.blas) && st.d_f16_tmp != nullptr &&
+                            lp->in_dim <= st.max_f16_in_dim);
+     const float one = 1.0f, zero = 0.0f;
+     if (use_blas) cublasSetStream(st.blas, cs);
+@@ -1708,7 +1821,7 @@ void loop_lora_add_gated(const float* x, int x_ld, float* y, int y_ld, int pass,
+     LoopAdapterStore& st = current_store();
+     cudaStream_t cs = static_cast<cudaStream_t>(stream);
+     float* tmp = st.d_lora_tmp;
+-    const bool use_blas = (n_tok >= kCublasMinTok && st.blas != nullptr);
++    const bool use_blas = (loop_blas_eligible(n_tok, st.blas));
+     const float one = 1.0f, zero = 0.0f;
+     if (use_blas) cublasSetStream(st.blas, cs);
+     for (int t0 = 0; t0 < n_tok; t0 += kChunkTok) {
+diff --git a/engine/src/kernels/cuda/qsa_decode_attn.cu b/engine/src/kernels/cuda/qsa_decode_attn.cu
+index 019f410b5..5eb87417e 100644
+--- a/engine/src/kernels/cuda/qsa_decode_attn.cu
++++ b/engine/src/kernels/cuda/qsa_decode_attn.cu
+@@ -1,6 +1,9 @@
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++#include "strata/core/flash_t2.hpp"
++#endif
+ #include "../../backends/cuda/native_bf16.cuh"
+ #include "strata/core/dispatch_stats.hpp"
+-#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906) && defined(STRATA_HALO_Q4_BUILD)
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906) && (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD))
+ #include "s26_tsum.cuh"
+ #include "strata/core/halo_q4.hpp"
+ #endif
+@@ -873,13 +876,13 @@ __global__ void __launch_bounds__(THREADS) attn_chunk_q8_v3_kernel(const float*
+ #pragma unroll
+     for (int h = 0; h < G; ++h) part_acc[((size_t) slot * G + h) * HD + t] = acc[h];
+ }
+-#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906) && defined(STRATA_HALO_Q4_BUILD)
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906) && (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD))
+ // Int8 decode only. Stage V bytes beside K, then replay each column in cell order.
+-template<int VEC,int UNROLL,int HSEL,int S>
++template<int VEC,int UNROLL,int HSEL,int S,int Heads=G>
+ __global__ void __launch_bounds__(256) halo_int8_chunk(
+  const float* __restrict__ qs,QsaAttnPools p,const int32_t* __restrict__ ids,const int32_t* __restrict__ steps,int nh,int ps,float scale,
+  float* __restrict__ part,float* __restrict__ maxima,float* __restrict__ sums,int nc,int cap,long long stride){
+-    static_assert(G==8 && HD==256 && CHUNK==64 && KV_Q8_GROUP==64);
++    static_assert((Heads==8 || Heads==12) && Heads==G && Heads%HSEL==0 && HD==256 && CHUNK==64 && KV_Q8_GROUP==64);
+     constexpr int W=8;
+     const int cta=blockIdx.x,kv=blockIdx.y,z=blockIdx.z,t=threadIdx.x,warp=t>>5,lane=t&31;
+     const int slot=kv*nc+cta;
+@@ -909,15 +912,15 @@ __global__ void __launch_bounds__(256) halo_int8_chunk(
+         unsigned miss=__ballot(r<0);
+         if(!lane)invalid[warp]=miss;
+     }
+-    float qr[8][8];
+-    __shared__ float lq[S?8:1][HD];
++    float qr[Heads][8];
++    __shared__ float lq[S?Heads:1][HD];
+     if constexpr(S){
+ #pragma unroll
+-        for(int h=0;h<8;h++)lq[h][t]=qs[h*HD+t];
++        for(int h=0;h<Heads;h++)lq[h][t]=qs[h*HD+t];
+         __syncthreads();
+     }
+ #pragma unroll
+-    for(int h=0;h<8;h++)__builtin_memcpy(qr[h],(S?lq[h]:qs+h*256)+lane*8,32);
++    for(int h=0;h<Heads;h++)__builtin_memcpy(qr[h],(S?lq[h]:qs+h*256)+lane*8,32);
+     __syncthreads();
+ #pragma unroll UNROLL
+     for(int it=0;it<8;it++){
+@@ -931,21 +934,31 @@ __global__ void __launch_bounds__(256) halo_int8_chunk(
+         }else{
+             vb[i][lane]={0u,0u};if(lane<4)mul[i][lane]=0;
+         }
+-        float a[8]={};
++        float a[Heads==8 ? 8 : 16]={};
+ #pragma unroll
+-        for(int h=0;h<8;h++)a[h]=k[0]*qr[h][0]+k[1]*qr[h][1]+k[2]*qr[h][2]+k[3]*qr[h][3]+k[4]*qr[h][4]+k[5]*qr[h][5]+k[6]*qr[h][6]+k[7]*qr[h][7];
+-        float f=s26ts::tsum<8>(a,lane);
+-        if(!(lane&3))prob[i][lane>>2]=rr<0?-FLT_MAX:f*scale;
++        for(int h=0;h<Heads;h++)a[h]=k[0]*qr[h][0]+k[1]*qr[h][1]+k[2]*qr[h][2]+k[3]*qr[h][3]+k[4]*qr[h][4]+k[5]*qr[h][5]+k[6]*qr[h][6]+k[7]*qr[h][7];
++        // Match the reduction tree of each model's ordinary verifier.
++        if constexpr (Heads == 8) {
++            float f = s26ts::tsum<8>(a, lane);
++            if (!(lane & 3)) prob[i][lane >> 2] = rr < 0 ? -FLT_MAX : f * scale;
++        } else {
++            float f = reduce12_gfx906(a, lane);
++            int h = reduce12_head_of_lane(lane);
++            if (!(lane & 1) && h < Heads) prob[i][h] = rr < 0 ? -FLT_MAX : f * scale;
++        }
+     }
+     __syncthreads();
+-    float a=prob[lane][warp],b=prob[lane+32][warp];
+-    float m=warp_max(fmaxf(a,b));
+-    float l=row[lane]<0?0:__expf(a-m),r=row[lane+32]<0?0:__expf(b-m);
+-    prob[lane][warp]=l;prob[lane+32][warp]=r;
+-    float sum=s26ts::tplain<16>(l+r);
+-    if(!lane){maxima[warp]=m;sums[warp]=sum;}
++    for (int h = warp; h < Heads; h += W) {
++        float a = prob[lane][h], b = prob[lane + 32][h];
++        float m = warp_max(fmaxf(a, b));
++        float l = row[lane] < 0 ? 0 : __expf(a - m), r = row[lane + 32] < 0 ? 0 : __expf(b - m);
++        prob[lane][h] = l;
++        prob[lane + 32][h] = r;
++        float sum = Heads == 8 ? s26ts::tplain<16>(l + r) : warp_sum(l + r);
++        if (!lane) { maxima[h] = m; sums[h] = sum; }
++    }
+     __syncthreads();
+-    constexpr int L=HSEL, H=8/L;
++    constexpr int L=HSEL, H=Heads/L;
+     const int d=(t%(256/L))*L,h0=(t/(256/L))*H;
+     float acc[H][L]={};
+     if((invalid[0]|invalid[1])==0){
+@@ -3100,10 +3113,16 @@ void launch_chunks_batch(const float* q, const QsaAttnPools& pools, const int32_
+ #if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
+     // Wave32 HIP: opt-in only, STRATA_ATTN_V3=1 (here it also overrides STRATA_ATTN_LANECELL=1, e.g. from
+     // STRATA_GFX11_DEFAULTS).  Unset: upstream's HIP path below.  (the parity harness names its kernel: never the environment)
+-#if defined(STRATA_HALO_Q4_BUILD)
+-    if (kernel < 0 && kv_mode==1 && n_q<=8 && s.n_head_kv==2 && s.page_size==4 && cap<=2052 &&
+-        attn_v3_on() && strata::core::halo_q4_dflash2() && strata::core::halo_q4_fast() && ::strata::core::halo_q4_sustained()) {
+-        halo_int8_chunk<8,2,4,0><<<grid,256,0,st>>>(q,pools,ids,steps,2,4,scale,part_acc,part_m,part_l,n_chunks,(int)cap,stride);
++#if defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++    const bool halo_chunk = ::strata::core::flash::enabled;
++#else
++    const bool halo_chunk = ::strata::core::halo_q4_sustained();
++#endif
++    if (kernel < 0 && kv_mode == 1 && n_q <= 8 && s.n_head_kv == 2 && s.page_size == 4 && cap <= 2052 &&
++        attn_v3_on() && halo_chunk) {
++        halo_int8_chunk<8, 2, 4, 0><<<grid, 256, 0, st>>>(q, pools, ids, steps, 2, 4, scale, part_acc, part_m, part_l,
++                                                          n_chunks, (int)cap, stride);
+     } else
+ #endif
+     if (kernel < 0 && kv_mode == 1 && attn_v3_on())
+diff --git a/engine/src/kernels/cuda/qsa_select.cu b/engine/src/kernels/cuda/qsa_select.cu
+index ec0d470a4..a472f7293 100644
+--- a/engine/src/kernels/cuda/qsa_select.cu
++++ b/engine/src/kernels/cuda/qsa_select.cu
+@@ -1,5 +1,8 @@
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++#include "strata/core/flash_t2.hpp"
++#endif
+ #include "strata/core/halo_wide.hpp"
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
+ #include "strata/core/halo_q4.hpp"
+ #include "s26_tsum.cuh"
+ #endif
+@@ -1652,7 +1655,7 @@ __device__ __forceinline__ int block_excl_scan(int v, int* s_warp, int& total) {
+     return r;
+ }
+ 
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(__HIPCC__)
+ // Decode only. Each wave owns adjacent rows in the score table. Resolve a weighted
+ // threshold using the same ordered FP32 keys, then emit the cells in ascending order.
+ template<int NT, int RAD, int BANKS, int KEYMODE>
+@@ -2693,7 +2696,7 @@ __global__ void __launch_bounds__(TK_T) block_topk_wide_kernel(const float* __re
+ }
+ 
+ 
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
+ // Indexer scores from FP32 pooled keys. Four neighboring values per lane,
+ // the original high-bit-first reduction and the original head order.
+ template <int T, int B>
+@@ -2822,11 +2825,20 @@ __global__ void __launch_bounds__(128) halo_index_joint(const float4* __restrict
+     }
+ }
+ 
++// Both models select 4-token cells. Decode uses the same pooled keys and
++// row ordering. The Flash-Next switch is set once, after model validation.
++static bool halo_joint_decode() {
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++    return ::strata::core::flash::enabled;
++#else
++    return ::strata::core::halo_q4_sustained();
++#endif
++}
++
+ template <int T>
+ static void halo_index_launch(const float* pooled, const float* dead, const float* q_idx, const int32_t* steps,
+                               int max_blocks, float* scores, cudaStream_t stream) {
+-    static const bool joint = ::strata::core::halo_q4_sustained();
+-    if (joint) {
++    if (halo_joint_decode()) {
+         halo_index_joint<T><<<2048, 128, 0, stream>>>(
+             reinterpret_cast<const float4*>(pooled), reinterpret_cast<const float4*>(dead),
+             reinterpret_cast<const float4*>(q_idx), steps, max_blocks, scores);
+@@ -3444,6 +3456,16 @@ int qsa_halo_mode() {
+     }
+     return ok[dev] == 1 ? env : 0;
+ }
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++static bool halo_rank_decode() {
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++    return halo_joint_decode();
++#else
++    return halo_joint_decode() && qsa_halo_mode();
++#endif
++}
++#endif
++
+ // STRATA_HALO_Q4: the prompt's exact scorer (block_scores_thread_kernel, the warp kernel's bits) from this many live blocks
+ // up on the Strix Halo (default 1024 blocks = 4K tokens; STRATA_HALO_Q4_SCORES_MIN overrides).  The gfx12 default above
+ // starts at 16385.
+@@ -4433,12 +4455,12 @@ void qsa_block_scores(const ::strata::operations::SelectorOp& dispatch_policy, c
+         std::fprintf(stderr, "qsa_block_scores: unsupported indexer geometry\n");
+         std::exit(1);
+     }
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
+-    // Captured, non-paged Qwen4 decode. Retain the generic path for explicit
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++    // Captured, non-paged decode. Retain the generic path for explicit
+     // row overrides and wide/prefill calls with a known active-block count.
+-    static const bool halo_index = strata::core::halo_q4_dflash2();
++    const bool halo_index = halo_joint_decode() || (strata::core::halo_q4_dflash2() && strata::core::halo_q4_fast());
+     if (halo_index && dispatch_policy.multi && !dispatch_policy.rows && active_blocks <= 0 && nq <= MQ &&
+-        max_blocks > 0 && max_blocks <= 0x03ffffff && strata::core::halo_q4_fast()) {
++        max_blocks > 0 && max_blocks <= 0x03ffffff) {
+         switch (nq) {
+ #define HALO_INDEX_CASE(T) \
+             case T: halo_index_launch<T>(pooled, dead, q_idx, steps, (int) max_blocks, scores, (cudaStream_t) stream); break
+@@ -5537,16 +5559,18 @@ void qsa_block_topk(const ::strata::operations::SelectorOp& dispatch_policy, con
+     const int64_t reach = counted && active_blocks < max_blocks ? active_blocks : max_blocks;
+     const int64_t fit = (int64_t) TK_T * (counted ? TK_PER_MAX : TK_PER);
+ #if defined(__HIPCC__)
+-#if defined(STRATA_HALO_Q4_BUILD)
+-    static const int use_rank = ::strata::core::halo_q4_sustained() ? 1 : 0;
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD))
++    const bool use_rank = halo_rank_decode();
+     if (use_rank && !old && !counted && nq <= 8 && s.idx_block == 4 && max_blocks > 0 && max_blocks <= 65538 &&
+-        cap >= qsa_selection_width(kTopkMaxCells, s) && qsa_halo_mode() && ::strata::core::halo_q4_dflash2()) {
++        cap >= qsa_selection_width(kTopkMaxCells, s)) {
+         halo_rank_cells<1024, 8, 8, 8>
+             <<<(unsigned)nq, 1024, 0, (cudaStream_t)stream>>>(scores, steps, max_blocks, cap, ids);
+         const cudaError_t e = cudaGetLastError();
+         if (e != cudaSuccess) { std::fprintf(stderr, "qsa_block_topk (rank) %s\\n", cudaGetErrorString(e)); std::exit(1); }
+         return;
+     }
++#endif
++#if defined(STRATA_HALO_Q4_BUILD)
+     if (!old && counted && nq >= 128 && s.idx_block == 4 && cap >= qsa_selection_width(kTopkMaxCells, s) && reach <= 8192 &&
+         (dispatch_policy.min_blocks < 0 || dispatch_policy.min_blocks == 4096) && qsa_halo_mode() &&
+         ::strata::core::halo_q4_wide()) {
+@@ -5798,11 +5822,10 @@ void qsa_block_topk_long(const float* scores, const int32_t* steps, int64_t nq,
+ #if STRATA_SELECT_LONG_BUILT
+     // several CTAs per query through the caller's scratch (decode calls: no active count, a few queries)
+     static const bool old = std::getenv("STRATA_TOPK_OLD") != nullptr;
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__)
+-    static const int long_rank = ::strata::core::halo_q4_sustained() ? 1 : 0;
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(__HIPCC__)
++    const bool long_rank = halo_rank_decode();
+     if (long_rank && nq > 0 && nq <= 8 && active_blocks <= 0 && !old && s.idx_block == R && max_blocks > 0 &&
+-        max_blocks <= 65538 && cap >= qsa_selection_width(kTopkMaxCells, s) && qsa_halo_mode() &&
+-        ::strata::core::halo_q4_dflash2()) {
++        max_blocks <= 65538 && cap >= qsa_selection_width(kTopkMaxCells, s)) {
+         halo_rank_cells<1024, 8, 8, 32>
+             <<<(unsigned)nq, 1024, 0, (cudaStream_t)stream>>>(scores, steps, max_blocks, cap, ids);
+         const cudaError_t e = cudaGetLastError();
+diff --git a/engine/src/kernels/cuda/tree_verify_kernels.cu b/engine/src/kernels/cuda/tree_verify_kernels.cu
+index a43060f83..70a4cef92 100644
+--- a/engine/src/kernels/cuda/tree_verify_kernels.cu
++++ b/engine/src/kernels/cuda/tree_verify_kernels.cu
+@@ -1,4 +1,4 @@
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+ #include "strata/kernels/halo_history.hpp"
+ #endif
+ // src/kernels/cuda/tree_verify_kernels.cu - Spec S2 UBTree + Bole/TreeWY CUDA kernels.
+@@ -1124,13 +1124,13 @@ __global__ void __launch_bounds__(256) mtp_top4_prob_kernel(
+     }
+ }
+ 
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+ template<bool Tree>
+ __global__ void __launch_bounds__(256) halo_record_history(
+         HaloHistory* __restrict__ rec, const float* __restrict__ hbuf, int steps,
+         const float* __restrict__ gate, const float* __restrict__ saved,
+         const int32_t* __restrict__ path) {
+-    constexpr int HV=32, HK=16, DIM=128, V=4096, K=2048, C=8192;
++    constexpr int HV=kHistoryHeads, HK=16, DIM=128, V=HV*DIM, K=HK*DIM, C=2*K+V;
+     const int layer=blockIdx.y, head=blockIdx.x;
+     const int qh=STRATA_GDN_QH(head,HK,HV);
+     auto& p=rec[layer*HV+head];
+@@ -1161,7 +1161,7 @@ __device__ __forceinline__ void halo_read_history(
+     const int n=p.count;
+     if (n<0 || n>15) __builtin_trap();
+ #pragma unroll
+-    for(int r=0;r<32;++r)st[r]=bank[(row*32+r)*4096+off];
++    for(int r=0;r<32;++r)st[r]=bank[(row*32+r)*(kHistoryHeads*128)+off];
+     __shared__ float pk[Mode==0?15:1][128];
+     if constexpr(Mode==0){
+         for(int i=tid;i<n*128;i+=512)pk[i/128][i%128]=p.key[i/128][i%128];
+@@ -1180,14 +1180,14 @@ __device__ __forceinline__ void halo_read_history(
+     }
+     if(n>=limit){
+ #pragma unroll
+-        for(int r=0;r<32;++r)bank[(row*32+r)*4096+off]=st[r];
++        for(int r=0;r<32;++r)bank[(row*32+r)*(kHistoryHeads*128)+off]=st[r];
+         if(!tid)p.count=0;
+     }
+ }
+ 
+ __global__ void __launch_bounds__(512) halo_finish_history(
+         float* __restrict__ bank, int64_t stride, HaloHistory* __restrict__ history) {
+-    auto* p=history+blockIdx.y*32;
++    auto* p=history+blockIdx.y*kHistoryHeads;
+     if(p[blockIdx.x].count<=0) return;
+     float st[32];
+     halo_read_history<0>(st,bank+blockIdx.y*stride,p,1);
+@@ -1201,7 +1201,7 @@ __global__ void __launch_bounds__(512) halo_linear_history_verify(
+         const float* __restrict__ gate, const float* __restrict__ beta,
+         float* __restrict__ y, int T, float* __restrict__ saved,
+         const float* __restrict__ z, const float* __restrict__ gamma, float eps, TreeGdnQ81* __restrict__ xq, HaloHistory* __restrict__ history, int limit) {
+-    constexpr int HV=32, HK=16, DIM=128, V=4096, K=2048, C=8192;
++    constexpr int HV=kHistoryHeads, HK=16, DIM=128, V=HV*DIM, K=HK*DIM, C=2*K+V;
+     const int tid=threadIdx.x, head=blockIdx.x;
+     const int row=tid/DIM, col=tid%DIM, offset=head*DIM+col;
+     const int qh=STRATA_GDN_QH(head,HK,HV);
+@@ -1255,6 +1255,9 @@ __global__ void __launch_bounds__(512) halo_linear_history_verify(
+         tree_q8_1_store(xq,i,val);
+     }
+ }
++#endif
++
++#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+ // Keep the current recurrent state and up to two pending branches in registers.
+ // Depth-first visit order comes from the same verifier plan as the split kernel.
+ template<int Mode>
+@@ -1862,13 +1865,33 @@ void qsa_tree_append_ancestors(int32_t* sel, const int32_t* step_in, int32_t* st
+     check("qsa_tree_append_ancestors");
+ }
+ 
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__)
++#if (defined(STRATA_HALO_Q4_BUILD) || defined(GOLDCREST_FLASH_T2_BUILD)) && defined(__HIPCC__)
+ void halo_history_finish(float* bank, int64_t stride, void* records, int layers, void* stream) {
+     auto* hist = static_cast<HaloHistory*>(records);
+-    halo_finish_history<<<dim3(32, layers), 512, 0, static_cast<cudaStream_t>(stream)>>>(bank, stride, hist);
++    halo_finish_history<<<dim3(kHistoryHeads, layers), 512, 0, static_cast<cudaStream_t>(stream)>>>(bank, stride, hist);
+     check("halo_finish_history");
+ }
+ 
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++void flash_history_verify(float* bank, const float* h, const float* gate, const float* beta, float* y,
++                          int T, float* saved, const float* z, const float* gamma, float eps, void* xq,
++                          void* records, void* stream) {
++    auto* hist = static_cast<HaloHistory*>(records);
++    halo_linear_history_verify<1><<<kHistoryHeads, 512, 0, static_cast<cudaStream_t>(stream)>>>(
++        bank, h, gate, beta, y, T, saved, z, gamma, eps, static_cast<TreeGdnQ81*>(xq), hist, halo_history_limit());
++    check("flash_history_verify");
++}
++
++void flash_history_accept(float* bank, int64_t stride, const float* qkv, const float* h,
++                          const float* gate, const float* saved, int max_t, const int32_t* keep,
++                          void* records, void* stream) {
++    flash_history_conv(bank, stride, qkv, max_t, keep, stream);
++    cudaStream_t cs = static_cast<cudaStream_t>(stream);
++    halo_record_history<false><<<dim3(kHistoryHeads, kHistoryLayers), 256, 0, cs>>>(
++        static_cast<HaloHistory*>(records), h, max_t, gate, saved, keep);
++    check("flash_history_accept");
++}
++#else
+ void halo_history_verify(float* bank, const float* h, const float* gate, const float* beta,
+                          float* y, int T, float* saved, const float* z, const float* gamma, float eps,
+                          void* xq, const int32_t* plan, void* records, void* stream) {
+@@ -1934,6 +1957,7 @@ void halo_gdn_linear_state(float* state, int64_t state_stride, const float* h, c
+     check("halo_gdn_linear_state");
+ }
+ #endif
++#endif
+ 
+ void gdn_tree_commit_layers(float* state_base, int64_t state_layer_stride, int64_t conv_offset,
+                             const float* qkv_base, int64_t qkv_layer_stride,
+diff --git a/engine/src/kernels/cuda/verify_kernels.cu b/engine/src/kernels/cuda/verify_kernels.cu
+index 26c9ad386..2a895799b 100644
+--- a/engine/src/kernels/cuda/verify_kernels.cu
++++ b/engine/src/kernels/cuda/verify_kernels.cu
+@@ -4,6 +4,9 @@
+ // The per-token arithmetic of every kernel here is transcribed from its single-token original (fused_gdn.cu,
+ // elementwise.cu) with the same operation order, so a verify window reproduces plain decode bit for bit.
+ #include "strata/kernels/verify_kernels.hpp"
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++#include "strata/kernels/halo_history.hpp"
++#endif
+ #if defined(STRATA_HALO_Q4_BUILD) && defined(__HIPCC__)
+ #include "strata/kernels/tree_verify_kernels.hpp"
+ #endif
+@@ -2373,6 +2376,16 @@ void halo_gdn_apply(float* state, int64_t state_stride, const float* qkv, const
+ }
+ #endif
+ 
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++void flash_history_conv(float* bank, int64_t stride, const float* qkv, int max_t,
++                        const int32_t* keep, void* stream) {
++    constexpr int channels = 128 * (kHistoryHeads + 2 * 16);
++    gdn_conv_commit_layers_kernel<<<dim3(channels / 256, kHistoryLayers), 256, 0, static_cast<cudaStream_t>(stream)>>>(
++        bank + 128 * kHistoryHeads * 128, stride, qkv, max_t * channels, channels, keep);
++    check("flash_history_conv");
++}
++#endif
++
+ bool gdn_commit_layers(float* state, int64_t state_stride, int64_t conv_off, const float* qkv, int64_t qkv_stride,
+                        const float* h, int64_t h_stride, const float* gate, const float* beta, int64_t gb_stride,
+                        int conv_channels, int h_k, int h_v, int n_max, int n_layers, const int32_t* n_keep, void* stream) {
+diff --git a/engine/src/program/generate.cpp b/engine/src/program/generate.cpp
+index 3a1c7929b..2d9942da6 100644
+--- a/engine/src/program/generate.cpp
++++ b/engine/src/program/generate.cpp
+@@ -95,6 +95,9 @@
+ #include "strata/core/layer.hpp"
+ #include "strata/core/q4_opt.hpp"
+ #include "strata/core/halo_q4.hpp"
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++#include "strata/core/flash_t2.hpp"
++#endif
+ #include "strata/core/kqp_amd.hpp"
+ #include "strata/core/kv_grow_rules.hpp"
+ #include "strata/core/slot_gdn_vmm.hpp"
+@@ -6864,6 +6867,34 @@ int main(int argc, char** argv) {
+         std::fprintf(stderr, "strata generate: loop adapter loaded (%s) from %s\n", loop_sum.c_str(),
+                      o.loop_adapter.c_str());
+     }
++#endif
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++    if (strata::core::halo_q4_env("GOLDCREST_FLASH_T2")) {
++        const auto& loop = strata::kernels::loop_adapter();
++        const char* head = std::getenv("STRATA_DF2_HEAD");
++        const char* projection = std::getenv("GOLDCREST_FLASH_PROJECTION");
++        if (!o.serve || multi_gpu || !split_devs.empty() || primary_device != 0 || o.batch > 0 ||
++            !strata::core::halo_q4_card(primary_device) || !native_pack || g.n_layers != 48 || g.n_embd != 2560 ||
++            g.hc != 4 || g.n_vocab != strata::core::flash::vocabulary || g.n_expert != 512 || g.n_expert_used != 10 ||
++            g.ssm_state_size != 128 || g.ssm_k_heads != 16 || g.ssm_v_heads != 48 || g.qsa_interval != 4 ||
++            !loop.loaded() || loop.num_passes != 2 || loop.mode != "gated_workspace" || loop.dual_coda ||
++            loop.core_start != 16 || loop.core_end != 32 || loop.mixer_rank != 128 || !loop.tiled_vheads) {
++            std::fprintf(stderr, "Goldcrest: Flash-Next T2 needs single-device gfx1151 serve, the native Flash-Next "
++                                 "pack and the two-pass adapter with STRATA_LOOP_VHEAD_ORDER=tiled\n");
++            return 2;
++        }
++        if (o.draft != "dflash2" || o.draft_auto || o.draft_fallback != "none" || o.draft_model.empty() ||
++            o.spec != 8 || (o.mtp_max_t && o.mtp_max_t != 8) || !o.mtp_draft_vocab.empty() ||
++            !head || std::strcmp(head, "native") || !projection || !*projection ||
++            strata::core::halo_q4_env("STRATA_UBTREE")) {
++            std::fprintf(stderr, "Goldcrest: Flash-Next T2 needs --draft dflash2 --draft-model PACK "
++                                 "--draft-fallback none --spec 8, STRATA_DF2_HEAD=native and "
++                                 "GOLDCREST_FLASH_PROJECTION with no tree or draft vocabulary file\n");
++            return 2;
++        }
++        strata::core::flash::enabled = true;
++        std::fprintf(stderr, "Goldcrest: Flash-Next T2 on gfx1151, aligned verification through eight rows\n");
++    }
+ #endif
+     const int64_t mtp_drafter_mib =
+         !o.mtp.empty() ? strata::core::MtpDrafter::reserve_mib(o.mtp, strata::program::stage_reserve::kDrafterMib)
+@@ -11708,6 +11739,19 @@ int main(int argc, char** argv) {
+             ? (int64_t) g.n_layers * (int64_t) g.n_expert : 0;
+         int64_t slots = strata::core::cap_auto_cache_slots(auto_slots.slots, (int64_t) profile.size(), model_experts);
+         if (uma_clamped) uma_cache_cap_b = std::max<int64_t>(slots, 0) * blob;   // in the blob the slots were counted in (the mean one on a mixed pack)
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++        // A truncated per-layer mean leaves Flash-Next 16 KiB short of its final
++        // expert. Restore the exact byte count only within the original UMA budget.
++        if (strata::core::flash::enabled && uma_clamped && slots == model_experts &&
++            (int64_t)profile.size() == slots) {
++            const uint64_t need = sum_b * (uint64_t)g.n_expert;
++            if (need > (uint64_t)uma_cache_cap_b && need <= (uint64_t)auto_slots.slots * (uint64_t)blob) {
++                std::fprintf(stderr, "Goldcrest: Flash-Next full expert cache, %llu bytes restored after rounding\n",
++                             (unsigned long long)(need - (uint64_t)uma_cache_cap_b));
++                uma_cache_cap_b = (int64_t)need;
++            }
++        }
++#endif
+ #if defined(STRATA_GPU_METAL)
+         // Metal: the decode window reads its experts from its own arena (metal/src/engine/window.cpp), and the device copies the shared host
+         // code makes - this cache included - are given back before the arena is sized.  An auto cache of everything that is "free" (14.56 GiB on
+@@ -17315,6 +17359,12 @@ int main(int argc, char** argv) {
+ #else  // not STRATA_RTX30_CUDA: the base text
+                 : strata::core::r9700_q4_draft_part("STRATA_R9700_Q4_DF2_TREE", true);
+ #endif  // STRATA_RTX30_CUDA
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++            if (strata::core::flash::enabled && ubtree_want) {
++                std::fprintf(stderr, "Goldcrest: Flash-Next T2 requires linear DFlash2 verification\n");
++                return 1;
++            }
++#endif
+             if (ubtree_want && !multi_gpu && n_stages == 1 && ple_tree_ok) {
+ #ifdef STRATA_RTX30_CUDA
+                 if ((strata::core::r9700_q4_draft_active() && o.spec > 8) ||
+@@ -17851,6 +17901,9 @@ int main(int argc, char** argv) {
+ #ifdef STRATA_WITH_LOOP
+             if (strata::kernels::loop_adapter().loaded()) {
+                 const auto& lad = strata::kernels::loop_adapter();
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++                if (strata::core::flash::enabled) c.switches.emplace_back("goldcrest_flash_t2", 1);
++#endif
+                 c.switches.push_back({"loop_passes", lad.num_passes});
+                 c.switches.push_back({"loop_core_start", lad.core_start});
+                 c.switches.push_back({"loop_core_end", lad.core_end});
+@@ -28882,7 +28935,12 @@ int main(int argc, char** argv) {
+                         rw_ok = ver.run_slot_rows(d_rows, T, win.data(), d_pos, win_pool_fn, win_pool_user, outw.data(), e);
+                     } else {
+ #if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+-                        if (reference_read)
++#if defined(GOLDCREST_FLASH_T2_BUILD)
++                        const bool flash_prompt = strata::core::flash::enabled && T == 8;
++#else
++                        constexpr bool flash_prompt = false;
++#endif
++                        if (reference_read || flash_prompt)
+                             rw_ok = ver.run_reference_prompt(T, win.data(), q, win_pool_fn, win_pool_user, outw.data(), e);
+                         else
+ #endif

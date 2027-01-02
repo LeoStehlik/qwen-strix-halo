@@ -1,0 +1,62 @@
+cstep
+0 first matches 7598 2599 prefix count 27291 10532 sim 44.58 48.494
+2 first matches 7629 2622 prefix count 27312 10593 sim 44.812 48.704
+4 first matches 7633 2619 prefix count 27329 10588 sim 44.9 48.743
+1000000.0 first matches 7646 2616 prefix count 27341 10586 sim 44.88 48.844
+synth00 3 6 0.0044
+synth02 1 6 0.003
+synth03 4 10 0.0019
+synth04 1 -2 -0.0002
+synth05 -3 -13 0.001
+synth06 7 8 -0.0089
+synth07 6 28 -0.0046
+synth09 3 1 0.0051
+synth10 -3 -10 0.0063
+synth11 -1 -7 -0.0001
+synth12 -2 -4 0.0022
+synth14 3 6 0.0051
+synth15 5 21 0.0012
+synth17 1 1 0.0036
+synth18 2 9 0.008
+synth19 1 1 0.0042
+synth20 3 2 -0.0007
+synth21 2 0 0.0012
+synth22 3 11 0.0071
+synth23 -1 -6 0.0022
+synth24 4 8 -0.0008
+synth25 -2 -2 0.0097
+synth27 -4 -4 0.0052
+synth28 1 3 -0.001
+synth30 6 3 -0.0048
+synth31 1 -1 0.003
+synth32 -1 4 0.0027
+synth33 -4 -5 0.0008
+synth34 2 6 0.0041
+synth35 5 2 0.0073
+synth36 4 1 0.0049
+synth37 -1 -7 0.0007
+synth38 2 0 -0.0044
+synth41 5 21 -0.0016
+synth42 4 4 0.0007
+synth43 -1 -7 0.0041
+synth44 1 0 -0.001
+synth45 6 11 0.0014
+synth47 2 14 0.007
+dtaps
+0 first matches 1243 1092 prefix count 4493 4351 sim 43.558 45.493
+2 first matches 1246 1097 prefix count 4483 4369 sim 43.739 45.58
+4 first matches 1251 1092 prefix count 4495 4359 sim 43.88 45.321
+1000000.0 first matches 1255 1099 prefix count 4516 4375 sim 43.933 45.59
+synth00 -1 1 -0.0011
+synth06 4 4 -0.0126
+synth12 -2 -4 0.0008
+synth24 4 8 0.0016
+synth28 1 3 -0.0014
+synth34 2 6 0.0046
+synth38 3 5 -0.0066
+synth44 1 0 0.0019
+synth03 5 11 0.0015
+synth43 -1 -7 0.0037
+synth47 2 14 0.0065
+prose_4k -1 -4 0.0102
+code_4k 2 7 0.0012

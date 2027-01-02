@@ -1,0 +1,195 @@
+diff --git a/engine/src/core/dflash2.cpp b/engine/src/core/dflash2.cpp
+index 6a932f59c..06351e4a5 100644
+--- a/engine/src/core/dflash2.cpp
++++ b/engine/src/core/dflash2.cpp
+@@ -54,6 +54,7 @@ namespace strata::kernels { int halo_ring_mode(); }
+ #include <numeric>
+ namespace strata::kernels {
+ void halo_joint_pick(const float*,const float*,const int*,const void*,const void*,const int*,int*,float*,const float*,void*,void*);
++bool halo_flash_project(const void*,const void*,const void*,float*,float*,void*,const int32_t*,float*,int*);
+ void halo_draft_prepare(const void*, void*, int, int);
+ bool halo_draft_project(const void*, const void*, const void*, float*, float*, int, int, void*, const int32_t*, float*, int*, int, int, int);
+ }
+@@ -937,6 +938,28 @@ bool Dflash2Drafter::bind(const WeightTable& wt, const NativeHead* head, const s
+ #endif
+     if (!bind_raw(embed, hw, eff_head_type, head_rows, vocab, err)) return false;
+ #if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++    if (const char* path = std::getenv("GOLDCREST_FLASH_PROJECTION"); path && *path) {
++        constexpr size_t rows = 106299, bytes = 256*80*34 + rows*8*18;
++        constexpr size_t scratch = 7*(rows+8*((rows+255)/256))*sizeof(float);
++        static_assert(bytes==16003376);
++        if (!halo_q4_card(device_) || draft_screen_ || N_!=2560 || head_type_!=GGML_Q8_0 ||
++            n_dvocab_!=rows || !dvocab_ || rank_!=256 || ndraft_!=7) {
++            err="Flash-Next projection requires the gfx1151 Q8_0 draft head and seven drafts"; return false;
++        }
++        std::vector<uint8_t> data(bytes);
++        auto* fp=std::fopen(path,"rb");
++        if (!fp) { err="Flash-Next projection file missing"; return false; }
++        const bool ok=std::fread(data.data(),1,bytes,fp)==bytes && std::fgetc(fp)==EOF && !std::ferror(fp);
++        std::fclose(fp);
++        if (!ok) { err="Flash-Next draft projection must be 16,003,376 bytes"; return false; }
++        if(cudaMalloc((void**)&draft_screen_,bytes)!=cudaSuccess ||
++           cudaMalloc((void**)&draft_estimates_,scratch)!=cudaSuccess ||
++           cudaMemcpy(draft_screen_,data.data(),bytes,cudaMemcpyHostToDevice)!=cudaSuccess) {
++            err="Flash-Next projection could not be uploaded"; return false;
++        }
++        vram_+=bytes+scratch;
++        std::fprintf(stderr,"Goldcrest: Flash-Next rank-256 Q4 projection, 106299 candidates, Q8_0 rescoring\n");
++    }
+     if (strata::core::halo_q4_dflash2() && strata::core::kqp_strix_active() && !draft_screen_ &&
+         N_ == 2048 && head_type_ == GGML_Q8_0 && n_dvocab_ >= 8192 && n_dvocab_ <= 248320) {
+         screen_stride_ = 4099;
+@@ -1165,7 +1188,12 @@ bool Dflash2Drafter::record_block(cudaStream_t cs, std::string& err, bool rope)
+             const int sparse = projected ? 2 : 0;
+             const int rank = projected ? 256 : 0;
+             const int policy = projected ? 5 : 2;
+-            if (draft_screen_ && ndraft_ == 7 &&
++            if (draft_screen_ && N_ == 2560 && ndraft_==7) {
++                if (!halo_flash_project(head_w_,draft_screen_,xq_,draft_estimates_,logits_,cs,dvocab_,topval_,toptok_)) {
++                    err="Flash-Next shortlist failed"; return false;
++                }
++                sparse_done=true;
++            } else if (draft_screen_ && ndraft_ == 7 &&
+                 halo_draft_project(head_w_, draft_screen_, xq_, draft_estimates_, logits_, (int)n_dvocab_,
+                                    screen_stride_,cs,dvocab_,topval_,toptok_,sparse,rank,policy)) {
+                 sparse_done=sparse!=0;
+@@ -1186,9 +1214,10 @@ bool Dflash2Drafter::record_block(cudaStream_t cs, std::string& err, bool rope)
+         const auto& pred_t = find("candidate_selector.predecessor_codebook");
+         const auto& succ_t = find("candidate_selector.successor_codebook");
+         const bool cb_q4 = pred_t.dtype == "q4_0";
+-#if defined(STRATA_HALO_Q4_BUILD) && defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+-        if (draft_screen_ && tree_mode_ && !tree16_mode_ && tree_sink_ && cb_q4 &&
+-            ndraft_==7 && rank_==256 && ::strata::core::halo_q4_sustained()) {
++#if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
++        const bool combine = (draft_screen_ && N_==2048 && halo_q4_sustained()) ||
++                             (N_==2560 && halo_q4_env("GOLDCREST_FLASH_JOINT") && halo_q4_card(device_));
++        if (combine && tree_mode_ && !tree16_mode_ && tree_sink_ && cb_q4 && ndraft_==7 && rank_==256) {
+             static_assert(kDf2TopK==16 && kDf2TopBlocks>=64);
+             float* tail=reinterpret_cast<float*>(out_tok_+72);
+             df2_logits_tail_sink(logits_,(int)n_dvocab_,topval_,ndraft_,tail,cs,reinterpret_cast<float*>(topscratch_));
+diff --git a/engine/src/kernels/cuda/halo_draft.cuh b/engine/src/kernels/cuda/halo_draft.cuh
+index 0877b4538..ba1942e90 100644
+--- a/engine/src/kernels/cuda/halo_draft.cuh
++++ b/engine/src/kernels/cuda/halo_draft.cuh
+@@ -135,21 +135,22 @@ __global__ void __launch_bounds__(128) draft_screen(const DraftRow* __restrict__
+ 
+ // Optional compressed draft screen. These two matrices propose rows to re-score.
+ // Only the original seven Q8_0 scores per row enter selection or verification.
++template<int Blocks>
+ __global__ void __launch_bounds__(128) halo_draft_basis(const Q80* __restrict__ w,
+         const Q81* __restrict__ x, float* __restrict__ y, int rank) {
+     const int lane=threadIdx.x&31;
+     const int r=blockIdx.x*4+threadIdx.x/32;
+     float z[7]={};
+ #pragma unroll 2
+-    for(int j=0;j<8;++j){
++    for(int j=0;j<Blocks/8;++j){
+         const int block=j*8+lane/4, off=(lane&3)*8;
+-        const Q80& a=w[r*64+block];
++        const Q80& a=w[r*Blocks+block];
+         int2 ww;
+         __builtin_memcpy(&ww,a.qs+off,8);
+         const float sc=__half2float(a.d);
+ #pragma unroll
+         for(int t=0;t<7;t++) {
+-            const Q81& h=x[t*64+block];
++            const Q81& h=x[t*Blocks+block];
+             const int* v=reinterpret_cast<const int*>(h.qs+off);
+             int dot=__builtin_amdgcn_sudot4(true,ww.x,true,v[0],0,false);
+             dot=__builtin_amdgcn_sudot4(true,ww.y,true,v[1],dot,false);
+@@ -242,6 +243,7 @@ __device__ __forceinline__ float halo_rank_sum(float *v, int lane){
+     }
+ }
+ // Four 256-dimensional rows and seven draft positions, one wave.
++template<bool Tail>
+ __global__ void __launch_bounds__(128) halo_basis_short(const unsigned* __restrict__ w,const half* __restrict__ d,
+         const Q81* __restrict__ x,float* __restrict__ approx,int n){
+     constexpr int NB=8, R=4, B=128, P=32, Size=32;
+@@ -253,7 +255,7 @@ __global__ void __launch_bounds__(128) halo_basis_short(const unsigned* __restri
+     int2 q[R];float scale[R];
+ #pragma unroll
+     for(int j=0;j<R;j++){
+-        const int r=first+j;
++        const int r=Tail?min(first+j,n-1):first+j;
+         const unsigned v=w[r*32+lane];
+         q[j].x=int(((v&0x0f0f0f0fu)+0x78787878u)^0x80808080u);
+         q[j].y=int((((v>>4)&0x0f0f0f0fu)+0x78787878u)^0x80808080u);
+@@ -273,18 +275,19 @@ __global__ void __launch_bounds__(128) halo_basis_short(const unsigned* __restri
+     }
+     const float u=halo_rank_sum<P>(sum,lane);
+     const int r=lane%R, t=lane/R;
+-    if(t<7)approx[t*n+first+r]=u;
++    if(t<7&&(!Tail||first+r<n))approx[t*n+first+r]=u;
+ }
+ 
++template<int Blocks>
+ static void halo_project_basis(const void* packed,const Q81* input,float* tmp,float* approx,int n,int rank,int policy,hipStream_t stream){
+     const auto* b=static_cast<const Q80*>(packed);
+-    auto* wt=reinterpret_cast<const unsigned*>(b+rank*64);
++    auto* wt=reinterpret_cast<const unsigned*>(b+rank*Blocks);
+     auto* factors=reinterpret_cast<const half*>(wt+n*(rank/8));
+     auto* low=reinterpret_cast<Q81*>(tmp+7*rank);
+-    halo_draft_basis<<<rank/4,128,0,stream>>>(b,input,tmp,rank);
++    halo_draft_basis<Blocks><<<rank/4,128,0,stream>>>(b,input,tmp,rank);
+     halo_basis_quant<<<7*rank/128,128,0,stream>>>(tmp,low);
+-    if(policy==5 && rank==256 && !(n&3))
+-        halo_basis_short<<<(n+15)/16,128,0,stream>>>(wt,factors,low,approx,n);
++    if(policy==5 && rank==256 && (Blocks==80 || !(n&3)))
++        halo_basis_short<Blocks==80><<<(n+15)/16,128,0,stream>>>(wt,factors,low,approx,n);
+     else if(policy==1) halo_basis_rank<1,128><<<(n+3)/4,128,0,stream>>>(wt,factors,low,approx,n,rank);
+     else if(policy==3) halo_basis_rank<4,128><<<(n+15)/16,128,0,stream>>>(wt,factors,low,approx,n,rank);
+     else if(policy==4) halo_basis_rank<2,256><<<(n+15)/16,256,0,stream>>>(wt,factors,low,approx,n,rank);
+@@ -343,7 +346,7 @@ __global__ void __launch_bounds__(B) halo_sparse_pick(
+ 
+ // Select four candidates per permuted group of 256. Restore the original
+ // vocabulary indices for the existing top-k and pair selector.
+-template<bool Sparse>
++template<bool Sparse,int Blocks=64>
+ __global__ void __launch_bounds__(128) draft_refine(
+         const float* __restrict__ approx, const Q80* __restrict__ w, const Q81* __restrict__ x,
+         float* __restrict__ y, int n, int stride, ShortlistEntry* __restrict__ compact) {
+@@ -377,10 +380,10 @@ __global__ void __launch_bounds__(128) draft_refine(
+         }
+         float acc = 0.f;
+ #pragma unroll
+-        for (int m = 0; m < 8; ++m) {
++        for (int m = 0; m < Blocks/8; ++m) {
+             const int bi = m * 8 + (lane >> 2), offset = (lane & 3) * 8;
+-            const auto* xb = x + 64 * c + bi;
+-            const auto* a = w + 64 * r + bi;
++            const auto* xb = x + Blocks * c + bi;
++            const auto* a = w + Blocks * r + bi;
+             int2 q;
+             __builtin_memcpy(&q, a->qs + offset, 8);
+             const int* v = reinterpret_cast<const int*>(xb->qs + offset);
+@@ -405,12 +408,29 @@ void halo_draft_prepare(const void* weights, void* packed, int n, int stride) {
+         static_cast<const Q80*>(weights), static_cast<DraftRow*>(packed), n, stride);
+ }
+ 
++// Flash-Next has 80 Q8 blocks per row. Its last group contains 59 distinct rows.
++bool halo_flash_project(const void* weights, const void* packed, const void* x, float* approx, float* out,
++                        void* stream, const int32_t* ids, float* val, int* tok) {
++    using namespace halo_screen;
++    constexpr int n=106299, stride=4099;
++    constexpr int entries=4*((n+255)/256);
++    static_assert(n%256>=4 && entries<=512*4);
++    const auto cs=static_cast<cudaStream_t>(stream);
++    halo_project_basis<80>(packed,static_cast<const Q81*>(x),out,approx,n,256,5,cs);
++    if(cudaMemsetAsync(out,0xfe,7ull*n*sizeof(float),cs)!=cudaSuccess) return false;
++    auto* compact=reinterpret_cast<ShortlistEntry*>(approx+7*n);
++    draft_refine<true,80><<<dim3((n+1023)/1024,7),128,0,cs>>>(
++        approx,static_cast<const Q80*>(weights),static_cast<const Q81*>(x),out,n,stride,compact);
++    halo_sparse_pick<512,4><<<7,512,0,cs>>>(compact,entries,ids,val,tok);
++    return true;
++}
++
+ bool halo_draft_project(const void* weights, const void* packed, const void* x, float* approx,
+                         float* out, int n, int stride, void* stream, const int32_t* ids, float* val, int* tok, int sparse, int rank, int policy) {
+     using namespace halo_screen;
+     const auto cs = static_cast<cudaStream_t>(stream);
+     if(rank){
+-        halo_project_basis(packed,static_cast<const Q81*>(x),out,approx,n,rank,policy,cs);
++        halo_project_basis<64>(packed,static_cast<const Q81*>(x),out,approx,n,rank,policy,cs);
+     }else
+         draft_screen<<<(n + 7) / 8, 128, 0, cs>>>(
+         static_cast<const DraftRow*>(packed), static_cast<const Q81*>(x), approx, n);

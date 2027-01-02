@@ -1,0 +1,10 @@
+START f248320_4
+2866 rounds, 6314.1 ms recorded draft time, 6598.1 ms total (includes all transfers and capture)
+strata dflash2: timing b1=2866 rds 2.171 ms_gpu/rd (wall 2.203 ms/rd), eagle_b2=0 rds 0.000 ms_gpu/call, 2br=0 rds 0.000 ms_gpu/call (total_gpu 2.171 ms/rd)
+bfe08946144f7c5cf08dd301756f5439f90aa8db86eb94c6beb0a1fc04b34ec0  results
+8b3bbb429ca0b3167bdd15a7103d22f2afb3f1d09296691196203e0b51a5dd40  pairs
+START base_0
+2866 rounds, 9853.8 ms recorded draft time, 10081.6 ms total (includes all transfers and capture)
+strata dflash2: timing b1=2866 rds 3.396 ms_gpu/rd (wall 3.438 ms/rd), eagle_b2=0 rds 0.000 ms_gpu/call, 2br=0 rds 0.000 ms_gpu/call (total_gpu 3.396 ms/rd)
+4771f5137eafc420209473300a5bb2aff96c4149c6a04e4e89a17f78a29b5688  results
+610a62fdb19ffe715805dd0d99e5ccd385a8ba1dd7f462b648076d2468e66e30  pairs

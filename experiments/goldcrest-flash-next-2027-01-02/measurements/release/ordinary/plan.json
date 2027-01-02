@@ -1,0 +1,8 @@
+{
+  "worker": "ff9e45ca53e6bb7d3b98fc91e5fe17c42c50d292df3c5aa5dbbe8dce428e1220",
+  "mode": "ordinary",
+  "reverse": false,
+  "mmap_only": false,
+  "all_experts": false,
+  "hash_all": false
+}

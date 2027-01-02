@@ -1,0 +1,8 @@
+{
+  "worker": "ba757b2ea0bf0e76ffc042cccc8878ce2a73b8d69dad0e0adc9d3f2776372670",
+  "mode": "fast",
+  "reverse": true,
+  "mmap_only": false,
+  "all_experts": false,
+  "hash_all": false
+}

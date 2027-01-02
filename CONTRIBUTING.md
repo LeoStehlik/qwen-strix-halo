@@ -60,6 +60,7 @@ python3 -ISB experiments/goldcrest-qwen4-decode-2026-12-31/verify.py
 python3 -ISB experiments/goldcrest-qwen4-2026-12-31/verify.py
 python3 -ISB experiments/qwen4-halogen-gufo-2026-12-31/verify.py
 python3 -ISB experiments/goldcrest-qwen4-2027-01-01/verify.py
+python3 -ISB experiments/goldcrest-flash-next-2027-01-02/verify.py
 ```
 
 For the dense Qwen3.8-27B launchers, use the following checks after downloading the runtime and weights.

@@ -2,7 +2,15 @@
 
 [All models](../../README.md) · [Qwen4 for chat](../qwen4-35b-a3b/) · [Earlier Flash-Next research](research.md)
 
-I use Flash-Next for coding in OpenCode. The Skeptikal Techie build runs the UD-Q4_K_XL weights with Alexey Fateev’s loop adapter, two passes (T2) and DFlash2. It’s a separate profile from Qwen4 and from the [dense Qwen3.8-27B setup](../qwen3.8-27b/).
+I use Flash-Next for coding in OpenCode. On AMD Strix Halo I run the UD-Q4_K_XL weights with Alexey Fateev’s loop adapter, two passes (T2) and DFlash2. The [Qwen4 release](https://github.com/LeoStehlik/goldcrest/releases/tag/v2027.1.1) and [dense Qwen3.8-27B setup](../qwen3.8-27b/) are separate.
+
+## 2 January · Goldcrest v2027.1.2 for Qwen3.8 Flash-Next
+
+[Linux download](https://github.com/LeoStehlik/goldcrest/releases/tag/v2027.1.2) · [Install and run](https://github.com/LeoStehlik/goldcrest/blob/v2027.1.2/docs/FLASH_NEXT_DECODE.md) · [Performance and limits](../../experiments/goldcrest-flash-next-2027-01-02/) · [Reproduction](../../experiments/goldcrest-flash-next-2027-01-02/REPLAY.md)
+
+Use `goldcrest-v2027.1.2-gfx1151-qwen3.8-flash-next-t2.tar.gz` with `--fast-decode`. This switches on the native vocabulary screen, aligned verification and the fitted width policy. The archive includes the draft projection. The weights, runtime, tuned draft pack and loop adapter stay separate. The standard launch keeps the original fixed threshold and reduced vocabulary.
+
+We saw 43 tok/s on the six-prompt mix, 28% above R2.2 on the same host. This includes 32 tok/s for prose and 65 tok/s for code. We checked both prompt orders. The 6,144 generated tokens matched ordinary decoding. [The other checks](../../experiments/goldcrest-flash-next-2027-01-02/checks/) cover scores, warm sessions, cancellations, image content, sampling and 112 JSON and arithmetic questions.
 
 ## December 27 · Same output, different scores
 

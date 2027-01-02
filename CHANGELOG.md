@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-02
+
+- Added [Goldcrest v2027.1.2 for Qwen3.8 Flash-Next](experiments/goldcrest-flash-next-2027-01-02/). The opt-in two-pass worker reached 43 tok/s across the six prose and code prompts, 28% ahead of R2.2. Both prompt orders matched ordinary decoding.
+- Published [the draft projection recipe](experiments/goldcrest-flash-next-2027-01-02/projection/), [development patches and kernel tests](experiments/goldcrest-flash-next-2027-01-02/lab/) and [checks for numerical drift and answer quality](experiments/goldcrest-flash-next-2027-01-02/checks/).
+
 ## 2027-01-01
 
 - Added [Goldcrest v2027.1.1](experiments/goldcrest-qwen4-2027-01-01/) performance, quality and session checks. The DFlash2 worker averaged 101 tok/s across four complete passes on Strix Halo.

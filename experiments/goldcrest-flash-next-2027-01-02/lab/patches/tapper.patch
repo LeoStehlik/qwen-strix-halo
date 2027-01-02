@@ -1,0 +1,43 @@
+diff --git a/engine/src/core/dflash2.cpp b/engine/src/core/dflash2.cpp
+index 6a932f59c..511373d65 100644
+--- a/engine/src/core/dflash2.cpp
++++ b/engine/src/core/dflash2.cpp
+@@ -935,6 +935,15 @@ bool Dflash2Drafter::bind(const WeightTable& wt, const NativeHead* head, const s
+         }
+     }
+ #endif
++    if(const char* dest=std::getenv("GC_FLASH_HEAD")){
++        std::fprintf(stderr,"calibration head %lld x %lld type %d\n",(long long)head_rows,(long long)eff_row_bytes,eff_head_type);
++        if(head_rows!=106299 || eff_head_type!=GGML_Q8_0 || eff_row_bytes!=2720)std::abort();
++        std::vector<uint8_t> data(head_rows * eff_row_bytes);
++        auto* fp=std::fopen(dest,"wb");
++        if(!fp || cudaMemcpy(data.data(), hw, data.size(),cudaMemcpyDeviceToHost)!=cudaSuccess ||
++           std::fwrite(data.data(),1,data.size(),fp)!=data.size())std::abort();
++        std::fclose(fp);
++    }
+     if (!bind_raw(embed, hw, eff_head_type, head_rows, vocab, err)) return false;
+ #if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+     if (strata::core::halo_q4_dflash2() && strata::core::kqp_strix_active() && !draft_screen_ &&
+@@ -2503,6 +2512,22 @@ bool Dflash2Drafter::draft_finish(int32_t* drafts, float* probs, std::string& er
+         drafts[i] = made ? ((volatile int32_t*) h_out_)[i] : 0;
+         if (probs) probs[i] = made ? ((volatile float*) h_out_)[16 + i] : 0.0f;
+     }
++    if(const char* dest=std::getenv("GC_FLASH_RANK")){
++        if(N_!=2560||ndraft_!=7) std::abort();
++        static thread_local FILE* out=std::fopen(dest,"wb");
++        if(!out)std::abort();
++        int32_t header[16]={0x44463254,(int32_t)s,n_new,h_meta_[16],(int32_t)n_dvocab_};
++        std::copy_n(drafts,7,header+5);header[12]=tree_sink_;header[13]=tree_mode_;header[14]=tree16_mode_;header[15]=head_type_;
++        uint32_t values[7*2880/4];
++        auto copy=[&](const void* at,size_t len) {
++            if(len>sizeof(values)||cudaMemcpy(values,at,len,cudaMemcpyDeviceToHost)!=cudaSuccess||
++                std::fwrite(values,1,len,out)!=len)std::abort();
++        };
++        if(std::fwrite(header,4,16,out)!=16)std::abort();
++        copy(toptok_,16*7*4);copy(topval_,16*7*4);
++        copy(xq_,sizeof(values));
++        std::fflush(out);
++    }
+     if (timing_) {
+         float ms = 0;
+         if (cudaEventElapsedTime(&ms, ev_a_, ev_b_) == cudaSuccess) ms_gpu += ms;

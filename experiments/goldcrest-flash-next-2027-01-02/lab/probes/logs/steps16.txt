@@ -1,0 +1,17 @@
+n 48 steps 12240 complete 48 observed calls 4119
+[]
+START f248320_4
+12240 rounds, 26474.9 ms recorded draft time, 26836.5 ms total (includes all transfers and capture)
+strata dflash2: timing b1=12240 rds 2.123 ms_gpu/rd (wall 2.163 ms/rd), eagle_b2=0 rds 0.000 ms_gpu/call, 2br=0 rds 0.000 ms_gpu/call (total_gpu 2.123 ms/rd)
+b75b86e771c9c5076cca1fefc31a23099243df2683f970c1a780e7beba684f7d  results
+17b1b7a6beda5ef425596c772cca476684dd65a4b22df5019cee912327b22236  pairs
+START f248320_0
+12240 rounds, 68210.3 ms recorded draft time, 68570.3 ms total (includes all transfers and capture)
+strata dflash2: timing b1=12240 rds 5.530 ms_gpu/rd (wall 5.573 ms/rd), eagle_b2=0 rds 0.000 ms_gpu/call, 2br=0 rds 0.000 ms_gpu/call (total_gpu 5.530 ms/rd)
+e856aa8e325dfbe424380d7749b80b497a8fed4d58ebc9ba9e3e3d688c2456bf  results
+24474261baebf334c782601cb465548ead65ef6666b6a68e5374245cf60cbdf0  pairs
+START p1_4
+12240 rounds, 23518.2 ms recorded draft time, 23946.5 ms total (includes all transfers and capture)
+strata dflash2: timing b1=12240 rds 1.880 ms_gpu/rd (wall 1.921 ms/rd), eagle_b2=0 rds 0.000 ms_gpu/call, 2br=0 rds 0.000 ms_gpu/call (total_gpu 1.880 ms/rd)
+afcd5c321ac099a74c7a9bd5750fc0f11b3298edff66fc1d5be171100f72c7a1  results
+6489aa0aa0a15e733197e56b471ce18f0f7265d9f9a452fad94ff59da01003ac  pairs

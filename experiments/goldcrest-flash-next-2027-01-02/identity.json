@@ -1,0 +1,184 @@
+{
+  "machine": {
+    "cpu": "AMD Ryzen AI Max+ 395",
+    "cpu_governor": "performance",
+    "driver": "amdgpu",
+    "gpu": "AMD Radeon 8060S (gfx1151), 40 CUs",
+    "gpu_policy": "high",
+    "kernel": "7.0.0-56-generic",
+    "memory_GB": 128,
+    "os": "Ubuntu 26.04.1 LTS",
+    "rocm": "7.14.1",
+    "memtotal_kib": 128650892
+  },
+  "inputs": "https://github.com/JohannesBertens/strix-benchmarks/tree/2b048ecd0f2e9a0936e390e605890e3b55034d17",
+  "lab_threads": {
+    "OMP_NUM_THREADS": "3",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "gpu_devices": 1,
+  "base_commit": "ec3b440e6fa0ba48020d2276871242a92d1f96ac",
+  "model": "Qwen3.8 Flash-Next UD-Q4_K_XL",
+  "adapter": "Alexey Fateev gated_workspace T2",
+  "vheads": "tiled",
+  "loop_passes": 2,
+  "sampler": "greedy (except sampling suite)",
+  "kv": "int8",
+  "max_context": 262144,
+  "prefill_chunk": 16384,
+  "power_note": "Linux GPU high, CPU performance. No changes to power or clock limits during the experiment.",
+  "host_toolchain": {
+    "cxx": "GNU 15.2.0",
+    "sdk": "ROCm 7.14.1",
+    "projection_python": "3.12.16",
+    "numpy": "2.5.3",
+    "projection_blas_threads": 4
+  },
+  "release_controls": {
+    "r2": {
+      "build": "flash-next-t2",
+      "revision": "r2",
+      "engine_version": "0.1.84",
+      "engine_source": "027fa4393a3d00d089a2e84ecd2ea1702274fc77",
+      "control_source": "0eff505cfc045fe47ae0cd014275871dea5f9439",
+      "binary_sha256": "bd978cd973f1829beaee11bb023973a2272dcf16e9c84e29dfd621d2ee2934a5"
+    },
+    "r22": {
+      "build": "flash-next-t2",
+      "revision": "r2.2",
+      "engine_version": "0.1.84",
+      "engine_source": "d643f3e485723edc14c16d8d53af200aedc077af",
+      "control_source": "f55a28b7fa34eba6270416e3033d5db2b338b1b2",
+      "binary_sha256": "6f0a25857de7fddeff3e8acf1cb9e3cc46305cdb96b4396fd3da04c110dd4c54",
+      "archive_sha256": "9d93e413def56dc1019175b52cfa03b4d86373c240ace32ee0baf83eb5d7e8a8",
+      "archive_name": "skeptikal-strata-v0.2.34-gfx1151-r2.2-flash-next-t2.tar.gz",
+      "archive_bytes": 29845235,
+      "url": "https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2",
+      "lab_manifest_control_source": "5917f4995c7aab01347800a7e2e5dc77a1dce3e1"
+    }
+  },
+  "ordinary_stock_sha256": "ff9e45ca53e6bb7d3b98fc91e5fe17c42c50d292df3c5aa5dbbe8dce428e1220",
+  "model_files": {
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf": {
+      "bytes": 10946624,
+      "sha256": "4448186216b3af4cc558bbce2c3213f01608f8f8b2e5267a9767971dd3ec8082"
+    },
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf": {
+      "bytes": 49859583136,
+      "sha256": "3f342f1c1580473f1ee94ddd5b28206e8c07a70fa1a366f59d1d6c922919a6c9"
+    },
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00003-of-00004.gguf": {
+      "bytes": 49376141504,
+      "sha256": "56758f40269cad5cd9b0d3d6fbae0f40f6d5be6de49e4ab392dbe83157d9cbd3"
+    },
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00004-of-00004.gguf": {
+      "bytes": 12087983520,
+      "sha256": "753bda48b98ba4f1636134a90a967de1b2d3908a236c026e464777342e53510a"
+    },
+    "adapter/ckpt_final.json": {
+      "bytes": 839,
+      "sha256": "18abd13b055cfa771783d9141380b9f27cd800b1da2613f620a1fd86eacaf8b7"
+    },
+    "adapter/ckpt_final.safetensors": {
+      "bytes": 280990961,
+      "sha256": "021b46c882468bd623b81a887ebd3ed2dcbc4c3a00a53e1ebb3b7c1d21230602"
+    },
+    "control/draft_vocab.bin": {
+      "bytes": 425196,
+      "sha256": "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91"
+    },
+    "control/expert-profile.bin": {
+      "bytes": 196632,
+      "sha256": "8f59b4aa8873209dff11c11e37bcda9529a1335b724a1afeea37bf6388975baf"
+    },
+    "dflash2/qwen3.8-flash-next-dflash2.strata1.q4_0-selq4.pack": {
+      "bytes": 339694592,
+      "sha256": "4df2e5ab2b47c064afbe662e16e4f06569877125c2d0e2123a4ac755266c664c"
+    },
+    "pack/compat-bf16.json": {
+      "canonical_sha256": "5acb38418870d58ecca40cfb85a7bc6d5ec9cdeda588c034347aefe49590e408"
+    },
+    "pack/conversions.json": {
+      "bytes": 167871,
+      "sha256": "722a102cb500b9097d1890cffebf142904fa6534c209ac44c6445f0aec3d0cc4"
+    },
+    "pack/dense.bin": {
+      "bytes": 1485688320,
+      "sha256": "f53174059b262ed342b82e143af62056081948ef5e5f1903a1a70eeb73fa4a23"
+    },
+    "pack/index.txt": {
+      "bytes": 93560,
+      "sha256": "cfc07e91c4d9b8e8c999fd1f70fa364e584748e70fa377b30e0fc85426f52711"
+    },
+    "pack/native_experts.txt": {
+      "bytes": 5795,
+      "sha256": "5ed2c4a55910616db1efe16f0c989e9bec80cc8b9e95bf1c42f886aadfffd2d6"
+    },
+    "pack/tokenizer/chat_template.jinja": {
+      "bytes": 9993,
+      "sha256": "12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce"
+    },
+    "pack/tokenizer/merges.txt": {
+      "bytes": 3353258,
+      "sha256": "4ba698529766c7a2f5052083ea10cdf2485577f5237a332ee291054eb11e3332"
+    },
+    "pack/tokenizer/token_type.json": {
+      "bytes": 744960,
+      "sha256": "5088c8c298fc06af8382ddb3b76c888703ac2634e82263b97eedcc2ad202738b"
+    },
+    "pack/tokenizer/tokenizer.json": {
+      "bytes": 541,
+      "sha256": "c0bd435efbc6c3b28964b47999afe16c4ad268c7c7c4e8cb3af410796a6f30bf",
+      "with_ignore_merges_false": {
+        "bytes": 566,
+        "sha256": "1b2c88fae5c21ddbc12cc0575112df096cb8a8ae6e70fa8d3a9dce5edc575760"
+      }
+    },
+    "pack/tokenizer/vocab.json": {
+      "bytes": 5737005,
+      "sha256": "4ba64f0332abcfb0b600b7df1537d1e836e68009d5fb7cdb77339738dc6365c4"
+    },
+    "projection": {
+      "bytes": 36454400,
+      "sha256": "6b56fc591a7db057c54e8c3d7c1a8d49e39ba8fd4891b71273c54912081d2c22"
+    }
+  },
+  "original_path_dependent_file": {
+    "file": "pack/compat-bf16.json",
+    "bytes": 21091,
+    "sha256": "e61d92ad19fc64733df44db0f483273bab9118e70d183676a1827ccc6247a44c"
+  },
+  "verified_files": 19,
+  "verified_bytes": 113451785398,
+  "inputs_hashes": {
+    "prose_4k": [
+      3669,
+      "b4a5a72c6cf22c2ff22297a8cf3fd16cc62516343459197a5b27f715049f709b"
+    ],
+    "code_4k": [
+      5079,
+      "355538f947a9f6f325a9010b85139d99a9914363f23252d7ad6b489d4934ff8b"
+    ],
+    "prose_32k": [
+      31269,
+      "67e6e1464ceeda2e3af20b5bae6db9e4fa7426f028f576bd8726fc84a60a615e"
+    ],
+    "code_32k": [
+      43441,
+      "dadd762987963c9867c89a7d09f6a1d8291f4ed3ac8f67491964416a5af00d55"
+    ],
+    "prose_128k": [
+      126126,
+      "61436d4efb9d6e0b3f34adc9d9820377f3ffc488f824b4f01d191c2472178260"
+    ],
+    "code_128k": [
+      175533,
+      "1477c3ba14b69138b04d5a603184b0dc9f13adf66a1a74fd49ece4537710cea7"
+    ]
+  },
+  "production": {
+    "worker": "p06",
+    "engine": "0e4e172a721a56ac6cf45c551e401d8014355257",
+    "binary_sha256": "ba757b2ea0bf0e76ffc042cccc8878ce2a73b8d69dad0e0adc9d3f2776372670"
+  }
+}
